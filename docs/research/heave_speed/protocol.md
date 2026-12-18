@@ -17,3 +17,17 @@ With equal foot heights and no imposed rotation, the symmetric solution has zero
 Observe five slow or fifty fast cycles (about 40 s). Check continuous support and two successive single-cycle comparisons over the final three periods. Extend both histories once to twice the horizon on timeout. Use [H025 tolerances](../rail_pilot/protocol.md#operational-rules) with nominal 0.25 and 0.125 ms steps and seven switch subdivisions. Keep whole cycles. Halve both steps on disagreement down to 0.03125 ms. Check work balance, ordered releases and strikes, positive flight gaps and limiting side, time and observed prefix extrema. Keep attempted grids. Apply [D030](../../DECISIONS.md#d030) to stop at first guide or leg limit. Withhold both ratios for any incomplete pair.
 
 Use the guard on both accepted grids. C/B above 1.005 indicates amplification, below 0.995 indicates reduction and all other cases remain undecided. Report only sampled transitions. Refine phase near changes of ranking or travel status and recheck extrema on a finer step. Do not count supplemental samples as part of the regular phase grid. A run with tensile support assumes a bilateral guide.
+
+## Follow-up after the 15° screen
+
+At 1.25 Hz the rigid peak moved to the second episode between 0.40 and 0.50 m/s at selected phases. Both attachments completed the primary 0.80 m/s grid, while travel stops affected both at 0.90 m/s. Inspect the [additional inputs](../../../simulation/heave_speed/refine.py) separately on levels 2 and 3 or finer.
+
+- At 0.41–0.49 m/s test 15°, 30° and 45° for the episode change. At 0.81–0.89 m/s check the sampled neighborhoods of maximum rigid gear compression, initial passive stroke and later passive stroke.
+- At 0.80, 0.90 and 0.93 m/s sample every 5° on V. Resolve the sharp change in actual encounter time near 90° at quarter-degree intervals from 87° to 93° at the two highest admitted V speeds. Repeat common phases to check extrema. On M add 5° spacing at 0.95 m/s. These grids are screens, not proofs of continuous extrema.
+- Recheck V at 0.70 m/s and 300° because the coarse grid missed a short late flight. Compare the four-foot pilot to the symmetric solution at the reference points, representative rebounds, the closest travel margins and stops. Run to the observed event or through the transient for this check. Retain repeated grid points as replays, separate from independent input counts.
+
+## Local follow-up
+
+The quarter-degree sweep found a low reduction at 91.5° and 0.93 m/s. Add 90.35° through 91.85° every 0.05° at 0.93 and 0.938 m/s. The latter remains below the V monotonicity bound. These are local probes only.
+
+The initial postprocessor used the first compression cycle for all first peaks. Several cases stayed in contact through multiple compression peaks before separating. Restore the H025 first-release rule for these cases and retain the first cycle as an additional field. When there is no separation the cycle supplies the first peak. Report the first and whole ratios separately and distinguish peak timing within sustained contact from a new strike. Recompute all tables after the correction.
