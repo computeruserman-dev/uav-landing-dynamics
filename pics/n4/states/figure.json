@@ -1,0 +1,13 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
+  "dpi": 600,
+  "sha256": {
+    "pics/n4/states/plot.py": "82e6ab60590ae70d33334e5232ef1f4b7e24f9044381c6f2dfe1e109560ff80a",
+    "data/n4/states/runs.csv": "904c8a3daae1ea2faa2336c8546d3e4baf327d3a9d166b552218e58b105e0ea9",
+    "data/n4/states/trace.csv": "1e5d33156024911658bb61b39ee7d00a630cafdb32bebebbc7615c316b242848",
+    "data/n4/states/tables/effects.csv": "43eaac0042c54c44fc31dff21696c9c99aa7335467511f0f2f3e010887e5f979",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988"
+  },
+  "processing": "A and B use 0.25 ms samples from C0111 and C1111. C averages marginal changes over all 24 orders. D uses B0000, C0000 and C1111 fine-grid peaks."
+}

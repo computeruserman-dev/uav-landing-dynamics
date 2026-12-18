@@ -1,0 +1,17 @@
+{
+  "python": "3.9.6",
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sha256": {
+    "config/n4/states.json": "0350a143e9e257bd2da748baf5bdf6619c1af68e9776d8a3fef36a3d2aa8a3c9",
+    "simulation/n4/state_grid.py": "4c954528bd2938f4cb1f0779093fc1f68ee7234990c6a364be26313cad98a871",
+    "simulation/n4/replay_states.py": "7b831ce96e371e674a306e865c15023f004e1e32de16d09cc3859074fab58376"
+  }
+}
