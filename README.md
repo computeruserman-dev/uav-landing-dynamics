@@ -6,7 +6,7 @@
 
 [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Rail results](#2-rail-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
-The [railcar simulations](docs/research/rail_pilot/README.md) show how a lower peak load can come at the cost of greater pad travel. The ship motion input is defined, but ship landing simulations and experimental validation are still pending.
+The [railcar simulations](docs/research/rail_pilot/README.md) show how a lower peak load can come at the cost of greater pad travel. The [mount study](docs/research/mount_heave/README.md) also finds a narrow region of peak amplification under prescribed heave. Experimental validation remains open.
 
 [![Side and plan views of the X500 v2 model. Four compliant feet contact a rigid pad that can move vertically on a guided spring and damper above the carrier.](pics/x500_landing/physical_model.png)](pics/x500_landing/landing_schematics.pdf)
 
@@ -44,6 +44,12 @@ The solver sums all four foot forces at each instant and takes the largest total
 
 **Why track force and acceleration separately?** With the passive mount, extending the thrust decay from 15.6 to 80 ms after touchdown lowered the largest gear force across eight phases from 127.44 to 122.30 N. The largest upward acceleration rose from 44.43 to 50.15 m/s² because residual thrust also acts on the airframe. These [prescribed thrust histories](pics/rail_thrust/rail_thrust.pdf) test sensitivity. The [phase summaries](data/rail_thrust/summary.csv) do not establish an optimal motor shutdown time.
 
+### When the passive peak is higher
+
+At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad at damping ratio 0.10 lowered the first compression peak by 22.00%. A second compression before release raised the whole peak to 64.74 N versus 62.91 N for the rigid pad, a **2.90% increase**. With the same spring and damping ratio 0.25, the peak fell by 7.07% relative to rigid. This is a controlled heave simulation with a bilateral guide.
+
+[Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
+
 ## 3. Workspace map
 
 | Directory | Contents |
@@ -80,13 +86,13 @@ done
 Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The audit leaves the archived files unchanged.
 
 - **Run a simulation** with the [rail pilot guide](simulation/rail_pilot/README.md) and its [assumptions](docs/research/rail_pilot/protocol.md). The pilot uses only standard Python.
-- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md) and [thrust](simulation/rail_thrust/README.md) runs also need a C++17 compiler available as `clang++`.
+- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md) and [mount](simulation/mount_heave/README.md) runs also need a C++17 compiler available as `clang++`.
 - **Build the mechanics note** using the [LaTeX instructions](docs/dynamics/README.md) or the [portable source archive](docs/dynamics/x500_landing_sources.zip).
 
 ## 5. Evidence and next steps
 
-[Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The sampled cases do not establish where isolation starts to amplify impact.
+[Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The next study will apply the same landing model to a [wave-excited vessel at zero forward speed](docs/research/ship_motion.md#h023-comparison-input). A separate comparison will match the peak vertical speed at the mounting point across carriers.
+The [vessel comparison](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4) and [speed sweep](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) are tracked separately. A proposed follow-up would hold the touchdown state fixed to separate changes in approach from the response after contact.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.

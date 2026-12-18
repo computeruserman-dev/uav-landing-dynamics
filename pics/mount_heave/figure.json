@@ -1,0 +1,11 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
+  "dpi": 600,
+  "sha256": {
+    "pics/mount_heave/plot.py": "f3956358b6e7c1ad4555e9e0a7e95b7bb6bb625ed7dbc04ca0cdb7cb8f056438",
+    "data/mount_heave/tables/pairs.csv": "a6b6e796a3ea6a9b7a42cf2aa2345c5b5a4a96c2bf4976f162b8fe8de7d6432e",
+    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f"
+  },
+  "processing": "U = 0.93 m/s throughout. A uses 0.25 ms trace samples. B cells are centered on sampled r and damping ratios. C and D show positive reduction and negative amplification. Gray indicates the 0.5 percentage point guard. Lines join samples."
+}

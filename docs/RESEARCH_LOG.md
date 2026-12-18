@@ -304,3 +304,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Outcome** · Replaced the preparation prompts in the [project overview](../README.md) with the model diagram, rail benchmark, study results, workspace map and reproduction instructions. Ship landings and experimental validation remain open.
 - **Checks** · Checked the README links and heading anchors, verified the benchmark rows and ran the [quick start](../README.md#4-quick-start). The algebra and input checks passed. The [thrust audit](research/rail_thrust/audit.py) verified 608 histories and 304 pairs. All three rebuilt tables matched the archive byte for byte.
 - **Resume** · N4 remains at [H033](#h033). Next compare the [zero-speed vessel input](research/ship_motion.md#h023-comparison-input) with the matched vertical control. No new simulations or modeling decisions.
+
+## H039
+
+**19 December 2026 · Joint stiffness and damping · [Issue #7](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/7)**
+
+- **Method** · [D039](DECISIONS.md#d039), [protocol](research/mount_heave/protocol.md), [runner](../simulation/mount_heave/README.md). Extended the [H038 heave sweep](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) from an independent branch. H036–H038 are tracked in PRs #2, #4 and #6.
+- **Evidence** · [Report](research/mount_heave/README.md), [pairs](../data/mount_heave/tables/pairs.csv), [figure](../pics/mount_heave/mount_heave.pdf). Among 1,510 distinct inputs, 437 stopped. Of 1,073 complete pairs, 930 reduced force, 40 remained within the guard and 103 amplified it. At 0.93 m/s and 91.5° the 5 Hz mount at ζ = 0.10 reduced the first compression peak by 22.00% yet increased the whole peak by 2.90% before release.
+- **Checks** · The 15° grid missed the reversal. Additional phase, speed, spring and damping checks resolved it. All 3,052 member grid checks passed. Verified 52 prior overlaps and 177 four-foot replay histories. Reproduced all 13 numerical files byte for byte.
+- **Resume** · N4 remains active. A proposed fixed-state restart could separate altered closing conditions from damping after contact. Keep actual touchdown, work, stops and reaction explicit. The targeted grid gives no prevalence or experimental validation.
