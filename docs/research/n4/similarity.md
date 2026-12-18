@@ -38,7 +38,7 @@ For the independent balance use $E'=B'f+B''S'/\mu-2\zeta(S')^2/(\mu r)-(f-\kappa
 
 ## Two tests
 
-The original [H039](../mount_heave/README.md) inputs are 1.25 Hz, $U=0.93$ m/s, $V=1$ m/s, $m=2.35$ kg and $m_p=4.70$ kg with $r=0.25$, $\zeta=0.10$. Both new phases use the same nominal input for rigid B and passive C. B is shared across the original and heavy cases.
+The original [H039](../mount_heave/README.md) inputs are 1.25 Hz, $U=0.93$ m/s, $V=1$ m/s, $m=2.35$ kg and $m_p=4.70$ kg with $r=0.25$, $\zeta=0.10$. Both new phases use the same nominal input for rigid B and passive C. The original and heavy cases repeat the same rigid control.
 
 1. **Scale the complete model.** For time factor $T=1.2$ and mass factor $M=1.3$, scale lengths by $T^2$, speeds by $T$, frequencies by $1/T$, both stiffnesses by $M/T^2$, the guide damper by $M/T$ and $\alpha$ by $1/T$. Gravity stays fixed. All groups, normalized limits and the free approach in dimensionless time are unchanged. Forces should scale by $M$ and accelerations stay unchanged.
 2. **Change only the mass ratio among the groups.** Double $m_p$, $K$ and $c$ together. The unloaded transfer and touchdown state persist, but $\mu$ falls from 0.50 to 0.25. The forcing of guide motion by the landing load changes.

@@ -4,7 +4,7 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
 The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 
@@ -70,6 +70,12 @@ Starting the same low-damping pad from the rigid touchdown state changed its pea
 
 [Study and work balances](docs/research/touchdown_restart/README.md) · [Comparisons](data/touchdown_restart/tables/comparisons.csv) · [Figure](pics/touchdown_restart/touchdown_restart.pdf) · [Reproduction](simulation/touchdown_restart/README.md)
 
+### Phase, closing speed and travel
+
+The [N4 map](docs/research/n4/map.md) covers 84 settings at five speed ratios. Forty-six reduced the whole peak across every regular phase tested. Nineteen of those required tension at least once. Of the remaining settings, 15 failed screening and 23 had incomplete phase sets. At 91.5° nominal phase the [state experiment](docs/research/n4/states.md) found a larger force change from shifting actual base angle than from changing closing speed over the observed interval. In the [rail comparison](docs/research/n4/evidence.md), changing the frequency ratio from 0.25 to 0.20 at damping ratio 0.10 saved 5.57 mm of maximum travel for 0.54 N more maximum force.
+
+[Map](pics/n4/map/map.pdf) · [Rail design trade-offs](pics/n4/design/design.pdf) · [State controls](pics/n4/states/states.pdf) · [Similarity](docs/research/n4/similarity.md) · [Reproduction](simulation/n4/README.md)
+
 ## 3. Workspace map
 
 | Directory | Contents |
@@ -113,6 +119,6 @@ Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The aud
 
 [Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The restart study changes the approach state as a group. A proposed follow-up would vary closing speed at a fixed actual base phase and guide displacement.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The [numerical stage](docs/research/n4/README.md) is complete within the sampled conditions. Formal thesis writing and experimental validation remain open.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.
