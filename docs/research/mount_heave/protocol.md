@@ -16,3 +16,11 @@ Can a change in support stiffness and damping reverse the reduction seen with th
 Use the [pinned vertical integrator](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/588b3591593c75d6366c3c44edbc5aade6332993/simulation/heave_speed/vertical.cpp) and [H025 numerical criteria](../rail_pilot/protocol.md#operational-rules) with seven switch subdivisions. Observe 50 complete cycles from actual touchdown, comparing the last three individual periods. Double the horizon once for timeouts. Use steps 0.25 and 0.125 ms and halve both members on disagreement, down to 0.03125 ms. Record event order, energy, peak episode, compression and both guide extrema. Apply [D030](../../DECISIONS.md#d030) to either attachment. Retain stopped prefixes and unresolved grids. Publish no ratios for incomplete pairs.
 
 Classify a C/B peak ratio below 0.995 on both accepted grids as lower, above 1.005 on both as higher and all intermediate or inconsistent results as undecided. Use the first release when present, the first compression minimum under sustained contact and a separate whole-window peak. Check the first compression cycle independently. Report minimum support force including preload under [D029](../../DECISIONS.md#d029). A tensile reaction assumes a bilateral guide. Recheck selected results including any observed amplification with the four-foot pilot.
+
+## Follow-up after the initial grid
+
+At U = 0.93 m/s, ψ = 91.5°, r = 0.25 and ζ = 0.10 the first compression cycle favored C, while the whole peak favored B. The [local grid](../../../simulation/mount_heave/local.py) holds three coordinates fixed for each cut or varies two at a fixed input.
+
+- Inspect 89.5° through 94° in 0.05° steps at the candidate setting. At 91.5° vary U from 0.80 through 0.935 m/s by 0.005 m/s.
+- At the candidate speed and phase test r from 0.18 through 0.26 by 0.005 and ζ from 0.10 through 0.20 by 0.01. Refine the damping cut at r = 0.25 to 0.001 through ζ = 0.16. Keep outside-screen points visible in the selection record. Report both the raw sign and the 0.005 guard.
+- Recheck the transition from complete motion to a guide stop at fixed U and nominal phase using the same step controls. Check retained amplification examples against the pilot and inspect the force components during the first 180 ms. Do not combine repeated points as independent observations.
