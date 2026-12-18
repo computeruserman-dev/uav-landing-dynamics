@@ -272,6 +272,14 @@ Retain [D020](#d020) first-touch cutoff as the reference. For other prescribed t
 
 In the [thrust comparison](research/rail_thrust/README.md), extending the ramp from 15.6 to 80 ms lowered the maximum C force across phases but raised the maximum acceleration. Equal post-contact thrust impulses also gave different peaks. Keep changes within one mounting separate from C/B reductions. The duration grid is a sensitivity test. Revisit its relevance when measured thrust decay, detection delays and controller behavior become available.
 
+## D036
+
+**Student direction · 19 December 2026 · [H036](RESEARCH_LOG.md#h036) · Review of repository changes**
+
+Use the [project workflow](../AGENTS.md#5-issues-and-branches) for substantive changes in this private repository. The student requested isolated work and explicit review to keep `main` stable across sessions. Track each task in an Issue, normally with one branch and one PR. Merge only the reviewed revision after explicit user approval and required checks. A GitHub review has no bearing on supervisor approval or experimental validity.
+
+The [initialization prompt](workflow/session_start.md) inspects remote refs without fetching because initialization must leave Git state unchanged. Fetch before authorized changes. Keep research evidence and decisions in the project files under [D003](#d003). A workflow handoff can advance the log while the scientific task remains active. Revisit the procedure if the student changes the review policy or the repository rules change.
+
 ## D037
 
 **Working comparison rule · 19 December 2026 · [H037](RESEARCH_LOG.md#h037) · Cross-carrier controls**

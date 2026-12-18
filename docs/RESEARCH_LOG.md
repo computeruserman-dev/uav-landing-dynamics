@@ -305,6 +305,14 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks** · Checked the README links and heading anchors, verified the benchmark rows and ran the [quick start](../README.md#4-quick-start). The algebra and input checks passed. The [thrust audit](research/rail_thrust/audit.py) verified 608 histories and 304 pairs. All three rebuilt tables matched the archive byte for byte.
 - **Resume** · N4 remains at [H033](#h033). Next compare the [zero-speed vessel input](research/ship_motion.md#h023-comparison-input) with the matched vertical control. No new simulations or modeling decisions.
 
+## H036
+
+**19 December 2026 · Repository workflow and session initialization · [Issue #1](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/1)**
+
+- **Outcome** · [D036](DECISIONS.md#d036) separates [read-only recovery](workflow/session_start.md) from [branch work and review](../AGENTS.md#5-issues-and-branches). The [early plan](EARLY_STAGE_PLAN.md#7-reusable-instructions-for-codex) retains its original preparation prompts. Work is on `docs/1-thesis-workflow`.
+- **Checks** · Checked Markdown links and anchors. The startup Git queries left HEAD, refs, index, working status, file sizes and modification times unchanged. The GitHub connector could not list this private repository. The signed-in web interface provided Issue and PR access, and Git over SSH worked.
+- **Resume** · Check [Issue #1](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/1) and [PR #2](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2) for the reviewed revision and approval state. No new simulations. N4 remains active at [H033](#h033) with the [zero-speed vessel comparison](research/ship_motion.md#h023-comparison-input) next when requested.
+
 ## H037
 
 **19 December 2026 · Zero-speed vessel and matched vertical controls · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3)**
