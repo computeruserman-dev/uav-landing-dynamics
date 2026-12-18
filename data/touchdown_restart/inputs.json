@@ -1,0 +1,18 @@
+{
+  "python": "3.9.6",
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sha256": {
+    "config/touchdown_restart/design.json": "8cd98fe2c620564fdb7d5e944c208ddf9f7d43e181f2cbb180c931d008553f83",
+    "simulation/touchdown_restart/run.py": "5812b76c1596c5a2345bd06675a1094d3d0797651df291594ce6bc8d07962e2c",
+    "simulation/touchdown_restart/work.py": "a6388e0e28e3d92fb3da1078c3570a294e2fe997ae12951bd9bf7330a4f03b94",
+    "simulation/touchdown_restart/fixed_replay.py": "5f3e61b4b888158e58bfc1ad2097e72e9e961f44730a15eb73fe14db68b4bad4"
+  }
+}

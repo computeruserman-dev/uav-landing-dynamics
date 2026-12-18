@@ -1,0 +1,11 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
+  "dpi": 600,
+  "sha256": {
+    "pics/touchdown_restart/plot.py": "c250e7787712ef4d2f1380b97f314b8fdf79f7dbc2d598e4385c492d654e8e5a",
+    "data/touchdown_restart/trace.csv": "b11c52d900fc44f47e9a72341aa20b14c3ee2c5afff09d65b16cee9f47bc4af9",
+    "data/touchdown_restart/tables/comparisons.csv": "d6f8a4f9324dd06fc28ebd2e7aed64b23648444db0638eef1c55906d4ad7605e"
+  },
+  "processing": "A and B mark maxima of 0.25 ms samples. C shows five discrete phases and a \u00b10.5% guard. D uses a fixed donor within each column. Negative reduction indicates a higher peak."
+}
