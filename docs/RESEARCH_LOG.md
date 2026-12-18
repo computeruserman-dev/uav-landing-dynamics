@@ -304,3 +304,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Outcome** · Replaced the preparation prompts in the [project overview](../README.md) with the model diagram, rail benchmark, study results, workspace map and reproduction instructions. Ship landings and experimental validation remain open.
 - **Checks** · Checked the README links and heading anchors, verified the benchmark rows and ran the [quick start](../README.md#4-quick-start). The algebra and input checks passed. The [thrust audit](research/rail_thrust/audit.py) verified 608 histories and 304 pairs. All three rebuilt tables matched the archive byte for byte.
 - **Resume** · N4 remains at [H033](#h033). Next compare the [zero-speed vessel input](research/ship_motion.md#h023-comparison-input) with the matched vertical control. No new simulations or modeling decisions.
+
+## H038
+
+**19 December 2026 · Peak vertical base speed · [Issue #5](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/5)**
+
+- **Method** · [D038](DECISIONS.md#d038), [protocol](research/heave_speed/protocol.md), [runner](../simulation/heave_speed/README.md). Extended the matched heave controls of [H037](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4) independently of that branch and [H036](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2).
+- **Evidence** · [Report](research/heave_speed/README.md), [summary](../data/heave_speed/summary.csv), [figure](../pics/heave_speed/heave_speed.pdf). C reduced whole peak force for all 881 complete inputs. Excluded 172 distinct pairs with travel stops. A rigid rebound governed 12 of 24 phases at 1.25 Hz and 0.80 m/s. Local sampling found a 6.28% reduction at 0.938 m/s and 91.50°.
+- **Checks** · The 0.25 ms grid missed a 0.189 ms flight. Finer steps resolved it. Separated the first compression cycle from the first-release window and recomputed. [Audit](research/heave_speed/audit.py) verified 16 pinned reference pairs and all final gates. Replayed 32 four-foot histories and checked 18 inverse-map phases. Reproduced numerical files byte for byte.
+- **Resume** · N4 remains active. Propose varying admissible mount stiffness and damping with locally refined phase, retaining travel and tension checks. No measured hardware, nonmonotone approach or general amplification boundary.

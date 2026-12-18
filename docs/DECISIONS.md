@@ -272,6 +272,14 @@ Retain [D020](#d020) first-touch cutoff as the reference. For other prescribed t
 
 In the [thrust comparison](research/rail_thrust/README.md), extending the ramp from 15.6 to 80 ms lowered the maximum C force across phases but raised the maximum acceleration. Equal post-contact thrust impulses also gave different peaks. Keep changes within one mounting separate from C/B reductions. The duration grid is a sensitivity test. Revisit its relevance when measured thrust decay, detection delays and controller behavior become available.
 
+## D038
+
+**Working sampling rule · 19 December 2026 · [H038](RESEARCH_LOG.md#h038) · Slow closure and peak episodes**
+
+Retain [D033](#d033) nominal-phase pairing. For strictly monotone harmonic heave also inspect the ratio of descent speed to actual closing speed. This is the derivative of actual surface phase with respect to nominal phase under the [free approach assumptions](research/heave_speed/README.md). Where this ratio is large, refine by inverting the unloaded contact map and run both attachments at each resulting common nominal phase. Keep these probes separate from the original grid. At 1.25 Hz and 0.93 m/s the lowest sampled complete reduction dropped from 16.42% on the main grid to 7.03% with added phases.
+
+Preserve [D027](#d027) first release, first compression cycle and whole peak separately. A later peak during sustained contact needs no new strike. Apply [D029](#d029) tension reporting and [D030](#d030) exclusions to both sides. The inverse map here requires a single vertical harmonic and a unique free root. Revisit it for angular motion, nonmonotone approach or different thrust control.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
