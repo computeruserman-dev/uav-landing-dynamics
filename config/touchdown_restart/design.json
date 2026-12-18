@@ -1,0 +1,25 @@
+{
+  "parent": "4662f657d8bf8a25480a9dcd9154da77eeda2463",
+  "frequency_Hz": 1.25,
+  "speed_m_s": 0.93,
+  "primary_deg": 91.5,
+  "phases_deg": [90, 90.5, 91.5, 92.3, 93],
+  "r": 0.25,
+  "passive": {"C10": 0.1, "C25": 0.25, "C50": 0.5},
+  "levels": [2, 3],
+  "cycles": 50,
+  "work_window_s": 0.18,
+  "work_tolerance_J": 0.0001,
+  "anchors": {"B": "B00206", "C10": "C01647", "C25": "C01807", "C50": "C01967"},
+  "sha256": {
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "config/mount_heave/grid.json": "2db7937b04e5337e23a2b14442c50256ba40aec2dcf0239e52f5645108eaca15",
+    "simulation/mount_heave/grid.py": "594cd6efcc2eaec595c6eb69fc7ce17a1f7e47fde72343b9c0e992b4f22478d1",
+    "simulation/rail_pilot/metrics.py": "dc6890912cbf17e20ff12883a960c7a73774e9a93e1ea6e59b4b8078e3709060",
+    "simulation/rail_pilot/model.py": "3432413a7b58436811e351758071db1586431f8b952c5cd5261cb21f07b8471f",
+    "simulation/heave_speed/vertical.cpp": "ac9cd34fd2c206194465bbc8a5744c6b1c7c80fe059f6bb69ec8168c73a13529",
+    "docs/dynamics/check_carriers.py": "604e965ba031b4ea458b749d61fe9d26e4665ee521ef1de844a1997758bbe47e",
+    "data/mount_heave/primary/runs.csv": "b25bc514513201e76d1b6c885a2fd993f27e7f9ae82e0fdbedc0e16b67072eb1",
+    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f"
+  }
+}
