@@ -1,6 +1,6 @@
 # A smaller initial compression can precede a larger landing load
 
-**H039 · 19 December 2026 · Controlled heave at 1.25 Hz**
+**H039 · [H040 review revision](../../RESEARCH_LOG.md#h040) · 19 December 2026 · Controlled heave at 1.25 Hz**
 
 At the same base input, changing only the guide damping reversed the comparison. At damping ratio 0.10, C reduced the first compression peak by **22.00%**, then reached **64.74 N** before any foot released. The rigid peak was **62.91 N**. This is **2.90% amplification** over the landing. Raising the damping ratio to 0.25 gave a **7.07% reduction**. Neither case reached a stop or required a negative guide reaction.
 
@@ -14,12 +14,14 @@ All four panels use 0.93 m/s peak vertical base speed. Panel A aligns each histo
 
 The base follows an upward cosine with 118.4 mm amplitude. Nominal phase is the angle at unimpeded passage through the common mean plane. The 2.35 kg [X500 model](../landing_design.md) descends level at 1 m/s. Thrust ends at the first physical contact in each case. All legs have the [pilot law and limits](../rail_pilot/protocol.md). With a moving mass of 4.70 kg and r = 0.25 the unloaded natural frequency is 5 Hz, K = 4638.71 N/m and added static stroke is 4.97 mm.
 
-| Mount | Damper (N s/m) | First cycle (N) | Whole peak (N) | Time of whole peak (ms) | Max downward stroke (mm) | Force reduction (%) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| B rigid | — | 62.51 | 62.91 | 134.25 | Fixed | Reference |
-| C, ζ = 0.10 | 29.53 | 48.76 | 64.74 | 105.88 | 23.19 | −2.90 |
-| C, ζ = 0.25 | 73.83 | 48.03 | 58.46 | 107.75 | 20.85 | 7.07 |
-| C, ζ = 0.50 | 147.65 | 46.48 | 51.05 | 112.81 | 18.02 | 18.85 |
+| Mount | Damper (N s/m) | First cycle (N) | H025 first window (N) | Whole peak (N) | Time of whole peak (ms) | Max downward stroke (mm) | Whole force reduction (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B rigid | — | 62.51 | 62.91 | 62.91 | 134.25 | Fixed | Reference |
+| C, ζ = 0.10 | 29.53 | 48.76 | 64.74 | 64.74 | 105.88 | 23.19 | −2.90 |
+| C, ζ = 0.25 | 73.83 | 48.03 | 48.03* | 58.46 | 107.75 | 20.85 | 7.07 |
+| C, ζ = 0.50 | 147.65 | 46.48 | 46.48* | 51.05 | 112.81 | 18.02 | 18.85 |
+
+The [H025 first window](../rail_pilot/protocol.md#operational-rules) ends at the first full release, at 467.24 ms for B and 508.58 ms for C at ζ = 0.10. Both maxima already occur in that window. The 22.00% reduction applies only to the first compression cycle. The first-window and whole-landing peaks both increase by 2.90%. An asterisk marks a history without release over 40 s. H025 then ends the window at the first minimum of summed compression after its first maximum.
 
 In [target_0645](../../../data/mount_heave/primary/selection.csv), B00206 and C01647 touched 36.01 and 59.11 ms after nominal arrival with respective closing speeds of 0.1140 and 0.1235 m/s. Matching nominal phase allows the unloaded pad to change both the time and speed of first contact. The comparison includes this change as well as the support response after contact.
 
@@ -47,7 +49,9 @@ The [initial screen](../../../data/mount_heave/primary/screen.csv) covered eight
 | Slow-closure probes | 280 | 192 | 183 | 2 | 7 |
 | Local cuts and map | 388 | 369 | 228 | 39 | 102 |
 
-The 1,526 records contain 16 repeated combinations of r, ζ, speed and phase. Removing repeats gives **1,510 distinct inputs**. Of the 1,073 complete pairs, 930 had lower peaks, 40 were undecided and 103 had higher peaks. All 103 showed a lower first compression cycle peak (20.15–25.19% reduction). Their whole peaks occurred in the initial contact episode. In 13 of these C histories no release occurred, so [H025](../rail_pilot/protocol.md#operational-rules) uses a cycle minimum for the first window. Comparing the cycle in both attachments avoids mixing those definitions.
+The 1,526 records contain 16 repeated combinations of r, ζ, speed and phase. Removing repeats gives **1,510 distinct inputs**. Of the 1,073 complete pairs, 930 had lower peaks, 40 were undecided and 103 had higher peaks. All 103 showed a lower first compression cycle peak (20.15–25.19% reduction). Their whole peaks occurred in the initial contact episode. In 90 pairs both attachments released later and the H025 first window already showed amplification. In the other 13, C never released and H025 used its cycle minimum while B used release. The cycle column compares like windows in all 103 pairs.
+
+Peak upward acceleration increased in **111** distinct pairs, decreased in 938 and stayed within the guard in 24. All 103 force increases also increased acceleration. In eight further pairs the force change stayed inside the guard. With thrust off, peak acceleration is peak gear force divided by aircraft mass minus gravity. This offset changes the percentage comparison. For example, in `slow_0454` force increased by 0.459% and acceleration by 0.760%.
 
 The largest sampled amplification was 3.63% in slow_0655, with a minimum reaction of −0.50 N. Of the 103 distinct increases, 87 retained positive minimum support force. The largest among these was 3.36% in slow_0654. Both belong to the variable-input probes. These targeted samples do not estimate a probability of amplification.
 
@@ -56,6 +60,7 @@ The largest sampled amplification was 3.63% in slow_0655, with a minimum reactio
 - Excluded 437 distinct pairs with a first stop. Only B stopped in 78, only C in 341 and both in 18. At 0.80 m/s, 180° and ζ = 0.25, r = 0.255 used 29.685 mm of downward travel. At 0.260 the guide reached 30 mm. Two regular-grid C histories reached the 20 mm extension limit. A stopped prefix cannot establish the outcome after stop contact.
 - At 0.80 m/s ten mounts completed all 24 regular phases. Each required some tensile support in at least one phase. At 0.93 m/s no mount completed the full grid because the rigid leg reached its limit at some phases. The [summary](../../../data/mount_heave/tables/summary.csv) withholds ranges for incomplete sets.
 - [Primary](../../../data/mount_heave/primary/refinement.csv) and [local](../../../data/mount_heave/local/refinement.csv) records cover 3,936 integrations and 3,052 paired-member grid checks including shared rigid controls. All passed. The largest load change was below 0.0073%, travel change below 0.001 mm and switch or stop time change below 19 ns. Energy residual stayed below 0.043% of initial aircraft kinetic energy. Each complete history covered 40 s with two single-cycle comparisons over the final three periods.
-- [Independent checks](verify.py) reconstructed approach, admissibility, event order, limits and grid decisions. The [report builder](report.py) checked 52 overlaps with H038. The [177 four-foot replays](../../../data/mount_heave/replay.csv) cover both sides of every guarded increase, sharing repeated histories. Every increase retained its sign and exceeded the guard. The largest difference in reduction for these cases was under 0.0001 percentage points. The full numerical archive reproduced byte for byte in a separate directory.
+- [Independent checks](verify.py) reconstructed approach, admissibility, event order, limits and grid decisions. The [report builder](report.py) checked 52 comparisons against **51 distinct H038 inputs**. At r = ζ = 0.25, 0.80 m/s and 180°, `main_0672` and `travel_0367` use different step sizes for the same input.
+- The [185 four-foot replays](../../../data/mount_heave/replay.csv) cover both sides of every guarded increase in whole peak force or acceleration, sharing repeated histories. Every increase exceeded the guard on replay. The largest absolute change in reduction was below 0.0001 percentage points for the 103 force increases and 0.00015 points for the 111 acceleration increases. The signed reaction checks agreed across accepted grids, repeated inputs and replayed C histories. Replays cover the transient or run to the stop. The full 40 s check uses the symmetric solver. Independent runs reproduced the numerical archive byte for byte.
 
 These findings apply to the assumed bilateral support, symmetric uncalibrated legs, instantaneous cutoff and prescribed heave. They establish a numerical example of amplification. They do not locate a continuous boundary, validate a physical mount or establish a sea or rail operating limit.

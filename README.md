@@ -46,7 +46,7 @@ The solver sums all four foot forces at each instant and takes the largest total
 
 ### When the passive peak is higher
 
-At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad at damping ratio 0.10 lowered the first compression peak by 22.00%. A second compression before release raised the whole peak to 64.74 N versus 62.91 N for the rigid pad, a **2.90% increase**. With the same spring and damping ratio 0.25, the peak fell by 7.07% relative to rigid. This is a controlled heave simulation with a bilateral guide.
+At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad at damping ratio 0.10 lowered the first compression cycle peak by 22.00%. A second compression raised the force to 64.74 N versus 62.91 N for the rigid pad. Both the peak before first release and the whole-landing peak **increased by 2.90%**. With the same spring and damping ratio 0.25, the whole peak fell by 7.07% relative to rigid. This is a controlled heave simulation with a bilateral guide.
 
 [Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
 
