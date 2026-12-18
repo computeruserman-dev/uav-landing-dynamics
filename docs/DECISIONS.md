@@ -272,6 +272,14 @@ Retain [D020](#d020) first-touch cutoff as the reference. For other prescribed t
 
 In the [thrust comparison](research/rail_thrust/README.md), extending the ramp from 15.6 to 80 ms lowered the maximum C force across phases but raised the maximum acceleration. Equal post-contact thrust impulses also gave different peaks. Keep changes within one mounting separate from C/B reductions. The duration grid is a sensitivity test. Revisit its relevance when measured thrust decay, detection delays and controller behavior become available.
 
+## D037
+
+**Working comparison rule · 19 December 2026 · [H037](RESEARCH_LOG.md#h037) · Cross-carrier controls**
+
+Under [D024](#d024) and [D033](#d033), retain the original vessel and rail motions for illustration. To separate the changes, remove vessel pitch first, rescale pure heave to the rail peak vertical base speed at the vessel frequency, then compare with rail heave alone at that same speed. Keep hardware, nominal phase and descent fixed. Verify actual closing speed at the first foot. For the [regular-wave case](research/ship_landing/README.md), the original peak base speeds differed by a factor of five. Even matched speeds produced different phase ranges. Keep these comparisons separate in subsequent parameter maps.
+
+Use [D034](#d034) full returns alongside the signed minimum foot gap during a near-release. Pitch changed four passive return counts despite small peak force differences. Reassess those counts when measured foot heights, carrier histories or support properties are available.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

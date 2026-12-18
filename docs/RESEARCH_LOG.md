@@ -304,3 +304,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Outcome** · Replaced the preparation prompts in the [project overview](../README.md) with the model diagram, rail benchmark, study results, workspace map and reproduction instructions. Ship landings and experimental validation remain open.
 - **Checks** · Checked the README links and heading anchors, verified the benchmark rows and ran the [quick start](../README.md#4-quick-start). The algebra and input checks passed. The [thrust audit](research/rail_thrust/audit.py) verified 608 histories and 304 pairs. All three rebuilt tables matched the archive byte for byte.
 - **Resume** · N4 remains at [H033](#h033). Next compare the [zero-speed vessel input](research/ship_motion.md#h023-comparison-input) with the matched vertical control. No new simulations or modeling decisions.
+
+## H037
+
+**19 December 2026 · Zero-speed vessel and matched vertical controls · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3)**
+
+- **Method** · [D037](DECISIONS.md#d037), [protocol](research/ship_landing/protocol.md), [runner](../simulation/ship_landing/README.md). Checked the pinned MSS entry, paired B/C at eight phases and separated pitch, amplitude and frequency using three vertical controls. H036 and D036 belong to the independent [workflow PR #2](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2).
+- **Evidence** · [Report](research/ship_landing/README.md), [pairs](../data/ship_landing/pairs.csv), [figure](../pics/ship_landing/ship_landing.pdf). Vessel peak force fell 18.81–18.93% and upward acceleration 21.73–22.09%. Maximum downward pad travel was 17.97 mm. Pitch changed four passive return counts. At matched peak base speed the phase span grew from 0.024 to 0.095 percentage points with frequency.
+- **Checks** · The 0.8 s rail recurrence block was too short for a 2 s event record. Grouped ten rail cycles without changing forcing or steps. All 160 grid checks passed. The [audit](research/ship_landing/audit.py) covered 240 integrations and 32 rail overlaps. Python replay checked 16 onsets and 40 rebound cases across grids. Reproduced all eight files byte for byte.
+- **Resume** · N4 remains active. Propose increasing the matched vertical base speed at both frequencies, checking free approach, travel and recurrence before interpreting any force reversal. Micrometre gaps limit event claims. No underway data, equipment calibration or experimental validation.
