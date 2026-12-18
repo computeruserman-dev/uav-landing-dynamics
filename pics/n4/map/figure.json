@@ -1,0 +1,11 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
+  "dpi": 320,
+  "processing": "A and B use complete regular samples only for extrema. C uses a separate phase. Blue shading spans 0 to 30 percent reduction. Corners flag tension in at least one pair in a displayed percentage.",
+  "sha256": {
+    "pics/n4/map/plot.py": "da4fe17d4fee06a6627357ce65ecf8ee9e5851bc57f68bb69fd4f70d9bd0961f",
+    "data/n4/map/cells.csv": "136f85d1ebf5c975324900d71c14ed5b4fb6c29622249e769f1405d131b0bd2e",
+    "data/n4/map/phases.csv": "eb454e1169a6e89edc12da632382f0b16d4f9ce3f2457df4e72d23a8f46787a0"
+  }
+}
