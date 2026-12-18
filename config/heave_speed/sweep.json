@@ -1,0 +1,13 @@
+{
+  "pilot": "config/rail_pilot/benchmark.json",
+  "omega_rad_s": {"M": 0.7853982, "V": 7.853981633974483},
+  "cycles": {"M": 5, "V": 50},
+  "reference_m_s": 0.00746551687444,
+  "peak_speeds_m_s": [0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.93, 0.95],
+  "phase_step_deg": 15,
+  "steps_per_cycle": {"M": 32000, "V": 3200},
+  "max_levels": 4,
+  "regression_commit": "b1b3381a6269214c3169ad23d727fbb5fd32a2b2",
+  "regression_file": "data/ship_landing/pairs.csv",
+  "regression_sha256": "ea4f1963fcf14042df6a6b4656ff924fbf8300070975bef84370c561094e156e"
+}

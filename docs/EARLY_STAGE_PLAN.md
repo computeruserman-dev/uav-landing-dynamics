@@ -222,6 +222,8 @@ Use the following prompts as starting points. Revise them as the evidence develo
 
 ## 7. Reusable instructions for Codex
 
+**Preparation history.** The two prompts below apply to the original preparation tasks. For current sessions, use the [read-only initialization prompt](workflow/session_start.md) and the [project workflow](../AGENTS.md). Check [status](STATUS.md) before resuming any task.
+
 ### First session
 
 > Read the root instructions, project overview, original assignment and this plan. Execute P0.1 and P0.2 only. Inspect the existing directories, preserve the sources, and create the requirements map in English. Preserve the existing records and update them according to the root instructions. Identify the evidence for each requirement. Leave the technical approach open. Summarize the files changed and the next independent tasks.

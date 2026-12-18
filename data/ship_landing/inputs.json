@@ -1,0 +1,18 @@
+{
+  "python": "3.9.6",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sha256": {
+    "config/ship_landing/regular.json": "34ec63758091972e412ed65f4f193a2599f65789d647da5547245ef4e145e328",
+    "simulation/ship_landing/study.py": "14097e051b32e90a3bd5219fd118019d1bcd4a9873e5a79c95fc6e02422019e6",
+    "simulation/ship_landing/replay.py": "7e273f6c5722434646fc0c41b22ed8cd678471273ec400ec715ec59412b19616",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "config/rail_roll/roll.json": "6f5c72be012839b822ae3b3ebbc68372dda3fae9d5ff7f1c01f40b57437cdfea",
+    "data/rail_frequency/pairs.csv": "7209243b735caf544cc72dc4066f84b62f462e8e41c7bed77adaaa52238e290d",
+    "simulation/rail_roll/integrate.cpp": "0d99628c79a0f8ee9431b7b85322656b6aca101fc37c36438846597bcd7c4182",
+    "simulation/rail_roll/roll.py": "7cf7a11235b737ad316af735c7a42a4e48b083b87317755f5387be940f45612c",
+    "simulation/rail_pilot/model.py": "3432413a7b58436811e351758071db1586431f8b952c5cd5261cb21f07b8471f",
+    "simulation/rail_pilot/metrics.py": "dc6890912cbf17e20ff12883a960c7a73774e9a93e1ea6e59b4b8078e3709060",
+    "docs/dynamics/check_carriers.py": "604e965ba031b4ea458b749d61fe9d26e4665ee521ef1de844a1997758bbe47e",
+    "simulation/rail_pilot/run.py": "9b3ab1f1f810a9df412c8d3edeaeeeb5054f007d4ca03001a5c7ea095e5302ca"
+  }
+}

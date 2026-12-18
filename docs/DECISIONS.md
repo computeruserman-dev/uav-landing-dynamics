@@ -272,6 +272,30 @@ Retain [D020](#d020) first-touch cutoff as the reference. For other prescribed t
 
 In the [thrust comparison](research/rail_thrust/README.md), extending the ramp from 15.6 to 80 ms lowered the maximum C force across phases but raised the maximum acceleration. Equal post-contact thrust impulses also gave different peaks. Keep changes within one mounting separate from C/B reductions. The duration grid is a sensitivity test. Revisit its relevance when measured thrust decay, detection delays and controller behavior become available.
 
+## D036
+
+**Student direction · 19 December 2026 · [H036](RESEARCH_LOG.md#h036) · Review of repository changes**
+
+Use the [project workflow](../AGENTS.md#5-issues-and-branches) for substantive changes in this private repository. The student requested isolated work and explicit review to keep `main` stable across sessions. Track each task in an Issue, normally with one branch and one PR. Merge only the reviewed revision after explicit user approval and required checks. A GitHub review has no bearing on supervisor approval or experimental validity.
+
+The [initialization prompt](workflow/session_start.md) inspects remote refs without fetching because initialization must leave Git state unchanged. Fetch before authorized changes. Keep research evidence and decisions in the project files under [D003](#d003). A workflow handoff can advance the log while the scientific task remains active. Revisit the procedure if the student changes the review policy or the repository rules change.
+
+## D037
+
+**Working comparison rule · 19 December 2026 · [H037](RESEARCH_LOG.md#h037) · Cross-carrier controls**
+
+Under [D024](#d024) and [D033](#d033), retain the original vessel and rail motions for illustration. To separate the changes, remove vessel pitch first, rescale pure heave to the rail peak vertical base speed at the vessel frequency, then compare with rail heave alone at that same speed. Keep hardware, nominal phase and descent fixed. Verify actual closing speed at the first foot. For the [regular-wave case](research/ship_landing/README.md), the original peak base speeds differed by a factor of five. Even matched speeds produced different phase ranges. Keep these comparisons separate in subsequent parameter maps.
+
+Use [D034](#d034) full returns alongside the signed minimum foot gap during a near-release. Pitch changed four passive return counts despite small peak force differences. Reassess those counts when measured foot heights, carrier histories or support properties are available.
+
+## D038
+
+**Working sampling rule · 19 December 2026 · [H038](RESEARCH_LOG.md#h038) · Slow closure and peak episodes**
+
+Retain [D033](#d033) nominal-phase pairing. For strictly monotone harmonic heave also inspect the ratio of descent speed to actual closing speed. This is the derivative of actual surface phase with respect to nominal phase under the [free approach assumptions](research/heave_speed/README.md). Where this ratio is large, refine by inverting the unloaded contact map and run both attachments at each resulting common nominal phase. Keep these probes separate from the original grid. At 1.25 Hz and 0.93 m/s the lowest sampled complete reduction dropped from 16.42% on the main grid to 7.03% with added phases.
+
+Preserve [D027](#d027) first release, first compression cycle and whole peak separately. A later peak during sustained contact needs no new strike. Apply [D029](#d029) tension reporting and [D030](#d030) exclusions to both sides. The inverse map here requires a single vertical harmonic and a unique free root. Revisit it for angular motion, nonmonotone approach or different thrust control.
+
 ## D039
 
 **Working interpretation · 19 December 2026 · [H039](RESEARCH_LOG.md#h039) · Peak amplification under sustained contact**
