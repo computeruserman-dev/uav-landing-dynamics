@@ -288,3 +288,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Evidence** · [Study](research/rail_thrust/README.md), [phase summaries](../data/rail_thrust/summary.csv), [figure](../pics/rail_thrust/rail_thrust.pdf). All 304 pairs had lower passive peak force (17.06–18.97%) and acceleration (14.03–22.21%). Among touch-triggered ramps, 15.6 ms gave the lowest sampled worst-phase C acceleration of 44.43 m/s². An 80 ms ramp lowered peak gear force further while increasing acceleration. The prescribed durations have no actuator calibration.
 - **Checks** · The [audit](research/rail_thrust/audit.py) verified 608 histories, H032 overlap, the instantaneous limit, event order and thrust work. Corrected the H033 tail stroke initialization for 12 histories staying in compression. No force or event result changed. The H032 archive remains intact. Fresh computations reproduced the final H033 data byte for byte.
 - **Resume** · Run the [zero-speed ship case](research/ship_motion.md#h023-comparison-input) at the reference mount and first-touch cutoff. Verify phasor signs, period, approach and recurrence. Compare a matched-speed vertical control separately under [D033](DECISIONS.md#d033).
+
+## H034
+
+**18 December 2026 · Private GitHub backup**
+
+- **Outcome** · Initialized Git on `main` and pushed all seven project directories to the private GitHub repository `uav-landing-dynamics`. Added `paper/.gitkeep` to preserve the empty directory and excluded macOS `.DS_Store` files.
+- **Checks** · GitHub displayed Private. The remote main branch matched local commit `f41a03c` with 343 tracked files. No research results or decisions changed.
+- **Resume** · Continue N4 from [H033](#h033) with the zero-speed vessel comparison.
