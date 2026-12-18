@@ -288,6 +288,14 @@ Under [D024](#d024) and [D033](#d033), retain the original vessel and rail motio
 
 Use [D034](#d034) full returns alongside the signed minimum foot gap during a near-release. Pitch changed four passive return counts despite small peak force differences. Reassess those counts when measured foot heights, carrier histories or support properties are available.
 
+## D038
+
+**Working sampling rule · 19 December 2026 · [H038](RESEARCH_LOG.md#h038) · Slow closure and peak episodes**
+
+Retain [D033](#d033) nominal-phase pairing. For strictly monotone harmonic heave also inspect the ratio of descent speed to actual closing speed. This is the derivative of actual surface phase with respect to nominal phase under the [free approach assumptions](research/heave_speed/README.md). Where this ratio is large, refine by inverting the unloaded contact map and run both attachments at each resulting common nominal phase. Keep these probes separate from the original grid. At 1.25 Hz and 0.93 m/s the lowest sampled complete reduction dropped from 16.42% on the main grid to 7.03% with added phases.
+
+Preserve [D027](#d027) first release, first compression cycle and whole peak separately. A later peak during sustained contact needs no new strike. Apply [D029](#d029) tension reporting and [D030](#d030) exclusions to both sides. The inverse map here requires a single vertical harmonic and a unique free root. Revisit it for angular motion, nonmonotone approach or different thrust control.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

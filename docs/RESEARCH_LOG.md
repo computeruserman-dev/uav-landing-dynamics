@@ -322,6 +322,15 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks** · The 0.8 s rail recurrence block was too short for a 2 s event record. Grouped ten rail cycles without changing forcing or steps. All 160 grid checks passed. The [audit](research/ship_landing/audit.py) covered 240 integrations and 32 rail overlaps. Python replay checked 16 onsets and 40 rebound cases across grids. Reproduced all eight files byte for byte.
 - **Resume** · N4 remains active. Propose increasing the matched vertical base speed at both frequencies, checking free approach, travel and recurrence before interpreting any force reversal. Micrometre gaps limit event claims. No underway data, equipment calibration or experimental validation.
 
+## H038
+
+**19 December 2026 · Peak vertical base speed · [Issue #5](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/5)**
+
+- **Method** · [D038](DECISIONS.md#d038), [protocol](research/heave_speed/protocol.md), [runner](../simulation/heave_speed/README.md). Extended the matched heave controls of [H037](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4) independently of that branch and [H036](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2).
+- **Evidence** · [Report](research/heave_speed/README.md), [summary](../data/heave_speed/summary.csv), [figure](../pics/heave_speed/heave_speed.pdf). C reduced whole peak force for all 881 complete inputs. Excluded 172 distinct pairs with travel stops. A rigid rebound governed 12 of 24 phases at 1.25 Hz and 0.80 m/s. Local sampling found a 6.28% reduction at 0.938 m/s and 91.50°.
+- **Checks** · The 0.25 ms grid missed a 0.189 ms flight. Finer steps resolved it. Separated the first compression cycle from the first-release window and recomputed. [Audit](research/heave_speed/audit.py) verified 16 pinned reference pairs and all final gates. Replayed 32 four-foot histories and checked 18 inverse-map phases. Reproduced numerical files byte for byte.
+- **Resume** · N4 remains active. Propose varying admissible mount stiffness and damping with locally refined phase, retaining travel and tension checks. No measured hardware, nonmonotone approach or general amplification boundary.
+
 ## H041
 
 **19 December 2026 · Review of [H037](#h037) · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3) · [PR #4](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4)**
@@ -329,3 +338,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · The original archive check accepted reported grid differences and ignored the sign of the maximum minimum foot gap. The [audit](research/ship_landing/audit.py) now recomputes the differences from individual events and extrema, matches the replay cases and checks separation against the flight intervals under [D037](DECISIONS.md#d037).
 - **Checks** · A [fresh run](../simulation/ship_landing/README.md) reproduced the eight numerical files, including 240 integrations, 12,516 events, 160 grid comparisons, 16 onset checks and 40 rebound records. All 32 rail comparisons passed. Ten altered copies were rejected, including a 0.30 ms event shift and two reversed gap signs. The figure and manifest matched.
 - **Scope** · The [vessel result](research/ship_landing/README.md) still gives 18.81–18.93% force reduction at eight phases. Small gaps remain sensitive to foot geometry. Use the replay for gap magnitudes. This review adds no carrier conditions or physical validation.
+
+## H042
+
+**19 December 2026 · Review of [H038](#h038) · [Issue #5](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/5) · [PR #6](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6)**
+
+- **Correction** · The [paired tables](research/heave_speed/README.md#comparing-the-first-force-peaks) now identify both first windows and compare matching compression cycles under [D038](DECISIONS.md#d038). Among 881 complete inputs, 143 used different windows. At 0.93 m/s and 87.25° the reductions were 18.01% for matched cycles, 33.93% under the pilot rule and 19.23% over the landing. The tension summary counts complete pairs.
+- **Checks** · The [audit](research/heave_speed/audit.py) binds the 32 four-foot replays to expected histories and applies the 0.001 energy threshold once. Fresh runs reproduced 4,626 grid histories including the known coarse miss at 0.70 m/s and 300°. The retained grids and 16 H037 checks passed. Existing table columns and plots were unchanged. The [manifest](../pics/heave_speed/figure.json) tracks the extended tables.
+- **Scope** · All 881 whole-force reductions and 172 exclusions remain unchanged. The [reproduction guide](../simulation/heave_speed/README.md) covers the H037 comparison. Continue to distinguish the window definitions when comparing mounts.
