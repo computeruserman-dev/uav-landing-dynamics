@@ -322,3 +322,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · The original replay selection missed six acceleration comparisons. Eight added [histories](../data/mount_heave/replay.csv) bring the total to 185. All 103 distinct increases in whole force and 111 in acceleration retained their signs outside the guard. The 52 comparisons with H038 cover 51 different inputs.
 - **Checks** · Reproduced the grid and four-foot results in fresh directories. All 177 earlier replays matched. The [audit](research/mount_heave/report.py) rejected sign reversals between grids, replays and repeated settings, missing or duplicate replays and a replay inside the acceleration guard. Regenerated figure files matched. Only the paired table hash changed in the [figure manifest](../pics/mount_heave/figure.json).
 - **Resume** · N4 remains at H039. The comparison includes different touchdown states and assumes bilateral restraint. A fixed-state restart remains proposed. [Reproduction](../simulation/mount_heave/README.md) requires the pinned H038 inputs. No physical validation.
+
+## H043
+
+**19 December 2026 · Integration checks for [H039](#h039) and [H040](#h040) · [Issue #7](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/7) · [PR #8](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/8)**
+
+- **Inputs** · The H038 review in [PR #6](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) added window identifiers and matched-cycle comparisons to both reference tables. Checked every original column and the vertical solver against the earlier version. Updated the [pinned hashes](../config/mount_heave/grid.json) and [input manifest](../data/mount_heave/primary/inputs.json).
+- **Checks** · A [fresh run](../simulation/mount_heave/README.md) reproduced all numerical outputs byte for byte, including 3,936 grid records, 185 replay histories, 2,884 trace samples and 52 comparisons across 51 H038 inputs. Only the configuration hash changed in the run manifest.
+- **Resume** · [D039](DECISIONS.md#d039) still applies. N4 remains at the [joint mount study](research/mount_heave/README.md). Holding the touchdown state fixed would help separate approach changes from post-contact response. The guide and gear remain uncalibrated.
