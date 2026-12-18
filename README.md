@@ -6,7 +6,7 @@
 
 [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
-The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. Experimental validation remains open.
+The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 
 [![Side and plan views of the X500 v2 model. Four compliant feet contact a rigid pad that can move vertically on a guided spring and damper above the carrier.](pics/x500_landing/physical_model.png)](pics/x500_landing/landing_schematics.pdf)
 
@@ -64,6 +64,12 @@ At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad
 
 [Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
 
+### Holding touchdown fixed
+
+Starting the same low-damping pad from the rigid touchdown state changed its peak from 64.74 to **61.59 N**, below the 62.91 N rigid peak. At the low-damping pad’s own touchdown state, raising the damping ratio from 0.10 to 0.25 increased the first compression peak but lowered the whole peak by 8.32%. The same trade-off appeared in all 20 fixed-state damping comparisons across five selected phases. These are numerical restarts with prescribed heave.
+
+[Study and work balances](docs/research/touchdown_restart/README.md) · [Comparisons](data/touchdown_restart/tables/comparisons.csv) · [Figure](pics/touchdown_restart/touchdown_restart.pdf) · [Reproduction](simulation/touchdown_restart/README.md)
+
 ## 3. Workspace map
 
 | Directory | Contents |
@@ -100,13 +106,13 @@ done
 Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The audit leaves the archived files unchanged.
 
 - **Run a simulation** with the [rail pilot guide](simulation/rail_pilot/README.md) and its [assumptions](docs/research/rail_pilot/protocol.md). The pilot uses only standard Python.
-- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md), [vessel](simulation/ship_landing/README.md), [speed](simulation/heave_speed/README.md) and [mount](simulation/mount_heave/README.md) runs also need a C++17 compiler available as `clang++`.
+- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md), [vessel](simulation/ship_landing/README.md), [speed](simulation/heave_speed/README.md), [mount](simulation/mount_heave/README.md) and [restart](simulation/touchdown_restart/README.md) runs also need a C++17 compiler available as `clang++`.
 - **Build the mechanics note** using the [LaTeX instructions](docs/dynamics/README.md) or the [portable source archive](docs/dynamics/x500_landing_sources.zip).
 
 ## 5. Evidence and next steps
 
 [Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. A proposed follow-up would hold the touchdown state fixed to separate changes in approach from the response after contact.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The restart study changes the approach state as a group. A proposed follow-up would vary closing speed at a fixed actual base phase and guide displacement.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.

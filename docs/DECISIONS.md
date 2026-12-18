@@ -304,6 +304,14 @@ Keep [D027](#d027), [D029](#d029), [D030](#d030) and the [H038 phase and window 
 
 Use common nominal input for hardware comparisons. Treat fixed free-surface speed probes as separate evidence because their excitation changes with the mount. Report the two-grid guard around equality, signed guide reaction and travel exclusions. A nominally paired reversal includes approach changes. A causal claim about damping after touch would need a separate controlled initial-state comparison. Revisit the interpretation with calibrated support and contact data.
 
+## D040
+
+**Working control · 19 December 2026 · [H044](RESEARCH_LOG.md#h044) · Touchdown state and post-contact damping**
+
+Retain [D039](#d039) for free hardware comparisons. For a separate restart, freeze the donor's actual clock, aircraft and guide positions and velocities, and all future base inputs. Preserve zero gap and positive closure. A rigid continuation requires zero guide displacement and rate. Use only the rigid donor for this comparison. Vary the damper within each donor at unchanged mass and stiffness. The [restart study](research/touchdown_restart/README.md) found a lower C10 peak from the rigid state where the natural C10 approach gave a higher one. The effect of raising damping also varied with the donor.
+
+Keep both orders of changing the state and damper. The difference between paths prevents a unique additive attribution. Compare work at the same elapsed time and distinguish base work from the relative-coordinate input terms. Mark unlike first-window definitions and retain the cycle and whole peaks. Revisit these controls for a real switching mechanism, loss of guide restraint, nonzero attitude or revised thrust. Actual phase, stroke and rate still change together across natural donors.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
