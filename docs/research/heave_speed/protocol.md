@@ -31,3 +31,7 @@ At 1.25 Hz the rigid peak moved to the second episode between 0.40 and 0.50 m/s 
 The quarter-degree sweep found a low reduction at 91.5° and 0.93 m/s. Add 90.35° through 91.85° every 0.05° at 0.93 and 0.938 m/s. The latter remains below the V monotonicity bound. These are local probes only.
 
 The initial postprocessor used the first compression cycle for all first peaks. Several cases stayed in contact through multiple compression peaks before separating. Restore the H025 first-release rule for these cases and retain the first cycle as an additional field. When there is no separation the cycle supplies the first peak. Report the first and whole ratios separately and distinguish peak timing within sustained contact from a new strike. Recompute all tables after the correction.
+
+## Approach sensitivity check
+
+The 0.938 m/s runs at 90.45° and 90.50° differed in actual C contact phase by about 14.84°. Use the analytic inverse arrival map in [focus.py](../../../simulation/heave_speed/focus.py) to choose 18 additional nominal phases for C surface angles 82° through 99° at contact. Run B at those same nominal phases. Compare the analytic derivative with a centered difference (10⁻⁸ degree half-width) and retain both. The additional angles resolve a local change, with no probability weight.

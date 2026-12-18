@@ -161,6 +161,16 @@ def main(folder, out, previous=None):
                 near(y[k],v)
     pairs = check(folder,grid)
     extra = check(folder/'extra',refine.jobs())
+    approach = read(folder/'focus/approach.csv')
+    focus = check(folder/'focus',[('focus','V',.938,float(a['phase_deg'])) for a in approach])
+    assert len(focus)==18
+    for i,(a,p) in enumerate(zip(approach,focus)):
+        near(a['C_surface_deg'],82+i)
+        near(a['C_closing_m_s'],p['C_closing_m_s'])
+        near(float(a['slope'])*p['C_closing_m_s'],1)
+        assert abs(float(a['finite_diff'])/float(a['slope'])-1)<1e-5
+        near(float(a['C_base_deg']),float(a['phase_deg'])+450*float(a['C_contact_s']))
+    extra.extend(focus)
     if previous:
         assert hashlib.sha256(previous.read_bytes()).hexdigest()==cfg['regression_sha256']
         old = {(r['family'],float(r['phase_deg'])):r for r in read(previous)}
