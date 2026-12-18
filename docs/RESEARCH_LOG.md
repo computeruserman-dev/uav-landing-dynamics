@@ -296,3 +296,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Outcome** · Initialized Git on `main` and pushed all seven project directories to the private GitHub repository `uav-landing-dynamics`. Added `paper/.gitkeep` to preserve the empty directory and excluded macOS `.DS_Store` files.
 - **Checks** · GitHub displayed Private. The remote main branch matched local commit `f41a03c` with 343 tracked files. No research results or decisions changed.
 - **Resume** · Continue N4 from [H033](#h033) with the zero-speed vessel comparison.
+
+## H035
+
+**18 December 2026 · GitHub README**
+
+- **Outcome** · Replaced the preparation prompts in the [project overview](../README.md) with the model diagram, rail benchmark, study results, workspace map and reproduction instructions. Ship landings and experimental validation remain open.
+- **Checks** · Checked the README links and heading anchors, verified the benchmark rows and ran the [quick start](../README.md#4-quick-start). The algebra and input checks passed. The [thrust audit](research/rail_thrust/audit.py) verified 608 histories and 304 pairs. All three rebuilt tables matched the archive byte for byte.
+- **Resume** · N4 remains at [H033](#h033). Next compare the [zero-speed vessel input](research/ship_motion.md#h023-comparison-input) with the matched vertical control. No new simulations or modeling decisions.
