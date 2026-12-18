@@ -1,0 +1,22 @@
+{
+  "parent": "83c7cd797c3cfb2dfd61a73185d56c03ce3604fd",
+  "anchors": "data/touchdown_restart/runs.csv",
+  "pinned": {
+    "data/touchdown_restart/runs.csv": "c5c81b05926c3e40d08881e1322e111ff2ed96362c0625113f34e580aa13bc51",
+    "config/touchdown_restart/design.json": "8cd98fe2c620564fdb7d5e944c208ddf9f7d43e181f2cbb180c931d008553f83",
+    "simulation/touchdown_restart/run.py": "5812b76c1596c5a2345bd06675a1094d3d0797651df291594ce6bc8d07962e2c"
+  },
+  "phase_families_deg": [90, 90.5, 91.5, 92.3, 93],
+  "primary_deg": 91.5,
+  "trace_bits": ["0000", "1000", "0100", "0010", "0001", "1011", "1111"],
+  "factors": ["angle", "closure", "stroke", "rate"],
+  "levels": [2, 3],
+  "work_window_s": 0.18,
+  "max_work_change_J": 0.0001,
+  "similarity": {
+    "check_phases_deg": [90.73, 92.61],
+    "time_factor": 1.2,
+    "mass_factor": 1.3,
+    "pad_only_factor": 2.0
+  }
+}
