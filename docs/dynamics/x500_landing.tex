@@ -1,0 +1,482 @@
+% Run latexmk -pdf x500_landing.tex from the directory containing this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=22mm,top=24mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,array,tabularx,graphicx,xcolor,tikz,fancyhdr}
+\usepackage{newtxtext,newtxmath,sourcesans,microtype}
+\usepackage{caption}
+\usepackage{hyperref}
+\IfFileExists{pics/x500_landing/landing_style.tex}
+  {\def\figdir{pics/x500_landing}}
+  {\def\figdir{../../pics/x500_landing}}
+\input{\figdir/landing_style.tex}
+\hypersetup{colorlinks=true,linkcolor=Teal,citecolor=Teal,urlcolor=Sea,
+ pdftitle={Touchdown dynamics of an X500 v2 on a vibrating platform},
+ pdfsubject={Four-support contact and passive landing pad isolation},pdfauthor={Graduation thesis project}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{4pt}
+\setlength\tabcolsep{4.4pt}
+\renewcommand\arraystretch{1.18}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{Teal}LANDING DYNAMICS\quad\textcolor{Rule}{/}\quad\textcolor{Slate}{X500 v2}}
+\fancyhead[R]{\sffamily\small\color{Slate}Rail and marine cases\quad\textcolor{Rule}{/}\quad Model derivation}
+\fancyfoot[L]{\sffamily\small\color{Slate}Working paper\quad\textcolor{Rule}{/}\quad17 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{Teal}\thepage\quad\textcolor{Rule}{/}\quad\pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=Teal},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=4pt}
+\newcommand{\topic}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec#1}%
+ {\sffamily\bfseries\fontsize{21}{24}\selectfont\textcolor{Teal}{#1}\hspace{.8em}#2\par}
+ \vspace{1pt}{\sffamily\color{Slate}\fontsize{11.6}{14.2}\selectfont #3\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{Teal}#1\par}\nopagebreak}
+\newcommand{\note}[2]{\par\smallskip\begingroup\setlength\fboxsep{8pt}%
+ \noindent\colorbox{Fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\small\color{Ink}\textbf{\textcolor{Teal}{#1}}\quad #2}}\par\endgroup}
+\newcommand{\figblock}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering%
+ \resizebox{\linewidth}{!}{\input{\figdir/#1.tikz}\unskip}\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\ldie}{\mathrm i}
+\newcommand{\ldvq}{\boldsymbol q}
+\newcommand{\ldvN}{\boldsymbol N}
+\newcommand{\ldvr}{\boldsymbol r}
+\newcommand{\ldvw}{\boldsymbol w}
+\newcommand{\ldvg}{\boldsymbol g}
+\newcommand{\ldvJ}{\boldsymbol J}
+\newcommand{\ldvM}{\boldsymbol M}
+\newcommand{\ldvQ}{\boldsymbol Q}
+\newcommand{\ldkg}{k_g}
+\newcommand{\ldag}{\alpha_g}
+\newcommand{\ldKp}{K_p}
+\newcommand{\ldCp}{C_p}
+\newcommand{\mpad}{m_p}
+\newcommand{\ldvd}{V_d}
+\newcommand{\ldpc}[1]{\left[#1\right]_+}
+\newcommand{\norms}{\sum_{i=1}^4}
+\newcommand{\ldfn}{F_{\Sigma}}
+\newcommand{\diagr}{\operatorname{diag}}
+\newcommand{\symref}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\color{Ink}
+\phantomsection\pdfbookmark[1]{Physical model}{start}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Touchdown dynamics of an X500 v2\\on a vibrating platform\par}
+{\sffamily\fontsize{12}{15}\selectfont\color{Slate}A common contact model for rail vehicles and ships\par}
+\medskip
+When does a passive mount reduce the largest airframe load through settling? We study rail vibration first, then wave-driven motion. Small, fast strokes and larger, slower strokes can give the same peak speed but different accelerations. We ask whether this changes the ranking of rigid and isolated pads.
+\figblock{physical_model}{Physical model before contact. Each pair overlaps in the side view. Circles 1--4 mark contact points in the plan view. The base denotes the local carrier structure. The gear is an equivalent design using the footprint in \cite[Table~3]{gar}.}
+\subt{One aircraft, three boundary conditions}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{29mm}L{56mm}Y@{}}
+\toprule
+\textbf{Case} & \textbf{Receiving surface} & \textbf{Dynamic coordinates}\\
+\midrule
+A\quad Stationary & Fixed, level reference plate & Height $z$, roll $\phi$, pitch $\theta$\\
+B\quad Rigid & Follows the carrier at the mount & The same three aircraft coordinates\\
+C\quad Isolated & Follows carrier attitude with stroke & The same three plus pad compression $s$\\
+\bottomrule
+\end{tabularx}}
+\subt{Derivation route}
+Each carrier supplies the same quantities $b,\Phi,\Theta$ at the mount. Each foot gap then determines a compressive reaction. Pair rigid and passive mounts at the same nominal arrival and base history. The result is a piecewise system with one thrust switch, independent contact events and a power balance for checking the signs.
+\note{Scope}{These equations close the reduced mechanical model for specified inputs. The study begins after horizontal alignment. It excludes flight guidance, sliding, vehicle feedback and post-stop impacts. No response history or validated operating envelope is claimed.}
+
+
+\topic{01}{Axes and local base motion}{An inertial height and two small rotation angles locate every support. Compute the center-to-mount offset once, then apply the local footprint offsets.}
+\subt{Rotation and height conventions}
+Use a nonrotating right-handed basis $(\boldsymbol e_x,\boldsymbol e_y,\boldsymbol e_d)$ aligned with the mean heading. Its axes point forward, right and down. Its origin may translate horizontally at the prescribed uniform carrier speed. All heights use the upward unit vector $\boldsymbol e_z=-\boldsymbol e_d$. Thus the scalar height $z$ is positive up while the third component of a position vector is positive down.
+\par
+\begin{tabularx}{\linewidth}{@{}L{31mm}L{48mm}Y@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Positive direction or datum}\\
+\midrule
+$z,\ z_p$ & Aircraft and pad centers $G,P$ & Up from the mean unloaded pad plane\\
+$\phi,\ \Phi$ & Aircraft and carrier roll & About $+x$, right side down\\
+$\theta,\ \Theta$ & Aircraft and carrier pitch & About $+y$, front end up\\
+$b(t)$ & Local base displacement & Up, including the mounting offset\\
+$s=b-z_p$ & Mount stroke in case C & Down from the pad-only equilibrium\\
+$g_i,\ \delta_i$ & Gap and leg compression & Open gap positive, compression positive\\
+\bottomrule
+\end{tabularx}
+
+For a small rotation $\boldsymbol\epsilon=(\phi,\theta,0)\trans$ and body offset $\ldvr=(x,y,d)\trans$, use $\mathcal R\ldvr\simeq\ldvr+\boldsymbol\epsilon\times\ldvr$. Taking the upward component gives
+\begin{equation}
+ \boldsymbol e_z\cdot(\mathcal R\ldvr-\ldvr)\simeq -(\phi y-\theta x)=x\theta-y\phi .
+ \label{eq:lever}
+\end{equation}
+Both bodies use this sign convention. Angles are in radians. The centered approach keeps the projection of $G$ at the plan center of the pad. A fixed installation height is absorbed into the common datum.
+
+\subt{One local input for both carriers}
+Let $Z$ be upward translation at a carrier reference point and $(X_B,Y_B)$ the plan offset of the mount. For a locally rigid carrier with small rotations, Eq.~\eqref{eq:lever} gives
+\begin{equation}
+ b=Z+X_B\Theta-Y_B\Phi,\qquad
+ \ddot b=\ddot Z+X_B\ddot\Theta-Y_B\ddot\Phi .
+ \label{eq:base}
+\end{equation}
+The input to the landing equations is the synchronized vector $\boldsymbol u_B=(b,\Phi,\Theta)\trans$. For a harmonic representation use angular rates $\omega_n$ with their signs, complex amplitudes containing phase, and $\ldie^2=-1$. For derivative order $m'=0,1,2$,
+\begin{equation}
+ \boldsymbol u_B^{(m')}(t)=\Re\sum_n(\ldie\omega_n)^{m'}
+ \begin{bmatrix}
+ \widehat Z_n+X_B\widehat\Theta_n-Y_B\widehat\Phi_n\\
+ \widehat\Phi_n\\\widehat\Theta_n
+ \end{bmatrix}
+ e^{\ldie\omega_n t}.
+ \label{eq:response}
+\end{equation}
+Sections 10--11 obtain the amplitudes first from a track profile and two suspension stages. Section 12 uses incident waves and a vessel response. Evaluate the complex sum at the mounting point before taking any magnitude. A center mount still transmits rotation to the four off-center feet.
+For a single vertical harmonic let $\tau=\Omega t+\psi_b$ and $b=A_b\cos\tau$. Two independent physical scales enter the landing equations,
+\[
+ -\dot b=A_b\Omega\sin\tau,\qquad
+ \ddot b=-A_b\Omega^2\cos\tau .
+\]
+The first modifies the local gap rate. The second drives the relative stroke. Holding peak base speed fixed while increasing frequency separates these effects at a common phase.
+\note{Input check}{Use a measured local history directly, with its clock, signs and bandwidth. Do not apply either the carrier transfer or the offset twice. Preserve relative phase across channels. A single vertical trace cannot determine roll and pitch.}
+
+\topic{02}{Four gaps and the contact law}{The undeformed tip defines the geometry. A negative gap measures shortening of the equivalent support, while a positive gap means that the foot is clear.}
+\subt{Tip motion relative to the pad}
+Let $a$ and $b_f$ be the longitudinal and lateral half-spans in Fig.~\ref{fig:physical_model}. The reference tip vectors are $(x_i,y_i,h)\trans$ in forward, right, down components. With the published numbering \cite[pp.~2, 9]{gar},
+\begin{equation}
+ \begin{bmatrix} x_1 & x_2 & x_3 & x_4\\ y_1 & y_2 & y_3 & y_4\end{bmatrix}
+ =\begin{bmatrix} a & -a & -a & a\\ b_f & b_f & -b_f & -b_f\end{bmatrix}.
+ \label{eq:points}
+\end{equation}
+Retain the angular changes of height from Eq.~\eqref{eq:lever}. Evaluate the plane at the nominal footprint. Approximate each reaction and the guide translation as vertical. This neglects in-plane forces, geometric changes of moment arms, gyroscopic products and changes of normal direction over the stroke. Within that reduction the tip and surface heights are
+\begin{equation}
+ z_{f,i}^{0}=z-h+x_i\theta-y_i\phi,\qquad
+ z_{p,i}=b-s+x_i\Theta-y_i\Phi .
+ \label{eq:tips}
+\end{equation}
+Subtract and differentiate. Both roll and pitch rates contribute to the local closing speed.
+\begin{align}
+ g_i&=z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi), \label{eq:gap}\\
+ \dot g_i&=\dot z-\dot b+\dot s+x_i(\dot\theta-\dot\Theta)-y_i(\dot\phi-\dot\Phi).
+ \label{eq:gdot}
+\end{align}
+An upward-moving surface reduces the gap at fixed tip height. Downward pad travel opens it. With $[\cdot]_+=\max(0,\cdot)$ the compression and its rate on an active branch are
+\begin{equation}
+ \delta_i=\ldpc{-g_i},\qquad
+ \dot\delta_i=-\dot g_i\quad(g_i<0),\qquad
+ v_{c,i}=-\dot g_i(t_i^-)
+ \label{eq:delta}
+\end{equation}
+where $t_i$ is a closing contact and $v_{c,i}$ is its approach speed. At an event use one-sided rates. The model has no separately moving foot.
+
+\textbf{Contact order.} Because the footprint contains all four sign combinations, the instantaneous spread of nominal gaps in Eq.~\eqref{eq:gap} is
+\[
+ \max_i g_i-\min_i g_i=2a\,|\theta-\Theta|+2b_f\,|\phi-\Phi|.
+\]
+A relative roll of $1^\circ$ alone gives 4.22 mm across the two sides. Even at zero relative angle the gap rates can differ. Prescribing a fixed delay between supports would lose this dependence.
+
+\subt{A passive branch with continuous onset}
+The elastic part is $\ldkg\delta_i$. Choose a viscous coefficient $c_i(\delta_i)=\ldkg\ldag\delta_i$ so the damping force vanishes at first touch. With $\ldkg>0$ and $\ldag\ge 0$, suppress tensile reaction. The upward force magnitude on the aircraft is
+\begin{equation}
+ \boxed{N_i=\begin{cases}
+ 0 & g_i\ge 0,\\[2pt]
+ \ldkg\delta_i\ldpc{1+\ldag\dot\delta_i} & g_i<0,\quad \delta_i<S_g .
+ \end{cases}}
+ \label{eq:law}
+\end{equation}
+Here $S_g$ is the declared stroke boundary. The multiplier is dimensionless because $\ldag$ has units of s/m. The rule adapts the independent support concept in \cite[\S2.1]{dur}. Its compression-dependent damping and force clamp are modeling choices. No restitution impulse is superimposed.
+\note{Release check}{A positive gap establishes separation. A zero force at positive compression can also occur during rapid unloading, when $1+\ldag\dot\delta_i\le 0$. Flag this condition. It does not by itself constitute flight or a second impact.}
+
+
+\topic{03}{Forces and aircraft moments}{Separate the aircraft, the pad and one support. Every foot reaction appears with opposite signs on the two bodies.}
+\figblock{free_bodies}{Free-body diagrams at a generic loaded instant. The two upper panels show the same aircraft in different projections. Orange arrows denote applied forces or couples. Green arrows indicate coordinate directions. $R$ is the total upward mount force including preload. $M_\theta^G$ is a guide couple.}
+\subt{Translation and the two moment balances}
+Let $T$ denote net upward thrust through $G$, $m$ the aircraft mass and $g$ gravitational acceleration. Assume no imposed aerodynamic moment or drag. A massless support with collinear end forces transmits $N_i$ to the airframe. Let $\ldfn=\norms N_i$ denote the simultaneous sum. The vertical balance is
+\begin{equation}
+ m\ddot z=T-mg+\ldfn .\label{eq:body}
+\end{equation}
+In the right-handed basis the upward reaction is $(0,0,-N_i)\trans$. The nominal lever arm to its line of action gives
+\begin{equation}
+ \boldsymbol\tau_i=
+ \begin{bmatrix}x_i\\y_i\\h\end{bmatrix}
+ \times \begin{bmatrix}0\\0\\-N_i\end{bmatrix}
+ =\begin{bmatrix}-y_iN_i\\x_iN_i\\0\end{bmatrix}.
+ \label{eq:cross}
+\end{equation}
+The depth $h$ sets the contact height and drops out of the moment for a vertical force. Let $I_x,I_y$ be the principal moments about $G$. Substitution of Eq.~\eqref{eq:points} gives
+\begin{align}
+ I_x\ddot\phi &=-\norms y_iN_i=b_f(-N_1-N_2+N_3+N_4),\label{eq:roll}\\
+ I_y\ddot\theta &=\norms x_iN_i=a(N_1-N_2-N_3+N_4).\label{eq:pitch}
+\end{align}
+\note{Direction check}{A force at foot 1 alone lifts the right side and the nose. It must give negative roll acceleration and positive pitch acceleration. Four equal reactions give zero net moment.}
+
+
+\topic{04}{Pad balance and coupled equations}{Measure pad compression from equilibrium under its own weight. The prescribed base acceleration drives this relative coordinate even before contact.}
+\subt{Preload and guide reactions}
+Place the pad mass center $P$ on the central guide line. In this reduction the surface center and mass center share one vertical displacement, with their constant height offset absorbed into the datum. Let $\mpad$ be moving mass and $\ldKp,\ldCp$ the total stiffness and damping along the guide. The pad rotates with the carrier. With $s>0$ downward, the upward mount force on the pad is
+\begin{equation}
+ R=\mpad g+\ldKp s+\ldCp\dot s,\qquad
+ \mpad\ddot z_p=R-\mpad g-\ldfn .
+ \label{eq:padabs}
+\end{equation}
+The spring is preloaded by $\mpad g$, equivalent to a static shortening $\mpad g/\ldKp$ for a linear spring. Substituting $z_p=b-s$ cancels the weight and yields
+\begin{equation}
+ \boxed{\mpad\ddot s+\ldCp\dot s+\ldKp s=\mpad\ddot b+\ldfn .}
+ \label{eq:padrel}
+\end{equation}
+This assumes a bilateral mount within its permitted stroke. If the physical mount can lift off, a separate constraint is required. In case B the required rigid reaction is $R_B=\mpad(g+\ddot b)+\ldfn$ for a pad of the same mass. Imposing $s=0$ replaces the relative equation by a constraint.
+
+Let $J_{p,x},J_{p,y}$ be the pad inertias about $P$. Denote guide couples by the superscript $G$. Downward contact forces reverse the moments in Eq.~\eqref{eq:cross}, so
+\begin{equation}
+ M_\phi^G=J_{p,x}\ddot\Phi-\norms y_iN_i,\qquad
+ M_\theta^G=J_{p,y}\ddot\Theta+\norms x_iN_i .
+ \label{eq:guide}
+\end{equation}
+These are optional constraint outputs. The guide enforces attitude even for a single eccentric strike.
+
+\subt{Assembly by virtual work}
+For C let $\ldvq=(z,\phi,\theta,s)\trans$ and $\ldvN=(N_1,\ldots,N_4)\trans$. Define $w_i=h+b+x_i\Theta-y_i\Phi$ and collect $w_i,g_i$ into $\ldvw,\ldvg$. Equation~\eqref{eq:gap} has the affine form
+\begin{equation}
+ \ldvg=\ldvJ\ldvq-\ldvw,\qquad
+ \ldvJ=\begin{bmatrix}
+ 1&-b_f& a&1\\1&-b_f&-a&1\\1& b_f&-a&1\\1& b_f&a&1
+ \end{bmatrix}.
+ \label{eq:J}
+\end{equation}
+Holding the prescribed input fixed, a virtual displacement gives
+$\delta W_c=\norms N_i(\delta z_{f,i}^{0}-\delta z_{p,i})=\ldvN\trans\ldvJ\,\delta\ldvq$.
+The generalized contact load is therefore $\ldvJ\trans\ldvN$. Write $\ldvM=\diagr(m,I_x,I_y,\mpad)$, $\boldsymbol e_4=(0,0,0,1)\trans$ and $\ldvQ=(T-mg,0,0,\mpad\ddot b)\trans$. The complete reduced system is
+\begin{equation}
+ \boxed{\ldvM\ddot{\ldvq}=\ldvQ+\ldvJ\trans\ldvN-\boldsymbol e_4(\ldKp s+\ldCp\dot s).}
+ \label{eq:main}
+\end{equation}
+Use Eqs.~\eqref{eq:gdot}--\eqref{eq:law} at the current state. For A and B delete coordinate four, the last mass and forcing entries, the mount term and column four of $\ldvJ$. Set $b=\Phi=\Theta=0$ in A. B retains the carrier inputs.
+
+\textbf{First-order form.} For $\boldsymbol X=(\ldvq\trans,\boldsymbol v\trans)\trans$ with $\boldsymbol v=\dot{\ldvq}$, the eight-state equation in C is
+\begin{equation}
+ \dot{\boldsymbol X}=
+ \begin{bmatrix}
+ \boldsymbol v\\
+ \ldvM^{-1}\!\big[\ldvQ+\ldvJ\trans\ldvN(\ldvq,\boldsymbol v,t)-\boldsymbol e_4(\ldKp s+\ldCp v_4)\big]
+ \end{bmatrix}.
+ \label{eq:state}
+\end{equation}
+Here $v_4=\dot s$. Track whether first contact has occurred with the discrete rule on the next page.
+
+
+\topic{05}{Approach, touchdown and release}{The landing sequence follows the gaps. One latched change in thrust separates the idealized final descent from the subsequent free response.}
+\subt{Initial conditions at the same nominal phase}
+Set $t_0$ to the time at which the center of the free, level foot plane would cross the mean pad height. At a start time $t_s<t_0$, choose descent speed $\ldvd>0$ and set
+\begin{equation}
+ z(t_s)=h+\ldvd(t_0-t_s),\quad \dot z(t_s)=-\ldvd,\quad
+ (\phi,\theta,\dot\phi,\dot\theta)(t_s)=\boldsymbol 0 .
+ \label{eq:init}
+\end{equation}
+Check that the initial gaps are positive and the intended arrival has no missed earlier contact. Match the mean surface height after adjusting for pad preload. Pair B and C by $t_0$, carrier history, aircraft and thrust rule. The two actual first-contact times may differ. For $b(t)=A_b\cos(\Omega t+\psi_b)$ with $\Omega>0$, the paired phase is $(\Omega t_0+\psi_b)\bmod 2\pi$. Report the two phases at $t_c$ separately.
+
+\subt{Unloaded pad state}
+Before impact $\ldfn=0$. For a base component $b=\Re(\widehat b\,e^{\ldie\omega t})$, assume the damped periodic response has been established. Substitute $s=\Re(\widehat s\,e^{\ldie\omega t})$ in Eq.~\eqref{eq:padrel} to obtain
+\begin{equation}
+ \widehat s=\frac{-\mpad\omega^2\widehat b}{\ldKp-\mpad\omega^2+\ldie\ldCp\omega},
+ \qquad
+ \widehat z_p=\widehat b-\widehat s
+ =\frac{\ldKp+\ldie\ldCp\omega}{\ldKp-\mpad\omega^2+\ldie\ldCp\omega}\widehat b .
+ \label{eq:periodic}
+\end{equation}
+Use the real values of $s,\dot s$ at $t_s$ from these components. For a measured history, establish the state from its prehistory or measured initial conditions. A zero initial stroke and rate can introduce an artificial transient. The formula excludes an undamped resonant pole.
+
+\subt{Switching rule and continuation}
+Let $t_c$ be the first closing zero $g_i=0$ with $\dot g_i<0$ reached from open flight. Check a tangency for subsequent penetration before classifying it as touchdown. For a genuine crossing use the idealized approach input
+\begin{equation}
+ T(t)=\begin{cases}mg & t<t_c,\\0 & t\ge t_c.\end{cases}
+ \qquad
+ \ldvq(t_c^+)=\ldvq(t_c^-),\quad\dot{\ldvq}(t_c^+)=\dot{\ldvq}(t_c^-) .
+ \label{eq:thrust}
+\end{equation}
+Switch once. The thrust step changes acceleration by $-g$ at first touch when the reaction starts from zero. It creates no momentum impulse. For a level, nonrotating encounter $v_c=\ldvd+\dot b-\dot s$. For rotating bodies use Eq.~\eqref{eq:gdot}. If no closing contact occurs, retain the no-touchdown outcome.
+
+\begin{tabularx}{\linewidth}{@{}L{38mm}Y@{}}
+\toprule
+\textbf{Transition} & \textbf{Rule for each foot}\\
+\midrule
+Strike or simultaneous strikes & Locate all coincident closing roots. Evaluate the four branches together without ordering tied contacts artificially.\\
+Unload and release & Apply the rate law until the gap opens. Use zero reaction on the open side. One foot unloading need not end aircraft support.\\
+Flight and recontact & Keep thrust off. Record a new strike only after a resolved open interval. A second peak can occur within continuous contact.\\
+Travel boundary & At $\delta_i=S_g$ or a mount stop, record the limit and censor the unmodeled continuation. Never omit a possible stop load from a claimed full peak.\\
+\bottomrule
+\end{tabularx}
+
+
+\topic{06}{Parameters and input data}{The published aircraft geometry, illustrative gear design and carrier inputs have different levels of evidence. All dynamic equations use SI units.}
+\subt{Reference aircraft}
+The mass properties and nominal contact geometry are taken together from the X500 v2 configuration of Garlow and Rogers \cite[Tables 1 and 3]{gar}. The comparison holds them fixed after idealizing the gear. Physical changes to the installed gear require new mass and inertia measurements.
+\par
+\begin{tabularx}{\linewidth}{@{}L{29mm}L{55mm}Y@{}}
+\toprule
+\textbf{Symbol} & \textbf{Value} & \textbf{Role}\\
+\midrule
+$m$ & $2.35\ \mathrm{kg}$ & Includes the gear mass\\
+$I_x,\ I_y$ & $0.0308,\ 0.0354\ \mathrm{kg\,m^2}$ & Roll and pitch about $G$\\
+$I_z$ & $0.0428\ \mathrm{kg\,m^2}$ & Reference only, yaw fixed\\
+$a,\ b_f$ & $0.1191,\ 0.1208\ \mathrm{m}$ & Half-spans in Eq.~\eqref{eq:points}\\
+$h$ & $0.2286\ \mathrm{m}$ & Center to undeformed foot plane\\
+$g$ & $9.81\ \mathrm{m/s^2}$ & Constant adopted for the checks\\
+\bottomrule
+\end{tabularx}
+\subt{Trial values for each independent support}
+\begin{tabularx}{\linewidth}{@{}L{29mm}L{55mm}Y@{}}
+\toprule
+\textbf{Symbol} & \textbf{Design assumption} & \textbf{Interpretation}\\
+\midrule
+$\ldkg$ & $2{,}500\ \mathrm{N/m}$ & Per foot, linear elastic part\\
+$\ldag$ & $1/3\ \mathrm{s/m}$ & Rate multiplier in Eq.~\eqref{eq:law}\\
+$S_g$ & $0.030\ \mathrm{m}$ & Screening limit from unloaded length\\
+$c_i(10\ \mathrm{mm})$ & $8.33\ \mathrm{N\,s/m}$ & Derived local coefficient only\\
+$\delta_i$ in flight & $0$ & No preload or magnetic holding\\
+\bottomrule
+\end{tabularx}
+
+The stiffness scale comes from two approximate chord slopes, $2.0$ and $2.75$ N/mm, over 6--10 mm of curve 3 in Zhang et al.\ \cite[Fig.~14b]{zhang}. That static absorber differs from the proposed support. The selected $\ldag$ changes the elastic reaction by $\pm50\%$ at compression rates of $\pm1.5$ m/s. Neither damping nor available travel was measured on this X500. Vary the stiffness, available stroke and damping independently, including $\ldag=0$.
+
+\subt{Inputs that remain open}
+\begin{tabularx}{\linewidth}{@{}L{45mm}Y@{}}
+\toprule
+\textbf{Quantity} & \textbf{Specification needed before a physical prediction}\\
+\midrule
+$\mpad,\ldKp,\ldCp$ & Moving mass (kg), total stiffness (N/m) and damping (N\,s/m). The assumed mount requires $\mpad,\ldKp>0$ and $\ldCp\ge0$.\\
+$s_-,s_+$ & Available extension and compression (m) from the preloaded datum. The admissible range is $-s_-<s<s_+$.\\
+$J_{p,x},J_{p,y}$ & Pad inertias (kg\,m$^2$) only for the guide moment outputs.\\
+$X_B,Y_B,\ b,\Phi,\Theta$ & Actual mounting location (m) and synchronous motion (m, rad), or carrier response data and excitation. See Secs.~10--12.\\
+$\ldvd,\ t_0,\ T(t)$ & Velocity (m/s), nominal arrival (s) and thrust history (N). Check the ideal cutoff against decay and a shared absolute-time schedule.\\
+\bottomrule
+\end{tabularx}
+
+
+\topic{07}{Independent checks on the equations}{Power, symmetry and the stationary drop limit give tests that can be applied before any integration of a landing history.}
+\subt{Power balance in relative pad coordinates}
+For the reduced equations define the following energy function. The pad term uses relative speed. Prescribed vehicle and guide rotation energies are outside the dynamic coordinates.
+\begin{equation}
+ \mathcal E=\tfrac12\dot{\ldvq}\trans\ldvM\dot{\ldvq}+mgz+
+             \tfrac12\ldKp s^2+\tfrac12\ldkg\norms\delta_i^2 .
+ \label{eq:energy}
+\end{equation}
+Premultiply Eq.~\eqref{eq:main} by $\dot{\ldvq}\trans$. For an active branch $\ldvJ_i\dot{\ldvq}=\dot w_i-\dot\delta_i$, where $\ldvJ_i$ is row $i$ of $\ldvJ$. The weight and mount stiffness terms cancel the corresponding potential derivatives. Thus, between events,
+\begin{equation}
+ \boxed{\dot{\mathcal E}=T\dot z+\mpad\ddot b\,\dot s+
+ \norms N_i\dot w_i-\ldCp\dot s^2-\norms D_i .}
+ \label{eq:power}
+\end{equation}
+The first three terms are input power in the chosen coordinates. The prescribed plane contributes $\dot w_i=\dot b+x_i\dot\Theta-y_i\dot\Phi$. Define $D_i=(N_i-\ldkg\delta_i)\dot\delta_i$ while compressed. Then
+\begin{equation}
+ D_i=\begin{cases}
+ 0 & g_i\ge0,\\
+ \ldkg\ldag\delta_i\dot\delta_i^2 & g_i<0,\quad 1+\ldag\dot\delta_i>0,\\
+ -\ldkg\delta_i\dot\delta_i & g_i<0,\quad 1+\ldag\dot\delta_i\le0 .
+ \end{cases}
+ \label{eq:diss}
+\end{equation}
+The last branch requires unloading. Each $D_i$ is nonnegative. For a fixed base after thrust cutoff the energy cannot increase. With a moving base, the residual must include both the prescribed translation and the angular contribution. Equation~\eqref{eq:power} is an identity of the reduced model.
+
+\subt{Static load and elastic symmetry}
+At rest on a level support with zero thrust, each foot carries $mg/4=5.76$ N. Its static compression is $mg/(4\ldkg)=2.31$ mm. In C the pad gains $mg/\ldKp$ of stroke beyond its pad-only preload. With all four feet compressed, the elastic tangent at fixed input is
+\begin{equation}
+ \ldkg\ldvJ\trans\ldvJ=4\ldkg
+ \begin{bmatrix}
+ 1&0&0&1\\0&b_f^2&0&0\\0&0&a^2&0\\1&0&0&1
+ \end{bmatrix}.
+ \label{eq:tangent}
+\end{equation}
+For the contact contribution alone, $\Delta z=-\Delta s$ with fixed angles translates the two bodies together without changing compression. When a foot lifts, remove its row from the active tangent.
+
+\subt{Stationary, symmetric, undamped drop}
+For case A with equal foot compression $d_\ast$, incoming speed $V$, zero thrust and $\ldag=0$, the first turning point satisfies
+\begin{equation}
+ 2\ldkg d_\ast^2=\tfrac12 m V^2+mgd_\ast,\qquad
+ d_\ast=\frac{mg+\sqrt{(mg)^2+4\ldkg m V^2}}{4\ldkg}.
+ \label{eq:drop}
+\end{equation}
+At $V=1.5$ m/s the trial parameters give $d_\ast=25.4$ mm. This is a special-case scale check. A rotating or rising pad can load a single foot more severely.
+
+
+\topic{08}{What to measure and compare}{Use the same aircraft and nominal arrival for each rigid and isolated pair. Track which event produces the largest load.}
+\subt{Loads, motion and travel}
+For the massless, axial reduction the upward force on the body and downward force on the pad have equal magnitudes at each support. The airframe aggregate $F_1$ and foot aggregate $F_2$ satisfy
+\begin{equation}
+ F_1(t)=F_2(t)=\ldfn(t),\qquad
+ a_G(t)=\ddot z=\frac{T+\ldfn}{m}-g .
+ \label{eq:observables}
+\end{equation}
+Report the simultaneous sum, the individual maxima and their times. In general $\max_t\sum_i N_i(t)\le\sum_i\max_t N_i(t)$. Also retain $\ldfn-mg$ as an increment from the level supported state, each $\delta_i$, and both extrema of $s$. The total reaction $R$ includes pad inertia and preload. The measured force locations are different even when the model makes two values equal.
+
+For a sensor at $(x_A,y_A)$ fixed to the body, the small-angle vertical acceleration is $a_A\simeq\ddot z+x_A\ddot\theta-y_A\ddot\phi$. The upward component of specific force in the inertial frame is $a_A+g$. Convert the sensor orientation, bias and gravity convention before comparing. A force reconstructed from this same acceleration is not an independent check.
+
+\subt{Paired comparisons}
+Let $A_b$ and $\Omega>0$ be the vertical amplitude and angular frequency magnitude at the mounting point for a regular component. With the same nominal phase, organize the C cases by
+\begin{equation}
+ \omega_p=\sqrt{\ldKp/\mpad},\qquad r=\Omega/\omega_p,\quad
+ \zeta=\frac{\ldCp}{2\sqrt{\ldKp\mpad}},\quad
+ \lambda=\frac{\ldvd}{A_b\Omega}.
+ \label{eq:groups}
+\end{equation}
+Omit $\lambda$ when $A_b\Omega=0$. For prescribed $r,\zeta$ at fixed $\Omega,\mpad$, set $\ldKp=\mpad(\Omega/r)^2$ and $\ldCp=2\zeta\mpad\Omega/r$. Match the mean landing height after the preload changes. For broadband input, pair the same realization and nominal arrival time. Use a fixed post-touchdown horizon for a separate finite-window peak.
+
+Let $\mathcal W_j$ extend from first contact through settling for $j\in\{B,C\}$. Within it, let $\mathcal I_j$ cover the initial impact only. For positive, resolved peak loads define
+\begin{align}
+ P_j&=\max_{t\in\mathcal W_j} F_{1,j}(t),&
+ I_j^{\rm pk}&=\max_{t\in\mathcal I_j} F_{1,j}(t),&
+ G_j&=P_j/I_j^{\rm pk},\label{eq:windows}\\
+ \eta_{\rm whole}&=P_C/P_B,&\eta_{\rm first}&=I_C^{\rm pk}/I_B^{\rm pk},&
+ \eta_{\rm whole}&=\eta_{\rm first}\,G_C/G_B .\label{eq:ranking}
+\end{align}
+For a resolved pair, a ratio below unity favors the isolated pad. A first-impact advantage reverses when $\eta_{\rm first}<1$ and $G_C/G_B>1/\eta_{\rm first}$. A single-foot release during an ongoing strike does not necessarily end the initial episode.
+
+\textbf{Event attribution.} Retain the four contact flags, gap rates and pad stroke at the time of each force maximum. Separate a new strike following an open gap from a later maximum under sustained contact. If matching incoming speed as an additional comparison, identify the altered initial condition and retain the pad velocity and stored energy at first contact.
+\note{Reporting boundary}{Declare a first-cycle endpoint for sustained contact, a settling test for periodic forcing, numerical tolerances and a maximum observation time before classifying pairs. Retain unresolved or truncated histories separately. Test the sensitivity of rankings to these choices.}
+
+
+\topic{09}{Evidence and limits of use}{The published tests provide partial checks on the mechanics. An application to a specific railcar or ship would require matched hardware data.}
+\subt{Two distinct uses of drop experiments}
+\textbf{Airframe acceleration.} Zhang et al.\ \cite[\S5.1, Fig.~17a--b]{zhang} report a short drop after a thrust cutoff from hover. For an ideal release from rest without drag or thrust, a known fall distance $H$ gives $V=\sqrt{2gH}$. Use the reported touchdown speed if the actual release is unknown. The proposed approach in Eq.~\eqref{eq:thrust} cannot represent a pre-impact cutoff.
+
+For the five trials in each group, the mean panel speeds are 1.042 and 1.496 m/s. Project readings of the positive vertical peaks give approximately 61 and 82 m/s$^2$ respectively. These estimates come from the plotted traces, with frame acceleration sampled at 250 Hz. The reference aircraft, components, sensor orientation and possible residual thrust differ from the present case. Magnetic retention on steel limits rebound comparisons.
+
+\textbf{Support reaction and rebound.} Ramirez et al.\ \cite[\S IV.B, Figs.~8--10]{ram} used a 250 g frame and instrumented plate. Their relative peak forces and example trajectories can help interpret why a smaller first peak need not eliminate rebound. They changed the aircraft gear. Their percentages do not estimate the improvement from changing the pad mounting.
+
+\textbf{Independent validation.} A matched experiment would keep the same aircraft, gear, approach and base motion for B and C. It would record thrust, motion of the base and pad, airframe acceleration and contact forces on one clock through possible recontacts. Compare like axes and time resolution and reserve at least one speed or phase for a check without retuning.
+
+\subt{Where to extend the model}
+Independent end-force dynamics require a moving leg or foot inertia and a second force law, with a corresponding change to the aircraft mass budget. A connected skid needs a load-sharing model. Substantial slip, large angles, free pad rocking, guide friction, stops and local flexibility each introduce new forces or coordinates. The present model cannot certify clearance, structural safety or autonomous recovery.
+\subt{How to interpret a rail application}
+The rail benchmark assumes that the UAV has already matched train speed and is aligned over the mount. The initial state describes vertical descent in a uniformly translating frame. A fast train changes the vibration input even if an equivalent motion rig replays it under a stationary aircraft. The calculation does not establish that an X500 can fly alongside that train.
+ 
+Compare measured and predicted vertical motion and pitch at the same station, speed and sensor location before using a vehicle-specific label. A sensor over a bogie and one at mid-car need not give the same spectrum \cite[Figs.~2--6]{dum14}. The EMU measurements in \cite[\S4, Figs.~2--5]{chen} concern several carbody and underfloor locations. Their reported spectra cannot supply a synchronized, site-specific landing history.
+\note{Application limit}{Open-air recovery would also require evidence on local flow, wake, speed matching, clearance, overhead equipment, thrust margin and operational authorization. High-speed cases here represent vibration replay only.}
+
+\input{rail_input.tex}
+\input{carrier_comparison.tex}
+\subt{References}
+\begingroup
+\small\setlength\parskip{0pt}
+\makeatletter
+\renewcommand{\section}[2]{}%
+\makeatother
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{gar} A. W. Garlow and J. D. Rogers. Simulation-Based Analysis of Multirotor Unmanned Aerial Vehicle Landings on a Moving Ground Vehicle. \emph{AIAA SCITECH 2024 Forum}, 2024.
+\symref{10.2514/6.2024-1696}{doi.org/10.2514/6.2024-1696}.
+\bibitem{dum14} M. Dumitriu. On the critical points of vertical vibration in a railway vehicle. \emph{Arch. Mech. Eng.} 61, 609--625, 2014. \symref{10.2478/MECENG-2014-0035}{doi:10.2478/MECENG-2014-0035}.
+\bibitem{chen} C. Chen et al. Synthesis of vibration environment spectra and fatigue assessment for underfloor equipment in high-speed EMU trains. \emph{Machines} 13, 628, 2025. \symref{10.3390/machines13070628}{doi:10.3390/machines13070628}.
+\bibitem{dum} M. Dumitriu, I. I. Apostol and D. I. St\u{a}nic\u{a}. Influence of the suspension model in the simulation of the vertical vibration behavior of the railway vehicle car body. \emph{Vibration} 6, 512--535, 2023. \symref{10.3390/vibration6030032}{doi:10.3390/vibration6030032}.
+\bibitem{xin} L. Xin et al. Research on characterization methods for track irregularities. \emph{Railway Engineering Science} 34, 25--39, 2026. \symref{10.1007/s40534-024-00367-z}{doi:10.1007/s40534-024-00367-z}.
+\bibitem{xie} H. Xie et al. Stochastic analysis of dynamic stress amplification factors for slab track foundations. \emph{Int. J. Rail Transp.} 12, 281--303, 2024. \symref{10.1080/23248378.2023.2170286}{doi:10.1080/23248378.2023.2170286}.
+\bibitem{qiu} W. Qiu et al. Modeling and analysis of landing collision dynamics for an active helideck based on the Stewart platform. \emph{Ocean Engineering} 297, 117107, 2024.
+\symref{10.1016/j.oceaneng.2024.117107}{doi.org/10.1016/j.oceaneng.2024.117107}.
+\bibitem{leo} B. L. Le\'on, J. J. Rimoli and C. V. Di Leo. Rotorcraft Dynamic Platform Landings Using Robotic Landing Gear. \emph{Journal of Dynamic Systems, Measurement, and Control} 143(11), 111006, 2021.
+\symref{10.1115/1.4051751}{doi.org/10.1115/1.4051751}.
+\bibitem{dur} A. Durmu\c{s}o\u{g}lu. Robust Semi-Active Control of Quadrotor UAV--Landing Gear for Touchdown-Induced Vibration Suppression Under Uncertain Conditions. \emph{Mathematics} 14, 2195, 2026.
+\symref{10.3390/math14122195}{doi.org/10.3390/math14122195}.
+\bibitem{zhang} K. Zhang et al. Bioinspired design of a landing system with soft shock absorbers for autonomous aerial robots. \emph{Journal of Field Robotics} 36(1), 230--251, 2019. Figures follow the accepted manuscript.
+\symref{10.1002/rob.21840}{doi.org/10.1002/rob.21840}.
+\bibitem{ram} J. P. Ramirez, R. Dux and S. Hamaza. Continuum Twisted Tower Origami Landing Gear for Drones: Design, Modelling and Experiments. \emph{IEEE RoboSoft}, 2025.
+\symref{10.1109/RoboSoft63089.2025.11020912}{doi.org/10.1109/RoboSoft63089.2025.11020912}.
+\bibitem{mss} Marine Systems Simulator. \href{https://github.com/cybergalactic/MSS/tree/5c737f2a15a87ca3f6454783d24288ef37b5c88a/HYDRO/vessels_capytaine/supply}{Supply vessel (82.8 m)}, revision \texttt{5c737f2}. In \texttt{supply.mat}, use \texttt{vessel.motionRAO} amplitudes and phases at MATLAB indices $(24,19,1)$ for frequency, heading and speed. Use its own \texttt{w} vector.
+\end{thebibliography}
+\endgroup
+\label{lastpage}
+\end{document}

@@ -1,0 +1,71 @@
+% The six-coordinate subsystem supplies inputs to the landing problem.
+\topic{10}{Rail excitation and suspension dynamics}{A common spatial profile reaches four wheelsets at different times. Relative motion across two suspension stages produces the base input for the landing problem.}
+\figblock{rail_vehicle}{Longitudinal model on a straight track. The train travels to the right. The first sign labels the bogie and the second labels the axle within it. The two $b_\pm$ are alternative mounting locations.}
+\subt{Axle phasing}
+Let $r_t(\ell)$ be the common upward rail elevation in metres at distance $\ell$ along the track. At constant speed $U>0$ the car center passes $\ell_0$ at $t=0$. For bogie $j=\pm1$ at $jL$ and axle $k=\pm1$ at $kl$ relative to its bogie, prescribe the wheelset displacements \cite[\S2]{dum14}:
+\begin{equation}
+ \ell_{jk}=\ell_0+Ut+jL+kl,\qquad
+ u_{jk}=r_t(\ell_{jk}),\qquad \dot u_{jk}=U r_t'(\ell_{jk}).
+ \label{eq:axles}
+\end{equation}
+The trailing axle sees the same feature $2l/U$ later. Corresponding axles on different bogies are separated by $2L/U$. This approximation neglects wheel lift, rail deflection and wheelset inertia.
+\subt{Suspension deflections and forces}
+Retain bounce and pitch of the carbody $(Z,\Theta)$ and each bogie $(Z_j,\beta_j)$. Measure perturbations from static equilibrium, with upward displacement and front-up pitch positive. Define $F_{jk}$ upward on the bogie and $D_j$ upward on the carbody. For primary and secondary pairs, respectively,
+\begin{align}
+ d_{1jk}&=u_{jk}-Z_j-kl\beta_j,& F_{jk}&=K_1d_{1jk}+C_1\dot d_{1jk},\\
+ d_{2j}&=Z_j-Z-jL\Theta,& D_j&=K_2d_{2j}+C_2\dot d_{2j}.
+\end{align}
+The bogie receives $-D_j$ at its center. Taking vertical forces and pitch moments gives
+\begin{align}
+ m_c\ddot Z&=\sum_jD_j,& J_c\ddot\Theta&=L\sum_j jD_j,\label{eq:railbody}\\
+ m_b\ddot Z_j&=\sum_k F_{jk}-D_j,& J_b\ddot\beta_j&=l\sum_k kF_{jk}.\label{eq:railbogie}
+\end{align}
+These six equations reduce model A in \cite[\S\S2.1--2.2.1]{dum} by omitting bending. Bogie pitch cancels from $\sum_k F_{jk}$ by symmetry. Carbody rotation and translation still depend on the axle phases. The centered secondary connection transmits no direct pitch couple.
+\note{Interface}{Use $\Phi=0$ for common vertical input on a symmetric car. The centerline mount gives $b=Z+X_B\Theta$. Compare $X_B=0$ and $X_B=+L$. At $X_B=\pm L$, $b_\pm=Z\pm L\Theta$. Keep the pad mount separate from the secondary suspension.}
+
+\topic{11}{Rail inputs and parameter checks}{The passenger car is a published reference reduced to rigid motion. The track spectrum is a separate environmental input. The combination does not identify a particular train or route.}
+\subt{Reference vehicle}
+\begin{tabularx}{\linewidth}{@{}L{40mm}L{58mm}Y@{}}
+\toprule
+\textbf{Quantity}&\textbf{Value in the equations}&\textbf{Convention}\\
+\midrule
+$m_c,\ J_c$ & $34{,}000$ kg,\ $1{,}963{,}840$ kg\,m$^2$ & Body mass and pitch inertia\\
+$m_b,\ J_b$ & $3{,}200$ kg,\ $2{,}048$ kg\,m$^2$ & Each bogie\\
+$L,\ l$ & $9.50$ m,\ $1.28$ m & Half distances in Fig.~\ref{fig:rail_vehicle}\\
+$K_1,\ C_1$ & $2.20$ MN/m,\ $26.10$ kN\,s/m & Per wheelset, $2k_{zb},2c_{zb}$\\
+$K_2,\ C_2$ & $1.20$ MN/m,\ $34.44$ kN\,s/m & Per bogie, $2k_{zc},2c_{zc}$\\
+\bottomrule
+\end{tabularx}
+Table 1 and p.~515 of \cite{dum} give the constants and factors of two. For a component $r_t=A_t\cos(\kappa\ell+\epsilon)$ let $\kappa=2\pi/\Lambda$, $\Omega=U\kappa$, $p_n=K_n+\ldie\Omega C_n$ for $n=1,2$. Average the axle phasors within each bogie, then take the half-sum and half-difference over bogies. With $\widehat r=A_t e^{\ldie(\kappa\ell_0+\epsilon)}$ the two resulting inputs are
+\begin{equation}
+ \widehat u_s=\widehat r\cos(\kappa l)\cos(\kappa L),\qquad
+ \widehat u_a=\ldie\widehat r\cos(\kappa l)\sin(\kappa L).
+\end{equation}
+For $(Y,M,\widehat u)=(Z,m_c,\widehat u_s)$ or $(L\Theta,J_c/L^2,\widehat u_a)$ let $B$ be the corresponding bogie half-sum or half-difference. Equations \eqref{eq:railbody}--\eqref{eq:railbogie} give
+\begin{equation}
+ \begin{bmatrix}2p_2-M\Omega^2&-2p_2\\-p_2&2p_1+p_2-m_b\Omega^2\end{bmatrix}
+ \begin{bmatrix}\widehat Y\\ \widehat B\end{bmatrix}
+ =\begin{bmatrix}0\\2p_1\widehat u\end{bmatrix}.
+ \label{eq:filter}
+\end{equation}
+Solve both systems before forming Eq.~\eqref{eq:response}. Equal temporal frequencies need not give equal axle phases. For example, $U=10$ m/s and $\Lambda=8$ m give $1.25$ Hz, as do $200$ km/h and $\Lambda\simeq44.44$ m. These are test choices. Keep wavelength fixed to study a speed change alone.
+\subt{Random high-speed slab-track input}
+For positive spatial frequency $\nu$ in cycles/m, use the mean vertical PSD $S_t=A\nu^{-n}$ in mm$^2$ per cycle/m \cite[Eq.~11, Tables 1--3]{xin}, \cite[Table 3, Figs.~2--3]{xie}.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\nu$ band & $0.005$--$0.0187$ & $0.0187$--$0.0474$ & $0.0474$--$0.1533$ & $0.1533$--$0.5$\\
+\midrule
+$A$ & $1.0544\times10^{-5}$ & $3.5588\times10^{-3}$ & $1.9784\times10^{-2}$ & $3.9488\times10^{-4}$\\
+$n$ & 3.3891 & 1.9271 & 1.3643 & 3.4516\\
+\bottomrule
+\end{tabular}
+\end{center}
+For one-sided bins with independent uniform phases on $[0,2\pi)$, synthesize in metres,
+\begin{equation}
+ r_t(\ell)=10^{-3}\sum_n\sqrt{2S_t(\nu_n)\Delta\nu_n}\cos(2\pi\nu_n\ell+\epsilon_n),\qquad f_n=U\nu_n .
+ \label{eq:railpsd}
+\end{equation}
+Reuse the same phases at all axles. The source band spans 2--200 m. Start with $f_n\le3$ Hz as a screening assumption below the 8 Hz body bending mode. Report lost variance and repeat on a common spatial band. Include flexibility or local data for broadband predictions.
+\note{Model boundary}{This is a reduced generic passenger car. A CRH380A M2 alternative in \cite[Fig.~1 and Table 1]{xie} has dynamic wheelsets and compliant track. Applying a Chinese track spectrum to the generic vehicle does not reproduce that train.}
+

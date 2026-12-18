@@ -1,0 +1,15 @@
+{
+  "pilot": "config/rail_pilot/benchmark.json",
+  "reference": "data/rail_roll/runs.csv",
+  "mount": "C25D25",
+  "descent_m_s": 1.0,
+  "ramp_ms": [0, 5, 10, 20, 40, 80],
+  "shared_offsets_ms": [-20, -10, 10, 20],
+  "limit_ms": [0.1, 0.01, 0.001],
+  "steps_s": [0.00025, 0.000125, 0.0000625, 0.00003125],
+  "handoff_cycles": 2,
+  "cycles": [20, 40],
+  "tail_capture_s": 0.4,
+  "trace_s": 0.32,
+  "trace_phase_deg": [0, 90, 180, 270]
+}

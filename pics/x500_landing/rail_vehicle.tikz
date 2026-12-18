@@ -1,0 +1,32 @@
+\begin{tikzpicture}[schem]
+\path[use as bounding box] (0,0) rectangle (16.55,6.25);
+\draw[plate,rounded corners=1.4pt] (.50,4.26) rectangle (15.98,5.03);
+\cog{8.24}{4.64}
+\node[anchor=east] at (7.85,4.65) {Carbody \ $m_c,J_c$};
+\node[anchor=west] at (8.61,4.65) {$Z,\Theta$};
+\draw[coord] (8.24,5.04)--(8.24,6.05) node[left,ttxt] {$Z$};
+\draw[coord] (14.14,5.68)--(15.84,5.68) node[above,midway,ttxt] {$U,\ +x$};
+\draw[basevec] (3.24,5.03)--(3.24,5.85) node[left,text=Sea] {$b_-$};
+\draw[basevec] (13.24,5.03)--(13.24,5.85) node[left,text=Sea] {$b_+$};
+\foreach \u/\lab in {3.24/-,13.24/+}{
+ \draw[dim] (\u,5.43)--(8.24,5.43) node[above,midway] {$L$};
+ \pairunit{\u}{2.92}{1}{.905}
+ \draw[flat] (\u-1.95,2.36) rectangle (\u+1.95,2.92);
+ \node at (\u,2.65) {Bogie $\lab$\quad $Z_{\lab},\ \beta_{\lab}$};
+ \foreach \v/\sign in {-1.42/-,1.42/+}{
+   \begin{scope}[shift={(\u+\v,0)}]
+    \pairunit{0}{1.16}{.83}{.811}
+    \draw[plate] (0,.82) circle(.34);
+    \fill[Ink] (0,.82) circle(.092);
+    \node[anchor=west,text=Sea] at (.37,.86) {$u_{{\lab}{\sign}}$};
+   \end{scope}
+ }
+ \draw[dim] (\u-1.42,.18)--(\u+1.42,.18) node[midway,fill=white] {$2l$};
+}
+\draw[Sea,line width=1pt] (.46,.48)--(16.04,.48);
+\node at (8.24,3.69) {Secondary \ $K_2,C_2$};
+\draw[call] (4.00,3.69)--(6.48,3.69) (10,3.69)--(12.48,3.69);
+\node at (8.24,1.74) {Primary \ $K_1,C_1$};
+\draw[call] (5.28,1.74)--(6.64,1.74) (9.84,1.74)--(11.20,1.74);
+\node[text=Sea,tinytext] at (8.24,.82) {One spatial profile, four axle inputs};
+\end{tikzpicture}

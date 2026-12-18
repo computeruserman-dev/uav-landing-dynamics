@@ -1,0 +1,11 @@
+{
+  "reference": "config/rail_grid/first_batch.json",
+  "mount": "C25D25",
+  "frequency_Hz": [0.5, 0.625, 1.0, 1.25, 2.0, 2.5],
+  "reference_Hz": 1.25,
+  "families": ["M", "H", "R"],
+  "early_s": 8,
+  "duration_s": 16,
+  "trace_phase_deg": [0, 90, 270],
+  "trace_s": 0.4
+}

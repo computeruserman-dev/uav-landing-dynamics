@@ -1,0 +1,72 @@
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+% Orthographic view. z is height, opposite to the down basis vector.
+% Illustrative drawing coordinates only. Tilts and separation are exaggerated.
+\begin{tikzpicture}[x={(.906308cm,.137592cm)},y={(.422618cm,-.295064cm)},z={(0cm,.945519cm)},
+ line cap=round,line join=round, >={Latex[length=2.4mm,width=1.55mm]},
+ axis/.style={->,line width=.66pt}, guide/.style={dash pattern=on 3pt off 2.4pt,line width=.45pt},
+ edge/.style={line width=.84pt}, dim/.style={<->,line width=.68pt},
+ lab/.style={fill=white,inner sep=1.5pt},dot/.style={circle,fill,inner sep=1.7pt},
+ declare function={foot(\u,\v)=\Z-\H+\u*\Pitch-\v*\Roll;
+ pad(\u,\v)=\B-\S+\u*\PitchP-\v*\RollP;}]
+\def\A{2.35}\def\W{2.38}\def\H{3.42}\def\Z{7.12}
+\def\B{.40}\def\S{.40}
+\def\Pitch{.073}\def\Roll{.052}\def\PitchP{-.042}\def\RollP{.058}
+\coordinate (G) at ({0},{0},{foot(0,0)+\H});
+\coordinate (C) at ({0},{0},{foot(0,0)});
+\coordinate (P) at ({0},{0},{pad(0,0)});
+\coordinate (F) at ({\A},{\W},{foot(\A,\W)});
+\coordinate (L) at ({\A},{\W},{pad(\A,\W)});
+% Pad with a thin visible rim.
+\foreach \u/\v/\n in {3.35/3.35/R,-3.35/3.35/N,-3.35/-3.35/Lt,3.35/-3.35/Bk}{
+ \coordinate (\n) at ({\u},{\v},{pad(\u,\v)});
+ \coordinate (\n b) at ({\u},{\v},{pad(\u,\v)-.18});}
+\draw[edge] (Lt)--(Bk)--(R)--(N)--cycle;
+\draw (Lt)--(Ltb)--(Nb)--(Rb)--(R) (N)--(Nb);
+% Plan coordinates measured from the pad center.
+\coordinate (X) at ({\A},{0},{pad(\A,0)});
+\coordinate (Y) at ({0},{\W},{pad(0,\W)});
+\draw[guide] (P)--(X)--(L)--(Y)--cycle;
+\path (P)--(X) node[midway,above=2pt] {$x_i$};
+\path (P)--(Y) node[midway,below left] {$y_i$};
+\node[dot] at (P) {};
+\node[left=3pt] at (P) {$P\ (b-s)$};
+% Nominal tip plane and independent supports.
+\draw[guide] (F)--({\A},{-\W},{foot(\A,-\W)})--({-\A},{-\W},{foot(-\A,-\W)})--({-\A},{\W},{foot(-\A,\W)})--cycle;
+\foreach \u/\v in {\A/\W,\A/-\W,-\A/-\W,-\A/\W}{
+ \draw[line width=1pt] ({\u},{\v},{foot(\u,\v)})--({\u*.70},{\v*.70},{foot(\u*.70,\v*.70)+\H});
+ \draw[fill=white,line width=.72pt] ({\u},{\v},{foot(\u,\v)}) circle (2pt);}
+\draw[guide] (P)--(C);
+\draw[dim,shorten >=10pt,shorten <=2pt] (C)--(G) node[midway,right=3pt] {$h$};
+\node[dot] at (C) {};
+\node[right=3pt,lab] at (C) {$z-h$};
+% Schematic quadrotor, with rotor discs in the airframe plane.
+\foreach \u/\v in {2.18/-2.18,-2.18/-2.18,2.18/2.18,-2.18/2.18}{
+ \draw[line width=3pt] (G)--({\u},{\v},{foot(\u,\v)+\H});
+ \draw[line width=1.5pt,white] (G)--({\u},{\v},{foot(\u,\v)+\H});
+ \draw[edge] ({\u},{\v},{foot(\u,\v)+\H})--({\u},{\v},{foot(\u,\v)+\H+(.24)});
+ \draw[line width=.62pt] plot[domain=0:360,samples=90,variable=\t] 
+ ({\u+.81*cos(\t)},{\v+.81*sin(\t)},{foot(\u+.81*cos(\t),\v+.81*sin(\t))+\H+(.24)})--cycle;
+ \fill ({\u},{\v},{foot(\u,\v)+\H+(.24)}) circle (1.6pt);}
+\draw[fill=white,edge] ({.62},{.50},{foot(.62,.50)+\H})--({-.62},{.50},{foot(-.62,.50)+\H})--({-.62},{-.50},{foot(-.62,-.50)+\H})--({.62},{-.50},{foot(.62,-.50)+\H})--cycle;
+\node[dot] at (G) {};
+\node[above=11pt,xshift=-4mm] at (G) {$G\ (z)$};
+% Local difference, evaluated at exactly the same nominal footprint.
+\draw[guide] (F)--(L);
+\node[dot] at (F) {};
+\node[dot] at (L) {};
+\draw[thin] ([xshift=1.3mm]F)--([xshift=17mm]F) ([xshift=1.3mm]L)--([xshift=17mm]L);
+\draw[dim] ([xshift=14mm]L)--([xshift=14mm]F)
+ node[midway,right=11.4pt] {$g_i=z_{f,i}^{0}-z_{p,i}$};
+\node[right] at ([xshift=18mm]F) {$z_{f,i}^{0}=z-h+x_i\theta-y_i\phi$};
+\node[right] at ([xshift=18mm]L) {$z_{p,i}=b-s+x_i\Theta-y_i\Phi$};
+% Reference directions.
+\coordinate (O) at (-5.05,-1,4.54);
+\draw[axis] (O)--++(1.19,0,0) node[right] {$x$};
+\draw[axis] (O)--++(0,1.19,0) node[below right] {$y$};
+\draw[axis] (O)--++(0,0,1.18) node[above] {$\boldsymbol e_z$};
+\end{tikzpicture}
+\end{document}

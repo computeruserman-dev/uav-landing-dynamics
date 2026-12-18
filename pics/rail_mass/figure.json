@@ -1,0 +1,23 @@
+{
+  "sha256": {
+    "pics/rail_mass/plot.py": "f72bc0562bfeb0f25a96e1fd9c43f3889431cb04f42491e51b2b152abff3ff55",
+    "data/rail_mass/summary.csv": "9c7dacc964295883737110b544e187ca7a7fdba19e5f2a58b1e090ac2e9102dc",
+    "data/rail_mass/fixed/summary.csv": "2aefa6b0b77144ae4730811c35fe3a9c6d71187ed72fa03aee678e057bebecf6",
+    "data/rail_mass/mass_checks.csv": "1dd7f7870ecd16426856edc60e5496950f1b6fc86442dd541643768daac89f72"
+  },
+  "pdf_points": [
+    576,
+    475
+  ],
+  "png_pixels": [
+    4800,
+    3959
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A uses 6 mm bins. B shows phase extrema at categorical mass values, with horizontally offset symbols. C shows stops or first-period clearances in micrometres."
+}

@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+% Orthographic projection. World coordinates are forward, starboard, down.
+\begin{tikzpicture}[x={(.866025cm,.286788cm)},y={(.5cm,-.496732cm)},z={(0cm,-.819152cm)},
+ line cap=round,line join=round, >={Latex[length=2.6mm,width=1.7mm]},
+ axis/.style={->,line width=.65pt}, guide/.style={dash pattern=on 3pt off 2.5pt,line width=.42pt},
+ vec/.style={->,line width=1.05pt,shorten >=2pt}, spin/.style={->,line width=.78pt},
+ lab/.style={fill=white,inner sep=1.5pt}]
+% Illustrative coordinates and exaggerated first-order rotation in radians.
+\def\X{7.6}\def\Y{3.9}\def\D{4.25}\def\Roll{.115}\def\Pitch{.30}
+\pgfmathsetmacro{\Xt}{\X+\Pitch*\D}
+\pgfmathsetmacro{\Yt}{\Y-\Roll*\D}
+\pgfmathsetmacro{\Dt}{\D+\Roll*\Y-\Pitch*\X}
+\coordinate (O) at (0,0,0);
+\coordinate (Q) at (\X,\Y,\D);
+\coordinate (H) at (\Xt,\Yt,\D);
+\coordinate (T) at (\Xt,\Yt,\Dt);
+\draw[axis] (O)--(9,0,0) node[right] {$x$};
+\draw[axis] (O)--(0,6,0) node[below right] {$y$};
+\draw[axis] (O)--(0,0,5.6) node[below] {$d$};
+\draw[axis] (O)--(0,0,-2.5) node[above] {$\boldsymbol e_z$};
+\draw[guide] (0,0,\D)--(\X,0,\D)--(\X,0,0);
+\draw[guide] (0,0,\D)--(0,\Y,\D)--(0,\Y,0);
+\draw[guide] (\X,0,\D)--(Q)--(0,\Y,\D);
+\draw[spin] plot[domain=-149:100,samples=65,variable=\t] (3.4,{.72*cos(\t)},{.72*sin(\t)});
+\draw[spin] plot[domain=-110:150,samples=65,variable=\t] ({.51*sin(\t)},2.84,{.51*cos(\t)});
+\node at (3.4,0,-1.23) {$\phi$};
+\node at (0,2.84,1.08) {$\theta$};
+\draw[vec] (O)--(Q) node[pos=.46,below=6pt,lab] {$\boldsymbol r$};
+\draw[vec] (O)--(T) node[pos=.58,above=5pt,lab] {$\mathcal R\boldsymbol r$};
+\draw[guide] (Q)--(H);
+\draw[guide] (H)--(T);
+% Right angle between the horizontal displacement and the vertical projection.
+\draw[thin] ($(H)+(0,0,-.29)$)--(H)--($(H)!.21!(Q)$);
+\draw[thin] ($(H)!.175!(Q)$)--($(H)!.175!(Q)+(0,0,-.245)$)--($(H)+(0,0,-.245)$);
+\draw[thin] ([xshift=2mm]H)--([xshift=8.5mm]H) ([xshift=2mm]T)--([xshift=8.5mm]T);
+\draw[axis] ([xshift=6.5mm]H)--([xshift=6.5mm]T) node[midway,right=3pt,align=left] {$\Delta z=\boldsymbol e_z\cdot\Delta\boldsymbol r$\\[3pt]$\phantom{\Delta z}\simeq x\theta-y\phi$};
+\draw[->,line width=.8pt,shorten >=2pt,shorten <=2pt] (Q)--(T) node[pos=.56,left=4pt] {$\Delta\boldsymbol r$};
+\fill (O) circle (1.6pt) node[left=3pt] {$O$};
+\fill (Q) circle (1.8pt) node[below right=3pt] {$Q(x,y,d)$};
+\fill (T) circle (1.8pt) node[above=4pt] {$Q'$};
+\end{tikzpicture}
+\end{document}

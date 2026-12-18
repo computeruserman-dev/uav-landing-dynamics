@@ -1,0 +1,23 @@
+{
+  "sha256": {
+    "pics/rail_grid/plot.py": "d09b540756e25c1852eedc4eedbc6c942e4ab77ce481f636dbf35846b9da0954",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "data/rail_grid/summary.csv": "0535a8357b821c5b7f92eb49eb67e6b77ff851a205323e7e073191e5a6d3f9f2",
+    "data/rail_grid/early.csv.gz": "6487ddb72abf8828db0fd5f8e949520129d686e9dc0ee78c6fec72f164c343f6"
+  },
+  "pdf_points": [
+    554,
+    426
+  ],
+  "png_pixels": [
+    4617,
+    3551
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A-C phase extrema at categorical r, markers offset by damping. D first 150 ms, all grid nodes."
+}

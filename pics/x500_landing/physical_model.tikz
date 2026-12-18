@@ -1,0 +1,74 @@
+\begin{tikzpicture}[schem]
+\path[use as bounding box] (0,0) rectangle (16.55,9.08);
+\panel{0.04}{8.82}{A}{Longitudinal view}
+\panel{9.67}{8.82}{B}{Footprint viewed from above}
+\draw[Rule] (9.28,.13)--(9.28,9.00);
+% Airframe with two superposed pairs of legs.
+\sketchbody{4.36}{7.16}
+\draw[coord] (4.36,7.33)--(4.36,8.05) node[above,ttxt] {$z$};
+\draw[coord] (5.18,8.08)--(6.17,8.08) node[right,ttxt] {$x$};
+\node[below] at (4.36,6.91) {$G$};
+\draw[coord] (1.02,7.47)--(1.02,6.63) node[below,ttxt] {$V_d$};
+\draw[ref] (6.75,7.16)--(8.42,7.16);
+\draw[ref] (6.04,5.18)--(8.42,5.18);
+\draw[dim] (8.19,7.16)--(8.19,5.18) node[right,midway] {$h$};
+\foreach \x in {2.94,5.78}{
+  \draw[part] (\x,7.26)--(\x,6.76);
+  \pairunit{\x}{5.28}{.91}{1}
+  \draw[Ink,fill=Ink,rounded corners=.55pt] (\x-.20,5.18) rectangle (\x+.20,5.28);
+}
+\node[tinytext,align=center] at (4.36,6.01) {Passive feet\\$k_g,\ \alpha_g$};
+\node[tinytext,anchor=east] at (2.51,5.46) {Aft pair};
+\node[tinytext,anchor=west] at (6.21,5.46) {Fore pair};
+\draw[dim] (5.78,5.15)--(5.78,4.47) node[midway,right] {$g_i$};
+% Receiving pad, linear mount, guides, shared carrier interface.
+\draw[flat] (.78,4.09) rectangle (7.94,4.44);
+\node[inner sep=0pt,font=\sffamily\bfseries\fontsize{8.4}{9}\selectfont] at (4.36,4.29) {Rigid landing pad \ $m_p$};
+\draw[coord] (8.42,4.44)--(8.42,3.50) node[ttxt,right,midway] {$s$};
+\draw[ref] (7.97,4.44)--(8.60,4.44);
+\draw[coord] (.42,4.04)--(.42,4.88) node[above,ttxt] {$z_p$};
+\pairunit{4.36}{2.23}{1.64}{1.257}
+\node[anchor=east] at (3.54,3.18) {$K_p$};
+\node[anchor=west] at (5.20,3.18) {$C_p$};
+\foreach \x in {1.62,7.10}{
+ \draw[part] (\x,4.09)--(\x,2.50);
+ \draw[plate] (\x-.15,2.23)--(\x-.15,3.35)--(\x+.15,3.35)--(\x+.15,2.23)--cycle;
+ \draw[part] (\x-.21,3.35)--(\x+.21,3.35);
+}
+\node[tinytext,anchor=east] at (6.90,2.72) {Guide};
+\draw[draw=Ink,fill=Ink] (.47,1.98) rectangle (8.25,2.23);
+\draw[plate] (.47,.83) rectangle (8.25,1.98);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont] at (4.36,1.60) {Local carrier base \ $b,\Phi,\Theta$};
+\node[tinytext] at (4.36,1.15) {Railcar mounting point or ship deck};
+\draw[basevec] (8.63,1.78)--(8.63,2.80) node[above,text=Sea] {$b$};
+\node[text=Sea,tinytext] at (4.36,.38) {Track $\to$ suspension \qquad or \qquad waves $\to$ hull};
+% Four contact locations with their original numbering.
+\begin{scope}[shift={(13.12,5.78)}]
+ \foreach \u/\v in {-1/1,1/1,1/-1,-1/-1}{
+  \draw[Rule,line width=3.8pt] (0,0)--(1.82*\u,1.82*\v);
+  \draw[Rule,fill=Fog,fill opacity=.65] (1.82*\u,1.82*\v) circle(.66);
+  \draw[draw=Slate] (1.82*\u,1.82*\v) circle(.092);
+ }
+ \draw[plate,rounded corners=2pt] (-.47,-.63) rectangle (.47,.63);
+ \draw[ref] (-1.46,-1.43) rectangle (1.46,1.43);
+ \draw[coord] (0,0)--(0,2.21) node[above,ttxt] {$+x$};
+ \draw[coord] (0,0)--(2.28,0) node[right,ttxt] {$+y$};
+ \node[anchor=north east] at (-.07,-.10) {$G$};
+ \cog{0}{0}
+ \foreach \u/\v/\i in {1.46/1.43/1,1.46/-1.43/2,-1.46/-1.43/3,-1.46/1.43/4}{
+   \node[circle,fill=Teal,draw=white,line width=.9pt,text=white,minimum size=5.7mm,inner sep=0pt,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (\u,\v) {\i};
+ }
+ \draw[call] (-1.55,1.43)--(-2.84,1.43) (-1.55,-1.43)--(-2.84,-1.43);
+ \draw[dim] (-2.70,-1.43)--(-2.70,1.43) node[midway,fill=white] {$2a$};
+ \draw[call] (-1.46,-1.73)--(-1.46,-2.79) (1.46,-1.73)--(1.46,-2.79);
+ \draw[dim] (-1.46,-2.68)--(1.46,-2.68) node[midway,fill=white] {$2b_f$};
+\end{scope}
+\draw[Rule] (9.67,2.63)--(16.48,2.63);
+\node[anchor=west,tinytext] at (9.67,2.25) {Forward span};
+\node[anchor=east] at (16.44,2.25) {$2a=238.2$ mm};
+\node[anchor=west,tinytext] at (9.67,1.70) {Lateral span};
+\node[anchor=east] at (16.44,1.70) {$2b_f=241.6$ mm};
+\node[anchor=west,tinytext] at (9.67,1.15) {Unloaded tip depth};
+\node[anchor=east] at (16.44,1.15) {$h=228.6$ mm};
+\node[anchor=west,tinytext,text=Slate] at (9.67,.42) {Nose up the page. Right side at $+y$.};
+\end{tikzpicture}

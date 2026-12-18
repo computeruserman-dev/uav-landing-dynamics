@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+% Moment balance about P. Forces through P have zero moment and are omitted.
+% Orthographic view, right-handed forward / starboard / down coordinates.
+\begin{tikzpicture}[x={(.866025cm,.3cm)},y={(.5cm,-.519615cm)},z={(0cm,-.8cm)},
+ line cap=round,line join=round, >={Latex[length=2.7mm,width=1.85mm]},
+ axis/.style={->,line width=.65pt}, moment/.style={->,line width=1.15pt},
+ guide/.style={line width=.43pt,dash pattern=on 3pt off 2pt},
+ force/.style={->,line width=1.15pt,shorten >=2.2pt,preaction={draw=white,line width=3.2pt}},
+ dim/.style={<->,line width=.46pt,>={Latex[length=1.8mm,width=1.1mm]}},
+ tag/.style={inner sep=1.6pt,fill=white}]
+\def\a{2.55}\def\b{2.586}
+\coordinate (P) at (0,0,0);
+\foreach \u/\v/\j in {3.35/3.35/R,-3.35/3.35/N,-3.35/-3.35/L,3.35/-3.35/B}{
+ \coordinate (\j) at (\u,\v,0);
+ \coordinate (\j b) at (\u,\v,.24);}
+\draw[line width=.9pt] (L)--(B)--(R)--(N)--cycle;
+\draw[line width=.65pt] (L)--(Lb)--(Nb)--(Rb)--(R) (N)--(Nb);
+\foreach \u/\v/\j in {\a/\b/1,-\a/\b/2,-\a/-\b/3,\a/-\b/4}
+ \coordinate (f\j) at (\u,\v,0);
+\draw[guide] (f1)--(f2)--(f3)--(f4)--cycle;
+\draw[guide] (-\a,0,0)--(P)--(0,-\b,0);
+\draw[axis] (P)--(6.5,0,0) node[right] {$x$};
+\draw[axis] (P)--(0,3.35,0) (0,4.85,0)--(0,8.44,0) node[below right] {$y$};
+\fill (P) circle (2pt) node[above=4pt] {$P$};
+% Positive guide couples. Rotation about x takes y toward down,
+% rotation about y takes down toward x.
+\draw[moment] plot[domain=-146:98,samples=85,variable=\t] (5.08,{.85*cos(\t)},{.85*sin(\t)});
+\draw[moment] plot[domain=-112:145,samples=85,variable=\t] ({.85*sin(\t)},6.52,{.85*cos(\t)});
+\node at (5.08,0,-1.68) {$M_\phi^G$};
+\node at (0,6.52,1.65) {$M_\theta^G$};
+% Contact locations from Eq. (4). Arrow lengths are illustrative.
+\foreach \j/\len in {1/2.75,2/1.40,3/2.1,4/1.65}{
+ \draw[force] ($(f\j)+(0,0,-\len)$) node[above=1pt,tag] {$N_{\j}$} --(f\j);
+ \fill (f\j) circle (1.85pt);}
+% Half-spans in the nominal footprint.
+\foreach \v in {-\b,0,\b}
+ \draw[thin] (-3.54,\v,.24)--(-4.43,\v,.24);
+\foreach \u in {-\a,0,\a}
+ \draw[thin] (\u,3.54,.24)--(\u,4.46,.24);
+\foreach \s in {-1,1}{
+ \draw[dim] (-4.2,0,.24)--(-4.2,{\s*\b},.24) node[midway,tag] {$b_f$};
+ \draw[dim] (0,4.2,.24)--({\s*\a},4.2,.24) node[midway,tag] {$a$};}
+\end{tikzpicture}
+\end{document}

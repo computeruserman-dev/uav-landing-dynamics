@@ -1,0 +1,21 @@
+# Descent speed at fixed rail excitation
+
+**H029 · 17 December 2026 · Numerical protocol**
+
+Compare the [12 H027 mounts](../../../config/rail_grid/first_batch.json) at the three [specified descent speeds](../../../config/rail_speed/descent.json). Keep 1.25 Hz, local heave and pitch, zero roll, pad mass 4.70 kg, aircraft mass 2.35 kg, matched mean height, trial gear, bilateral guide, limits and cutoff at each first touchdown. Only the aircraft descent speed changes. The rail speed stays at 10 m/s.
+
+1. Check [H027](../rail_grid/README.md) inputs and 96 pairs at 1 m/s. Reuse them at their original grids. At 0.5 and 1.5 m/s first reproduce [H025](../rail_pilot/README.md) at 0° for B and C25D25. At each new speed compute eight rigid B controls and 96 passive C histories. Pair by descent speed and nominal arrival phase. Check monotone approach for every tip. Preserve actual contact times and closing speeds.
+2. Use [D027](../../DECISIONS.md#d027) with the [H025 tolerances](../rail_pilot/protocol.md#operational-rules), 0.50 and 0.25 ms steps and seven local bisections. Check recurrence at 8 s and use 16 s from touchdown. Extend to 32 s for timeouts and refine to 0.125 ms for a failed comparison. Retain failures. Require ordered foot events, travel, energy, force and recurrence checks for each complete run. Under [D030](../../DECISIONS.md#d030) withhold comparisons at a limit or an unresolved result.
+3. Compute first and whole ratios of the simultaneous airframe load for each C/B pair before taking extrema. Apply the 0.005 guard on both resolutions. Check the largest peak, acceleration, leg and guide travel, recontacts and total mount reaction including preload. Under [D029](../../DECISIONS.md#d029) flag a negative reaction as a requirement for bilateral restraint. Keep the 10 mm preload target separate from guide stroke.
+4. Evaluate changes at the same mount and phase across all three speeds. Check whether a larger absolute peak can coexist with a larger fractional reduction. Count changes in reaction sign and first versus whole ranking. Compare both time grids before interpreting small differences. Recheck the most marginal reaction or travel cases on a finer grid. Report any follow-up samples separately. No extrapolation to a continuous operating range or hardware capacity.
+
+## First-period checks
+
+During the main sweep, extend the finer check to **every** rigid and passive case, including the reference speed. Use 0.125 ms for one input period (0.8 s) or through the first limit. Record peak force, leg compression, guide extrema, minimum signed reaction and its spring and damper contributions. Check interior stroke extrema by interpolating each velocity reversal. Compare against the full-window retained values before attributing a maximum or a reaction sign to early motion. A shorter window cannot substitute for the full recurrence check.
+
+## Targeted follow-up after the main sweep
+
+- The 0.50 ms grid flagged an unresolved tip extremum at 1.5 m/s, 270°, C25D10. The 0.25 and 0.125 ms grids agreed on five returns. Repeat both C and its B control at common 0.25, 0.125 and 0.0625 ms over 16 s. Check event ordering, the shortest full separation, peak load and the paired ratio. Retain the failed row in the main data.
+- At four mounts the sign of the minimum mount reaction differed between adjacent tested speeds. Use a first-period 0.125 ms search at fixed phase, halving each opposite-sign interval on an integer 0.01 m/s grid. Verify both final endpoints with the full two-grid protocol. Keep endpoint cases and intermediate search evaluations separate from paired comparisons. Require agreement in sign on both accepted full grids and the short check. Treat a difference from zero smaller than the observed numerical change as uncertain. These local brackets do not test monotonicity, exclude other crossings or describe a hardware release speed.
+
+Two positive endpoints were within 0.01 N of zero. As a numerical sensitivity check, repeat any such endpoint at 0.03125 ms for the first period, interpolate the local reaction minimum from its neighboring samples and verify its sign. The numerical sign says little about the sensitivity to mechanical uncertainty at that scale.

@@ -1,0 +1,77 @@
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+% Local views in a translating pad frame. Distances are illustrative.
+% Twin branches are symbols for a single massless equivalent support.
+\begin{tikzpicture}[line cap=round,line join=round,>={Latex[length=2.3mm,width=1.55mm]},
+ guide/.style={dash pattern=on 2.5pt off 2pt,line width=.48pt},
+ solidline/.style={line width=.85pt}, dim/.style={<->,line width=.62pt},
+ flow/.style={->,line width=1.1pt},label/.style={inner sep=1.5pt,fill=white}]
+% Orthographic projection of a rectangular plate. The vertical axis points up.
+\def\longX{.866025}
+\def\longY{.154508}
+\pgfmathsetmacro{\edgeSlope}{\longY/\longX}
+\newcommand{\plate}[4]{%
+ \begin{scope}[shift={(0,#1)},x={(\longX cm,\longY cm)},y={(.5cm,-.267617cm)}]
+  \coordinate (l) at (-#2,-#3);\coordinate (r) at (#2,#3);
+  \coordinate (b) at (#2,-#3);\coordinate (n) at (-#2,#3);
+  \draw[solidline,fill=white] (l)--(b)--(r)--(n)--cycle;
+  \draw[line width=.66pt,fill=white] (l)--([yshift=-#4]l)--([yshift=-#4]n)--([yshift=-#4]r)--(r)--(n)--cycle;
+  \draw (n)--([yshift=-#4]n);
+ \end{scope}}
+% Three states. The solid endpoint is max(g,0), the nominal endpoint is g.
+\foreach \j/\gap/\stateTitle in {0/.94/Approach,1/0/First touch,2/-.80/Compression}{
+\begin{scope}[xshift=\j*5.54cm]
+ \pgfmathsetmacro{\tip}{max(\gap,0)}
+ \pgfmathsetmacro{\top}{3.38+\gap}
+ \pgfmathsetmacro{\base}{\tip+.62}
+ \pgfmathsetmacro{\cap}{\top-.24}
+ \node at (0,5.83) {\bfseries \ifcase\j (a)\or (b)\or (c)\fi\quad\stateTitle};
+ \plate{0}{1.41}{.71}{1.25mm}
+ % The two vertical branches meet at a massless point contact.
+ % Side projection along the plate length, with vertical motion unchanged.
+ \begin{scope}[yslant=\edgeSlope]
+ \draw[solidline] (0,\tip)--(0,\base) (-.46,\base)--(.46,\base);
+ \draw[solidline] (-.46,\base)--++(0,.26) (-.46,\cap)--++(0,-.35);
+ % Project a helical spring with a fixed number of turns.
+ \draw[line width=.74pt] plot[variable=\t,domain=0:6.5,samples=230]
+ ({-.46+.245*sin(360*\t)},{\base+.26+(\cap-\base-.61)*\t/6.5-.099*cos(360*\t)+.099-.198*\t/6.5});
+ % Telescoping damper, piston and rod.
+ \draw[solidline] (.46,\base)--++(0,.18);
+ \draw[solidline] (.26,{\base+1.31})--(.26,{\base+.18})--(.66,{\base+.18})--(.66,{\base+1.31});
+ \draw[solidline] (.46,\cap)--(.46,{\cap-1.38});
+ \draw[line width=1.4pt] (.315,{\cap-1.38})--(.605,{\cap-1.38});
+ \end{scope}
+ \plate{\top}{1.03}{.49}{1.25mm}
+ \fill (0,\tip) circle (2.15pt);
+ \ifcase\j
+  \draw[guide] (0,0)--(0,\tip);
+  \draw[thin] (.10,\tip)--(1.97,\tip) (.10,0)--(1.97,0);
+  \draw[dim] (1.88,0)--(1.88,\tip) node[midway,right] {$g_i$};
+  \draw[flow] (-1.16,3.32)--(-1.16,2.09) node[midway,left] {$-\dot g_i$};
+  \node at (0,5.27) {$g_i>0$};
+  \node at (0,-1.53) {$\delta_i=[-g_i]_+=0$};
+  \node at (0,-2.09) {$N_i=0$};
+ \or
+  \draw[flow] (-1.16,2.54)--(-1.16,1.31) node[midway,left] {$v_{c,i}$};
+  \node at (0,5.27) {$g_i(t_i)=0$};
+  \node at (0,-1.53) {$v_{c,i}=-\dot g_i(t_i^-)>0$};
+  \node at (0,-2.09) {$\delta_i=0,\quad N_i=0$};
+ \or
+  \node at (0,5.27) {$g_i<0,\quad 0<\delta_i<S_g$};
+  \node[left] at (-.81,1.38) {$k_g$};
+  \node[right] at (.76,1.54) {$c_i(\delta_i)$};
+  \draw[flow] (0,{\top+.02})--(0,4.32) node[midway,right] {$N_i$};
+  \draw[guide] (0,0)--(0,\gap);
+  \draw[fill=white,line width=.72pt] (0,\gap) circle (2.15pt);
+  \node[left=3pt] at (0,{\gap-.015}) {$z_{f,i}^{0}$};
+  \draw[thin] (.10,0)--(1.97,0) (.10,\gap)--(1.97,\gap);
+  \draw[dim] (1.88,\gap)--(1.88,0) node[midway,right,label] {$\delta_i$};
+  \node at (0,-1.53) {$\delta_i=-g_i,\quad \dot\delta_i=-\dot g_i$};
+  \node at (0,-2.09) {$N_i=k_g\delta_i[1+\alpha_g\dot\delta_i]_+$};
+ \fi
+\end{scope}}
+\end{tikzpicture}
+\end{document}

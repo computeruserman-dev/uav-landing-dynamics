@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "pics/rail_travel/plot.py": "48d42018926c4582e0c954b71a16d09308fe7f5e805f9a1746a8c36e670ba165",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "data/rail_travel/summary.csv": "f2b058eeb813e6be8202135051ba3c5e487a1f4984aacaf8ff760d60c89abd72",
+    "data/rail_travel/pairs.csv": "0ed70d3d9903cd765a6a9aa3c12739b5dcc45b425fc34e95f58fc209ac199546",
+    "data/rail_travel/traces.csv.gz": "967626ec95f4a284df2edcc1b08451f70b92000f6407737c943da0eaf4f55d2a"
+  },
+  "pdf_points": [
+    554,
+    478
+  ],
+  "png_pixels": [
+    4617,
+    3984
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A shows the main grid only. B uses every saved node to 200 ms or the first travel limit."
+}

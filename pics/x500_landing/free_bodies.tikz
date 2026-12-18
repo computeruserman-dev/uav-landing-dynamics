@@ -1,0 +1,56 @@
+\begin{tikzpicture}[schem]
+\path[use as bounding box] (0,0) rectangle (16.55,9.04);
+\draw[Rule] (0,4.45)--(16.53,4.45) (8.25,4.69)--(8.25,8.99) (10.14,.06)--(10.14,4.23);
+\panel{.04}{8.83}{A}{Aircraft \, / \, pitch plane}
+\panel{8.64}{8.83}{B}{Aircraft \, / \, roll plane}
+\foreach \cx in {3.97,12.32}{
+ \begin{scope}[shift={(\cx,6.75)}]
+  \draw[plate,rounded corners=1pt] (-2.41,-.16) rectangle (2.41,.16);
+  \foreach \u in {-1,1}{
+    \draw[Ink,line width=1.05pt] (1.73*\u,-.16)--(1.73*\u,-.52);
+    \draw[force] (1.73*\u,-1.45)--(1.73*\u,-.52);
+    \draw[call] (1.73*\u,.16)--(1.73*\u,.71);
+  }
+  \draw[force] (0,.14)--(0,1.28) node[right,ftxt] {$T$};
+  \draw[force] (0,-.14)--(0,-1.28) node[right,ftxt] {$mg$};
+  \node[anchor=east] at (-.15,.32) {$G$};
+  \cog{0}{0}
+ \end{scope}
+}
+\foreach \dx/\a/\b/\lab/\ax in {3.97/{N_2+N_3}/{N_1+N_4}/a/x,12.32/{N_3+N_4}/{N_1+N_2}/b_f/y}{
+ \begin{scope}[shift={(\dx,6.75)}]
+  \node[ftxt] at (-1.73,-1.73) {$\a$};
+  \node[ftxt] at (1.73,-1.73) {$\b$};
+  \draw[dim] (-1.73,.58)--(-.05,.58) node[above,midway] {$\lab$};
+  \draw[dim] (.05,.58)--(1.73,.58) node[above,midway] {$\lab$};
+  \draw[coord] (2.5,0)--(3.33,0) node[right,ttxt] {$\ax$};
+  \draw[coord] (-2.99,0)--(-2.99,.84) node[above,ttxt] {$z$};
+ \end{scope}
+}
+\draw[coord] (6.55,7.09) arc(8:62:1.08) node[above,ttxt] {$+\theta$};
+\draw[coord] (14.36,7.98) arc(62:8:1.08) node[right,ttxt] {$+\phi$};
+\panel{.04}{4.04}{C}{Pad \, / \, pitch plane}
+\panel{10.52}{4.04}{D}{One massless support}
+% Pad isolated from guides. Reaction is shown at the pad center.
+\draw[flat] (.89,1.93) rectangle (8.52,2.23);
+\foreach \x/\lab in {2.42/{N_2+N_3},6.99/{N_1+N_4}}{
+ \draw[force] (\x,3.12)--(\x,2.25);
+ \node[ftxt] at (\x,3.43) {$\lab$};
+}
+\draw[force] (4.705,2.22)--(4.705,3.22) node[right,ftxt] {$R$};
+\draw[force] (4.705,1.94)--(4.705,.86) node[right,ftxt] {$m_p g$};
+\cog{4.705}{2.08}
+\node[anchor=east] at (4.52,2.08) {$P$};
+\draw[force] (7.82,1.04) arc(27:145:.79) node[left,ftxt] {$M_{\theta}^{G}$};
+\draw[coord] (8.97,2.08)--(8.97,1.06) node[right,ttxt] {$s$};
+\draw[coord] (.48,2.08)--(.48,3.05) node[above,ttxt] {$z_p$};
+\node[tinytext,text=Slate] at (4.84,.27) {The guide carries pitch and roll moments.};
+% The two end forces of a compressed, isolated support.
+\pairunit{12.29}{1.30}{1}{.885}
+\draw[force] (12.29,3.57)--(12.29,2.64) node[midway,right,ftxt] {$N_i$};
+\draw[force] (12.29,.36)--(12.29,1.28) node[midway,right,ftxt] {$N_i$};
+\node[tinytext,anchor=west] at (13.18,3.10) {From airframe};
+\node[tinytext,anchor=west] at (13.18,.84) {From pad};
+\node[tinytext,anchor=west] at (13.18,2.20) {Compression $\delta_i$};
+\node[tinytext,anchor=west] at (13.18,1.75) {Rate $\dot\delta_i$};
+\end{tikzpicture}

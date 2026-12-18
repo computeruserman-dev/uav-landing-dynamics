@@ -1,0 +1,7 @@
+{
+  "grid": "config/rail_grid/first_batch.json",
+  "reference_m_s": 1.0,
+  "additional_m_s": [0.5, 1.5],
+  "regression_mount": "C25D25",
+  "regression_phase_deg": 0
+}

@@ -1,0 +1,70 @@
+# Which UAV and landing gear fit a wave-driven landing pad?
+
+**17 December 2026 · H013 · Recommendation for discussion under [D016](../DECISIONS.md#d016)**
+
+**H014 follow-up.** The student selected the X500 v2. See the [working design](landing_design.md) and [drop comparisons](drop_references.md) for the subsequent decisions. The comparison below records the choices available at H013.
+
+Use the **Holybro X500 v2 in Gar24** as the leading reference for mass, inertia and the locations of four supports. For a predominantly vertical approach, retain **heave, roll and pitch** of a rigid airframe and allow each support to load and release separately. Dur26 supplies a useful model structure. Treat a passive four-foot version as a proposed equivalent design. The available sources do not establish the force law of that assembly. If the priority shifts to reproducing a measured gear mechanism, Tun25 offers a better starting point for a planar study.
+
+The selection criterion is whether the same aircraft can reveal a difference in **peak load reaching the airframe over the entire landing** when only the pad mounting changes. This review uses the existing [library](../../reference_papers/index.csv) and [evidence table](../literature/evidence.csv). Page numbers below count PDF pages unless a journal page is indicated. No configuration, coefficient or validation case has been adopted.
+
+## 1. Comparing the aircraft and load paths
+
+| Reference and configuration | What is documented | Value for a moving ship | What prevents direct use |
+| --- | --- | --- | --- |
+| [Gar24](../../reference_papers/Gar24.pdf), pp. 2–9, Tables 1–3. Six-degree-of-freedom quadrotor, four contact points, optional magnetic retention | 2.35 kg, three principal inertias and all contact coordinates in one frame. Short drops informed friction and restitution | Strongest joint source for airframe properties and support geometry. The spatial model also permits slip and attitude changes | Instantaneous impulse gives a velocity jump. Force duration, passive leg properties, travel and stop loads remain open. The moving target is a road vehicle |
+| [Dur26](../../reference_papers/Dur26.pdf), §2.1, Figs. 1–4, Eqs. 1–11, Table 7. Heave, pitch and roll with four spring–damper branches | F450-based 1.2 kg example, 0.18 m half-spans, 250 N/m per leg, semi-active damping bounds of 5–60 N·s/m | Most useful reduced structure for unequal touchdown and load sharing. Each support generates a force and moment | Inconsistent printed inertias, adjusted gear inputs, no measured passive coefficient for the proposed aircraft. Prescribed terrain and delayed contacts do not describe a rotating pad |
+| [Tun25](../../reference_papers/Tun25.pdf), journal pp. 1071–1078, Figs. 3–8, Table 3. DART quadrotor, four friction joints and 185 mm legs | Measured body and leg mass and inertia, joint friction, fitted bending and ground properties, held-out drops | Best candidate if the project prioritizes experimentally identified gear dynamics. Leg motion can affect the load reaching the body | Body translates in a vertical plane and pitches. Two representative legs cannot resolve port–starboard touchdown. Horizontal truck trials also use reverse thrust and leveling |
+| [Zha18e](../../reference_papers/Zha18e.pdf), Table 1, Figs. 5, 13–17, 22, §§4.4–5.3. Customized F450 with four retractable legs, Sarrus absorbers and soft feet | 2 kg design specification, component force–displacement loops, 250 Hz frame acceleration for soft and rigid legs | Strongest physical example of passive axial cushioning and a compliant foot at this scale. The shared actuator deploys the gear | No matched inertia, contact coordinates and dynamic unloading law located. Retention on steel affects rebound. Using the same frame name as Dur26 cannot supply the missing properties |
+| [Ni22](../../reference_papers/Ni22.pdf), pp. 3–8, Table 1, Figs. 1–2, 6–7, Eqs. 1–4. Hexacopter with four articulated legs | 16 kg fuselage, 32.8 kg total. Three actuated joints, a passive ankle and an inclined absorber per leg. Nominal feet at (±0.2, ±0.3, 0.4) m | Useful for tracing foot contact, internal absorber stroke, roll, separation and recontact separately | Requires joint dynamics and actuation. Full inertial and numerical contact data remain incomplete for reproduction. Agreement between two simulations gives no independent measured load |
+| [Leo21](../../reference_papers/Leo21.pdf), §§2–3, Figs. 3, 9–10, 12, Table 2. S-100 unmanned helicopter with two differentially driven forward legs and a rear support | Fifteen connected bodies, flexible joints, local foot motion, standard linear solid contact, ship motion and rolling-table trials | Closest marine precedent for computing relative motion at each foot and checking the actual motion of the support under load | Active roll correction, rear support and rotorcraft geometry differ from a symmetric quadrotor. Table 2 describes the contact fixture. Table translations were restricted in the experiments |
+
+### Simpler alternatives
+
+- **One contact on a heaving surface.** [Ste26](../../reference_papers/Ste26.pdf) §4.1, Eq. 5 and §§6–7 use a planar body and a single normal contact. The center-of-mass approximation is useful for approach speed and rebound timing. [Qiu24](../../reference_papers/Qiu24.pdf) Eqs. 50–54 apply a resultant vertical force with an offset moment to an active deck for a 5,386 kg helicopter. Both reductions lose individual touchdown times. A purely vertical aircraft is a useful limiting case for parallel, symmetric contact.
+- **Two fixed skids.** [Guo26b](../../reference_papers/Guo26b.pdf) §4.1, p. 11 distinguishes fixed struts from connected rails. Skids offer an uncomplicated physical structure. A rail can transfer load along its length, so replacing each rail with two independent springs would require evidence for bending, contact extent and load sharing. No matched rail properties were established here.
+- **Wheel and strut.** [Son21b](../../reference_papers/Son21b.pdf) §2.1 and Table 1 distinguish a 3 kg supported mass and a 0.086 kg wheel. This is a clear example of intermediate inertia. It supplies neither a multirotor footprint nor roll and pitch response. [Son23c](../../reference_papers/Son23c.pdf) has an unresolved [stiffness unit discrepancy](feasibility.md#benchmark-checks-after-the-full-texts-arrived). Test selection remains deferred.
+- **Instrumented fixed feet.** [Kal20](../../reference_papers/Kal20.pdf) pp. 79–81 and §5.6, Table 5.1 describe an F450 with conical charging contacts and four leg sensors. The geometry guides the feet into sockets. Sampling first contact at 30 Hz cannot establish the whole-event force peak without further bandwidth evidence.
+
+## 2. Which numbers can travel together?
+
+### X500 reference geometry
+
+Gar24 p. 2 places the origin at the aircraft center of mass with axes forward, right and down. Section III.A, p. 5 attributes inputs to data sheets and measurements and describes drag tuning. Use the following as one published simulation configuration.
+
+| Quantity | Published value | Interpretation |
+| --- | --- | --- |
+| Mass and diagonal inertia, Table 1, p. 6 | 2.35 kg and (0.0308, 0.0354, 0.0428) kg·m² in x, y, z order | The first two moments govern roll and pitch in the proposed reduction. The smallest inertia triangle margin is 0.0234 kg·m². The 0.25 m rotor arm in this table is unrelated to foot spacing |
+| Foot positions, Table 3, p. 9 | All sign combinations of (±0.1191, ±0.1208, +0.2286) m | Fore–aft span 238.2 mm, lateral span 241.6 mm. The vertical offset is a lever arm. Usable travel remains unknown. Table 2, p. 7 locates the magnets at these points |
+| Contact model, §III.C, Table 3, Eqs. 37–41 | Restitution 0.55, friction 0.293, contact tolerance 0.001 m | Source-specific impulse inputs. The tolerance does not specify allowable deformation. An impulse alone cannot determine a peak in newtons |
+
+Four modeled points do not establish four mechanically independent legs. Keep the same mass distribution for B and C. Omitting magnetic attraction is a proposed comparison with retention disabled. If the physical gear changes, recheck mass, center of mass, inertia and footprint together. Any explicit leg masses must come out of the original mass budget, with a corresponding inertia calculation.
+
+### Checks on alternative parameter sets
+
+1. **Dur26, pp. 21–22.** Table 7 prints pitch 0.0108, roll 0.108 and yaw 0.0212 kg·m². For a rigid body about orthogonal axes through one origin, $I_y+I_z-I_x=2\int x^2\,dm\geq0$. The printed values give $0.0108+0.0212-0.108=-0.0760$ kg·m². Leave the discrepancy unresolved. Table 2 on p. 12 reports controller gains. The paper attributes the platform to Ref. 28 and describes adjustment of the gear inputs. No decimal correction or transfer to the X500 is justified.
+2. **Tun25, pp. 1071–1073 and 1078.** The hardware description gives 2.4 kg total and 100 g per complete leg. Table 3 lists a 2.13 kg body and 0.0474 kg leg, with respective moments 0.0225 and 0.0002 kg·m² about the listed axes. Reconcile which components move with the body before using these values. Fitted ground coefficients of 52,300 N/m and 9.21 N·s/m belong to the hardboard contact. The two fitted leg stiffnesses, 35.1 and 11.6 N·m/rad, act in rotation. None specifies vertical pad isolation. The eight fitting drops and two held-out drops constrain motion, with no independent force trace established here.
+3. **Zha18e and Ni22.** Zha18e Figs. 13–15 show separate shell, absorber and foot tests. The authors report lower reactions after laboratory exposure and leave long-term environmental effects open. A static loop alone gives no unique impact damping or marine durability. Ni22 Eqs. 2 and 4 distinguish nonlinear foot contact from the linear absorber. Their stiffness units differ. The ±0.1 m adjustment in §3.1 concerns adaptation to terrain. Shock stroke needs its own limit.
+
+## 3. Why four points matter at sea
+
+For the X500 footprint, the approximate largest difference in unloaded gaps across a locally plane pad is
+
+$$
+\Delta g \simeq 0.2382\,\lvert\Delta\theta\rvert
+              +0.2416\,\lvert\Delta\phi\rvert \quad \mathrm{m}.
+$$
+
+Here the small relative pitch and roll angles are in radians about aligned aircraft and pad axes. This is a geometric calculation from Gar24 Table 3. **One degree of relative roll alone gives about 4.22 mm between sides.** One degree of pitch alone gives 4.16 mm fore to aft. These examples specify no sea state. Even when the surfaces are momentarily parallel, relative angular velocity can change the closing speeds across the footprint.
+
+Compare that gap spread with the compression accumulated by the first loaded foot before its first peak. If both are comparable, another foot may still be clear at that peak. This is why a single central contact can miss a local overload. The required early compression data are still missing. A vertical limit is defensible when relative tilt and differences in closing speed are negligible over the loading interval and the supports share load symmetrically.
+
+## 4. Proposed baseline and remaining decisions
+
+1. **Keep the aircraft common.** Use three airframe coordinates and four passive, compression-only branches at the published contact locations. Assume fixed deployed geometry and small angles for the initial comparison. Keep a common approach, residual thrust and attitude policy. Exclude active leg adjustment and retention forces from this comparison. Document any force or moment needed to maintain the assumed motion.
+2. **Use the moving plane.** Apply [ship motion](ship_motion.md) once at the mounting point, then use offsets within the pad to compute each local gap and relative speed. Let the actual gaps determine contact order. Dur26 Eq. 36 instead prescribes delays. Its Eq. 7 can yield tension during rapid unloading at positive compression. An unlatched foot needs an explicit non-tension rule and consistent release and recontact conditions.
+3. **Change only the mounting.** Keep A stationary for context. B follows the local deck. For C, consider a rigid pad guided in one relative translation along the deck normal, with rotation constrained to follow the deck. This adds one pad coordinate and requires the guides to react eccentric moments. Pair B and C at the same nominal arrival and deck history. A pad free to rock requires additional rotational dynamics. Significant slip, large angles or lateral motion favor a spatial aircraft model.
+4. **Specify what a load means.** For each time sample sum the compressive loads reaching the body along a common declared axis, then take the maximum through settling. Retain each leg peak separately because they may occur at different times. Record foot reaction, body acceleration, compression and mount travel independently where observable. A massless collinear branch transmits equal end-force magnitudes, so it cannot demonstrate a difference between F1 and F2 along that axis. A single equivalent deformation also cannot separate leg and foot compression. With four identical linear branches equally compressed on a level pad, the total stiffness is four times the per-branch stiffness. This conversion fails during partial contact.
+5. **Resolve the main evidence gap first.** Establish the actual support layout and whether the feet are coupled. Seek single-support loading and unloading curves at known rates, usable stroke, preload, end stops and synchronized force and motion measurements. If separate foot and body force histories are essential, identify moving leg mass or inertia and distinct contact and strut laws using the approach illustrated by Tun25 and Ni22. Keep [pad properties](feasibility.md#recommended-order-for-a-parameter-discussion) separate. Only after the aircraft and observables are agreed should a compatible test be assessed.
+
+This is a proposed reduction for [the paired study](proposal.md#2-proposed-comparison). Its adequacy, the achievable force resolution and the need for extra degrees of freedom remain open. No simulation or fitting was performed.

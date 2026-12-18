@@ -1,0 +1,13 @@
+{
+  "python": "3.9.6",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sha256": {
+    "config/rail_roll/roll.json": "6f5c72be012839b822ae3b3ebbc68372dda3fae9d5ff7f1c01f40b57437cdfea",
+    "simulation/rail_roll/roll.py": "7cf7a11235b737ad316af735c7a42a4e48b083b87317755f5387be940f45612c",
+    "simulation/rail_roll/integrate.cpp": "0d99628c79a0f8ee9431b7b85322656b6aca101fc37c36438846597bcd7c4182",
+    "data/rail_frequency/inputs.json": "523b993658bf154ce8e50a97dafa6fd5592152ee40c11027d71447778579b297",
+    "data/rail_frequency/runs.csv": "fea6a4b79a786e0770723bfba80e0e34a1bf660e790bbc4aeea60d71f4ee7148",
+    "data/rail_pilot/inputs.json": "d4eeb5f768e269765164d5e63c1152f3743f18909d25e2ad4d11f7a6d2a67880",
+    "data/rail_pilot/runs.csv": "b8146e41188cc0dd9056a08cb275755f97419567bfe06441dfc699389ab7ae53"
+  }
+}

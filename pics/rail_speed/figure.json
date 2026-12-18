@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "pics/rail_speed/plot.py": "f01dd500b5d1285aef35f5872e7288b50c243a035e67221c13e6efa54d3093cf",
+    "data/rail_speed/pairs.csv": "5c34e5a83dd02587bda5dab97951ee53f8c360becf03ffc029c8ffc681d4007f",
+    "data/rail_speed/summary.csv": "77d5198b0ae374bbd645babc9fe60125fd6a4c7206f475857d3ba4eef00da13c"
+  },
+  "pdf_points": [
+    568,
+    473
+  ],
+  "png_pixels": [
+    4734,
+    3942
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A independent maxima. B extrema of matched ratios. C and D use phase extrema. Stroke bins every 6 mm."
+}

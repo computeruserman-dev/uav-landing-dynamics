@@ -1,0 +1,23 @@
+{
+  "sha256": {
+    "pics/rail_frequency/plot.py": "999f209781e685fc5d39438e4336db8b83eed7154796f2707dbcea4fb807cc24",
+    "data/rail_frequency/additional/transfer.csv": "c5e88c63499236a96b4f8b8c4ef67721b5f2d5826e996a200eac3b803d6d2c23",
+    "data/rail_frequency/pairs.csv": "7209243b735caf544cc72dc4066f84b62f462e8e41c7bed77adaaa52238e290d",
+    "data/rail_frequency/summary.csv": "aa2372528e4051af1d904f165a43a29ee681c0b012e3520c3033b3683bf88a12"
+  },
+  "pdf_points": [
+    584,
+    480
+  ],
+  "png_pixels": [
+    4867,
+    4001
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A and B join the transfer scan. C and D show retained grid reductions across eight phases at each sampled frequency. No interpolation between landing frequencies."
+}

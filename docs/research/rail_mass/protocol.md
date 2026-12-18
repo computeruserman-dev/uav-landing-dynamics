@@ -1,0 +1,22 @@
+# Pad mass at matched frequency ratio and damping ratio
+
+**H030 · 18 December 2026 · Numerical protocol**
+
+Use the [H026 candidates](../../../data/mount_range/screen.csv) at the [H027 ratios and phases](../../../config/rail_grid/first_batch.json). Keep the 2.35 kg aircraft, 1 m/s free descent, 1.25 Hz center input and pitch, zero carrier roll, trial gear and thrust cutoff at actual touchdown. Adjust the mean plane after preload. Keep −20 to +30 mm travel measured from pad-only equilibrium, a separate 30 mm per-leg limit and the optional 10 mm preload target.
+
+1. Set the aircraft-to-pad mass ratio to 0.25, 0.50 and 1.00. At each fixed frequency ratio and damping ratio, scale both total stiffness and damping with moving mass under Eq. (29). The unloaded motion and initial closing speed should agree across masses at each phase. Check both model and metrics bindings and the acceleration of a loaded test state. This is a comparison of retuned installations.
+2. Verify the prior inputs. Reproduce B and C25D25 at 0° on two grids. Reuse all eight B controls and the 96 reference C histories from H027. Add 192 C histories at the two new masses. Preserve the [H025 event and convergence rules](../rail_pilot/protocol.md#operational-rules), including the 8 s recurrence check and a 16 s window. Compare 0.50 and 0.25 ms with seven local subdivisions. Use 0.125 ms for failed comparisons, extend to 32 s for timeout and retain all unsuccessful attempts.
+3. Use [D029](../../DECISIONS.md#d029) for signed total reaction and [D030](../../DECISIONS.md#d030) for censoring at first travel contact. Check the first 0.8 s or up to the first stop at 0.125 ms for all C cases. Report any later extrema separately. For a completed pair evaluate simultaneous C/B peak ratios at the first episode and over the full window under [D027](../../DECISIONS.md#d027). Apply the 0.005 guard on both grids. Inspect later peaks, recontacts, acceleration, leg compression, extension and compression headroom.
+4. Compare mass effects at the same frequency ratio, damping ratio and nominal phase. Check direction at both resolutions. Group extrema over eight phases only for complete settings. Describe changes in feasibility and reaction sign separately from changes in peak load. The fixed-base bound is sufficient only for its special case. No installation is physically calibrated.
+
+## Supplementary comparison at fixed spring and damper coefficients
+
+The main comparison rescales the spring and damper with moving mass. To separate this choice from a change of pad mass on the same spring and damper, keep the dimensional H027 coefficients fixed for every reference setting that stays within the optional 10 mm preload target at **all three masses**. Apply the same initial height adjustment, stroke assumptions, phases, grids and observation window. Admit only settings passing the static, unloaded and approach checks at all masses. Recompute the actual frequency and damping ratios for each installation. Its unloaded response and actual approach state can change.
+
+The preload condition selects the six H027 springs and dampers at reference ratios 0.10 and 0.15. Reuse their 48 reference histories. Compute 96 additional histories for the other two masses. Check their first period as for the main sample. Compare with the corresponding retuned rows and keep the two tables separate because the reference cases overlap. Evaluate the effect on the signed reaction as well as on peak force and stroke.
+
+## Targeted check after the retuned runs
+
+At the reference ratios 0.25 and 0.10 (frequency and damping respectively), all eight 2.35 kg histories stopped whereas all eight 4.70 kg histories completed. For each phase use first-period bisection on a 0.01 kg grid between those masses to locate neighboring opposite outcomes. Hold the ratios fixed and rescale coefficients at each mass. Collect the union of endpoint masses and apply the full two-grid procedure at every endpoint mass and all eight phases. Check the smallest positive stroke clearance and the stop times at 0.125 ms. Keep search trials separate from the main sample. Interpret each pair as local samples, without assuming a unique transition or a continuous range.
+
+Four completed endpoint runs had positive clearances smaller than the general 20 µm stroke tolerance. Repeat these four and the smallest-margin 2.50 kg run at 0.0625 ms for the first period. Check extrema inside the output intervals. Recheck the aggregate load and stroke direction on the third grid for the two mass comparisons.

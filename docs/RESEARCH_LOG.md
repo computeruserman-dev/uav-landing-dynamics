@@ -1,0 +1,290 @@
+# Research log
+
+Append dated entries in order. Use the next unused H identifier, one entry per meaningful outcome or stopping point. Keep the latest ID linked from [current status](STATUS.md). Search by task or decision ID to find earlier work. Corrections should reference the entry they amend.
+
+## Entry format
+
+Use the identifier alone as a level-two heading. Include the following information in a short entry. Skip fields that do not apply.
+
+- **Date, task and state** · What question or deliverable was being addressed?
+- **Outcome** · What changed, what is supported, and what remains uncertain?
+- **Evidence and checks** · Cite files, relevant sections or source keys. State what was checked, what failed or was skipped, and any limitations. Link relevant [decision IDs](DECISIONS.md).
+- **Unsuccessful work** · What was tried, what was observed, and what would make another attempt worthwhile?
+- **Resume** · Give the next concrete action, required input, expected output and any blocker.
+
+## H000
+
+**2026-12-15 · Workspace setup · No research task completed**
+
+- **Outcome** · The seven-directory starter workspace includes English project guidance and 14 preparation tasks. The student requested continuity across sessions.
+- **Evidence** · [Project overview](../README.md), [agent instructions](../AGENTS.md), [preparation plan](EARLY_STAGE_PLAN.md) and [original assignment](assignment.docx). [D001](DECISIONS.md#d001), [D002](DECISIONS.md#d002) and [D003](DECISIONS.md#d003) capture the current project boundaries.
+- **Limits** · No research findings, model choices or academic approvals are recorded. No previous research attempts are known.
+- **Resume** · Start P0.1 by comparing the assignment with the actual workspace. Write the requirements map and document the inventory. Preserve all existing project records.
+
+## H001
+
+**2026-12-15 · Exploratory discussion before P0.1**
+
+- **Outcome** · Recorded the student's vehicle-mounted platform interest and isolation question in [D004](DECISIONS.md#d004). Checked [assignment](assignment.docx) Sections 1 and 2(2–4). No model, effect ranking or benefit of isolation established.
+- **Resume** · Clarify relative motion at touchdown, the intended isolation interface and the criterion for improvement. All preparation tasks remain pending.
+
+## H002
+
+**2026-12-15 · Exploratory discussion before P0.1**
+
+- **Outcome** · Recorded the student's preferred interface and primary metric in [D005](DECISIONS.md#d005). The student expects different feedback for a heavy vehicle and a light suspended deck. This is a hypothesis. No model or numerical result was adopted.
+- **Resume** · Test intuitions about common horizontal speed and vertical closing speed. Then distinguish predictable motion from negligible feedback and peak reduction from a need for isolation.
+
+## H003
+
+**2026-12-15 · Exploratory discussion before P0.1**
+
+- **Outcome** · The student distinguished uniform horizontal co-motion from vertical approach and identified mass ratio as a possible influence on feedback. Checked [D006](DECISIONS.md#d006) against [assignment](assignment.docx) Section 2(2–4). The illustrative loads and travel limits are not project data.
+- **Resume** · Distinguish approach from separation, identify the load observation point and clarify what evidence would establish a need for isolation.
+
+## H004
+
+**2026-12-15 · Candidate question before P0.1**
+
+- **Outcome** · [D007](DECISIONS.md#d007) records the student's question and load priorities. Resonance, increased closing speed, rebound and travel limits are proposed mechanisms. No regime boundary or model is established.
+- **Resume** · Define comparable landings with and without isolation and how to classify conflicting peaks or repeated contact.
+
+## H005
+
+**2026-12-15 · Comparison criteria before P0.1**
+
+- **Outcome** · Recorded [D008](DECISIONS.md#d008). The illustrative eight equally weighted changes (−35, −25, −10, +15, +40, +20, −5, −30 percent) average −3.75 percent with five improvements. These examples establish neither continuous phase coverage nor actual load limits.
+- **Resume** · Define the shared phase reference and peak window, including recontact. Clarify evidence needed for a claim across all phases.
+
+## H006
+
+**2026-12-15 · Research question summary pending student confirmation**
+
+- **Outcome** · Student responses Q21–Q25 refine [D007](DECISIONS.md#d007) and [D008](DECISIONS.md#d008) through [D009](DECISIONS.md#d009) and [D010](DECISIONS.md#d010). The proposed map targets whole-landing loads. First impact helps explain differences.
+- **Limits** · No simulations, literature verification or scope approval. Numerical thresholds and regime boundaries remain unverified.
+- **Resume** · Confirm the question and scope with the student. P0.1 remains pending. Clarify the absorber interface in P0.2.
+
+## H007
+
+**2026-12-15 · Research question confirmed**
+
+- **Outcome** · The student confirmed all three parts of the H006 summary and closed the dialogue. [D011](DECISIONS.md#d011) separates the core map from the similarity extension. No review, modeling or outline work began.
+- **Resume** · P0.1 remains the first planned task. Check the platform-side interpretation in P0.2.
+
+## H008
+
+**2026-12-15 · Research outline and literature search preparation**
+
+- **Outcome** · Consolidated [D004–D011](DECISIONS.md#d004) in the [research scope and study outline](research/research_scope_and_undermind_prompts.md). Prepared [eleven Undermind search prompts](research/research_scope_and_undermind_prompts.md#7-undermind-search-prompts) and a separate reading prompt for later screening and extraction.
+- **Evidence and limits** · Checked [assignment](assignment.docx) Sections 1, 2 and 4 against [D011](DECISIONS.md#d011). The proposed criteria remain unvalidated. No search ran, no papers were screened and no technical decision changed.
+- **Resume** · P0.1 remains the first planned task. Resolve scope questions in P0.2. For P1.2, start with U01 and U02 and record the searches actually run.
+
+## H009
+
+**2026-12-16 · P0, P1 and P2 · Scope confirmed and first targeted review completed**
+
+- **Outcome** · The student accepted platform-side isolation as the absorber under [D012](DECISIONS.md#d012). Mapped the [assignment](REQUIREMENTS.md) and inspected all seven directories. Compiled [terminology](literature/concepts.md), the [review](literature/review.md) and [input and measurement assessment](research/feasibility.md). No parameter set, model or supervisor approval was recorded.
+- **Evidence** · [Search log](literature/search_log.md) covers U01 deep search, U02–U11 semantic adaptations, citation tracking and supplementary web searches. The [index](../reference_papers/index.csv) includes 33 records and 21 local PDFs. The [35 evidence rows](literature/evidence.csv) separate direct observations, derived quantities, simulations and incomplete access. All 28 DOI handles resolved. File checksums and cross-references were checked.
+- **Findings** · Si24 Figs. 18d and 20d and Mob24 §5.3.3 already compare active platform compliance. Their force measures do not establish passive isolation performance at the airframe. The phase-dependent whole-landing comparison remains a candidate contribution. Trajectory replay is a proposed diagnostic only.
+- **Limits** · The extra U04 deep search hit the free quota. The library page timed out before login. Several downloads failed or were incomplete. Use the recovery details in the search log. Qiu24 remains preview-only and Ton00 and Qu98 require original sources. No novelty guarantee or measured passive mounting parameters.
+- **Resume** · Discuss the independent observable and benchmark before selecting parameters. Check Zha18e static acceleration and component curves against the information needed for one coherent case. Use Cri20 as a separate displacement benchmark option. Then develop P3.1. T1 remains independent.
+
+## H010
+
+**2026-12-16 · P1.2 · Library access and download handoff**
+
+- **Outcome** · Verified Qiu24 full HTML availability via the [library search](literature/search_log.md#h010--library-access-check). The PDF attempt timed out. No additional paper was archived or analyzed. Updated the [index](../reference_papers/index.csv) access field only for Qiu24.
+- **Checks** · All 21 archived PDFs match the manifest. The [download checklist](literature/download_checklist.md) identifies ten relevant indexed papers without local PDFs, including two already read online, plus three optional incomplete transfers.
+- **Resume** · The student will download the papers. Check new files against title, DOI, pages and existing hashes before archiving. Start with Qiu24 §§2–5. No decision changed.
+
+## H011
+
+**2026-12-16 · P1–P2 revised and P3 prepared for discussion**
+
+- **Intake** · Verified six supplied PDFs by title, printed DOI, page checks and digest. On the student's instruction, renamed the file labeled Wan18c to Son21b after identifying its contents. The digest was unchanged. The [index](../reference_papers/index.csv) now covers 34 items, the [manifest](../reference_papers/SHA256SUMS) 27 PDFs and the [evidence table](literature/evidence.csv) 42 rows. See [intake details](literature/search_log.md#h011--student-supplied-pdfs) and [seven remaining items](literature/download_checklist.md).
+- **Findings** · [Review](literature/review.md) now covers Qiu24 synchronized speed comparisons, Gar24 bounce-off, Leo21 support lag, Tun25 identification and both Son studies. [Benchmark checks](research/feasibility.md#benchmark-checks-after-the-full-texts-arrived) distinguish simulation inputs from measurements, record the Son23c stiffness-unit conflict and flag Zha18e Fig. 17c. No full passive assembly data or novelty guarantee.
+- **Proposal** · [D013](DECISIONS.md#d013) records the rationale for the [research questions, comparison and chapter plan](research/proposal.md) and [discussion brief](research/discussion_brief.md). No model, parameter set, simulation or supervisor approval. Translation remains separate.
+- **Checks** · All 27 file hashes, local Markdown links, index and evidence keys, task counts and checklist entries matched. The peak-ratio identity and reversal condition passed exact arithmetic checks on 2,916 positive test tuples with nested peak windows. This checks the formula only.
+- **Resume** · Discuss whether an initial qualitative guided-drop check and controlled base excitation fit the required scope. Confirm the Son21b Fig. 14b release and signal conditions before quantitative use. Seek passive mount mass, load–deflection, decay and clearance evidence separately.
+
+## H012
+
+**2026-12-17 · P0–P3 scope revision and literature recovery · Started 16 December**
+
+- **Decisions** · The student omitted T1–T2 from the working plan ([D014](DECISIONS.md#d014)), selected a ship excited by waves ([D015](DECISIONS.md#d015)) and deferred any Son21b Fig. 14b assessment until the aircraft and gear design is known ([D016](DECISIONS.md#d016)). The source assignment is unchanged. No formal waiver or supervisor approval is recorded.
+- **Evidence** · [Ship motion review](research/ship_motion.md) checks Qiu24 Fig. 13 and Eqs. 1–7, Leo21 §3.2.2 and Ste26 §§6–7. The first two support a wave-to-deck workflow. A public example has complex response data at zero speed. Its identity with Qiu24's vessel is unverified. No technical method, case parameters, aircraft or validation test was selected.
+- **Retrieval** · [Searches](literature/search_log.md#h012--ship-motion-and-recovery) added five new full texts and recovered Kim10 and Lee12b. [Index](../reference_papers/index.csv), [manifest](../reference_papers/SHA256SUMS) and [evidence](literature/evidence.csv) now cover 41 items, 34 local PDFs and 52 evidence rows. Checked PDF integrity, identifiers, file hashes, evidence keys, local links and all 12 task rows. The IMAC-XVIII contents identify Ton00. Qu98 has a provisional journal locator. Access limits and author conflicts are recorded in the [checklist](literature/download_checklist.md) and search log. Four full texts remain outstanding. Mob24 remains online only.
+- **Resume** · Compare candidate airframes and gear configurations, including mass distribution, support points, load path and sensors, using the [brief](research/discussion_brief.md). Then assess compatible experiments. Keep the hull, speed, sea conditions, deck point and mount properties open. No simulation was run.
+
+## H013
+
+**2026-12-17 · P1–P2 aircraft comparison and P3 discussion update**
+
+- **Outcome** · Compared six aircraft and gear designs plus simpler alternatives in [aircraft options](research/aircraft_options.md). [D017](DECISIONS.md#d017) proposes Gar24 mass properties and support geometry with heave, roll, pitch and four passive contacts for discussion. The [brief](research/discussion_brief.md) now asks whether leg inertia and separate foot contact are necessary. No new search, adopted parameters, test selection or simulation.
+- **Correction and checks** · Corrected the Dur26 parameter locator inherited from the [H009](#h009) evidence inventory. Table 2 gives controller gains. Table 7 on p. 21 gives the aircraft parameters. Its roll inertia exceeds the other two combined by 0.0760 kg·m². Left the source unchanged. Checked Gar24 Tables 1–3 and the 4.22 mm lateral gap difference for one degree of relative roll. This is geometry only. Added eight [evidence rows](literature/evidence.csv), bringing the total to 60 for the same 41 records.
+- **Resume** · Review the X500 reference and determine whether the feet are independent, coupled or require separate moving mass. Seek load–deflection and unloading data, stroke, stops, thrust policy and sensor positions for that configuration. Keep [D016](DECISIONS.md#d016) in effect. No assessment of Son21b Fig. 14b.
+
+## H014
+
+**2026-12-17 · Reference aircraft, landing sequence and drop selection · Design stage**
+
+- **Decisions** · The student selected X500 v2. Under delegated authority, [D018](DECISIONS.md#d018) adopts independent compliant supports and no separate moving foot mass. [D019](DECISIONS.md#d019) selects the [drop checks](research/drop_references.md) after configuration. [D020](DECISIONS.md#d020) proposes an aligned final descent and a first-contact thrust cutoff for the ship case. The [model note](research/landing_design.md) distinguishes the published geometry, equivalent gear and uncalibrated trial inputs.
+- **Evidence** · Read [ten peaks](../data/literature/Zha18e_fig17_peak_readings.csv) from Zha18e Fig. 17a–b. Approximate mean positive Z peaks were 61 and 82 m/s² at 1.042 and 1.496 m/s. Magnetic retention limits the comparison. Recovered Ram25 for relative plate reaction and rebound. The Son21b guided wheel does not represent the selected load path. [Search details](literature/search_log.md#h014--x500-hardware-and-drop-evidence) cover the partial download, successful retry and unresolved X500 test search.
+- **Checks and limits** · [Index](../reference_papers/index.csv) now has 42 records, [evidence](literature/evidence.csv) 63 rows and [manifest](../reference_papers/SHA256SUMS) 35 PDFs. Checked figure scales and label arithmetic. The symmetric stationary energy balance gives 25.4 mm compression for the illustrative undamped design case. This is an analytical check. No fitted parameters, solver, simulation, validation result or supervisor approval.
+- **Resume** · Prepare the physical diagram, sign conventions, contact and release rules, body and pad balances and limiting checks. Keep thrust switching, mass partition, stopping criteria, actual travel limits, ship response and passive mount data explicit. Seek matched hardware observations before predictive claims.
+
+## H015
+
+**2026-12-17 · Physical model, free bodies and reduced landing equations**
+
+- **Deliverables** · The [English paper](dynamics/x500_landing.pdf) contains two figures, 31 numbered equations and a parameter table separating literature inputs, trial values and missing data. [D021](DECISIONS.md#d021) fixes the signs. The [source](dynamics/x500_landing.tex), [figure sheet](../pics/x500_landing/landing_schematics.pdf), [portable package](dynamics/x500_landing_sources.zip) and [build notes](dynamics/README.md) support revision.
+- **Checks** · The [algebra script](dynamics/check_equations.py) passed 81 load combinations and 3,456 branch power identities plus tangent, preload, harmonic transfer and drop-limit checks. Static compression 2.31 mm and symmetric undamped compression 25.4 mm agree with H014. Fixed a LaTeX macro collision and checked spacing, signs and labels visually. Clean builds have embedded fonts and resolved references. All 10 paper pages and both figure pages rendered identically from the extracted source archive.
+- **Limits and resume** · These are algebra checks only. No time integration, fit or physical validation. Select documented or explicitly assumed base and pad inputs and define event windows, settling, clamp handling and travel bounds before numerical verification. Preserve the paired comparison and check cutoff sensitivity.
+
+## H016
+
+**2026-12-17 · Consolidated the mechanics derivation**
+
+- Moved the H015 files from the top-level `paper/` and `pics/` directories to [docs/dynamics](dynamics/README.md) under [D022](DECISIONS.md#d022). Updated links and synchronized the archive with the local figure path.
+- Rebuilt both documents from the extracted archive and repeated the algebra checks. The model and parameters are unchanged. Resume with the input and event definitions listed in H015.
+
+## H017
+
+**2026-12-17 · Grouped X500 drawings and sources**
+
+- Moved seven files from `docs/dynamics/pics/` to [pics/x500_landing](../pics/x500_landing/). Updated [workspace instructions](../AGENTS.md#4-workspace-and-file-protection), links, LaTeX paths and the [portable archive](dynamics/x500_landing_sources.zip) under [D023](DECISIONS.md#d023).
+- Rebuilt the paper locally and from the archive. All ten pages and both archived figure renders matched the existing PDFs. Local link targets exist. The model and research priorities remain unchanged. Resume with the input and event definitions in H015.
+
+## H018
+
+**2026-12-17 · Three-dimensional schematic for Eq. (1)**
+
+- Added a standalone monochrome [vector figure](../pics/x500_landing/eq01_rotation/eq01_rotation.pdf), [600 dpi image](../pics/x500_landing/eq01_rotation/eq01_rotation.png) and [TikZ source](../pics/x500_landing/eq01_rotation/eq01_rotation.tex) for the rotation and height convention in [D021](DECISIONS.md#d021). Run `pdflatex eq01_rotation.tex` in the figure directory. The paper and portable archive are unchanged.
+- The displacement is exaggerated for legibility. Checked that the first-order increment is perpendicular to the original offset and its upward component equals xθ − yφ. Reviewed the rendered labels and confirmed equal RGB channels. No change to the model or pending input choices.
+
+## H019
+
+**2026-12-17 · Local heights and vertical gap in Eqs. (5)–(6)**
+
+- Added a standalone [vector schematic](../pics/x500_landing/eq05_06_gap/eq05_06_gap.pdf), [600 dpi image](../pics/x500_landing/eq05_06_gap/eq05_06_gap.png) and [TikZ source](../pics/x500_landing/eq05_06_gap/eq05_06_gap.tex) using the [D021](DECISIONS.md#d021) convention. Run `pdflatex eq05_06_gap.tex` in the figure directory. The highlighted forward starboard foot and the pad point share the same nominal plan coordinates. Dashed edges connect nominal tips for orientation only.
+- Verified the height difference against the expanded gap at all four illustrative offsets. All gaps are open. Reviewed the rendered figure and checked equal RGB channels. Dimensions and tilts are illustrative. The paper, archive, model and next input choices are unchanged.
+
+## H020
+
+**2026-12-17 · Contact kinematics and force onset in Eqs. (8)–(9)**
+
+- Added a monochrome [vector schematic](../pics/x500_landing/eq08_09_contact/eq08_09_contact.pdf), [600 dpi image](../pics/x500_landing/eq08_09_contact/eq08_09_contact.png) and [standalone TikZ source](../pics/x500_landing/eq08_09_contact/eq08_09_contact.tex). Run `pdflatex eq08_09_contact.tex` in the figure directory. The three local views show approach, first touch with zero force and compression below the stroke limit.
+- The spring and damper represent the equivalent massless support in [D018](DECISIONS.md#d018). The hollow marker is the nominal uncompressed tip. Verified the drawn shortening equals the positive part of the negative gap in all three states. Reviewed the rendering and checked equal RGB channels. No change to the model, paper or archive. Input and event definitions remain next.
+
+## H021
+
+**2026-12-17 · Oblique side view of the contact element**
+
+- Revised the [H020 figure](../pics/x500_landing/eq08_09_contact/eq08_09_contact.pdf), [PNG](../pics/x500_landing/eq08_09_contact/eq08_09_contact.png) and [source](../pics/x500_landing/eq08_09_contact/eq08_09_contact.tex) at the student's request. The lower link, damper base and piston now share the plate's projected long direction in all three panels. The rods, force and gap dimensions remain vertical.
+- Compiled and inspected all panels. The 600 dpi image retains its dimensions and equal RGB channels. Eq. (9) still describes a spring and compression-dependent damper. The pending model inputs are unchanged.
+
+## H022
+
+**2026-12-17 · Pad guide moments in Eq. (16)**
+
+- Added a standalone [vector figure](../pics/x500_landing/eq16_guide_moments/eq16_guide_moments.pdf), [600 dpi PNG](../pics/x500_landing/eq16_guide_moments/eq16_guide_moments.png) and [TikZ source](../pics/x500_landing/eq16_guide_moments/eq16_guide_moments.tex) under [D021](DECISIONS.md#d021). Run `pdflatex eq16_guide_moments.tex` in the figure directory. Arcs show positive guide couples. Forces through P have zero moment and are omitted. Arrow lengths are illustrative.
+- Checked the four footprint signs against Eq. (4) and the guide contributions (−yᵢ, xᵢ) per unit downward load. Inspected the rendering and verified equal RGB channels. No change to the paper, model or pending input definitions.
+
+## H023
+
+**17 December 2026 · Unified base input, rail first and ship second**
+
+- **Direction** · [D024](DECISIONS.md#d024) records the revised supervisor guidance relayed by the student. [D025](DECISIONS.md#d025) distinguishes the proposed inputs from confirmed choices. The [proposal](research/proposal.md) tests whether equal peak base speeds suffice to rank passive and rigid pads across frequencies. Preserved the [ship version](dynamics/archive/ship_H022.zip).
+- **Evidence** · [Rail review](research/rail_motion.md), [ship example](research/ship_motion.md#h023-comparison-input) and [search log](literature/search_log.md#h023--rail-excitation). Added Dum23, Xin26 and Xie24. Rechecked the MSS file hash and read the selected response entry. Verified 45 index keys, 70 evidence rows and 38 PDF checksums.
+- **Outputs** · [Paper](dynamics/x500_landing.pdf), [sources](dynamics/x500_landing_sources.zip), [diagrams](../pics/x500_landing/landing_schematics.pdf) and [rail schematic](../pics/x500_landing/rail_vehicle.png). Replaced Eqs. (2)–(3) with a shared local input. Retained the numbering of (4)–(31). Eqs. (32)–(40) develop the two input paths. The selected center amplitudes are 0.951 mm at 1.25 Hz and 47.601 mm at 0.125 Hz. These are analytic examples with assumed excitations.
+- **Checks** · [Carrier script](dynamics/check_carriers.py) passed the shift, grade, phase, suspension, variance and amplitude checks. The [landing script](dynamics/check_equations.py) passed 81 load sets and 3,456 power identities. The reduced bogie pitch frequency is 9.443 Hz versus 9.63 Hz reported. Remain within the stated screening scope. Recompiling the archive reproduced all 14 paper pages and three figure pages.
+- **Resume** · Establish physical or explicitly illustrative mount properties, event limits and input bands before simulation. Begin with the rail case, then compare against the ship and separate equal-speed inputs. Carrier roll for unequal rails, flexible response, flight feasibility and matched landing tests remain open. No landing history or validation result.
+
+## H024
+
+**17 December 2026 · Unequal rail heights and carbody roll**
+
+- **Review** · [Cross level](research/rail_cross_level/README.md) and [source search](literature/search_log.md#h024--rail-cross-level). Added Key23, Wu22 and Ji25 and rechecked Xin26. Verified 48 indexed keys, 75 evidence rows and 41 PDF hashes. Ji25's 0.5 Hz filter limits its use for estimating roll. No matched body transfer or motion history was established.
+- **Checks** · The [script](research/rail_cross_level/check_cross_level.py) reproduced piecewise spectral moments by midpoint integration and checked signs, active-pair forces and unilateral contact. At 200 km/h the proposed 3 Hz band retains 0.449 mm RMS of cross level. A unit angle transfer would give 0.0723 mm RMS of lateral gap difference. Neither number measures carbody motion. A relative roll of 0.159 mrad equals the gap spread from pitch in the H023 harmonic example.
+- **Recommendation** · [D026](DECISIONS.md#d026) retains [D025](DECISIONS.md#d025). The [proposal](research/proposal.md#2-proposed-comparison) adds a targeted roll check. No simulation, change to the working equations or approval of test amplitudes.
+- **Resume** · Define mount properties, event limits, observation time and admissible input bands. Plan the straight-track B/C comparison and the selected roll checks. Seek synchronized body data before interpreting them as a train response.
+
+## H025
+
+**17 December 2026 · First rail landing histories and numerical checks**
+
+- **Method** · [D027](DECISIONS.md#d027), [protocol](research/rail_pilot/protocol.md), [solver](../simulation/rail_pilot/README.md) and [inputs](../config/rail_pilot/benchmark.json). Kept the H023 equations and used illustrative mount properties. Clarified the H024 ratio wording to C/B under Eq. (31).
+- **Checks** · [Audit](research/rail_pilot/check_pilot.py) passed equilibrium, elastic drop, flight, stop, symmetry and saved-data checks. At the retained grids 12 of 31 main histories missed the 8 s recurrence test. All passed at 16 s. Five [unsplit runs](../data/rail_pilot/uniform_refinement.csv) changed foot order. Local subdivision and 0.25/0.125 ms [roll checks](../data/rail_pilot/refinement.csv) resolved the remaining discrepancies.
+- **Results** · [Report](research/rail_pilot/README.md), [figure](../pics/rail_pilot/rail_response.pdf) and [16 pairs](../data/rail_pilot/pairs.csv). At the eight reference phases C/B was 0.81085–0.81184. First and whole peaks agreed in all selected pairs. Three [replays](../data/rail_pilot/replay.csv) attribute most of the difference in those cases to loaded pad motion. No hardware fit, route prediction or experimental validation.
+- **Resume** · Screen static travel and preload before extending the rail parameter map. Check mass ratio, thrust, timing and 0.65 Hz roll. Then compare the ship input and matched vertical peak speeds. Retain unresolved limits and seek measured properties.
+
+## H026
+
+**17 December 2026 · Static deflection and travel screen**
+
+- **Scope** · [D028](DECISIONS.md#d028), [derivation](research/mount_range/README.md) and [figure](../pics/mount_range/rail_mount_range.pdf). For the 4.70 kg pilot pad at 1.25 Hz the 30 mm compression limit requires total stiffness above 768.45 N/m and frequency ratio below approximately 0.61423. The 0.60 sample leaves 1.37 mm of static headroom.
+- **Checks** · [Script](research/mount_range/screen.py) verified boundary cases, unloaded transfer, damping and the H025 row. Of 153 [settings](../data/mount_range/screen.csv), 102 passed and 51 reached or exceeded static travel. An optional 10 mm preload cap would retain 36. The symmetric energy estimate is conditional on a fixed base. No new landing histories or physical validation.
+- **Resume** · Bind row-specific mass, stiffness and damping to the solver while preserving H025. Reproduce the reference case before the 12 initial settings at 1 m/s. Check dynamic stroke, event resolution and settling on each new grid.
+
+## H027
+
+**17 December 2026 · First 12-mount rail grid at 1 m/s**
+
+- **Method** · [Protocol](research/rail_grid/protocol.md), [driver](../simulation/rail_grid/README.md) and [settings](../config/rail_grid/first_batch.json). Reproduced B0 and C0 before expansion. All 18 overlapping histories matched H025 on two grids. Preserved the pilot and its source hashes.
+- **Evidence** · [Report](research/rail_grid/README.md), [96 matched pairs](../data/rail_grid/pairs.csv) and [figure](../pics/rail_grid/rail_grid.pdf). C reduced the peak by 13.23–19.62% in these samples. No reversal or travel stop. Lower stiffness at fixed damping ratio or lower damping at fixed stiffness reduced peak load and increased compression.
+- **Checks** · All 104 main histories passed [time refinement](../data/rail_grid/refinement.csv) and 16 s recurrence. All eight rigid cases missed the 8 s repeat test. [D029](DECISIONS.md#d029) records tension in 22 C runs. [24 rechecks](../data/rail_grid/reaction.csv) and [32 additional phases](../data/rail_grid/phase_checks.csv) verified signs and bracketed event changes. No physical validation.
+- **Resume** · Test the 21 softer reference-mass settings conditionally on larger preload space. Retain stop censoring and the signed reaction check. If the 10 mm packaging target binds, examine speed and thrust in the current grid first.
+
+## H028
+
+**17 December 2026 · Conditional rail travel and phase sensitivity at 1 m/s**
+
+- **Scope** · Applied [D030](DECISIONS.md#d030) to the [21 softer mounts and 12 intermediate settings](research/rail_travel/README.md) at 1.25 Hz. The assumed installation accommodates 14.31–57.25 mm of equivalent pad-only shortening plus −20 to +30 mm of guide travel. No hardware validation.
+- **Evidence** · Of 264 [main](../data/rail_travel/pairs.csv) and [refined](../data/rail_travel/refined/pairs.csv) pairs, 121 completed with a peak reduction of 18.14–19.98%. The other 143 reached the compression limit. [Histories](../pics/rail_travel/rail_travel.pdf) end there. At damping ratios 0.10, 0.25 and 0.50 the largest tested ratios completing all eight phases were 0.36, 0.42 and 0.47.
+- **Checks** · Nineteen complete C runs needed longer than the 8 s recurrence test. All 121 passed at 16 s. [Phase checks](../data/rail_travel/phase_checks.csv) covered 16 repeats and 32 additional C phases. The [audit](research/rail_travel/audit.py) confirmed six small positive clearances at 0.0625 ms. A [fresh run](../simulation/rail_travel/README.md) reproduced both data folders byte for byte.
+- **Resume** · Test the 12 H027 settings at 0.5 and 1.5 m/s with matched rigid controls and the same thrust rule. Preserve signed mount force, recurrence and stop checks. Seek measured preload space, travel, stop characteristics and thrust history.
+
+## H029
+
+**17 December 2026 · Rail descent speed at fixed hardware and nominal phase**
+
+- **Method** · [D031](DECISIONS.md#d031), [protocol](research/rail_speed/protocol.md) and [runner](../simulation/rail_speed/README.md). Added 192 C cases and 16 rigid controls at 0.5 and 1.5 m/s. Reused the 96 H027 pairs at 1 m/s.
+- **Results** · [Report](research/rail_speed/README.md), [288 pairs](../data/rail_speed/pairs.csv) and [figure](../pics/rail_speed/rail_speed.pdf). All completed with lower C peaks. No stop. Negative reactions occurred in 8, 22 and 40 of 96 cases by ascending speed. At 1.5 m/s the largest guide compression was 27.88 mm. The trial installation remains unvalidated.
+- **Checks** · The 0.50 ms grid missed a 0.241 ms full separation at 1.5 m/s, 270°, C25D10. [Three finer steps](../data/rail_speed/short_flight.csv) agreed on five returns. At 8 s, 16 rigid histories missed recurrence. All 312 histories passed at 16 s. [64 endpoints](../data/rail_speed/brackets.csv) confirmed 32 local changes in reaction sign. A full rerun reproduced the data byte for byte.
+- **Resume** · At 1 m/s compare the 24 H026 settings with mass ratios 0.25 and 1.00 that meet the optional preload target. Recheck mass binding, stiffness, damping, signed reaction and travel. Retain H027 controls and compare against the 0.50 mass ratio.
+
+## H030
+
+**18 December 2026 · Moving pad mass and travel at 1 m/s**
+
+- **Method** · [D032](DECISIONS.md#d032), [protocol](research/rail_mass/protocol.md), [runner](../simulation/rail_mass/README.md). Compared 9.40, 4.70 and 2.35 kg at 1.25 Hz with matched ratios, then separately with six fixed spring and damper combinations. Reused H027 controls and 4.70 kg histories.
+- **Evidence** · [Report](research/rail_mass/README.md) and [figure](../pics/rail_mass/rail_mass.pdf). Of [288 retuned pairs](../data/rail_mass/pairs.csv), 280 completed with lower peaks and eight light-pad cases reached 30 mm in flight. The [144 fixed-coefficient pairs](../data/rail_mass/fixed/pairs.csv) include 48 common references. Reducing mass from 4.70 to 2.35 kg decreased maximum compression in 40 of those 48 matched comparisons.
+- **Checks** · [Audit](research/rail_mass/audit.py) verified bindings, first-period checks, events and load and travel changes. [64 mass checks](../data/rail_mass/mass_checks.csv) at r = 0.25 and damping ratio 0.10 found one stop at 2.49 kg and none at 2.50 kg. The minimum clearance at 2.50 kg was just 0.0496 mm. A fresh run reproduced the archive byte for byte. No hardware validation.
+- **Resume** · Compare prescribed vertical harmonics at matched peak base speed on the fixed 4.70 kg H027 C25D25 installation. Recompute the empty-pad response and recheck the approach, grids and recurrence before comparing with the physical rail input including pitch.
+
+## H031
+
+**18 December 2026 · Frequency and phase sensitivity on one fixed installation**
+
+- **Method** · [D033](DECISIONS.md#d033), [protocol](research/rail_frequency/protocol.md) and [runner](../simulation/rail_frequency/README.md). Held the H027 C25D25 installation at 4.70 kg and descent at 1 m/s. Compared equal peak base speed and a 1 mm rail profile with and without pitch at eight frequencies and eight nominal phases. Two frequencies followed a carrier scan. The 1.25 Hz heave control shares eight pairs.
+- **Evidence** · [Study](research/rail_frequency/README.md), [phase summaries](../data/rail_frequency/summary.csv) and [figure](../pics/rail_frequency/rail_frequency.pdf). All 184 distinct pairs completed with lower passive peaks, by 18.68–19.05%. First episodes governed. At equal base speed the phase range widened from 0.038 to 0.366 percentage points between 0.50 and 2.50 Hz. With rail heave and pitch, the greatest force and compression occurred at 1.125 Hz at 270° and 225° respectively. The largest stroke was 17.748 mm. Hardware validation remains open.
+- **Checks** · At 8 s, 136 rigid histories missed recurrence. All 368 histories passed at 16 s. The [audit](research/rail_frequency/audit.py) checked the H027 overlap, approach and transient extrema. The [event checks](research/rail_frequency/check_events.py) confirmed the exceptional recontacts and first-strike ordering. Coarse sampling changed the signs of some very small pitch differences. A fresh run reproduced all data files byte for byte.
+- **Resume** · Test [prescribed roll](research/rail_cross_level/README.md#proposed-test-and-escalation-rule) at 0.65 Hz with the 1.25 Hz heave and pitch reference. Use the 20 s common period for recurrence, mirror the roll phases and retain the travel and event checks.
+
+## H032
+
+**18 December 2026 · Prescribed carrier roll, foot loads and full separation**
+
+- **Method** · [D034](DECISIONS.md#d034), [protocol](research/rail_roll/protocol.md), [runner](../simulation/rail_roll/README.md). Prescribed 0.65 or 1.25 Hz roll alongside the H031 rail reference. Ran 72 primary pairs including controls, 128 amplitude checks and 16 local pairs. Kept the 4.70 kg C25D25 installation at 1 m/s. Used an 80 s horizon and three final 20 s periods for recurrence.
+- **Evidence** · [Report](research/rail_roll/README.md), [pairs](../data/rail_roll/pairs.csv), [figure](../pics/rail_roll/rail_roll.pdf). The first episode governed all 216 pairs. Passive peak reductions were 18.82–18.91%. At 0.50 mrad and 0.65 Hz, 28 of 32 passive cases began with one foot under the 10 ns rule. At 315° base phase and 0° or 180° roll phase, C had three returns at 0.46 mrad and two at 0.47 mrad for both frequencies. Submicrometre gaps limit that inference to the model.
+- **Checks** · The [audit](research/rail_roll/audit.py) verified all 432 histories and 208 mirror comparisons. [Pilot replay](../data/rail_roll/pilot_replay.csv) checked 30 two-second histories. Finer steps confirmed local event counts and the [shortest rigid flights](../data/rail_roll/local/shortest.csv). Independent reruns reproduced all archived data files byte for byte. No measured roll transfer or landing validation.
+- **Resume** · Test [D020](DECISIONS.md#d020) thrust decay and a shared cutoff schedule against the touchdown-triggered reference. Account for any pre-contact thrust change in the approach and thrust work in the energy balance. Then revisit the ship comparison.
+
+## H033
+
+**18 December 2026 · Thrust timing and decay on the zero-roll rail reference**
+
+- **Method** · [D035](DECISIONS.md#d035), [protocol](research/rail_thrust/protocol.md), [runner](../simulation/rail_thrust/README.md). Compared touchdown-triggered ramps, shared schedules and equal-impulse holds at eight phases. Recomputed pre-contact motion and included thrust work. Added 104 duration and 32 peak-timing pairs to 168 initial pairs.
+- **Evidence** · [Study](research/rail_thrust/README.md), [phase summaries](../data/rail_thrust/summary.csv), [figure](../pics/rail_thrust/rail_thrust.pdf). All 304 pairs had lower passive peak force (17.06–18.97%) and acceleration (14.03–22.21%). Among touch-triggered ramps, 15.6 ms gave the lowest sampled worst-phase C acceleration of 44.43 m/s². An 80 ms ramp lowered peak gear force further while increasing acceleration. The prescribed durations have no actuator calibration.
+- **Checks** · The [audit](research/rail_thrust/audit.py) verified 608 histories, H032 overlap, the instantaneous limit, event order and thrust work. Corrected the H033 tail stroke initialization for 12 histories staying in compression. No force or event result changed. The H032 archive remains intact. Fresh computations reproduced the final H033 data byte for byte.
+- **Resume** · Run the [zero-speed ship case](research/ship_motion.md#h023-comparison-input) at the reference mount and first-touch cutoff. Verify phasor signs, period, approach and recurrence. Compare a matched-speed vertical control separately under [D033](DECISIONS.md#d033).

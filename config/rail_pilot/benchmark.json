@@ -1,0 +1,27 @@
+{
+  "aircraft": {
+    "mass_kg": 2.35, "Ix_kg_m2": 0.0308, "Iy_kg_m2": 0.0354,
+    "a_m": 0.1191, "bf_m": 0.1208, "h_m": 0.2286, "gravity_m_s2": 9.81,
+    "k_per_foot_N_m": 2500, "alpha_s_m": 0.3333333333333333, "gear_limit_m": 0.030
+  },
+  "trial_mount": {
+    "aircraft_to_pad_mass": 0.5, "unloaded_Hz": 5.0, "zeta": 0.25,
+    "extension_m": 0.020, "compression_m": 0.030
+  },
+  "rail": {
+    "speed_m_s": 10, "wavelength_m": 8, "track_peak_m": 0.001,
+    "max_Hz": 3, "roll_peak_rad": 0.0005
+  },
+  "cases": {
+    "descent_m_s": 1.0, "base_phases_deg": [0,45,90,135,180,225,270,315],
+    "roll_phases_deg": [0,90,180,270],
+    "other_speeds_m_s": [0.5,1.5], "other_zeta": [0.1,0.5]
+  },
+  "numerics": {
+    "switch_bisections": 7, "coarse_s": 0.001, "medium_s": 0.0005, "fine_s": 0.00025, "extra_s": 0.000125,
+    "cycles": 10, "extension_cycles": 20, "tie_s": 1e-8, "open_m": 1e-8,
+    "repeat_m": 1e-5, "repeat_m_s": 0.0001,
+    "peak_relative": 0.001, "travel_m": 0.00002, "event_s": 0.0002,
+    "balance_relative": 0.001, "ratio_guard": 0.005
+  }
+}

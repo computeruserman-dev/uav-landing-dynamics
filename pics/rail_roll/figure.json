@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "pics/rail_roll/plot.py": "df4a1e9418fc508b4e8517bb6505fd01c6d51ad57f5c71e67d4cd8fc0e5186d6",
+    "data/rail_roll/pairs.csv": "43c9c4e511cf09153c1827b9edf04ae8b8caf0d3df816e1dd64a4fa0927008c1",
+    "data/rail_roll/traces.csv.gz": "2a20e7d463af4825eb9bd13cd150332bcf2a37834b43c1c906e30a8b8146b472"
+  },
+  "pdf_points": [
+    604,
+    500
+  ],
+  "png_pixels": [
+    5034,
+    4167
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A uses the 10 ns grouping rule. B shows the largest paired increase over nominal phases. C joins 0.125 ms samples. D shows 0.03125 ms extrema with paired symbols offset horizontally."
+}

@@ -1,0 +1,56 @@
+% Shared drawing definitions. Distances in the drawings are schematic.
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{Ink}{HTML}{142E43}
+\definecolor{Slate}{HTML}{425F71}
+\definecolor{Teal}{HTML}{006C70}
+\definecolor{Copper}{HTML}{B8421C}
+\definecolor{Sea}{HTML}{226A9A}
+\definecolor{Fog}{HTML}{E9F1F5}
+\definecolor{Mint}{HTML}{DCF0EC}
+\definecolor{Rule}{HTML}{B4C9D3}
+\definecolor{Sand}{HTML}{FFF0E6}
+\tikzset{
+  plate/.style={draw=Ink,fill=Fog,line width=.85pt},
+  flat/.style={draw=Teal,fill=Mint,line width=.9pt},
+  part/.style={draw=Ink,line width=.95pt},
+  dim/.style={<->,>=Latex,draw=Slate,line width=.55pt},
+  ref/.style={draw=Slate,dash pattern=on 2.3pt off 2.1pt,line width=.52pt},
+  force/.style={-{Latex[length=2.6mm,width=1.85mm]},draw=Copper,line width=1.24pt},
+  coord/.style={-{Latex[length=2.25mm,width=1.5mm]},draw=Teal,line width=.92pt},
+  basevec/.style={-{Latex[length=2.25mm,width=1.5mm]},draw=Sea,line width=.92pt},
+  call/.style={draw=Slate,line width=.57pt},
+  ftxt/.style={text=Copper,font=\fontsize{10}{11}\selectfont},
+  ttxt/.style={text=Teal,font=\fontsize{10}{11}\selectfont},
+  tinytext/.style={font=\sffamily\fontsize{8.6}{10.1}\selectfont},
+  schem/.style={x=1cm,y=1cm,draw=Ink,text=Ink,line join=round,line cap=round,
+    every node/.style={font=\sffamily\fontsize{9.3}{11}\selectfont,inner sep=1.5pt,text=Ink}},
+}
+\newcommand{\panel}[4]{%
+  \node[anchor=west,inner sep=0pt,text=Teal,font=\sffamily\bfseries\fontsize{9.6}{11}\selectfont]
+  at (#1,#2) {#3\quad #4};}
+\newcommand{\cog}[2]{\begin{scope}[shift={(#1,#2)}]
+  \fill[white] (0,0) circle(.114);
+  \foreach \a in {0,180}{\fill[Ink] (0,0)--(\a:.114) arc(\a:\a+90:.114)--cycle;}
+  \draw[Ink,line width=.65pt] (0,0) circle(.114);
+\end{scope}}
+% Parallel spring and damper with a common top and bottom terminal.
+\newcommand{\pairunit}[4]{\begin{scope}[shift={(#1,#2)},xscale=#3,yscale=#4]
+  \draw[part] (0,0)--(0,.18) (-.32,.18)--(.32,.18) (-.32,1.30)--(.32,1.30) (0,1.30)--(0,1.48);
+  \draw[part] (-.32,.18)--(-.32,.33)--(-.45,.40)--(-.19,.51)--(-.45,.62)--(-.19,.73)
+    --(-.45,.84)--(-.19,.95)--(-.45,1.06)--(-.32,1.13)--(-.32,1.30);
+  \draw[part] (.32,.18)--(.32,.48) (.16,.98)--(.16,.48)--(.48,.48)--(.48,.98)
+   (.32,1.30)--(.32,.74);
+  \draw[Ink,line width=1.6pt] (.205,.74)--(.435,.74);
+\end{scope}}
+\newcommand{\sketchbody}[2]{\begin{scope}[shift={(#1,#2)}]
+  \foreach \d in {-1,1}{\begin{scope}[xscale=\d]
+    \draw[plate] (.45,-.05)--(2.02,.14)--(2.03,.27)--(.45,.125)--cycle;
+    \draw[part] (1.95,.16)--(1.95,.56);
+    \draw[Ink,fill=Slate,rounded corners=.6pt] (1.77,.19) rectangle (2.13,.44);
+    \draw[draw=Teal,fill=Mint,line width=.65pt] (1.95,.54) ellipse(1.00 and .055);
+    \fill[Ink] (1.95,.54) circle(.057);
+  \end{scope}}
+  \draw[plate,rounded corners=1.5pt] (-.84,-.04)--(-.59,.32)--(.59,.32)--(.84,-.04)--(.58,-.27)--(-.58,-.27)--cycle;
+  \draw[Ink,fill=white] (-.29,.32) rectangle (.29,.43);
+  \cog{0}{0}
+\end{scope}}

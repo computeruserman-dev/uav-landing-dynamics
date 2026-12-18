@@ -1,0 +1,25 @@
+{
+  "source_sha256": {
+    "data/mount_range/screen.csv": "eae1f2d6d1986ae03faf8d6310b819bb9a23154a6d29486b2bc77f11df64443a",
+    "docs/research/mount_range/screen.py": "7a9fd8e5f11a34280247ff87bf55ff5b95802b66d627c7a05444f882765c9ce8",
+    "pics/mount_range/plot.py": "f529fd22ac3f0f5db3aa21fde44b2ae4a3dc1e66f33ea354e9b996ea98396987",
+    "config/mount_range/grid.json": "4f9147b0309ac81e3cd3cf756a6931a7cf5ea76ca3c682d70ce6ed478af157fa",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "docs/dynamics/check_carriers.py": "604e965ba031b4ea458b749d61fe9d26e4665ee521ef1de844a1997758bbe47e"
+  },
+  "pdf_points": [
+    552,
+    310
+  ],
+  "png_pixels": [
+    4600,
+    2584
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "Analytic boundaries. One point per mass and frequency ratio at damping ratio 0.25."
+}

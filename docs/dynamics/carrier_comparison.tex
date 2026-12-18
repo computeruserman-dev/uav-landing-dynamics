@@ -1,0 +1,35 @@
+\topic{12}{Ship motion and the common test}{Use a vessel response to generate a second input to the same landing equations. Compare local movement after each carrier has filtered its own excitation.}
+\subt{Deck motion from waves}
+For a fixed heading and long-crested deep-water waves, let $\omega_n>0$ be incident angular frequency, $U_s$ ship speed and $\gamma=0$ following seas. Let $H_j$ be a complex motion response per metre of incident amplitude, with the same phase reference for all channels \cite[Fig.~13, Eqs.~1--7]{qiu}, \cite[\S3.2.2]{leo}. In forward, right, down coordinates the signed encounter rate and phasors are
+\begin{equation}
+ \omega_{e,n}=\omega_n-\frac{U_s\omega_n^2}{g}\cos\gamma,\qquad
+ \begin{bmatrix}\widehat Z_n\\\widehat\Phi_n\\\widehat\Theta_n\end{bmatrix}
+ =A_n e^{\ldie\epsilon_n}
+ \begin{bmatrix}-H_{3,n}\\H_{4,n}\\H_{5,n}\end{bmatrix}.
+\end{equation}
+Use $\omega_{e,n}$ in the exponential and derivatives in Eq.~\eqref{eq:response}, with $\Omega=|\omega_{e,n}|$ for ratios. For a regular wave specify $A_n$ directly. For a one-sided elevation spectrum per rad/s use $A_n=\sqrt{2S_\eta(\omega_n)\Delta\omega_n}$ on the incident grid. The local transfer is $-H_3+X_B H_5-Y_B H_4$. Match the response table to speed, heading and units. A force transfer requires a separate hull dynamics calculation.
+\subt{Two illustrative input calculations}
+Take $X_B=Y_B=0$ in both examples. For rail, use the 8 m profile at 10 m/s with 1 mm amplitude and zero initial phase. Solving Eq.~\eqref{eq:filter} gives $\widehat Z/A_t=-0.33559-0.88933\ldie$. The same calculation gives $L\widehat\Theta/A_t=0.62051+1.40209\ldie$. For the ship use the 82.8 m MSS supply example \cite{mss}, at zero speed in head seas with assumed incident amplitude 0.10 m. At $\omega=0.7853982$ rad/s, $(|H_3|,|H_4|,|H_5|)=(0.476007,0,0.0420234)$ in m/m or rad/m. The heave and pitch phases are $3.1665965$ and $0.7813518$ rad in the positive-exponential convention. The vertical sign changes when forming $Z$. Use $H_j=|H_j|e^{\ldie\arg H_j}$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Local harmonic} & $f$ (Hz) & $A_b$ (mm) & $A_b\Omega$ (mm/s) & $A_b\Omega^2$ (m/s$^2$)\\
+\midrule
+Railcar center & 1.250 & 0.951 & 7.47 & 0.0586\\
+Vessel origin & 0.125 & 47.601 & 37.39 & 0.0294\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are input scales for the chosen amplitudes. The rail example has the smaller velocity amplitude and the larger acceleration amplitude. Neither ordering determines the impact peak. The inputs are illustrative and are not service measurements.
+\subt{Separate frequency from approach speed}
+First retain each physical input with its angular channels. Then run a separate vertical-only comparison with $b=A_b\cos(\Omega t+\psi)$ and matched $A_b\Omega$, arrival phase, descent and hardware. For example, 1 mm at 1.25 Hz and 10 mm at 0.125 Hz have equal peak speeds. At the same phase the imposed base velocity agrees, but acceleration amplitude differs tenfold. With fixed hardware, $\lambda$ and $\zeta$ agree but $r$ differs tenfold. Equation~\eqref{eq:padrel} drives stroke with acceleration, while Eq.~\eqref{eq:gdot} sets closing speed with velocity. Actual contact times can change. Check the first and whole-event rankings within each carrier before comparing them.
+\note{Transfer test}{If the local histories and initial states coincide, the landing model predicts the same response regardless of carrier label. This is a model identity. Evidence of transfer requires an independent carrier case with different histories.}
+
+\topic{13}{Checks and sources}{The comparisons below test the input equations and disclose the limits of each reduction. No time integration or validation of landing loads is implied.}
+\subt{Vehicle and input checks}
+A common static shift of all wheels gives the same carbody shift and zero pitch. A straight profile of slope $q$ gives $Z_j=Z+jLq$ and $\Theta=\beta_j=q$ with zero suspension deflection. In Eq.~\eqref{eq:filter} set damping to zero and solve the determinant for the two lower roots. The reduced bounce and pitch frequencies are 1.180 and 1.471 Hz versus 1.17 and 1.46 Hz in \cite[Table 2]{dum}. Independent bogie pitch gives $\sqrt{2K_1l^2/J_b}/(2\pi)=9.443$ Hz versus 9.63 Hz reported. This discrepancy remains unresolved. Do not tune it away or use that mode to validate the base input.
+ 
+For a spatial PSD the corresponding temporal PSD in cycles/s is $S_t(f/U)/U$ in the same displacement units. Check the retained variance in m$^2$ against $10^{-6}\sum S_t(\nu_n)\Delta\nu_n$. Pair random cases by the same record and nominal arrival, then vary the record and time offset. A broadband history generally has no unique phase or $\lambda$.
+\subt{When roll matters}
+For rail levels $r_R,r_L$ separated by effective distance $D$, the common level is $(r_R+r_L)/2$ and the small track angle is $(r_L-r_R)/D$. The latter requires a roll transfer to predict $\Phi$. Use synchronized measurements or a supported spatial model. Do not assign an independent roll phase from the vertical PSD. For either carrier, a zero center velocity does not exclude substantial rotational velocity at a foot.
+

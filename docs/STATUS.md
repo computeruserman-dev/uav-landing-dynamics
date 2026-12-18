@@ -1,0 +1,47 @@
+# Research status
+
+## Resume here
+
+- **Last saved handoff** · [H033](RESEARCH_LOG.md#h033) · 2026-12-18
+- **Current position** · The [thrust comparison](research/rail_thrust/README.md) completed 304 pairs at 1.25 Hz with 1 m/s initial descent. The passive mount reduced peak force by 17.06–18.97%. Among touch-triggered ramps, 15.6 ms gave the lowest sampled worst-phase C acceleration. At 80 ms peak force fell further while peak acceleration rose. Thrust histories are prescribed.
+- **Next action** · Test the [zero-speed ship input](research/ship_motion.md#h023-comparison-input) with the same mount and first-touch cutoff. Recheck phasors, instantaneous approach speeds, static travel, numerical resolution and recurrence. Compare equal peak vertical speed separately under [D033](DECISIONS.md#d033).
+- **Decisions** · [D035](DECISIONS.md#d035) separates peak gear force and acceleration under residual thrust. [D034](DECISIONS.md#d034) records the common-period check and separates foot strikes from aircraft returns. [D033](DECISIONS.md#d033) distinguishes fixed peak base speed from fixed track amplitude. [D032](DECISIONS.md#d032) separates retuned and fixed-coefficient mass comparisons. [D031](DECISIONS.md#d031) records speed comparisons and local sign checks. [D030](DECISIONS.md#d030) separates verified travel stops from complete and unresolved histories. [D029](DECISIONS.md#d029) records the mount tension check. [D028](DECISIONS.md#d028) proposes the parameter grid. [D027](DECISIONS.md#d027) defines the pilot. [D024–D026](DECISIONS.md#d024) retain rail first, ship second and separate prescribed roll. [D018–D021](DECISIONS.md#d018) fix the working aircraft and conventions. [D023](DECISIONS.md#d023) updates drawing locations. [D007–D012](DECISIONS.md#d007) and [D014–D016](DECISIONS.md#d014) record research priorities. See the [working equations](dynamics/x500_landing.pdf) and [source package](dynamics/x500_landing_sources.zip). Supervisor guidance covers direction only.
+- **Open evidence** · X500 support properties and thrust history, independent forces, stroke limits, [synchronized railcar motion and roll transfer](research/rail_cross_level/README.md), [ship conditions](research/ship_motion.md), passive mount properties and [remaining literature](literature/download_checklist.md). The inspected supply-vessel example has zero-speed hydrodynamics only.
+
+## Task register
+
+Keep the summary above current. Update only affected rows. Record the handoff ID and relevant file in Evidence, and the actual check in Outcome. Use `todo`, `active`, `blocked` or `done`. Keep past outcomes in the [log](RESEARCH_LOG.md).
+
+| Task | State | Evidence | Outcome | Missing input | Next action |
+| --- | --- | --- | --- | --- | --- |
+| P0.1 | done | [H009](RESEARCH_LOG.md#h009) · [Requirements](REQUIREMENTS.md) | Mapped §§1–4 and checked seven directories | — | Use map in P3 |
+| P0.2 | done | [H023](RESEARCH_LOG.md#h023) · [Requirements](REQUIREMENTS.md) | Separated the reported rail-first guidance from vehicle assumptions | Site requirements | Keep transfer limits explicit |
+| P1.1 | done | [H023](RESEARCH_LOG.md#h023) · [Terms](literature/concepts.md) | Distinguished track, vehicle, mounting point and landing surface | Site axes | Check records before replay |
+| P1.2 | done | [H024](RESEARCH_LOG.md#h024) · [Search](literature/search_log.md#h024--rail-cross-level) | 48 records including 41 archived PDFs | Four outstanding papers and matched data | Seek carrier and landing measurements |
+| P1.3 | done | [H024](RESEARCH_LOG.md#h024) · [Evidence](literature/evidence.csv) | 75 observations for 48 keys | Local motion records | Preserve position and phase conventions |
+| P1.4 | done | [H024](RESEARCH_LOG.md#h024) · [Review](literature/review.md) | Distinguished filtered roll rates from full-band attitude | Synchronized body inputs | Check bandwidth and phase |
+| P2.1 | done | [H023](RESEARCH_LOG.md#h023) · [Diagrams](../pics/x500_landing/landing_schematics.pdf) | Separated the upstream rail model from the shared contact system | Lateral and flexible motion | Check validity of one-way inputs |
+| P2.2 | done | [H024](RESEARCH_LOG.md#h024) · [Cross level](research/rail_cross_level/README.md) · [Parameters](dynamics/x500_landing.pdf) | Checked track-angle and foot-gap scales | Roll transfer and mount measurements | Define operating ranges |
+| P2.3 | done | [H024](RESEARCH_LOG.md#h024) · [Roll checks](research/rail_cross_level/check_cross_level.py) · [Carrier checks](dynamics/check_carriers.py) | Verified spectral moments and conditional pair-force cancellation | Landing histories | Define event limits |
+| P3.1 | done | [H023](RESEARCH_LOG.md#h023) · [Questions](research/proposal.md#1-research-questions) | Added the matched-speed contrast to the isolation question | Response evidence | Analyze rail first |
+| P3.2 | done | [H024](RESEARCH_LOG.md#h024) · [Scope](research/proposal.md#2-proposed-comparison) | Added selected B/C roll sensitivity cases to the shared comparison | Hardware and input limits | Check event and ranking sensitivity |
+| P3.3 | done | [H023](RESEARCH_LOG.md#h023) · [Brief](research/discussion_brief.md) | Incorporated reported guidance | Measurements | Review model boundaries |
+| N1 | done | [H025](RESEARCH_LOG.md#h025) · [Protocol](research/rail_pilot/protocol.md) | Defined trial mount, stroke, band, windows and thresholds | As-built measurements | Check static admissibility at new settings |
+| N2 | done | [H025](RESEARCH_LOG.md#h025) · [Solver](../simulation/rail_pilot/README.md) · [Checks](../data/rail_pilot/refinement.csv) | Verified the selected harmonic cases across time grids and horizons | Nonmonotone approach, broadband events | Recheck for each new input |
+| N3 | done | [H025](RESEARCH_LOG.md#h025) · [Results](research/rail_pilot/README.md) | Tested phase, speed, damping, roll and replay at one frequency | Wider ranges and experimental evidence | Extend the map |
+| N4 | active | [H033](RESEARCH_LOG.md#h033) · [Thrust study](research/rail_thrust/README.md) · [Audit](research/rail_thrust/audit.py) | Verified 304 pairs including equal-impulse checks and two duration refinements | Measured actuator, gear and carrier properties | Compare the zero-speed vessel input with a matched vertical control |
+
+## Workspace inventory
+
+- `docs/` contains the supplied [assignment](assignment.docx), project records, the original [outline](research/research_scope_and_undermind_prompts.md) and [proposal](research/proposal.md). The evidence table is [evidence.csv](literature/evidence.csv).
+- `reference_papers/` contains retrieved literature, an [index](../reference_papers/index.csv) and [SHA-256 manifest](../reference_papers/SHA256SUMS). The originals are third-party material.
+- `data/literature/` contains plot readings. [docs/dynamics](dynamics/README.md) contains the working paper, source package and algebra checks. `pics/x500_landing/` contains the [model](../pics/x500_landing/physical_model.png) and [free bodies](../pics/x500_landing/free_bodies.png), their editable TikZ sources and the three-page figure sheet.
+- [Pilot configuration](../config/rail_pilot/benchmark.json), [numerical code](../simulation/rail_pilot/README.md), [results](../data/rail_pilot/), [response figure](../pics/rail_pilot/rail_response.pdf) and [editable plot](../pics/rail_pilot/plot.py) are separate from the literature readings. The formal thesis remains open.
+- [Range checks](research/mount_range/screen.py), [settings and exclusions](../data/mount_range/screen.csv) and [editable range figure](../pics/mount_range/plot.py) support the N4 parameter study.
+- [Rail grid runner](../simulation/rail_grid/README.md), [configuration](../config/rail_grid/first_batch.json), [results](../data/rail_grid/), [figure](../pics/rail_grid/rail_grid.pdf) and [plot source](../pics/rail_grid/plot.py) document the H027 numerical comparisons.
+- [Travel study runner](../simulation/rail_travel/README.md), [configuration](../config/rail_travel/extension.json), [results](../data/rail_travel/), [figure](../pics/rail_travel/rail_travel.pdf) and [plot source](../pics/rail_travel/plot.py) document the H028 stop and phase checks.
+- [Speed runner](../simulation/rail_speed/README.md), [configuration](../config/rail_speed/descent.json), [results](../data/rail_speed/), [figure](../pics/rail_speed/rail_speed.pdf) and [plot source](../pics/rail_speed/plot.py) document H029.
+- [Mass runner](../simulation/rail_mass/README.md), [configuration](../config/rail_mass/mass.json), [results](../data/rail_mass/), [figure](../pics/rail_mass/rail_mass.pdf) and [plot source](../pics/rail_mass/plot.py) document H030.
+- [Frequency runner](../simulation/rail_frequency/README.md), [configuration](../config/rail_frequency/frequency.json), [results](../data/rail_frequency/), [figure](../pics/rail_frequency/rail_frequency.pdf) and [plot source](../pics/rail_frequency/plot.py) document H031.
+- [Roll runner](../simulation/rail_roll/README.md), [configuration](../config/rail_roll/roll.json), [results](../data/rail_roll/), [figure](../pics/rail_roll/rail_roll.pdf) and [plot source](../pics/rail_roll/plot.py) document H032.
+- [Thrust runner](../simulation/rail_thrust/README.md), [configuration](../config/rail_thrust/thrust.json), [results](../data/rail_thrust/), [figure](../pics/rail_thrust/rail_thrust.pdf) and [plot source](../pics/rail_thrust/plot.py) document H033.

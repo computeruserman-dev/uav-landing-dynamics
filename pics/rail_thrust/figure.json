@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "pics/rail_thrust/plot.py": "6860da3bc4fa037fd0e23d2893dbf807dddf7930cbe2995a1f7b26b33e92223c",
+    "data/rail_thrust/summary.csv": "43162dbb65af0cc5ab6f16ed1172ac4e90760461f7ebc8bad6c5a644788114c1",
+    "data/rail_thrust/crossover/timing.csv": "f4f505200a23065058877c69eb521152ab8bd526d209a3d77c839ecc8eeca843"
+  },
+  "pdf_points": [
+    604,
+    500
+  ],
+  "png_pixels": [
+    5034,
+    4167
+  ],
+  "dpi": 600,
+  "packages": {
+    "reportlab": "4.4.10",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0"
+  },
+  "processing": "A, B and D use separate phase maxima at 0.125 ms. C uses 0.03125 ms data on each side of the end of the thrust ramp. Lines join samples."
+}

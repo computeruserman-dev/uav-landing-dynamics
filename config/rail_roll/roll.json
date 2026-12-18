@@ -1,0 +1,16 @@
+{
+  "pilot": "config/rail_pilot/benchmark.json",
+  "mount": "C25D25",
+  "heave_Hz": 1.25,
+  "roll_Hz": [0.65, 1.25],
+  "primary_mrad": 0.50,
+  "supplemental_mrad": [0.16, 1.50],
+  "common_s": 20,
+  "periods": 4,
+  "event_window_s": 2,
+  "initial_steps_s": [0.00025, 0.000125],
+  "min_step_s": 0.00003125,
+  "late_compression_guard_m": 0.0001,
+  "trace_s": 0.4,
+  "trace_phase_deg": [0, 270]
+}
