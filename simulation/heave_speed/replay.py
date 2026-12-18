@@ -7,6 +7,11 @@ from sweep import cfg, m, num, read, write
 import metrics
 
 
+def replay_cycles(row):
+    # Include the short late flight beyond 2.55 s in the V check.
+    return 4 if row['family']=='V' and float(row['speed_m_s'])==.7 else 1
+
+
 def check(r):
     f = r['family']
     speed, phase = float(r['speed_m_s']), float(r['phase_deg'])
@@ -18,8 +23,7 @@ def check(r):
     m.LT = 0j
     case = m.Landing(kind, phase)
     dt = 1/(m.freq*cfg['steps_per_cycle'][f]*2**int(r['level']))
-    cycles = 1 if f=='M' else (4 if speed==.7 else 1)
-    hist, ids, stop = m.simulate(case,dt,cycles)
+    hist, ids, stop = m.simulate(case,dt,replay_cycles(r))
     assert stop == r['stop'] and ids == [0,1,2,3]
     events, flights, issues = metrics.crossings(case,hist,ids)
     assert not issues, issues
@@ -56,7 +60,8 @@ def check(r):
                 max_event_change_s=max(errors),energy_error=metrics.energy_error(hist,case.speed))
 
 
-def main(folder):
+def selected(folder):
+    """Select each retained B and C row once, in replay order."""
     rows = read(folder/'runs.csv')+read(folder/'extra/runs.csv')
     index = {(r['stage'],r['family'],float(r['speed_m_s']),float(r['phase_deg']),r['kind']):r
              for r in rows}
@@ -72,12 +77,15 @@ def main(folder):
         if not r['stop'] and min(m.limit-float(r['gear_m']),m.pad['compression_m']-float(r['max_m']),
                                  m.pad['extension_m']+float(r['min_m']))<num['travel_m']:
             chosen.append(k[:-1])
+    return [index[job+(kind,)] for job in dict.fromkeys(chosen) for kind in 'BC']
+
+
+def main(folder):
     checks = []
-    for job in dict.fromkeys(chosen):
-        for kind in 'BC':
-            result = check(index[job+(kind,)])
-            assert result['energy_error']<num['balance_relative']
-            checks.append(result)
+    for row in selected(folder):
+        result = check(row)
+        assert result['energy_error']<num['balance_relative']
+        checks.append(result)
     write(folder/'replay.csv', checks)
     print(len(checks),'four-foot histories checked')
 

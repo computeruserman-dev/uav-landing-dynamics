@@ -10,6 +10,7 @@ root = Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(root/'simulation/heave_speed'))
 from sweep import read, write, cfg, m, num, jobs
 import refine
+from replay import replay_cycles, selected
 
 
 def near(x,y,atol=1e-9):
@@ -41,10 +42,13 @@ def history(r):
     near(get('foot_N'),get('peak_N')/4)
     near(w*get('step_s')*cfg['steps_per_cycle'][f]*2**(int(r['level'])-1),2*pi)
     times = events(r)
-    assert times==sorted(times) and all(0<t<get('elapsed_s') for t in times)
+    end = get('elapsed_s')
+    assert all(a<b for a,b in zip([0]+times,times+[end]))
+    assert 0<get('first_s')<=(times[0] if times else end)
+    assert 0<get('peak_s')<=end and sum(t<=get('peak_s') for t in times)%2==0
     assert len(times)//2==get('returns')
     assert get('episode')==1+sum(t<=get('peak_s') for t in times[1::2])
-    assert get('cycle_N')<=get('first_N')<=get('peak_N')
+    assert 0<get('cycle_N')<=get('first_N')<=get('peak_N')
     if times:
         near(max(get('first_N'),get('later_N')),get('peak_N'))
     else:
@@ -105,8 +109,18 @@ def check(folder, expected):
         p = dict(stage=j[0],family=j[1],speed_m_s=j[2],phase_deg=j[3],level=b['level'],
                  status=status,first_pct=None,whole_pct=None,az_pct=None,grid_delta_pp=None,
                  first_label='',whole_label='')
+        for r in (b,c):
+            for k in ('closing_m_s','first_N','peak_N','peak_s','episode','returns','az_m_s2'):
+                p[r['kind']+'_'+k] = float(r[k])
+            p[r['kind']+'_gear_mm'] = 1000*float(r['gear_m'])
+        p.update(C_min_mm=1000*float(c['min_m']),C_max_mm=1000*float(c['max_m']),
+                 C_min_reaction_N=float(c['reaction_N']))
+        for r in (b,c):
+            p[r['kind']+'_first_window'] = 'release' if events(r) else 'cycle'
+            p[r['kind']+'_cycle_N'] = float(r['cycle_N'])
+        p.update(cycle_pct=None,cycle_label='')
         if status=='complete':
-            for k,label in [('first_N','first'),('peak_N','whole')]:
+            for k,label in [('first_N','first'),('peak_N','whole'),('cycle_N','cycle')]:
                 a,z = compare(x,y,k),compare(b,c,k)
                 guard = 100*num['ratio_guard']
                 p[label+'_pct'] = z
@@ -114,12 +128,6 @@ def check(folder, expected):
                                      else 'undecided')
             p['az_pct'] = compare(b,c,'az_m_s2')
             p['grid_delta_pp'] = abs(compare(x,y,'peak_N')-p['whole_pct'])
-        for r in (b,c):
-            for k in ('closing_m_s','first_N','peak_N','peak_s','episode','returns','az_m_s2'):
-                p[r['kind']+'_'+k] = float(r[k])
-            p[r['kind']+'_gear_mm'] = 1000*float(r['gear_m'])
-        p.update(C_min_mm=1000*float(c['min_m']),C_max_mm=1000*float(c['max_m']),
-                 C_min_reaction_N=float(c['reaction_N']))
         pairs.append(p)
     return pairs
 
@@ -145,6 +153,40 @@ def summarize(pairs):
             s[name+'_deg'] = point['phase_deg'] if point else None
         result.append(s)
     return result
+
+
+def check_replays(folder):
+    """Match each pilot record to the corresponding retained heave integration."""
+    def identity(row):
+        return key(row)+(row['kind'],)
+    rows = read(folder/'replay.csv')
+    expected = {identity(r):r for r in selected(folder)}
+    assert len(rows)==len(expected)==32 and {identity(r) for r in rows}==set(expected)
+    for r in rows:
+        ref = expected[identity(r)]
+        assert r['stop']==ref['stop']
+        near(2*float(r['step_s']), ref['step_s'], 1e-12)
+        end = float(r['end_s'])
+        if ref['stop']:
+            assert abs(end-float(ref['elapsed_s']))<num['event_s']
+            near(r['margin_m'],0)
+        else:
+            near(end,replay_cycles(ref)*2*pi/cfg['omega_rad_s'][r['family']])
+            assert float(r['margin_m'])>0
+        assert float(ref['peak_s'])<=end+1e-9
+        if r['kind']=='C':
+            assert float(ref['stroke_peak_s'])<=end+1e-9
+        assert int(r['returns'])==sum(t<=end+1e-9 for t in events(ref))//2
+        change = abs(float(r['peak_N'])/float(ref['peak_N'])-1)
+        near(r['peak_change'],change,1e-11)
+        assert 0<=float(r['peak_change'])<num['peak_relative'] and change<num['peak_relative']
+        travel = max(abs(float(r[k])-float(ref[k])) for k in ('gear_m','max_m'))
+        assert travel<num['travel_m']
+        if not ref['stop']:
+            assert float(r['margin_m'])>travel
+        assert 0<=float(r['max_event_change_s'])<num['event_s']
+        # metrics.energy_error already divides by initial kinetic energy.
+        assert 0<=float(r['energy_error'])<num['balance_relative']
 
 
 def main(folder, out, previous=None):
@@ -187,18 +229,14 @@ def main(folder, out, previous=None):
         ident = key(p)[1:]
         if ident in seen:
             q = seen[ident]
-            for k in ('status','whole_label','first_label','B_returns','C_returns'):
+            for k in ('status','whole_label','first_label','cycle_label','B_first_window',
+                      'C_first_window','B_returns','C_returns'):
                 assert p[k]==q[k],(ident,k)
             for k in ('B_peak_N','C_peak_N'):
                 assert abs(p[k]/q[k]-1) < num['peak_relative']
         seen[ident] = p
     print('Distinct inputs by status',dict(Counter(p['status'] for p in seen.values())))
-    replay = read(folder/'replay.csv')
-    assert len(replay)==32
-    for r in replay:
-        assert float(r['peak_change'])<num['peak_relative']
-        assert float(r['max_event_change_s'])<num['event_s']
-        assert float(r['energy_error'])<num['balance_relative']*.5*m.m
+    check_replays(folder)
     out.mkdir()
     write(out/'pairs.csv',pairs)
     write(out/'additional.csv',extra)

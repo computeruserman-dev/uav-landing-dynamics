@@ -32,7 +32,13 @@ On the main V grid, the rigid peak occurred after full separation at 0 of 24 pha
 
 At 0.80 m/s and 0° the first rigid peak was 223.28 N. The aircraft released at 50.14 ms and returned at 415.53 ms. The next peak reached 309.21 N at 431.75 ms. C peaked at 189.84 N during first contact. The paired reduction rose from **14.98% for first impact to 38.60% over the landing** because the rigid denominator increased. The minimum C reaction including preload was −23.64 N. This result requires a guide capable of pulling downward. On the same grid 15 of 24 C histories required tension.
 
-At 0.80 m/s the whole-landing reduction spanned 18.20–24.11% for M and 15.97–38.60% for V. At 0.90 and 0.93 m/s only 12 and 9 V pairs respectively completed the 24 phases. A complete phase range cannot be assigned to either speed.
+At 0.80 m/s the whole-landing reduction spanned 18.20–24.11% for M and 15.97–38.60% for V. At 0.90 and 0.93 m/s only 12 and 9 V pairs respectively completed the 24 phases. A complete phase range cannot be assigned to either speed. The summary counts tensile reactions only in complete pairs. At 0.90 and 0.93 m/s these counts are 5 of 12 and 3 of 9 respectively. Including complete C histories whose B control stopped gives 10 of 17 and 7 of 13. Those extra histories provide no paired ranking.
+
+## Comparing the first force peaks
+
+The [pilot window](../rail_pilot/protocol.md#operational-rules) ends at first release when the aircraft separates. Under continuous support it ends at the first compression minimum following the initial maximum. Of the 881 distinct complete comparisons, 736 used release on both sides and two used the compression cycle on both sides. In 143 cases only B released. In 96 of those cases the pilot reduction differed from the comparison of first compression cycles by more than 0.5 percentage points.
+
+At 1.25 Hz, 0.93 m/s and 87.25°, the [retained runs](../../../data/heave_speed/extra/runs.csv) give 46.29 N for the first B cycle and 57.45 N before the first B release. C remained supported and reached 37.96 N on its first cycle and 46.40 N over the landing. The [phase comparison](../../../data/heave_speed/additional.csv) gives **18.01%** reduction over matching first cycles, **33.93%** under the pilot rule and **19.23%** over the whole landing. Use the cycle comparison when the question concerns initial compression alone.
 
 ## Two different travel limits
 
@@ -71,7 +77,7 @@ The monotone limit in V is U ≈ 0.938493 m/s. At 0.938 m/s and nominal phase 90
 
 ## Verification and interpretation
 
-- The [solver](../../../simulation/heave_speed/vertical.cpp) uses the exact vertical symmetry of this model. All 16 low-speed pairs reproduced H037 within the audit tolerances. The [32 four-foot replays](../../../data/heave_speed/replay.csv) checked transient peaks, switches, small clearances and stop sides. Relative peak differences stayed below 0.00131%.
+- The [solver](../../../simulation/heave_speed/vertical.cpp) uses the exact vertical symmetry of this model. All 16 low-speed pairs reproduced H037 within the audit tolerances. The [32 four-foot replays](../../../data/heave_speed/replay.csv) checked transient peaks, switches, small clearances and stop sides. The [audit](audit.py) matches all 32 identities to the selected histories and checks the dimensionless energy residual against 0.001. The maximum replay residual was below 0.00263% of initial aircraft kinetic energy. Relative peak differences stayed below 0.00131%.
 - The 4,626 integrations include repeated grids. One of 2,314 refinement comparisons failed. At V, 0.70 m/s and 300° the rigid 0.25 ms grid missed a 0.189 ms flight near 2.555 s. Two finer grids and pilot replay resolved it. All retained pairs passed both member checks. No timeout or unresolved pair remained.
 - For accepted grid comparisons the maximum relative load change was below 0.0074%, travel change below 0.00089 mm and event shift below 9 ns. The largest energy residual across all attempts was below 0.043% of initial aircraft kinetic energy. Complete runs checked the last three single periods over about 40 s. A separate run reproduced the archived simulation and comparison tables byte for byte.
 - The first implementation used a compression cycle for every first peak. The final run follows [H025](../rail_pilot/protocol.md#operational-rules) through the first release where present, preserving the cycle separately. For sustained contact it uses the cycle minimum. No whole-event ranking includes a stopped pair.
