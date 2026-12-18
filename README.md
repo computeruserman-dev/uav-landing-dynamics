@@ -6,7 +6,7 @@
 
 [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Rail results](#2-rail-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
-The [railcar simulations](docs/research/rail_pilot/README.md) show how a lower peak load can come at the cost of greater pad travel. The ship motion input is defined, but ship landing simulations and experimental validation are still pending.
+The [railcar simulations](docs/research/rail_pilot/README.md) show how a lower peak load can come at the cost of greater pad travel. The [zero-speed vessel study](docs/research/ship_landing/README.md) applies the same model to a regular wave. Experimental validation remains open.
 
 [![Side and plan views of the X500 v2 model. Four compliant feet contact a rigid pad that can move vertically on a guided spring and damper above the carrier.](pics/x500_landing/physical_model.png)](pics/x500_landing/landing_schematics.pdf)
 
@@ -44,6 +44,12 @@ The solver sums all four foot forces at each instant and takes the largest total
 
 **Why track force and acceleration separately?** With the passive mount, extending the thrust decay from 15.6 to 80 ms after touchdown lowered the largest gear force across eight phases from 127.44 to 122.30 N. The largest upward acceleration rose from 44.43 to 50.15 m/s² because residual thrust also acts on the airframe. These [prescribed thrust histories](pics/rail_thrust/rail_thrust.pdf) test sensitivity. The [phase summaries](data/rail_thrust/summary.csv) do not establish an optimal motor shutdown time.
 
+### Vessel comparison
+
+For an assumed 0.10 m incident wave amplitude and zero forward speed, the passive mount reduced peak total gear force by **18.81–18.93%** over eight arrival phases. Removing pitch changed the passive peak by at most 0.47 N but changed the number of aircraft returns at four phases. Some separation margins were only micrometres. In a separate vertical-only comparison, matching peak base speed still left a wider range of force reductions at 1.25 Hz than at 0.125 Hz.
+
+[Study and limits](docs/research/ship_landing/README.md) · [Phase comparisons](data/ship_landing/pairs.csv) · [Figure](pics/ship_landing/ship_landing.pdf) · [Reproduction guide](simulation/ship_landing/README.md)
+
 ## 3. Workspace map
 
 | Directory | Contents |
@@ -80,13 +86,13 @@ done
 Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The audit leaves the archived files unchanged.
 
 - **Run a simulation** with the [rail pilot guide](simulation/rail_pilot/README.md) and its [assumptions](docs/research/rail_pilot/protocol.md). The pilot uses only standard Python.
-- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md) and [thrust](simulation/rail_thrust/README.md) runs also need a C++17 compiler available as `clang++`.
+- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md) and [vessel](simulation/ship_landing/README.md) runs also need a C++17 compiler available as `clang++`.
 - **Build the mechanics note** using the [LaTeX instructions](docs/dynamics/README.md) or the [portable source archive](docs/dynamics/x500_landing_sources.zip).
 
 ## 5. Evidence and next steps
 
 [Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The sampled cases do not establish where isolation starts to amplify impact.
 
-The next study will apply the same landing model to a [wave-excited vessel at zero forward speed](docs/research/ship_motion.md#h023-comparison-input). A separate comparison will match the peak vertical speed at the mounting point across carriers.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. A proposed extension would increase peak base speed in both vertical controls while screening approach and travel limits.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.

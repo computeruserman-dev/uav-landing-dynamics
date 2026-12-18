@@ -312,3 +312,20 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Outcome** · [D036](DECISIONS.md#d036) separates [read-only recovery](workflow/session_start.md) from [branch work and review](../AGENTS.md#5-issues-and-branches). The [early plan](EARLY_STAGE_PLAN.md#7-reusable-instructions-for-codex) retains its original preparation prompts. Work is on `docs/1-thesis-workflow`.
 - **Checks** · Checked Markdown links and anchors. The startup Git queries left HEAD, refs, index, working status, file sizes and modification times unchanged. The GitHub connector could not list this private repository. The signed-in web interface provided Issue and PR access, and Git over SSH worked.
 - **Resume** · Check [Issue #1](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/1) and [PR #2](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2) for the reviewed revision and approval state. No new simulations. N4 remains active at [H033](#h033) with the [zero-speed vessel comparison](research/ship_motion.md#h023-comparison-input) next when requested.
+
+## H037
+
+**19 December 2026 · Zero-speed vessel and matched vertical controls · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3)**
+
+- **Method** · [D037](DECISIONS.md#d037), [protocol](research/ship_landing/protocol.md), [runner](../simulation/ship_landing/README.md). Checked the pinned MSS entry, paired B/C at eight phases and separated pitch, amplitude and frequency using three vertical controls. H036 and D036 belong to the independent [workflow PR #2](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/2).
+- **Evidence** · [Report](research/ship_landing/README.md), [pairs](../data/ship_landing/pairs.csv), [figure](../pics/ship_landing/ship_landing.pdf). Vessel peak force fell 18.81–18.93% and upward acceleration 21.73–22.09%. Maximum downward pad travel was 17.97 mm. Pitch changed four passive return counts. At matched peak base speed the phase span grew from 0.024 to 0.095 percentage points with frequency.
+- **Checks** · The 0.8 s rail recurrence block was too short for a 2 s event record. Grouped ten rail cycles without changing forcing or steps. All 160 grid checks passed. The [audit](research/ship_landing/audit.py) covered 240 integrations and 32 rail overlaps. Python replay checked 16 onsets and 40 rebound cases across grids. Reproduced all eight files byte for byte.
+- **Resume** · N4 remains active. Propose increasing the matched vertical base speed at both frequencies, checking free approach, travel and recurrence before interpreting any force reversal. Micrometre gaps limit event claims. No underway data, equipment calibration or experimental validation.
+
+## H041
+
+**19 December 2026 · Review of [H037](#h037) · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3) · [PR #4](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4)**
+
+- **Correction** · The original archive check accepted reported grid differences and ignored the sign of the maximum minimum foot gap. The [audit](research/ship_landing/audit.py) now recomputes the differences from individual events and extrema, matches the replay cases and checks separation against the flight intervals under [D037](DECISIONS.md#d037).
+- **Checks** · A [fresh run](../simulation/ship_landing/README.md) reproduced the eight numerical files, including 240 integrations, 12,516 events, 160 grid comparisons, 16 onset checks and 40 rebound records. All 32 rail comparisons passed. Ten altered copies were rejected, including a 0.30 ms event shift and two reversed gap signs. The figure and manifest matched.
+- **Scope** · The [vessel result](research/ship_landing/README.md) still gives 18.81–18.93% force reduction at eight phases. Small gaps remain sensitive to foot geometry. Use the replay for gap magnitudes. This review adds no carrier conditions or physical validation.
