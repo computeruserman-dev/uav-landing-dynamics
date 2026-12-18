@@ -4,9 +4,9 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Rail results](#2-rail-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
-The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. Experimental validation remains open.
+The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. Experimental validation remains open.
 
 [![Side and plan views of the X500 v2 model. Four compliant feet contact a rigid pad that can move vertically on a guided spring and damper above the carrier.](pics/x500_landing/physical_model.png)](pics/x500_landing/landing_schematics.pdf)
 
@@ -28,7 +28,9 @@ In case C, force peaked **16.5 ms** after touchdown. The pad reached maximum com
 
 [Response curves (PDF)](pics/rail_pilot/rail_response.pdf) · [Source rows A, B0 and C0](data/rail_pilot/runs.csv) with `grid=fine` and `planned_cycles=20`
 
-## 2. Rail studies
+## 2. Landing studies
+
+### Rail studies
 
 The solver sums all four foot forces at each instant and takes the largest total over the full observation window. For matched arrival phases, the [force reduction](docs/dynamics/x500_landing.pdf) is $100(1-P_C/P_B)$ percent, where $P_B$ and $P_C$ are the rigid and passive peaks. A negative value indicates amplification. If a run reaches a travel limit, the solver stops and the pair is excluded from whole-landing comparisons.
 
@@ -55,6 +57,12 @@ For an assumed 0.10 m incident wave amplitude and zero forward speed, the passiv
 At 1.25 Hz and 0.80 m/s peak vertical base speed, a rebound set the rigid peak in 12 of 24 phases. The passive guide required tension in 15. Across the full study, 881 distinct pairs completed and all had a lower passive peak. Another 172 pairs reached a leg or guide limit and have no whole-landing ranking. These are synthetic heave tests.
 
 [Study](docs/research/heave_speed/README.md) · [Grid summary](data/heave_speed/summary.csv) · [Travel and force figure](pics/heave_speed/heave_speed.pdf) · [Approach sensitivity](pics/heave_speed/approach.pdf) · [Reproduction](simulation/heave_speed/README.md)
+
+### When the passive peak is higher
+
+At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad at damping ratio 0.10 lowered the first compression cycle peak by 22.00%. A second compression raised the force to 64.74 N versus 62.91 N for the rigid pad. Both the peak before first release and the whole-landing peak **increased by 2.90%**. With the same spring and damping ratio 0.25, the whole peak fell by 7.07% relative to rigid. This is a controlled heave simulation with a bilateral guide.
+
+[Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
 
 ## 3. Workspace map
 
@@ -92,13 +100,13 @@ done
 Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The audit leaves the archived files unchanged.
 
 - **Run a simulation** with the [rail pilot guide](simulation/rail_pilot/README.md) and its [assumptions](docs/research/rail_pilot/protocol.md). The pilot uses only standard Python.
-- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md), [vessel](simulation/ship_landing/README.md) and [speed](simulation/heave_speed/README.md) runs also need a C++17 compiler available as `clang++`.
+- **Reproduce the larger studies** using the guide in each [simulation folder](simulation/). The [roll](simulation/rail_roll/README.md), [thrust](simulation/rail_thrust/README.md), [vessel](simulation/ship_landing/README.md), [speed](simulation/heave_speed/README.md) and [mount](simulation/mount_heave/README.md) runs also need a C++17 compiler available as `clang++`.
 - **Build the mechanics note** using the [LaTeX instructions](docs/dynamics/README.md) or the [portable source archive](docs/dynamics/x500_landing_sources.zip).
 
 ## 5. Evidence and next steps
 
-[Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The sampled cases do not establish where isolation starts to amplify impact.
+[Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. A proposed extension would vary mount stiffness and damping while resolving the narrow range of phases near slow closure.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. A proposed follow-up would hold the touchdown state fixed to separate changes in approach from the response after contact.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.

@@ -331,6 +331,24 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks** · The 0.25 ms grid missed a 0.189 ms flight. Finer steps resolved it. Separated the first compression cycle from the first-release window and recomputed. [Audit](research/heave_speed/audit.py) verified 16 pinned reference pairs and all final gates. Replayed 32 four-foot histories and checked 18 inverse-map phases. Reproduced numerical files byte for byte.
 - **Resume** · N4 remains active. Propose varying admissible mount stiffness and damping with locally refined phase, retaining travel and tension checks. No measured hardware, nonmonotone approach or general amplification boundary.
 
+## H039
+
+**19 December 2026 · Joint stiffness and damping · [Issue #7](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/7)**
+
+- **Method** · [D039](DECISIONS.md#d039), [protocol](research/mount_heave/protocol.md), [runner](../simulation/mount_heave/README.md). Extended the [H038 heave sweep](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) from an independent branch. H036–H038 are tracked in PRs #2, #4 and #6.
+- **Evidence** · [Report](research/mount_heave/README.md), [pairs](../data/mount_heave/tables/pairs.csv), [figure](../pics/mount_heave/mount_heave.pdf). Among 1,510 distinct inputs, 437 stopped. Of 1,073 complete pairs, 930 reduced force, 40 remained within the guard and 103 amplified it. At 0.93 m/s and 91.5° the 5 Hz mount at ζ = 0.10 reduced the first compression peak by 22.00% yet increased the whole peak by 2.90% before release.
+- **Checks** · The 15° grid missed the reversal. Additional phase, speed, spring and damping checks resolved it. All 3,052 member grid checks passed. Verified 52 prior overlaps and 177 four-foot replay histories. Reproduced all 13 numerical files byte for byte.
+- **Resume** · N4 remains active. A proposed fixed-state restart could separate altered closing conditions from damping after contact. Keep actual touchdown, work, stops and reaction explicit. The targeted grid gives no prevalence or experimental validation.
+
+## H040
+
+**19 December 2026 · Review of [H039](#h039) · [Issue #7](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/7) · [PR #8](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/8)**
+
+- **Scope** · Applied [D039](DECISIONS.md#d039) in the [report](research/mount_heave/README.md). In the low-damping example the first cycle fell 22.00%, while the first-window and whole peaks rose 2.90%. The [protocol](research/mount_heave/protocol.md#h040-review-of-execution) records the finer starting steps for 734 supplemental pairs.
+- **Correction** · The original replay selection missed six acceleration comparisons. Eight added [histories](../data/mount_heave/replay.csv) bring the total to 185. All 103 distinct increases in whole force and 111 in acceleration retained their signs outside the guard. The 52 comparisons with H038 cover 51 different inputs.
+- **Checks** · Reproduced the grid and four-foot results in fresh directories. All 177 earlier replays matched. The [audit](research/mount_heave/report.py) rejected sign reversals between grids, replays and repeated settings, missing or duplicate replays and a replay inside the acceleration guard. Regenerated figure files matched. Only the paired table hash changed in the [figure manifest](../pics/mount_heave/figure.json).
+- **Resume** · N4 remains at H039. The comparison includes different touchdown states and assumes bilateral restraint. A fixed-state restart remains proposed. [Reproduction](../simulation/mount_heave/README.md) requires the pinned H038 inputs. No physical validation.
+
 ## H041
 
 **19 December 2026 · Review of [H037](#h037) · [Issue #3](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/3) · [PR #4](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/4)**
@@ -346,3 +364,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · The [paired tables](research/heave_speed/README.md#comparing-the-first-force-peaks) now identify both first windows and compare matching compression cycles under [D038](DECISIONS.md#d038). Among 881 complete inputs, 143 used different windows. At 0.93 m/s and 87.25° the reductions were 18.01% for matched cycles, 33.93% under the pilot rule and 19.23% over the landing. The tension summary counts complete pairs.
 - **Checks** · The [audit](research/heave_speed/audit.py) binds the 32 four-foot replays to expected histories and applies the 0.001 energy threshold once. Fresh runs reproduced 4,626 grid histories including the known coarse miss at 0.70 m/s and 300°. The retained grids and 16 H037 checks passed. Existing table columns and plots were unchanged. The [manifest](../pics/heave_speed/figure.json) tracks the extended tables.
 - **Scope** · All 881 whole-force reductions and 172 exclusions remain unchanged. The [reproduction guide](../simulation/heave_speed/README.md) covers the H037 comparison. Continue to distinguish the window definitions when comparing mounts.
+
+## H043
+
+**19 December 2026 · Integration checks for [H039](#h039) and [H040](#h040) · [Issue #7](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/7) · [PR #8](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/8)**
+
+- **Inputs** · The H038 review in [PR #6](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) added window identifiers and matched-cycle comparisons to both reference tables. Checked every original column and the vertical solver against the earlier version. Updated the [pinned hashes](../config/mount_heave/grid.json) and [input manifest](../data/mount_heave/primary/inputs.json).
+- **Checks** · A [fresh run](../simulation/mount_heave/README.md) reproduced all numerical outputs byte for byte, including 3,936 grid records, 185 replay histories, 2,884 trace samples and 52 comparisons across 51 H038 inputs. Only the configuration hash changed in the run manifest.
+- **Resume** · [D039](DECISIONS.md#d039) still applies. N4 remains at the [joint mount study](research/mount_heave/README.md). Holding the touchdown state fixed would help separate approach changes from post-contact response. The guide and gear remain uncalibrated.

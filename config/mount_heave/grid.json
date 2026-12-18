@@ -1,0 +1,19 @@
+{
+  "pilot": "config/rail_pilot/benchmark.json",
+  "frequency_Hz": 1.25,
+  "r": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45],
+  "zeta": [0.10, 0.25, 0.50],
+  "common_m_s": [0.80, 0.93],
+  "phase_step_deg": 15,
+  "extra_common_deg": [85, 91.5],
+  "q": 0.999,
+  "surface_angles_deg": [75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140],
+  "cycles": 50,
+  "steps_per_cycle": [3200, 6400, 12800, 25600],
+  "source_commit": "a6a1db7eb2316453bf54d31166cf191adf290961",
+  "sources": {
+    "simulation/heave_speed/vertical.cpp": "ac9cd34fd2c206194465bbc8a5744c6b1c7c80fe059f6bb69ec8168c73a13529",
+    "data/heave_speed/pairs.csv": "bfea56afc52e6728dfa6646b3be29ed4c294d3927780868d954205634aa76a99",
+    "data/heave_speed/additional.csv": "59b15ff75f1cd8e4b267a61ff8c077dc1010969a610b288ce3103544b1940121"
+  }
+}

@@ -296,6 +296,14 @@ Retain [D033](#d033) nominal-phase pairing. For strictly monotone harmonic heave
 
 Preserve [D027](#d027) first release, first compression cycle and whole peak separately. A later peak during sustained contact needs no new strike. Apply [D029](#d029) tension reporting and [D030](#d030) exclusions to both sides. The inverse map here requires a single vertical harmonic and a unique free root. Revisit it for angular motion, nonmonotone approach or different thrust control.
 
+## D039
+
+**Working interpretation · 19 December 2026 · [H039](RESEARCH_LOG.md#h039) · Peak amplification under sustained contact**
+
+Keep [D027](#d027), [D029](#d029), [D030](#d030) and the [H038 phase and window rules](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6). For a peak reversal show the first compression cycle for both attachments alongside the release-based first window and the whole peak. Check the release times before attributing a later peak to a new strike. In the [mount grid](research/mount_heave/README.md) all 103 distinct guarded increases had a smaller C first cycle. A second compression can dominate before any release.
+
+Use common nominal input for hardware comparisons. Treat fixed free-surface speed probes as separate evidence because their excitation changes with the mount. Report the two-grid guard around equality, signed guide reaction and travel exclusions. A nominally paired reversal includes approach changes. A causal claim about damping after touch would need a separate controlled initial-state comparison. Revisit the interpretation with calibrated support and contact data.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
