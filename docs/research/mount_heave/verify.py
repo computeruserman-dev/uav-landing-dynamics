@@ -52,6 +52,12 @@ def events(row):
     return [float(t) for t in row['switches_s'].split('|') if t]
 
 
+def check_reaction(a,b,label):
+    """Withhold the support interpretation on zero or inconsistent minima."""
+    x,y = float(a),float(b)
+    assert isfinite(x) and isfinite(y) and x*y>0, (label,'reaction_N',x,y)
+
+
 def history(row):
     def f(k):
         return float(row[k])
@@ -162,6 +168,8 @@ def verify(folder):
         if check['final']=='True':
             k = b['kind']
             assert ok and p[k]==b['run'] and p['low_'+k]==a['run'],p['pair']
+            if k=='C':
+                check_reaction(a['reaction_N'],b['reaction_N'],p['pair'])
             assert (p['pair'],k) not in retained
             retained.add((p['pair'],k))
             for field in ('level','horizon'):

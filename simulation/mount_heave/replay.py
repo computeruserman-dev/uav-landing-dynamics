@@ -38,7 +38,7 @@ def check(row):
     cycles = max(1, ceil(m.freq*(target+dt)))
     horizon = ceil(m.freq*value('elapsed_s'))
     expected = [float(t) for t in row['switches_s'].split('|') if t]
-    # A later rebound can determine travel even when force peaks immediately.
+    # A later rebound can determine travel or require tensile support.
     while True:
         hist, ids, reason = m.simulate(case, dt, cycles)
         assert ids == [0, 1, 2, 3] and reason == stop, (row['run'], reason, stop)
@@ -47,11 +47,15 @@ def check(row):
         high = max(p.u[3] for p in hist)
         travel = max(abs(gear-value('gear_m')), abs(low-value('min_m')),
                      abs(high-value('max_m')))
-        if stop or cycles >= horizon or travel <= m.num['travel_m']:
+        reaction = (min(m.mp*m.g+m.kp*p.u[3]+case.cp*p.u[7] for p in hist)
+                    if case.isolated else None)
+        sign_ok = reaction is None or reaction*value('reaction_N') > 0
+        if stop or cycles >= horizon or (travel <= m.num['travel_m'] and sign_ok):
             break
         cycles = min(cycles*2, horizon)
         del hist
     assert travel <= m.num['travel_m'], (row['run'], travel)
+    assert sign_ok, (row['run'], reaction, row['reaction_N'])
     margin = min(m.limit-gear, low+case.extension, case.compression-high)
     if not stop:
         assert margin > 0
@@ -91,8 +95,6 @@ def check(row):
     first_change = abs(first/value('first_N')-1)
     cycle_change = abs(cycle_peak/value('cycle_N')-1)
     assert max(peak_change, first_change, cycle_change) <= m.num['peak_relative'], row['run']
-    reaction = (min(m.mp*m.g+m.kp*p.u[3]+case.cp*p.u[7] for p in hist)
-                if case.isolated else None)
     return dict(run=row['run'], kind=case.kind, step_s=dt, end_s=end, stop=stop,
                 first_N=first, cycle_N=cycle_peak, peak_N=top.force, peak_s=top.t-start,
                 episode=episode, returns=len(flights), gear_m=gear, min_m=low, max_m=high,

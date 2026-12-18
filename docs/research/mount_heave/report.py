@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from verify import verify, near, ROOT
+from verify import verify, near, check_reaction, m, g, ROOT
 sys.path.insert(0,str(ROOT/'simulation/mount_heave'))
 from grid import read, write, num, cfg, digest, source, design
 import local
@@ -64,6 +64,11 @@ def compare(folder, name, replay):
             row['replay_pct']=reduction(replay[ids[0]],replay[ids[1]],'peak_N')
         if row['whole_label']=='higher':
             assert row['replay_pct'] < -100*num['ratio_guard']
+        if row['az_label']=='higher':
+            # With thrust off, the maximum acceleration coincides with peak force.
+            assert all(i in replay for i in ids), p['pair']
+            bz,cz = (float(replay[i]['peak_N'])/m-g for i in ids)
+            assert bz>0 and cz/bz>1+num['ratio_guard'], p['pair']
         yield row
 
 
@@ -93,6 +98,7 @@ def overlaps(rows,parent):
         for a in csv.DictReader(source(path,parent).decode().splitlines()):
             if a['family']=='V' and a['stage'] in ('main','phase','local'):
                 old.setdefault((float(a['speed_m_s']),float(a['phase_deg'])),a)
+    matched = set()
     count = 0
     for p in rows:
         r,z,u,d = key(p)
@@ -106,20 +112,28 @@ def overlaps(rows,parent):
             assert abs(p[k]/float(a[k])-1)<num['peak_relative']
             near(p[kind+'_returns'],float(a[kind+'_returns']))
         assert abs(p['C_max_m']-float(a['C_max_mm'])/1000)<num['travel_m']
+        matched.add((u,d))
         count+=1
-    print(count,'H038 reference comparisons')
-    assert count>=52
+    print(count,'H038 reference comparisons across',len(matched),'distinct inputs')
+    # 24 regular phases at each speed, plus three available targeted phases.
+    expected = {(u,d) for u in cfg['common_m_s'] for d in range(0,360,cfg['phase_step_deg'])}
+    expected.update({(.80,85),(.93,85),(.93,91.5)})
+    assert matched==expected, matched.symmetric_difference(expected)
 
 
 def main(folder,out,parent):
     for path,sha in json.loads((folder/'primary/inputs.json').read_text())['sha256'].items():
         assert digest(ROOT/path)==sha
-    replay = {a['run']:a for a in read(folder/'replay.csv')}
+    records = read(folder/'replay.csv')
+    replay = {a['run']:a for a in records}
     chosen = select(folder)
-    assert list(replay)==[a['run'] for a in chosen]
+    assert [a['run'] for a in records]==[a['run'] for a in chosen], 'Replay selection mismatch'
     for a in chosen:
         b = replay[a['run']]
-        assert a['stop']==b['stop']
+        assert a['kind']==b['kind'] and a['stop']==b['stop']
+        near(2*float(b['step_s']),float(a['step_s']))
+        if a['kind']=='C':
+            check_reaction(a['reaction_N'],b['reaction_N'],a['run'])
         for k in ('peak_N','first_N','cycle_N'):
             assert abs(float(b[k])/float(a[k])-1)<num['peak_relative']
         assert float(b['travel_change_m'])<num['travel_m']
@@ -132,13 +146,15 @@ def main(folder,out,parent):
         uid = key(p)
         if uid in seen:
             a=seen[uid]
-            for k in ('status','whole_label','first_label','cycle_label'):
+            check_reaction(a['C_reaction_N'],p['C_reaction_N'],uid)
+            for k in ('status','whole_label','first_label','cycle_label','az_label'):
                 assert a[k]==p[k]
             for k in ('B_peak_N','C_peak_N'):
                 assert abs(a[k]/p[k]-1)<num['peak_relative']
         seen[uid]=p
     print(len(seen),'unique inputs',Counter(p['status'] for p in seen.values()))
     print('Whole-window labels',Counter(p['whole_label'] for p in seen.values()))
+    print('Acceleration labels',Counter(p['az_label'] for p in seen.values()))
     out.mkdir()
     write(out/'pairs.csv',rows)
     write(out/'summary.csv',list(summary(rows)))
