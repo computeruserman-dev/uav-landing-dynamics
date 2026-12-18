@@ -82,24 +82,86 @@ def history(row, events):
     near(val('approach_bound_m_s'), w*max(map(abs, tips)))
     assert val('approach_bound_m_s') < 1
     near(-tc, max((tip*at_touch).real for tip in tips))
-    active, returns, last = set(), -1, -1
+    active, flights, groups = set(), [], []
+    last, release = 0., None
+    assert float(events[0]['elapsed_s']) == 0
+    assert all(e['event'] == 'strike' for e in events[:4])
+    near(1e6*float(events[3]['elapsed_s']), val('strike_span_us'))
     for e in events:
         t, foot = float(e['elapsed_s']), int(e['foot'])
-        assert last <= t < 2
+        assert last <= t < 2 and 1 <= foot <= 4
         last = t
+        if not groups or t-groups[-1][0] > num['tie_s']:
+            groups.append((t, set()))
+        groups[-1][1].add((foot, e['event']))
         if e['event'] == 'strike':
             assert foot not in active and float(e['gap_rate_m_s']) < 0
-            if not active:
-                returns += 1
+            if release is not None:
+                assert t-release > num['tie_s']
+                flights.append((release, t))
+                release = None
             active.add(foot)
             if t == 0:
                 near(-tc, (tips[foot-1]*at_touch).real)
                 near(val('closing_m_s'), 1-w*(tips[foot-1]*at_touch).imag)
         else:
-            assert e['event'] == 'release' and float(e['gap_rate_m_s']) > 0
+            assert foot in active and e['event'] == 'release' and float(e['gap_rate_m_s']) > 0
             active.remove(foot)
-    assert active == {1, 2, 3, 4} and returns == val('recontacts')
+            if not active:
+                release = t
+    assert active == {1, 2, 3, 4} and len(flights) == val('recontacts')
+    assert flights
+    near(flights[0][0], val('first_end_s'))
     assert ''.join(e['foot'] for e in events if float(e['elapsed_s']) == 0) == row['first_feet']
+    return groups, flights
+
+
+def refinement(gate, index, histories):
+    """Rebuild each accepted comparison from its run rows and individual foot events."""
+    run, level = gate['run'], gate['level']
+    low, high = (run, str(int(level)-1)), (run, level)
+    a, b = index[low], index[high]
+    x, y = histories[low][0], histories[high][0]
+    assert [s for _, s in x] == [s for _, s in y] and a['recontacts'] == b['recontacts'], high
+    dt = max(abs(t-u) for (t, _), (u, _) in zip(x, y))
+    forces = ('peak_N', 'first_N', 'cycle_N', 'N1_max_N', 'N2_max_N', 'N3_max_N', 'N4_max_N')
+    load = max(abs(float(a[k])/float(b[k])-1) for k in forces)
+    travel = max(abs(float(a[k])-float(b[k])) for k in ('stroke_min_m', 'stroke_max_m', 'gear_max_m'))
+    assert dt <= num['event_s'] and load <= num['peak_relative'] and travel <= num['travel_m'], high
+    near(dt, gate['event_change_s'], 1e-15)
+    near(load, gate['load_change'], 1e-15)
+    near(travel, gate['travel_change_m'], 1e-15)
+    assert gate['passed'] == gate['sequence_same'] == 'True', high
+
+
+def replay(folder, index, histories):
+    tips = read(folder/'onset.csv')
+    expected = {f'S_{k}_{d:03d}' for k in 'BC' for d in phases}
+    assert len(tips) == len(expected) and {r['run'] for r in tips} == expected
+    for r in tips:
+        assert 0 <= float(r['change_s']) < num['tie_s'] < float(r['span_s'])
+        near(float(r['span_s'])*1e6, index[r['run'], '3']['strike_span_us'], .01)
+
+    # Both replay resolutions must agree with the fine-grid full-release intervals.
+    fine_step = 2*pi/(config['omega_rad_s']*config['steps_per_ship_cycle'][-1])
+    windows = {f'{f}_C_{d:03d}': (.23, .27, .30) for f in 'SH' for d in phases}
+    windows.update({f'{f}_B_{d:03d}': (1.28, 1.32, 1.35) for f in 'SH' for d in (270, 315)})
+    expected = {(run, dt) for run in windows for dt in (fine_step, fine_step/2)}
+    rows = read(folder/'rebound.csv')
+    assert len(rows) == len(expected)
+    for r in rows:
+        run, dt = r['run'], float(r['step_s'])
+        assert (run, dt) in expected, (run, dt)
+        expected.remove((run, dt))
+        lo, hi, end = windows[run]
+        assert (float(r['start_s']), float(r['end_s'])) == (lo, hi)
+        assert 0 <= float(r['event_change_s']) < num['tie_s']
+        flights = histories[run, '3'][1]
+        assert int(r['returns']) == sum(b < end for _, b in flights)
+        t, margin = float(r['time_s']), float(r['max_min_gap_m'])
+        assert lo <= t <= hi and abs(margin) > num['open_m']
+        assert (margin > 0) == any(max(lo, a) < min(hi, b) for a, b in flights), run
+        assert (margin > 0) == any(a < t < b for a, b in flights), run
 
 
 def audit(folder, out):
@@ -111,27 +173,13 @@ def audit(folder, out):
     runs = read(folder/'runs.csv')
     index = {(r['run'], r['level']): r for r in runs}
     assert len(runs) == len(index) == 240 and set(index) == set(events)
-    for key, r in index.items():
-        history(r, events[key])
+    histories = {key: history(r, events[key]) for key, r in index.items()}
     gates = read(folder/'refinement.csv')
     assert len(gates) == 160
     assert {(g['run'], g['level']) for g in gates} == {k for k in index if k[1] != '1'}
     for g in gates:
-        assert g['passed'] == g['sequence_same'] == 'True'
-        assert float(g['load_change']) <= num['peak_relative']
-        assert float(g['event_change_s']) <= num['event_s']
-        assert float(g['travel_change_m']) <= num['travel_m']
-    tips = read(folder/'onset.csv')
-    assert len(tips) == 16
-    for r in tips:
-        assert float(r['change_s']) < num['tie_s'] < float(r['span_s'])
-        near(float(r['span_s'])*1e6, index[r['run'], '3']['strike_span_us'], .01)
-    rebound = read(folder/'rebound.csv')
-    assert len(rebound) == 40
-    for r in rebound:
-        assert float(r['event_change_s']) < num['tie_s']
-        assert abs(float(r['max_min_gap_m'])) > num['open_m']
-        assert int(r['returns']) == int(index[r['run'], '3']['recontacts'])
+        refinement(g, index, histories)
+    replay(folder, index, histories)
     rail = {(r['family'], int(r['phase_deg'])): r for r in
             read(root/'data/rail_frequency/pairs.csv') if float(r['f_Hz']) == 1.25}
     pairs, summary = [], []
