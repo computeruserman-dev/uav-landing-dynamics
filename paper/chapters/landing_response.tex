@@ -40,7 +40,7 @@
 \captionsetup[table]{position=top}
 \titleformat{\chapter}[display]
   {\color{Navy}\bfseries\fontsize{23}{27}\selectfont}
-  {\sffamily\small\color{Teal}\MakeUppercase{\chaptername}\enspace\thechapter}
+  {\sffamily\small\color{Teal}\MakeUppercase{\chaptertitlename}\enspace\thechapter}
   {5pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{14pt}
 \titleformat{\section}{\color{Navy}\large\bfseries}{\thesection}{.7em}{}
@@ -62,5 +62,7 @@
 \setcounter{chapter}{3}
 \input{chapter4}
 \input{chapter5}
+\appendix
+\input{reaction_orders}
 \input{references}
 \end{document}

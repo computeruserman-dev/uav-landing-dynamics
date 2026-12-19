@@ -63,17 +63,24 @@ $\zeta=0.25$, where $\Omega=2\pi f$ and $\omega_p$ is the unloaded angular
 natural frequency. The code identifies the same hardware when the input
 frequency changes.
 
-% docs/research/rail_pilot/protocol.md, Operational rules. docs/research/rail_controls/protocol.md.
-The aircraft approaches level with its horizontal velocity matched to the
-vehicle. Thrust balances weight during descent and vanishes at the first
-closing contact. Nominal arrival occurs when the descending foot tips
-would reach the mean unloaded plane in free flight. Cases B and C share
-the base history, downward speed $V$ (also denoted $V_d$ in the figures)
-and nominal arrival time. For harmonic inputs, we initialize the passive
-pad in its unloaded periodic steady state. The nominal arrival phase
-$\varphi$ is the base phase at nominal arrival, measured from maximum
-upward displacement. Pad motion can change the closing speed and the
-actual base phase $\psi_c$ at touchdown.
+% docs/dynamics/x500_landing.tex, Approach, touchdown and release.
+% simulation/rail_pilot/model.py, Landing.approach(). simulation/rail_random/landing.cpp, initial state.
+% simulation/rail_sensitivity/geometry.py, geometry() changes the foot positions but keeps the same datum.
+Nominal arrival is the instant when the center of the undeformed foot
+plane would cross the mean unloaded pad plane in a level descent. Taking
+this instant as $t=0$, the center of mass follows $z=h-Vt$ until
+contact, where $h$ is its height above the feet when level. Cases B and
+C share this reference time, descent speed $V$ ($V_d$ in the figures)
+and prescribed base motion. We retain this reference time for tilted
+aircraft and hold the specified roll and pitch until first contact,
+when both angular rates are zero.
+
+In the reference cases the aircraft descends level at the vehicle's
+horizontal speed. Thrust balances weight until the first closing contact
+and then vanishes. For harmonic inputs the passive pad starts in its
+unloaded periodic steady state. The nominal arrival phase $\varphi$ is the
+base phase at $t=0$, measured from maximum upward displacement. Pad motion
+can change the closing speed and the actual base phase $\psi_c$ at touchdown.
 
 For each case $j$, the observation window $\mathcal W_j$ starts at its own
 touchdown. The peak total gear force and its percentage reduction on the
@@ -86,9 +93,8 @@ moving base are
 \end{equation}
 Positive $G$ denotes a lower passive peak and negative $G$ a higher one.
 Section~\ref{sec:map} introduces a numerical guard for classifying small
-differences. This percentage is distinct from the within-run peak ratio
-$G_j$ used in the mechanics note. Summing before taking the
-maximum preserves the timing of the four loads. With massless legs, the
+differences. Summing before taking the maximum preserves the timing of
+the four loads. With massless legs, the
 forces at their two ends have equal magnitudes. The upward acceleration of
 the center of mass follows from the vertical balance
 \begin{equation}
@@ -181,13 +187,11 @@ Before touchdown the pad heave amplitude in C was $1.066$ times that of
 the base. To quantify the effect of contact loading on pad motion, we
 prescribed the unloaded pad trajectory beyond touchdown. This replay
 preserved the initial gaps and gap rates of C while suppressing the
-response of the pad to the gear forces. At $0\dg$ its peak of
-$165.987\unit{N}$ exceeded the rigid peak by only $0.001\unit{N}$ and
-the coupled passive peak by $31.295\unit{N}$. The comparison with B also
-includes differences in the prescribed surface motion after contact.
-At all three phases tested ($0\dg$, $90\dg$ and $270\dg$), allowing the
-pad to respond to contact reduced the peak by more than $31\unit{N}$
-relative to the replay, accounting for most of the observed reduction.
+response of the pad to the gear forces. At all three nominal phases
+tested ($0\dg$, $90\dg$ and $270\dg$), the sampled replay peak differed
+from the rigid peak by less than $0.07\unit{N}$. Allowing the pad to
+respond to contact reduced the peak by $31.15$--$31.51\unit{N}$ relative
+to the replay, accounting for most of the observed reduction.
 
 \section{Descent speed and arrival phase}\label{sec:railphase}
 
@@ -327,9 +331,10 @@ mounting point.
 % data/rail_roll/local/transient.csv, min_gap_max_um at step_s=0.00003125 for those two runs.
 % docs/research/rail_roll/README.md, Why one return disappears. data/rail_roll/events.csv, C_P315_A0500_F065_R000.
 Pitch produces opposite height changes at the front and rear feet even
-when the mount lies at the carbody center. Across 64 comparisons with the
-same rail heave and pitch either retained or suppressed, pitch split the
-first and last foot strikes in C by up to $45.20\unit{\mu s}$. A separate
+when the mount lies at the carbody center. We compared 64 pairs of inputs
+with the same rail heave and pitch either retained or suppressed. With
+pitch, the first and last feet to make initial contact in C touched down
+up to $45.20\unit{\mu s}$ apart. A separate
 check over the first $60\unit{\mu s}$ with a $1\unit{\mu s}$ step and
 further subdivision at contact events preserved the strike order in all
 128 rigid and passive histories. On the finest grid, the largest absolute
@@ -370,15 +375,13 @@ coefficients across speeds. They represent the reference case C25D25, a
 low-force candidate C20D10 and a short-travel candidate C20D50.
 Chapter~\ref{ch:performance} examines their selection.
 
-The vehicle model omits carbody bending, so the imposed vehicle excitation
-was limited to $3\unit{Hz}$. Since a spatial frequency $\nu$ produces a
-temporal frequency $U_{\mathrm{rail}}\nu$, the retained spatial band
-extended from $0.005$ to $0.300$ cycles/m at $10\unit{m/s}$ but only to
-$0.054$ cycles/m at $200\unit{km/h}$. The respective exclusions were
-$0.148\%$ and $4.354\%$ of elevation variance over the source band ending
-at $0.5$ cycles/m. The high-speed input represents a mechanical excitation
-under assumed horizontal speed matching. It provides no evidence of flight
-capability at that speed.
+The model omits carbody bending, so we limited the excitation frequency
+$U_{\mathrm{rail}}\nu$ to $3\unit{Hz}$. The spatial frequency $\nu$ ranged from $0.005$ to
+$0.300$ cycles/m at $10\unit{m/s}$ and from $0.005$ to $0.054$ cycles/m
+at $200\unit{km/h}$. These limits excluded $0.148\%$ and $4.354\%$ of
+the elevation variance up to $0.5$ cycles/m, respectively. The model
+assumes the aircraft can match the higher speed. Its flight capability
+at that speed remains unverified.
 
 % data/rail_random/pairs.csv. Match slow and fast to common by seed, position_m, descent_m_s, mount.
 % Max absolute reduction_pct changes at common_0_2_50 and common_1_0_50, both C25D25.
@@ -435,14 +438,17 @@ C20D50 & 198.25 & 18.29 & 15.37 \\
 \end{tabular*}
 \end{table}
 
-Table~\ref{tab:railprofiles} shows that different locations along the
-track set the force and travel requirements, even at the same vehicle
-speed of $200\unit{km/h}$ and descent speed of $1.5\unit{m/s}$. Location
-on the vehicle matters separately. Moving the mount $9.5\unit{m}$ forward
-to a point above the leading bogie added the local pitch contribution to
-the base height. At the $50\unit{m}$ station on this profile and
-$1\unit{m/s}$ descent, the C25D25 peak fell from $135.45$ to
-$134.05\unit{N}$ at the higher vehicle speed.
+% data/rail_random/runs.csv, fast_0_3_150 minus fast_0_0_150, max_mm at step_s=0.00025.
+At $200\unit{km/h}$ and a descent speed of $1.5\unit{m/s}$, the sampled
+maxima of gear force and downward travel occurred at $50$ and
+$684\unit{m}$, respectively, on the same profile
+(Table~\ref{tab:railprofiles}). Across the three mounts, the additional
+travel at $684\unit{m}$ ranged from $0.002$ to $0.012\unit{mm}$.
+
+Moving the mount $9.5\unit{m}$ forward above the leading bogie added a
+pitch contribution to base height. At $50\unit{m}$ on this profile,
+$200\unit{km/h}$ and $1\unit{m/s}$ descent, the C25D25 peak fell from
+$135.45$ to $134.05\unit{N}$.
 
 \FloatBarrier
 \section{Comparison with available measurements}\label{sec:measured}

@@ -35,7 +35,10 @@ $x=b-s-(z-h)$, so that $x>0$ denotes common leg compression.
 To impose $x=0$ and $\dot{x}=q>0$ at contact we set
 $z=h+b-s$ and $\dot z=\dot b-u-q$. Changing $\psi_c$ at fixed $q$,
 $s$ and $u$ thus requires a corresponding adjustment of both
-aircraft height and velocity. In this symmetric case, the total force
+aircraft height and velocity.
+
+\Needspace{8\baselineskip}
+In this symmetric case, the total force
 is $F_\Sigma=4k_g\max(0,x)\max(0,1+\alpha_g\dot{x})$. Combining the
 aircraft and pad balances after thrust cutoff gives
 \begin{align}
@@ -78,8 +81,9 @@ Every order connects the same endpoints. Before rounding, the four
 means in Table~\ref{tab:stateeffects} sum to the state change of
 $+3.14946\unit{N}$ at $91.5\dg$. Including the $-1.32\unit{N}$ change
 from releasing the guide at B's state gives the net $+1.83\unit{N}$
-in Section~\ref{sec:restart}. Individual contributions can vary
-with the replacement order.
+in Section~\ref{sec:restart}. Restricting the average to the eight
+orders with positive guide reactions at every start preserved the
+signs and the ordering by magnitude (Appendix~\ref{app:orders}).
 
 % data/n4/states/{runs,trace}.csv, 91.5_C0111_3 and 91.5_C1111_3.
 One of the two phase contrasts with positive reactions used the
@@ -136,8 +140,15 @@ Halving both speeds under immediate cutoff changed the increase of
 $80\unit{ms}$ decay restored amplification, now by 15.54\%.
 
 % data/heave_limits/tables/{summary,pairs,exclusions,checks}.csv. Keep stage=regular separate.
-Three of 30 settings failed the approach check. Of the 27 admitted
-settings, 25 used $1.25\unit{Hz}$ and two used $0.625\unit{Hz}$.
+\Needspace{8\baselineskip}
+The design comprised 12 settings at $V=1\unit{m/s}$ and
+$1.25\unit{Hz}$, 14 further settings at $U/V=0.93$ and four at
+other frequencies. Both $2.5\unit{Hz}$ settings and the
+$1.25\unit{Hz}$ case with $U=0.95\unit{m/s}$ failed the monotonic
+approach check. The $2.5\unit{Hz}$ case with $U=1.86\unit{m/s}$
+also exceeded the unloaded travel limit.
+Of the 27 admitted settings, 25 used $1.25\unit{Hz}$
+and two used $0.625\unit{Hz}$.
 Each covered 24 regular phases. Travel limits excluded 110 of the 648
 pairs. Of the 538 complete pairs, 517 showed reduction, 19 showed
 amplification and two were undecided. Panels (a) and (c) of
@@ -159,11 +170,48 @@ Stopped pairs have no ranking.}
 \end{figure}
 
 \Needspace{6\baselineskip}
-All 19 regular increases occurred with $80\unit{ms}$ decay. The passive
-system remained in contact from touchdown to the end of each record. In six pairs the
-passive peak was already higher in the first cycle. In the other 13
-the first-cycle peak was lower, but the force later exceeded the rigid
-whole-landing peak during uninterrupted contact. A separate $91.5\dg$ probe
+% Match regular increases to the same Hz, V, U, mount and nominal phase at each ramp.
+% data/heave_limits/tables/pairs.csv, S14_P90, S15_P90, S16_P90 and S10_P90 vs S13_P90.
+All 19 regular increases occurred with $80\unit{ms}$ decay. At the
+same speeds, frequencies and phases, C had a lower peak than B under
+both immediate cutoff and $15.6\unit{ms}$ decay. Extending the decay
+from zero to $80\unit{ms}$ lowered the rigid peak in all 19 cases.
+In 18 of them the passive peak also fell, but by less than the rigid
+peak. The ranking therefore reversed even as both loads decreased.
+
+Table~\ref{tab:absolute} illustrates both patterns at the regular
+$90\dg$ phase. At $V=0.50\unit{m/s}$, both peaks fell. At
+$V=1\unit{m/s}$ the passive peak rose by $0.727\unit{N}$ before
+rounding, the only such case among the 19. Table~\ref{tab:ramps} uses the separate
+$91.5\dg$ probe.
+
+\begin{table}[!htbp]
+\centering
+\caption{Absolute peaks and paired reductions at $90\dg$,
+$1.25\unit{Hz}$ and $U/V=0.93$. Each column group keeps both
+speeds fixed while thrust decay time varies.}
+\label{tab:absolute}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$V=0.50\unit{m/s}$, $U=0.465\unit{m/s}$}
+& \multicolumn{3}{c}{$V=1.00\unit{m/s}$, $U=0.930\unit{m/s}$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$t_d$ (ms) & $P_B$ (N) & $P_C$ (N) & $G$ (\%) & $P_B$ (N) & $P_C$ (N) & $G$ (\%)\\
+\midrule
+0    & 48.66 & 43.71 & $+10.17$ & 56.41 & 47.86 & $+15.16$\\
+15.6 & 46.42 & 43.32 & $+6.67$  & 52.88 & 47.86 & $+9.49$\\
+80   & 35.10 & 38.97 & $-11.01$ & 45.61 & 48.58 & $-6.51$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Needspace{7\baselineskip}
+In all 19 regular cases of amplification, C remained in contact
+throughout the record. In six the passive peak was already higher in
+the first cycle. In the other 13 it was lower in that cycle, then
+exceeded the rigid whole-landing peak during uninterrupted contact.
+A separate $91.5\dg$ probe
 at $V=0.05\unit{m/s}$ and $U=0.0465\unit{m/s}$ with $80\unit{ms}$
 decay illustrates the first pattern. Both systems peaked in the first
 cycle, at $27.31\unit{N}$ for B and $30.56\unit{N}$ for C.
@@ -203,6 +251,7 @@ doubles $g/(U\Omega)$ and the normalized travel available before a
 stop, and halves the leg rate parameter $\alpha_g U$.
 
 % data/n4/similarity/{settings,pairs,runs}.csv, original, scaled and heavy at both phases.
+\Needspace{13\baselineskip}
 We checked similarity under immediate cutoff at $90.73\dg$ and
 $92.61\dg$. For time and mass factors $T_s=1.2$ and $M_s=1.3$, we
 multiplied masses by $M_s$, lengths and travel limits by $T_s^2$,
@@ -211,22 +260,27 @@ $M_s/T_s^2$ and $C_p$ by $M_s/T_s$. We divided $\Omega$ and
 $\alpha_g$ by $T_s$. The original and fully scaled systems gave
 the same $G$ at the two phases tested, $-1.707\%$ and $+0.434\%$,
 respectively. Doubling only $m_p$, $K_p$ and $C_p$ preserved the
-unloaded motion but halved $m/m_p$. The corresponding values became
-$-1.642\%$ and $+1.405\%$. At $92.61\dg$ the minimum guide reaction
-changed from $-1.78$ to $+18.95\unit{N}$.
+unloaded motion but halved $m/m_p$. At $90.73\dg$ the result remained
+an increase, with $G=-1.642\%$. At $92.61\dg$, $G$ moved from
+$+0.434\%$ inside the guard to $+1.405\%$, meeting the reduction
+criterion. The minimum guide reaction at this phase changed from
+$-1.78$ to $+18.95\unit{N}$.
 
 \FloatBarrier
+\Needspace{24\baselineskip}
 \section{Implications for pad design}\label{sec:implications}
 
 The preferred rail mount depended on the objective
-(Section~\ref{sec:railholdout}). C20D10 gave the lowest peak gear
-force on all 998 mixed rail arrivals
-with complete results for all three mounts. For a fixed installation
+(Section~\ref{sec:railholdout}). With linearized foot kinematics,
+C20D10 gave the lowest peak gear force on all 998 mixed rail arrivals
+with complete results for all three mounts. Its median advantage
+over C25D25 was $0.91\unit{N}$. For a fixed installation
 with $25\unit{mm}$ of downward travel and a nonnegative guide reaction
 required throughout, C25D25 met all limits on 692 of the 1,000 planned
 arrivals, compared with 666 for C20D10. Allowing tension in the same
 histories reversed the ranking, with 745 qualifying arrivals for C20D10
-and 692 for C25D25. Selecting a mount requires a guide specification
+and 692 for C25D25. The same reversal occurred with rotated foot
+coordinates. Selecting a mount requires a guide specification
 and representative approach and thrust records.
 
 A test that ends after one compression can miss an increase in force.
