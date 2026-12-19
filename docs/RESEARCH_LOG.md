@@ -457,6 +457,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 
 [Rail controls](research/rail_controls/README.md) extend H025 and H029 without replacing H045. The [rerun](../simulation/rail_controls/README.md) regenerated H025 and audited H029. The old uniform-grid failure remains separate. All 394 integrations reached recurrence by 16 s. First-period short flights required refinement. The independent reduced model, event gates, H028 stop, paired identities, nine mutation tests, reassembly and figure rebuild passed. An initial manifest incorrectly assumed temporary outputs were inside the repository. Portable result keys fixed this. The 288 interactions range from −0.165 to +0.176 N. Carry F1–F2 into Chapters 3–4 with the sampling and reaction limits. No physical calibration.
 
+## H054
+
+**19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D045](DECISIONS.md#d045)**
+
+[Anchors and independent tracks](research/rail_sensitivity/README.md) use the separate #17 solver at e0d48ee. The [rerun](../simulation/rail_sensitivity/README.md) completed 17,188 integrations. The initial event export failed while selecting trace fields. The corrected pass reproduced the saved task, pair and event-bearing run files. All 48 H033 checks passed after including crossover rows. The 36 anchored rigid gear stops and four unresolved mixed comparisons remain outside rankings. Finer diagnostic gates passed on both affected tasks. The pad supplement separately excluded 16 guide stops. Stats, F5–F6 and archived inputs checked. See the [cross-study index](research/rail_sensitivity/evidence.md) for Chapter 5. Confirm real leg, thrust and guide properties before extrapolating.
+
 ## H055
 
 **19 December 2026 · [Issue #19](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/19) · E07 review correction to [H051](#h051) · [D038–D041](DECISIONS.md#d038)**
@@ -478,3 +484,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 **19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](#h053) · [D044](DECISIONS.md#d044)**
 
 Corrected a 15° display offset in the rigid return bars of [F2](../pics/rail_controls/phase.pdf). The bars and passive markers now share the actual nominal phase coordinates. [Assembly](../simulation/rail_controls/README.md) runs the independent A/D tests before hashing the verifier and both comparison rows. The [audit](research/rail_controls/audit.py) checks the two independent peaks, the full table inventory and the secondary contrasts. Reused all 394 raw solves, reran the independent and interface tests and reproduced every CSV and F1 byte for byte. Two F2 exports agreed. Rejected 16 in-memory alterations and three disposable copies with missing, altered or unlisted independent results. No force or screening result changed. Use the corrected F2 for Chapter 4. Physical calibration remains open.
+
+## H058
+
+**19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D046](DECISIONS.md#d046)**
+
+- **Revision** · The [H054](#h054) tree at 742714d preserves the old stop records. The [rerun](../simulation/rail_sensitivity/README.md) with e7fc1b7 corrected 24 rigid stop rows and 32 pad stop rows. All 17,188 primary integrations reproduced the task and pair tables. The 60 extra [boundary runs](../data/rail_sensitivity/checks/boundary.csv) retained all 15 candidate decisions.
+- **Checks** · [Geometry](research/rail_sensitivity/geometry.md) used 8,272 integrations and reproduced the lowest-force candidate on 982 jointly completed tasks. The lowest-force eligible choice changed in 49 cases. Balance derivatives, mirror and vertical controls, paired gates, H033 checks, F5–F6 and the [new figure](../pics/rail_sensitivity/attitude/attitude.pdf) passed. Of 32 unresolved finite-geometry pairs, 26 passed diagnostic refinement. Six still lack a resolved rigid history. Leave the primary gates intact.
+- **Next** · Use the [evidence index](research/rail_sensitivity/evidence.md) with these limits. Obtain coupled attitude and contact measurements before interpreting returns or hardware feasibility.
