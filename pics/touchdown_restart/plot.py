@@ -106,15 +106,15 @@ for donor, p in zip(donors, samples):
 x = np.arange(len(samples))
 st.zero(d)
 for j, (key, color, label) in enumerate([
-        ('cycle_pct', st.RED, r'First cycle $1-Q_{\mathrm{C25}}/Q_{\mathrm{C10}}$'),
-        ('whole_pct', st.BLUE, r'Whole landing $1-P_{\mathrm{C25}}/P_{\mathrm{C10}}$')]):
+        ('cycle_pct', st.RED, 'First cycle'),
+        ('whole_pct', st.BLUE, 'Whole landing')]):
     bars = d.bar(x+(j-.5)*.33, [float(p[key]) for p in samples], color=color,
                  width=.25, label=label, hatch='///' if j == 0 else None, ec='white', lw=0)
     labels = [f'{bar.get_height():+.2f}'.replace('-', '−') for bar in bars]
     d.bar_label(bars, labels=labels, padding=2, fontsize=7.6, color=st.INK)
 d.set(xlabel='Matched touchdown state', ylabel='Reduction from C10 (%)',
       xticks=x, xticklabels=donors, ylim=(-10, 11.6), yticks=[-8, -4, 0, 4, 8])
-st.key(d, handlelength=1, handletextpad=.3, columnspacing=.8, fontsize=7.5)
+st.key(d, handlelength=1.35, handletextpad=.5, columnspacing=2, fontsize=8)
 st.heading(a, 'a', 'Touchdown state', r'$r=0.25,\ \varphi=91.5°$', pad=21)
 st.heading(b, 'b', 'Post-contact damping', r'C10 start, $\varphi=91.5°$', pad=21)
 st.heading(c, 'c', 'Phase sensitivity', r'$r=0.25,\ \zeta=0.10$', pad=21)

@@ -109,8 +109,10 @@ def phase(pairs):
         base = column(rows, 'G0_N')
         assert np.allclose(base, base[0])
         gain = column(rows, 'Gv_N')
-        st.heading(top, 'abc'[col], f'{speed:.1f} m/s', f'Static {base[0]:.2f} N', pad=31)
-        top.text(.5, 1.185, f'Moving {gain.min():.2f}–{gain.max():.2f} N', ha='center',
+        st.heading(top, 'abc'[col], f'{speed:.1f} m/s', pad=31)
+        top.set_title(f'Stationary base {base[0]:.2f} N', loc='right', pad=31,
+                      fontsize=7.65, color=st.MUTED, weight='normal')
+        top.text(.5, 1.185, f'Moving base {gain.min():.2f}–{gain.max():.2f} N', ha='center',
                  transform=top.transAxes, fontsize=8, color=st.TEAL)
         for ax in top, mid, bot:
             st.zero(ax)

@@ -4,7 +4,7 @@
   "dpi": 600,
   "font": "Times New Roman",
   "sha256": {
-    "pics/touchdown_restart/plot.py": "ba3dfac80209223a4a7430db7f9136da9b26b8ea545443e5c80c7317eb334ce4",
+    "pics/touchdown_restart/plot.py": "8f6980956b27ad564bf5a94e0ece0f09e5dbe74f08d5c35e26c6d240bb2aca50",
     "data/touchdown_restart/trace.csv": "b11c52d900fc44f47e9a72341aa20b14c3ee2c5afff09d65b16cee9f47bc4af9",
     "data/touchdown_restart/tables/comparisons.csv": "d6f8a4f9324dd06fc28ebd2e7aed64b23648444db0638eef1c55906d4ad7605e",
     "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",

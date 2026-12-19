@@ -44,8 +44,6 @@ def intervals(ax, y, x, color, fixed, quartiles=False):
                     ha='center', va='bottom', fontsize=7.8, color=st.MUTED)
             dx, align = 5, 'left'
         else:
-            ax.text(211, y, f'{lo:.3f}–{hi:.3f}', ha='center', va='center',
-                    fontsize=7.95, color=st.MUTED)
             dx, align = -5, 'right'
         ax.annotate(f'{mid:.3f}', (mid, y), xytext=(dx, 0), textcoords='offset points',
                     ha=align, va='center', fontsize=8.1)
@@ -74,7 +72,21 @@ def draw(pairs, summary, out):
     for i, (stream, title, condition) in enumerate([
             ('fixed', 'Track variation', 'Fixed aircraft and approach'),
             ('mixed', 'Mixed arrivals', 'Variable aircraft and approach')]):
-        a, b, c = [fig.add_subplot(grid[i, j]) for j in range(3)]
+        a = fig.add_subplot(grid[i, 0])
+        if stream == 'fixed':
+            # Trim unused force-axis space while retaining the scale and 200 N
+            # alignment of the mixed panel. The CI column has no force axis.
+            force_grid = grid[i, 1].subgridspec(1, 3, width_ratios=[14, 2, 18], wspace=0)
+            b = fig.add_subplot(force_grid[0])
+            ci = fig.add_subplot(force_grid[2], sharey=b)
+            ci.set_axis_off()
+            ci.add_patch(matplotlib.patches.Rectangle(
+                (-.025, 0), 1.05, 1, transform=ci.transAxes, fc='#F1F4F6', ec='none', clip_on=False))
+            ci.text(.5, 1.045, '95% CI (N)', transform=ci.transAxes,
+                    fontsize=8, ha='center', va='bottom')
+        else:
+            b = fig.add_subplot(grid[i, 1])
+        c = fig.add_subplot(grid[i, 2])
         # A common heading spans three aligned measures for the same set of arrivals.
         header = fig.add_subplot(grid[i, :], frameon=False)
         header.set_axis_off()
@@ -83,11 +95,20 @@ def draw(pairs, summary, out):
             reduction, force, numbers = estimates(pairs, summary, stream, name)
             intervals(a, 2-j, reduction, color, stream == 'fixed', quartiles=True)
             intervals(b, 2-j, force, color, stream == 'fixed')
+            if stream == 'fixed':
+                lo, point, hi = force
+                assert 188 < lo <= point <= hi < 202
+                ci.text(.5, 2-j, f'{lo:.3f}–{hi:.3f}', transform=ci.get_yaxis_transform(),
+                        ha='center', va='center', fontsize=7.95, color=st.INK)
             counts(c, 2-j, numbers, color)
 
         a.set(xlim=(13, 24), xticks=range(14, 25, 2), xlabel='Peak force reduction (%)')
         a.set_yticks([2, 1, 0], [m[0] for m in MOUNTS])
-        b.set(xlim=(188, 222), xticks=range(190, 221, 10), xlabel='95th percentile force (N)')
+        if stream == 'fixed':
+            b.set(xlim=(188, 202), xticks=(190, 195, 200))
+            b.set_xlabel('95th percentile force (N)')
+        else:
+            b.set(xlim=(188, 222), xticks=range(190, 221, 10), xlabel='95th percentile force (N)')
         b.axvline(200, ls=(0, (4, 2.6)), lw=.75, color=st.MUTED, zorder=0)
         c.set(xlim=(0, 1000), xlabel='Arrivals')
         c.set_xticks(range(0, 1001, 250), ['0', '250', '500', '750', '1,000'])
@@ -105,9 +126,7 @@ def draw(pairs, summary, out):
             a.text(.35, 1.045, '5th–95th   [25th–75th]', transform=a.transAxes,
                    fontsize=8, ha='center', va='bottom')
             st.key(a, [median], handlelength=.7, bbox_to_anchor=(.84, 1.04))
-            st.key(b, [limit], handlelength=1.3, bbox_to_anchor=(.135, 1.04))
-            b.text(211, 1.045, '95% bootstrap CI', transform=b.get_xaxis_transform(),
-                   fontsize=8, ha='center', va='bottom')
+            st.key(b, [limit], handlelength=1.15, bbox_to_anchor=(.49, 1.04))
         else:
             st.key(a, [
                 Line2D([], [], color=st.MUTED, lw=1, label='5th–95th'),

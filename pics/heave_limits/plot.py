@@ -65,10 +65,10 @@ def draw(out):
     a.set(xlim=(-.5, 23.5), ylim=(centers[-1]+.5, -.5), xlabel='Nominal arrival phase (°)')
     a.set_xticks(range(24), phases)
     a.set_yticks(centers, [s['ramp_ms'] for s in ordered])
-    a.text(-.083, 1.02, r'$V_d$ (m/s)', transform=a.transAxes, ha='center', fontsize=7.5)
-    a.text(-.027, 1.02, 'ms', transform=a.transAxes, ha='center', fontsize=7.5)
+    a.text(-.086, 1.03, r'$V_d$ (m/s)', transform=a.transAxes, ha='center', fontsize=7.5)
+    a.text(-.004, 1.03, 'Decay (ms)', transform=a.transAxes, ha='center', fontsize=7.5)
     for i, v in enumerate(speeds):
-        a.text(-.083, centers[3*i+1], f'{v:.2f}', transform=a.get_yaxis_transform(),
+        a.text(-.086, centers[3*i+1], f'{v:.2f}', transform=a.get_yaxis_transform(),
                ha='center', va='center', weight='bold')
     a.tick_params(length=0)
     a.spines[['left', 'bottom']].set_visible(False)
@@ -78,7 +78,7 @@ def draw(out):
             for (code, style), name in zip(styles.items(), labels)]
     keys.append(mpl.lines.Line2D([], [], ls='', marker='o', ms=3.4, color='black',
                                  label='Negative reaction'))
-    st.key(a, keys, loc='lower left', mode='expand', bbox_to_anchor=(0, 1.045, 1, .14),
+    st.key(a, keys, loc='lower left', mode='expand', bbox_to_anchor=(.055, 1.045, .945, .14),
            handlelength=1.25, fontsize=7.8)
     st.heading(b, 'b', 'Thrust decay at 91.5°', r'$U/V_d=0.93$', pad=21)
     b.axhspan(-.5, .5, color=st.GRAY, zorder=0)
