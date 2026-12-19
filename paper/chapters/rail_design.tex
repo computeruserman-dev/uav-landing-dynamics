@@ -1,0 +1,293 @@
+\section{Travel and reaction constraints}\label{sec:screen}
+
+% config/rail_selection/limits.json, config/rail_grid/first_batch.json.
+% data/rail_speed/pairs.csv, all 288 retained pairs. See docs/research/rail_speed/protocol.md.
+% docs/dynamics/x500_landing.tex, Eqs. (14) and (29). Hardware in data/rail_selection/mount_requirements.csv.
+The largest reduction in landing load is useful only if the pad can complete
+the motion that produces it. To examine the space required, we first consider
+the twelve mounts driven by the $1.25\unit{Hz}$ rail input in
+Chapter~\ref{ch:response}. Each mount shared the same 24 rigid controls,
+covering eight nominal phases at each descent speed of 0.5, 1.0 and
+$1.5\unit{m/s}$. All 288 pairs completed the $16\unit{s}$ observation
+window with thrust cut at first contact.
+
+The mount codes specify the frequency ratio $r$ and damping ratio $\zeta$
+in hundredths. For example, C20D10 has $r=0.20$ and $\zeta=0.10$.
+Here $r=\Omega/\omega_p$, where $\Omega$ is the rail excitation angular
+frequency and $\omega_p$ is the unloaded pad natural angular frequency.
+For a pad mass of
+$m_p=4.70\unit{kg}$, the corresponding spring and damper coefficients are
+\begin{equation}
+    K_p=m_p(\Omega/r)^2,\qquad C_p=2\zeta m_p\Omega/r .
+    \label{eq:mountcoeff}
+\end{equation}
+Thus C20D10 has an unloaded natural frequency of $6.25\unit{Hz}$, a
+stiffness of $7.25\unit{kN/m}$ and a damping coefficient of
+$36.91\unit{N\,s/m}$. These codes identify the same hardware under
+broadband excitation, for which no single frequency ratio describes
+the input.
+
+% simulation/rail_selection/screen.py and docs/research/rail_selection/protocol.md.
+We applied illustrative limits of $200\unit{N}$ on total gear force,
+$20\unit{mm}$ on the compression of any leg and $20\unit{mm}$ on upward
+pad travel. The downward allowance varied from 15 to $30\unit{mm}$ in
+$5\unit{mm}$ increments. Both directions of travel start at the equilibrium
+position under the pad's own weight. For C20D10 the spring has already
+shortened by $6.36\unit{mm}$ at this datum. We compared the available
+space with the simulated travel without introducing a new impact law
+at each smaller allowance.
+
+The guide must also supply the signed reaction
+$R=m_p g+K_p s+C_p\dot{s}$. During rebound the damping term can
+outweigh the spring force and preload. A negative $R$ then requires
+the guide to pull the pad down even though each foot carries only
+compression. We compared two requirements on the same histories.
+A bilateral attachment permits either sign of $R$. A second screen
+requires $R\geq 0$ throughout every landing. If a real support loses
+contact when the reaction vanishes, its subsequent motion requires
+a separate release model.
+
+% data/rail_selection/summary.csv, all guide and space_mm rows. Pareto membership in pareto.csv.
+% pics/rail_selection/plot.py uses the 30 mm screen for marker fill and rings.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{rail_selection/selection.pdf}
+  \caption{Force and travel envelopes over 24 landings per mount.
+  Rings mark the Pareto frontier at $30\unit{mm}$. Among eligible
+  mounts, none can improve on a ringed design in peak force, upward
+  acceleration or downward travel without worsening another objective.}
+  \label{fig:railspace}
+\end{figure}
+
+% data/rail_selection/mount_requirements.csv, C15D25 and C10D10 tension_N,
+% and V150_C25D10 / V150_C20D10 at P225 and P270 in data/rail_speed/pairs.csv.
+At $15\unit{mm}$, the only two mounts that met the load and travel limits
+required tensile forces of 15.86 and $112.67\unit{N}$
+(Figure~\ref{fig:railspace}). Requiring nonnegative reaction left three
+candidates at $20\unit{mm}$, five at $25\unit{mm}$ and six at
+$30\unit{mm}$. The lowest maximum gear force among these candidates
+belonged to C20D25, C20D10 and C25D10, respectively. Moving from
+C25D10 to the stiffer C20D10 saved $5.57\unit{mm}$ of downward travel
+at a cost of $0.54\unit{N}$ in maximum gear force. For both mounts the
+largest force occurred at $270\dg$ and the largest travel at $225\dg$,
+each at $1.5\unit{m/s}$. A design based solely on the phase of maximum
+force would underestimate the required space.
+
+% data/rail_selection/summary.csv, compression at 25 mm. Envelope columns C_peak_N,
+% C_leg_mm, down_mm, min_R_N and max_R_N in mount_requirements.csv.
+% Supplemental maxima in data/rail_selection/reactions.csv at retained C steps.
+\begin{table}[tbp]
+  \centering
+  \caption{Mounts meeting all limits at $25\unit{mm}$ with nonnegative
+  reaction. Each column reports a separate extremum over the 24 landings.}
+  \label{tab:railspace}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Mount & Max.\ $P_C$ & Max.\ leg compression & Max.\ $s$ & Min.\ $R$ & Max.\ $R$ \\
+          & (N) & (mm) & (mm) & (N) & (N) \\
+    \midrule
+    C20D10 & 193.71 & 17.80 & 22.31 & 15.96 & 211.09 \\
+    C25D25 & 194.65 & 17.89 & 23.82 & 28.78 & 171.98 \\
+    C20D25 & 195.55 & 18.00 & 19.11 & 33.86 & 202.07 \\
+    C25D50 & 197.04 & 18.15 & 19.23 & 41.24 & 180.48 \\
+    C20D50 & 198.48 & 18.31 & 15.41 & 24.17 & 204.62 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Preselection rule in docs/research/rail_selection/protocol.md, last paragraph.
+Table~\ref{tab:railspace} illustrates why a guide rating would add
+information. Compared with the reference C25D25, C20D10 transmitted a
+lower maximum load to the aircraft and required less downward travel, yet its guide
+carried a larger maximum reaction. The $200\unit{N}$ criterion applies
+only to the aircraft load. We retained three designs for further
+study. C25D25 provided a common reference, C20D10 minimized the
+worst gear force and C20D50 required the least downward travel. This
+selection excludes two eligible designs, including the best performer
+at $20\unit{mm}$. Subsequent comparisons therefore apply to a subset
+of the original mounts.
+
+\section{Sensitivity to aircraft and pad properties}\label{sec:railproperties}
+
+% config/rail_sensitivity/design.json and simulation/rail_sensitivity/sample.py, inputs and anchors.
+% data/rail_sensitivity/factors/matrix.csv, anchor_*, single_* and joint_*.
+% "kg" in the factor column denotes stiffness per foot. See factors/switches.csv.
+To distinguish the effects of the aircraft from those of the track,
+we repeated six arrivals at $1.5\unit{m/s}$ with altered aircraft
+properties. Four used harmonic excitation at $0\dg$, $225\dg$,
+$270\dg$ and $315\dg$. Two used synthetic track profiles. All three
+mounts initially met the $25\unit{mm}$ limits with nonnegative reaction
+on all six arrivals. Raising the aircraft mass from 2.35 to
+$2.82\unit{kg}$ at fixed inertia and geometry caused every candidate
+to exceed $200\unit{N}$ on all six inputs. Doubling the stiffness of
+each foot from 2,500 to $5{,}000\unit{N/m}$ at the original mass had
+the same effect.
+
+At the opposite extreme, halving the leg stiffness allowed the rigid
+control to reach the $30\unit{mm}$ leg limit at both the original and
+the higher mass. Each truncated rigid history excluded all three
+comparisons for that arrival. The study included the reference cases,
+individual changes in mass, stiffness, contact dissipation, thrust
+decay and initial attitude, and joint changes in mass and
+stiffness. In total, 342 of 378 pairs completed. The 36 exclusions demonstrate
+why a comparison of softer legs also needs a measured stroke limit.
+The passive histories alone cannot establish a benefit relative to a
+rigid response truncated at the stop.
+
+% simulation/rail_sensitivity/pad.py and data/rail_sensitivity/pad/{pairs,summary}.csv.
+% C20D50_{fixed,retuned}_2.35_{225,270}, C25D25 and C20D10 retuned at 2.35 kg.
+Changing the moving pad mass raises a different question. Halving
+$m_p$ with the spring and damper unchanged shifts the natural frequency
+and damping ratio. Preserving both instead requires halving $K_p$ and
+$C_p$ by Eq.~\eqref{eq:mountcoeff}. We compared these two paths over
+the eight harmonic phases at $1.5\unit{m/s}$ after realigning the
+unloaded surface. For a $2.35\unit{kg}$ pad based on C20D50, the
+original coefficients gave a maximum force of $180.03\unit{N}$ and
+downward travel of $15.685\unit{mm}$. Retuning reduced the force to
+$172.19\unit{N}$ but increased travel to $25.478\unit{mm}$. The
+retuned pad exceeded the allowance at all eight phases. With the same
+lighter pad, the retuned C20D10 and C25D25 reached the $30\unit{mm}$ guide stop at
+every phase. These 16 stopped pairs have no whole-landing ranking.
+
+% data/rail_thrust/{summary,pairs}.csv, touch at 15.6 ms (crossover) and 80 ms (main),
+% C_touch_D15.6_S+0_P270 and C_touch_D80_S+0_P270. See docs/research/rail_thrust/protocol.md.
+Thrust changes the relation between two of the response measures.
+With immediate cutoff, maximum upward acceleration at fixed mass is
+$P_C/m-g$, so weighting it independently would count the same load
+twice. With residual thrust, the acceleration depends on the
+simultaneous sum of gear force and thrust. For C25D25 at
+$1\unit{m/s}$, extending the linear thrust decay from 15.6 to
+$80\unit{ms}$ after first contact lowered the largest gear force
+over eight phases from 127.44 to $122.30\unit{N}$. Maximum upward
+acceleration rose from 44.43 to $50.15\unit{m/s^2}$. At $270\dg$
+with the longer decay, $18.66\unit{N}$ of thrust remained at the
+acceleration peak, which preceded the force peak by $0.375\unit{ms}$.
+
+\section{Mount selection on independent track profiles}\label{sec:railholdout}
+
+% simulation/rail_sensitivity/sample.py, inputs, solve and block. See config/rail_sensitivity/design.json.
+% data/rail_sensitivity/tasks.csv.gz, fixed_0000--0999 and mixed_0000--0999.
+We next fixed the three mount designs and drew two sets of 1,000
+independent synthetic tracks. Each track supplied one nominal arrival
+at a uniformly sampled position between 25 and $750\unit{m}$, with a
+vehicle speed of $10\unit{m/s}$. Each rigid control and its three
+passive counterparts shared the same track, position and approach
+inputs. In the first set only the track and position varied. With
+the reference aircraft descending at $1.5\unit{m/s}$ and immediate
+thrust cutoff, all three mounts met the $25\unit{mm}$ screen on
+every arrival.
+
+The second set also varied the descent speed by $\pm10\%$, the aircraft
+mass and common leg stiffness by $\pm20\%$ each, and initial roll and
+pitch by $\pm2\dg$ each. These inputs were sampled independently and
+uniformly. Thrust decay times of 0, 15.6 and $80\unit{ms}$ were
+assigned cyclically. These ranges describe a sensitivity study.
+Their distribution in service is unknown.
+
+% data/rail_sensitivity/stats/{summary,exclusions,orders}.csv, n=1000. Benchmark diagnostics for
+% mixed_0313 and mixed_0890 in checks/diagnostic.csv. Figure from pics/rail_sensitivity/plot.py.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{rail_sensitivity/holdout.pdf}
+  \caption{Performance on independent tracks with fixed and variable
+  approach and aircraft inputs. Force distributions use each mount's
+  complete pairs. Counts on the right retain all planned arrivals,
+  including those with unresolved comparisons.}
+  \label{fig:railholdout}
+\end{figure}
+
+Across the two sets, 5,996 of 6,000 pairs completed and all gave a
+lower passive peak at both accepted time steps
+(Figure~\ref{fig:railholdout}). Four pairs from two arrivals in the
+second set failed the numerical checks at the prescribed minimum step
+of $62.5\unit{\mu s}$. Further refinement resolved them in a diagnostic
+calculation. We retained the original exclusions so that every
+comparison used the same refinement rule.
+
+% data/rail_sensitivity/stats/{orders,strata,decisions}.csv. In decisions.csv reverse
+% the C20D10 minus C25D25 contrast and exchange endpoints. See docs/research/rail_sensitivity/audit.py.
+Among the 998 mixed arrivals with three complete pairs, C20D10
+always gave the lowest peak. Restricting the choice to mounts that
+met all limits left C20D10 first on 666 occasions, C25D25 on 78
+and no eligible mount on 254. This retrospective choice presumes
+knowledge of each landing. For a single installed design the relevant
+quantity is how often it met the requirements across all planned
+arrivals.
+
+\begin{table}[!hb]
+  \centering
+  \caption{Confirmed eligibility on mixed arrivals by thrust decay
+  time. The last column counts complete C20D10 pairs requiring tension,
+  which may also violate other limits.}
+  \label{tab:thrustchoice}
+  \small
+  \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    Decay (ms) & Planned & C20D10 & C25D25 & C20D50 & C20D10 tension \\
+    \midrule
+    0    & 334 & 183 & 160 & 145 &  2 \\
+    15.6 & 333 & 262 & 237 & 221 &  0 \\
+    80   & 333 & 221 & 295 & 280 & 82 \\
+    \midrule
+    All  & 1,000 & 666 & 692 & 646 & 84 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+On this basis C25D25 led with 692 qualifying arrivals out of 1,000
+(Table~\ref{tab:thrustchoice}). C25D25 met the limits on 78 arrivals
+where C20D10 failed, while C20D10 met them on 52 where C25D25 failed.
+The difference was 2.6 percentage points, with a 95\% percentile
+bootstrap interval of 0.6 to 4.7 points. The 2,000 resamples preserved
+the thrust group sizes and kept the candidate results for each arrival
+together. This interval describes sampling variability under the
+assumed input distribution. It excludes uncertainty in the contact
+model and hardware parameters.
+
+The advantage depended on the mix of thrust histories. C20D10
+qualified more often in both shorter decay groups, but the order
+reversed at $80\unit{ms}$, where 82 complete C20D10 histories
+required tension. Across all three groups, 84 complete C20D10
+histories and one unresolved history demanded tension. The
+unresolved history is excluded from the last column of
+Table~\ref{tab:thrustchoice}. The aircraft and track samples also differed
+between groups, so these counts cannot isolate the effect of thrust
+duration alone.
+
+\subsection{Dependence on contact geometry}
+
+% data/rail_sensitivity/attitude/angles.csv. Compare peak_max_deg, whole_over_10
+% and whole_eligible_over_10. Geometry implementation in simulation/rail_sensitivity/geometry.py.
+In the linearized model the largest absolute roll or pitch at peak
+gear force was $1.06\dg$ across the resolved mixed cases. Yet 40
+of 998 complete C20D10 pairs exceeded $10\dg$ during the full record,
+including 21 that met all design limits. To assess the sensitivity
+of the rankings, we rotated the foot coordinates through the aircraft
+roll and pitch angles and used the corresponding moment arms and gap
+rates. This calculation retained the diagonal angular inertias,
+vertical contact forces and small carrier slope. It tests the geometry
+within the reduced model.
+
+% data/rail_sensitivity/geometry/exclusions.csv and geometry/diagnostic/pairs.csv.
+% data/rail_sensitivity/attitude/{choices,comparison}.csv. Complete six-pair blocks only.
+With rotated feet, 12 pairs ended at the rigid leg limit and 32
+failed the original numerical checks. Diagnostic refinement resolved
+26 of the latter, leaving six without a resolved rigid history.
+Requiring all three comparisons in both geometries under the original
+rules left 982 arrivals. C20D10 retained the lowest force throughout,
+but the constrained choice changed 49 times. On 45 arrivals no
+eligible design remained. On four the choice switched from C25D25
+to C20D10.
+
+% data/rail_sensitivity/{tasks,pairs}.csv.gz and geometry/pairs.csv.gz, mixed_0101,
+% C20D10 at dt_s=0.00025 for both calculations. See attitude/comparison.csv.
+One such switch occurred at a descent speed of $1.437\unit{m/s}$ with
+an $80\unit{ms}$ thrust decay. At the same $0.25\unit{ms}$ time step,
+rotating the feet increased the C20D10 peak from 147.64 to
+$148.46\unit{N}$ but changed its minimum guide reaction from
+$-0.45$ to $+0.41\unit{N}$. That change of sign admitted the
+lowest-force candidate. The small reaction margin makes the selection
+sensitive to how the feet unload. Measurements of attitude, contact
+and guide reaction through rebound are therefore needed even when
+both models agree on the ordering of the peak loads.

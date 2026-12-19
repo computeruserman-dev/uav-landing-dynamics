@@ -1,0 +1,280 @@
+\chapter{Isolation performance and limitations}\label{ch:performance}
+
+Chapter~\ref{ch:response} established that much of the reduction in the
+reference rail landing was already present on a stationary base. Two
+questions remain for the design of a moving pad. Can a mount deliver
+that reduction within its available travel and reaction capacity? Can a
+change in the motion of the base reverse the ranking of the same two
+attachments? We first apply common constraints to the rail results,
+then use a vessel and prescribed vertical motion to examine how the
+timing of touchdown affects the answer.
+
+\input{rail_design}
+
+\FloatBarrier
+\section{Carrier motion at the mounting point}\label{sec:vessel}
+
+% config/ship_landing/regular.json. docs/dynamics/carrier_comparison.tex, section 12.
+% data/ship_landing/summary.csv and pairs.csv, S/H/M/V/R at eight common nominal phases.
+A slow vertical motion can have a large displacement without moving
+far during the initial load pulse. To test whether the rail results
+transfer to such an input, we retained the $4.70\unit{kg}$ reference
+pad, its $5\unit{Hz}$ unloaded frequency and damping ratio of 0.25.
+The aircraft descended at $1\unit{m/s}$ and thrust ceased at the first
+foot strike. The second carrier was a supply vessel at zero forward
+speed in a single regular wave. We used the complex motion response
+at a relative heading of $\pi$ and an angular frequency of
+$0.7853982\unit{rad/s}$ from the Marine Systems Simulator
+dataset~\cite{MSS}. For an assumed incident wave amplitude of
+$0.10\unit{m}$, the resulting heave and pitch amplitudes at the
+vessel origin were $47.60\unit{mm}$ and $4.20\unit{mrad}$. The
+mount was at this origin. Pitch therefore affected the local heights
+at the feet even though it contributed no vertical offset at the mount.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired force reductions over eight nominal phases at each
+input. The span is the difference between the unrounded extrema in
+percentage points. The two matched inputs have equal peak vertical
+base speed $U$. For the final row the rail benchmark was repeated
+over $40\unit{s}$ with a $0.0625\unit{ms}$ step. Chapter~\ref{ch:response}
+uses $16\unit{s}$ and $0.25\unit{ms}$ for the same reference cases.}
+\label{tab:carriers}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Base motion & $f$ (Hz) & $A_b$ (mm) & $U$ (mm/s) & $G$ (\%) & Span \\
+\midrule
+Vessel heave and pitch & 0.125 & 47.601 & 37.385 & 18.814--18.933 & 0.119 \\
+Vessel heave alone     & 0.125 & 47.601 & 37.385 & 18.808--18.927 & 0.119 \\
+Matched slow heave     & 0.125 &  9.505 &  7.466 & 18.854--18.877 & 0.024 \\
+Matched fast heave     & 1.250 &  0.951 &  7.466 & 18.818--18.913 & 0.095 \\
+Rail heave and pitch   & 1.250 &  0.951 &  7.466 & 18.818--18.913 & 0.094 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Over five wave periods following touchdown, the rigid peak ranged
+from 161.31 to $171.74\unit{N}$ and the passive peak from 130.77 to
+$139.43\unit{N}$. Pairing by phase gave a reduction between 18.81
+and 18.93\% (Table~\ref{tab:carriers}). Removing pitch changed the
+passive peak by at most $0.47\unit{N}$, yet changed the number of full
+aircraft returns at four of the eight phases. The difference follows
+from how the two observables combine the four contacts. Opposite
+changes in two compressive forces can cancel in their sum. One foot
+remaining in contact suffices to prevent full separation.
+
+% data/ship_landing/rebound.csv, S_C_270 and H_C_270 at both steps. Figure from pics/ship_landing/plot.py.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{ship_landing/ship_landing.pdf}
+\caption{Vessel response at eight nominal phases, spaced by $45\dg$.
+Lines connect simulated points. (a) Peak total force and (b) guide
+travel and leg compression with heave and pitch. (c) Maximum of the
+minimum foot gap over $0.23$--$0.27\unit{s}$ after touchdown for C.
+Positive clearance indicates full separation. (d) Enlarged view at
+$U=7.466\unit{mm/s}$. The phase spans are 0.024 and 0.095 percentage
+points for slow and fast heave, respectively.}
+\label{fig:vessel}
+\end{figure}
+
+For example, consider the smallest of the four gaps at each instant
+between 0.23 and $0.27\unit{s}$ after touchdown. At $270\dg$ the maximum
+of this quantity was $+6.50\unit{\mu m}$ with heave alone and
+$-118.45\unit{\mu m}$ with pitch included (Figure~\ref{fig:vessel}).
+The front feet in the latter case struck again while the rear feet
+remained loaded. Counting that strike as a return of the whole aircraft
+would erase the difference between two and three returns. Clearances
+of a few micrometres also explain why small discrepancies in actual
+foot height could change the predicted event sequence.
+
+The two carrier examples differ in vertical speed by a factor of five.
+For a controlled comparison we removed pitch, reduced the slow heave
+amplitude to give the rail value of $U=A_b\Omega$, and then increased
+the frequency tenfold at that same $U$. The acceleration amplitude
+$\Omega U$ increased tenfold, while displacement fell by the same factor.
+The phase span of $G$ grew from 0.024 to 0.095 percentage points.
+At each matched phase the absolute change in the passive peak remained
+below $0.10\unit{N}$. Thus the change in phase sensitivity was
+discernible in this calculation but small in load terms. A vessel
+under way or a different wave spectrum would require a new input at
+the mount.
+
+\FloatBarrier
+\section{Phase coverage and the onset of amplification}\label{sec:map}
+
+% docs/research/n4/map.md and data/n4/map/{cells,phases}.csv. 36 rail, 48 heave settings.
+The modest base speeds of the carrier examples leave the aircraft
+closing rapidly on the surface at every phase. To study a slower
+approach relative to the surface, we prescribed vertical motion without
+pitch at $1.25\unit{Hz}$ and raised $U$ to 0.80 and $0.93\unit{m/s}$
+at a fixed descent speed $V=1\unit{m/s}$. These idealized motions test
+the contact mechanism. A speed of $0.93\unit{m/s}$ at this frequency
+requires a displacement amplitude of $118.4\unit{mm}$, far beyond
+the rail input in Chapter~\ref{ch:response}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{n4/map/map.pdf}
+\caption{Peak force reduction $G$ in percent. Each complete setting
+shows its minimum over (a) eight rail phases or (b) 24 heave phases.
+(c) Separate heave test at $91.5\dg$. Fractions count completed pairs
+and a stop precludes ranking. Dashes mark exclusions before touchdown.
+A dark corner flags negative guide reaction in at least one pair
+contributing to a displayed percentage.}
+\label{fig:map}
+\end{figure}
+
+Figure~\ref{fig:map} organizes the results by $r$, $\zeta$ and the
+descent-to-base speed ratio $\lambda=V/U$. The rail rows vary $V$ at
+fixed $U$, whereas the prescribed heave rows vary $U$ at fixed $V$.
+For each setting the rail sample comprised eight phases at $45\dg$
+intervals over $16\unit{s}$ per landing. The heave sample comprised
+24 phases at $15\dg$ intervals over $40\unit{s}$ per landing.
+We assigned a reduction when $P_C/P_B<0.995$ on both retained grids
+and an increase when $P_C/P_B>1.005$ on both. Comparisons between
+these bounds or without agreement in direction remained undecided.
+The band guards against overinterpreting near equality. It gives no
+engineering allowance.
+
+Of 84 combinations of input and mount, 15 failed the unloaded travel
+or approach check. Another 23 had at least one phase at which a leg
+or the guide reached a limit. All 46 complete sets showed reduction
+at every regular phase, but 19 required a tensile reaction at least
+once. At $U=0.93\unit{m/s}$ no setting completed the full phase grid.
+Across both families, all 760 complete regular pairs showed reduction.
+Of the 66 additional comparisons at $85\dg$ and $91.5\dg$, 53 showed
+reduction, 12 reached a stop and one showed amplification. The extra
+comparisons have no weight in the regular phase summaries.
+
+% data/n4/map/cells.csv, V93_r25_z10. data/n4/map/phases.csv, main_0626 and target_0645.
+For the unloaded linear pad, the ratio of the absolute surface
+displacement amplitude to $A_b$ is
+\begin{equation}
+ H=\left|\frac{1+2\mathrm{i}\zeta r}{1-r^2+2\mathrm{i}\zeta r}\right|,
+ \qquad \frac{H}{\lambda}=\frac{HU}{V}.
+ \label{eq:empty}
+\end{equation}
+The second ratio compares the largest downward surface speed with
+the descent speed in pure heave. At $r=0.25$, $\zeta=0.10$ and
+$U=0.93\unit{m/s}$, $H=1.0665$ and $H/\lambda=0.9918$. Both
+quantities are independent of arrival phase. Yet the passive peak fell
+by 15.16\% relative to the rigid peak at $90\dg$ and rose by 2.90\%
+at $91.5\dg$. Neither the unloaded gain nor the speed ratio can
+distinguish these two landings. Only six of the 24 regular pairs
+completed at this setting, so its individual phases cannot support an
+overall ranking.
+
+\Needspace{10\baselineskip}
+\section{How a second compression reverses the ranking}\label{sec:reversal}
+
+% data/mount_heave/tables/pairs.csv, target_0645. data/heave_limits/tables/pairs.csv, S10_P91.5.
+% simulation/heave_speed/vertical.cpp. End the cycle at unloading minimum or release.
+\subsection{Force peaks before the first release}
+
+Let $Q_j$ be the largest total force in the first compression cycle,
+ending at release or at the first minimum of compression following its
+first maximum, whichever comes first. The first contact episode can
+contain several such cycles before all feet separate. For positive
+cycle peaks, the ratio of the whole peaks can be factored into
+the initial load ratio and the relative growth from cycle to whole peak. We obtain
+\begin{equation}
+ \frac{P_C}{P_B}
+   =\frac{Q_C}{Q_B}\,
+    \frac{P_C/Q_C}{P_B/Q_B}.
+ \label{eq:rank}
+\end{equation}
+At $91.5\dg$, $Q_B=62.51\unit{N}$ and $Q_C=48.76\unit{N}$.
+The first factor was 0.7800. The second was 1.3193, giving a whole
+peak ratio of 1.0290. The passive pad therefore reduced the first
+cycle peak by 22.00\% and increased the whole peak from 62.91 to
+$64.74\unit{N}$.
+
+% data/mount_heave/trace.csv and data/heave_limits/runs.csv, S10_P91.5_{B,C}_1.
+The timing rules out a second strike as the explanation. The
+passive force fell to about $25\unit{N}$ near $65\unit{ms}$, then
+reached its maximum at $105.88\unit{ms}$ while the feet remained
+compressed. The rigid maximum occurred at $134.25\unit{ms}$.
+The first releases occurred much later, at $508.58\unit{ms}$ for C
+and $467.24\unit{ms}$ for B. A window ending at first release thus
+captures the same increase as the full record. The sign changes only
+when the first compression cycle is used as the shorter window.
+The passive guide reached $23.19\unit{mm}$ of downward travel and
+its minimum reaction was $+0.67\unit{N}$. Neither a stop nor a demand
+for tension produced this reversal.
+
+% data/mount_heave/tables/pairs.csv, phase_* and damping_* subsets at U=0.93 m/s.
+Figure~\ref{fig:local} shows how the reversal depends on the selected
+parameters. With all other inputs fixed, a $0.05\dg$ phase sweep found higher passive
+peaks at sampled phases from $90.50\dg$ through $92.30\dg$.
+Within this interval the minimum guide reaction remained positive
+only through $91.75\dg$. The largest increase on that cut was 2.98\% at $91.65\dg$.
+In a separate sweep at $91.5\dg$, the peak was higher through
+$\zeta=0.132$, undecided from 0.133 to 0.147, and lower from
+0.148 to 0.160 on a grid starting at 0.100 with spacing 0.001.
+These intervals describe sampled settings. They do not locate a
+continuous boundary.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{mount_heave/mount_heave.pdf}
+\caption{Local amplification at $1.25\unit{Hz}$, $U=0.93\unit{m/s}$ and
+$V=1\unit{m/s}$ with immediate thrust cutoff. (a) At $r=0.25$ and $91.5\dg$, each
+history starts at its own touchdown. Numbers in the legend denote $\zeta$. Dots mark the largest B and $\zeta=0.10$ samples
+at $0.25\unit{ms}$ spacing in the first $180\unit{ms}$.
+(b) Whole-landing classifications for 187 settings at $91.5\dg$.
+Open circles in (b)--(d) mark $r=0.25$, $\zeta=0.10$, $91.5\dg$.
+At fixed $r=0.25$, (c) varies phase at $\zeta=0.10$ and (d) varies
+damping at $91.5\dg$. Gray denotes the $\pm0.5\%$ guard.
+Lines connect samples.}
+\label{fig:local}
+\end{figure}
+
+\subsection{The role of the approach}\label{sec:restart}
+
+% data/touchdown_restart/runs.csv, 91.5_B_B_3, 91.5_B_C10_3, 91.5_C10_C10_3.
+% data/touchdown_restart/tables/comparisons.csv, natural and damping rows.
+At the same nominal arrival phase, the rigid and passive cases began
+contact 36.01 and $59.11\unit{ms}$ after the aircraft crossed the mean
+plane. In that interval the base advanced from $107.70\dg$ to
+$118.10\dg$. The closing speeds were 0.1140 and $0.1235\unit{m/s}$.
+The passive system also began with a guide compression of
+$3.337\unit{mm}$ and a downward relative velocity of
+$0.0561\unit{m/s}$. Varying the mount in a free approach therefore
+changes its state at touchdown as well as the subsequent response.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{touchdown_restart/touchdown_restart.pdf}
+\caption{Touchdown controls at $r=0.25$. C10, C25 and C50 denote
+$\zeta=0.10$, 0.25 and 0.50. At $91.5\dg$, (a) compares B with C10 after its own
+approach and after a restart from B's touchdown state. Panel (b) holds
+the C10 state fixed while changing the damper.
+Dots mark sampled maxima. (c) Whole-landing reductions relative to B at
+five nominal phases. Gray marks the $\pm0.5\%$ guard. (d) At
+$91.5\dg$, each pair holds one starting state fixed. First-cycle and
+whole-landing reductions for C25 each use the corresponding C10 peak
+from that state as denominator.}
+\label{fig:restart}
+\end{figure}
+
+We first initialized the passive system at the rigid touchdown time
+with the aircraft at the rigid position and velocity and the guide at
+zero stroke and rate. The subsequent base motion was unchanged.
+Releasing the guide from this state reduced the peak from 62.91 to
+$61.59\unit{N}$ (Figure~\ref{fig:restart}). Restoring the passive
+approach with the same post-contact hardware raised the peak by
+$3.15\unit{N}$. The gain of $1.32\unit{N}$ from compliance at the
+rigid state was thus smaller than the penalty associated with changing
+the touchdown state. The net increase was $1.83\unit{N}$.
+
+A second calculation retained the natural touchdown state of the
+low-damping pad and changed only the subsequent damping ratio from
+0.10 to 0.25. The first cycle peak increased by 4.41\% while the
+whole peak decreased by 8.32\%, both relative to the low-damping
+response from that same state. The same directions held in all 20
+comparisons across four initial states and five selected phases.
+Such restarts isolate a model response. They assume that damping can
+change at contact without an impulse.
+
+\input{contact_state}

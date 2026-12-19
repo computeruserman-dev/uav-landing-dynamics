@@ -1,0 +1,66 @@
+% Standalone reading copy. The two chapter inputs can also be included in a thesis.
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hmargin=21mm,top=26mm,bottom=23mm,headheight=23pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,array,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage{newtxtext,newtxmath,sourcesans,microtype}
+\usepackage{titlesec,caption,placeins,needspace}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{153149}
+\definecolor{Teal}{HTML}{115E70}
+\definecolor{Slate}{HTML}{455968}
+\definecolor{Rule}{HTML}{B4C4CB}
+\hypersetup{pdftitle={UAV landing dynamics on moving platforms},
+ pdfsubject={Thesis draft, Chapters 4 and 5. Landing response and passive isolation},
+ pdfauthor={},colorlinks=true,linkcolor=Teal,citecolor=Teal,urlcolor=Teal,
+ bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
+\IfFileExists{pics/n4/map/map.pdf}{\graphicspath{{pics/}}}{\graphicspath{{../../pics/}}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\renewcommand{\bibname}{References}
+\linespread{1.10}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\topfraction}{.87}
+\renewcommand{\bottomfraction}{.77}
+\renewcommand{\textfraction}{.11}
+\renewcommand{\floatpagefraction}{.75}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\captionsetup{font={small},labelfont={bf,sf,color=Teal},labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\titleformat{\chapter}[display]
+  {\color{Navy}\bfseries\fontsize{23}{27}\selectfont}
+  {\sffamily\small\color{Teal}\MakeUppercase{\chaptername}\enspace\thechapter}
+  {5pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\titleformat{\section}{\color{Navy}\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\color{Navy}\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\sffamily\color{Slate}UAV landing dynamics}
+\fancyhead[R]{\small\sffamily\color{Slate}\nouppercase{\leftmark}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height .4pt\hfill}}
+\newcommand{\draftfooter}{%
+  \fancyfoot[L]{\sffamily\small\color{Slate}Bachelor's thesis \enspace / \enspace Draft for review}%
+  \fancyfoot[R]{\sffamily\small\bfseries\color{Navy}\thepage}}
+\draftfooter
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}\draftfooter}
+\begin{document}
+\setcounter{chapter}{3}
+\input{chapter4}
+\input{chapter5}
+\input{references}
+\end{document}
