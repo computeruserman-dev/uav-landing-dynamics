@@ -1,0 +1,17 @@
+{
+  "baseline": "cc82eebed36b48c77d0a1ab01d5a16f48fed8f31",
+  "frequency_Hz": 1.25,
+  "mount_Hz": 5,
+  "zeta": 0.10,
+  "fixed_descent_m_s": 1,
+  "ratio_U_over_V": 0.93,
+  "ratio_descent_m_s": [1, 0.5, 0.2, 0.1, 0.05],
+  "ramp_ms": [0, 15.6, 80],
+  "frequency_controls_Hz": [0.625, 2.5],
+  "phase_step_deg": 15,
+  "extra_deg": 91.5,
+  "horizons_s": [40, 80],
+  "steps_us": [200, 100, 50, 25, 12.5],
+  "replicate_us": [125, 62.5, 31.25],
+  "local_rounds": 1
+}
