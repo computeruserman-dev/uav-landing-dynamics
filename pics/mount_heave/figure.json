@@ -4,10 +4,14 @@
   "dpi": 600,
   "font": "Times New Roman",
   "sha256": {
-    "pics/mount_heave/plot.py": "9bafca45d39c937025af283e8acdeebb442e8133c8c57d367abb643608831670",
+    "pics/mount_heave/plot.py": "de73f8dfe6592ac4d0d147fd8148ed8ace129f67e26c49e00718c3c6aece6749",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
     "data/mount_heave/tables/pairs.csv": "05a955f0499512442f5b9870df87e98dc39fc28e85f2860d2c0389252b3ab73f",
-    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f",
-    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
+    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f"
   },
-  "processing": "U = 0.93 m/s throughout. (a) uses 0.25 ms trace samples. (b) cells are centered on sampled r and damping ratios. (c) and (d) show positive reduction and negative amplification. Gray indicates the 0.5 percentage point guard. Lines join samples."
+  "processing": "1.25 Hz heave with U = 0.93 m/s. (a) Fine-grid peak markers on 0.25 ms traces. (b) Stepped fills preserve the discrete grid. The dashed segment spans the (d) sweep at fixed r. (c) and (d) show whole-landing reductions. Gray marks the \u00b10.5% guard.",
+  "reference": "map_0273",
+  "phase_minimum": "phase_0043",
+  "phase_minimum_deg": 91.65,
+  "phase_minimum_pct": -2.980998102708976
 }

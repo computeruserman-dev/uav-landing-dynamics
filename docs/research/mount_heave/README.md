@@ -8,7 +8,7 @@ At the same base input, changing only the guide damping reversed the comparison.
 
 [![Initial force cycles, stiffness and damping map, nominal phase and damping cuts](../../../pics/mount_heave/mount_heave.png)](../../../pics/mount_heave/mount_heave.pdf)
 
-All four panels use 0.93 m/s peak vertical base speed. Panel (a) aligns each history at its own first touch. The numeric legend entries are C damping ratios. Dots mark the largest B and C10 samples in the first 180 ms. Open rings in (b)–(d) identify the 91.5° case at r = 0.25 and ζ = 0.10. The cells represent sampled hardware settings, with no interpolation of the classification. At fixed r, (c) varies phase at ζ = 0.10 and (d) varies damping at 91.5°. A negative reduction means a higher C peak. The gray band marks ±0.5 percentage points. [Plot source](../../../pics/mount_heave/plot.py)
+All four panels use 0.93 m/s peak vertical base speed. Panel (a) aligns each history at its own first touch. The purple curve is C at ζ = 0.10. Dots show the fine-grid whole-landing peaks of 64.74 N for C10 and 62.91 N for rigid B over the 0.25 ms traces. Open rings in (b)–(d) identify the 91.5° case at r = 0.25 and ζ = 0.10. In (b) each color follows the discrete cells. The vertical dashed line marks the range sampled in (d). At fixed r, (c) varies phase at ζ = 0.10 and (d) varies damping at 91.5°. A negative reduction means a higher C peak. The gray band marks ±0.5 percentage points. [Plot source](../../../pics/mount_heave/plot.py)
 
 ## What reversed at 91.5°
 
@@ -33,7 +33,7 @@ This decomposition describes the contact force at the two peaks. It cannot by it
 
 The signed reduction is 100 times one minus the C/B peak ratio. Require agreement on the two accepted grids outside a ±0.5 percentage point guard. The [local tests](../../../data/mount_heave/local/selection.csv) vary one coordinate at a time from the 0.10 example, except for the joint map.
 
-- **Phase.** At the 0.05° spacing, every sample from 90.50° through 92.30° showed guarded amplification. The largest on this cut was 2.98% at 91.65°. Minimum guide reaction remained positive through 91.75° within that interval. The original 15° grid missed the increase.
+- **Phase.** At the 0.05° spacing, every sample from 90.50° through 92.30° showed guarded amplification. The 91.5° reference (phase_0040) gave a 2.90% increase. The largest increase on this phase sweep was 2.98% at 91.65° (phase_0043). Minimum guide reaction remained positive through 91.75° within that interval. The original 15° grid missed the increase.
 - **Damping.** From ζ = 0.100 through 0.132 the peak was higher. From 0.133 through 0.147 it stayed within the guard. From 0.148 through 0.160 it was lower. The raw reduction changed from −0.062% at 0.139 to +0.009% at 0.140. Both points are undecided under the reporting rule.
 - **Speed.** At 0.900 m/s the peak was lower. At 0.905 and 0.910 m/s it was within the guard. At 0.915 through 0.935 m/s it was higher on the 0.005 m/s grid.
 - **Joint map.** At fixed speed and phase the 187 complete pairs in panel (b) include 27 higher, 14 undecided and 146 lower peaks. A larger r corresponds to a softer spring. At fixed ζ the dimensional damper also varies with r. Each cell represents one phase only.

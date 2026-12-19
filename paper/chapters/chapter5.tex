@@ -203,30 +203,30 @@ The passive guide reached $23.19\unit{mm}$ of downward travel and
 its minimum reaction was $+0.67\unit{N}$. Neither a stop nor a demand
 for tension produced this reversal.
 
-% data/mount_heave/tables/pairs.csv, phase_* and damping_* subsets at U=0.93 m/s.
-Figure~\ref{fig:local} shows how the reversal depends on the selected
-parameters. With all other inputs fixed, a $0.05\dg$ phase sweep found higher passive
-peaks at sampled phases from $90.50\dg$ through $92.30\dg$.
-Within this interval the minimum guide reaction remained positive
-only through $91.75\dg$. The largest increase on that cut was 2.98\% at $91.65\dg$.
-In a separate sweep at $91.5\dg$, the peak was higher through
-$\zeta=0.132$, undecided from 0.133 to 0.147, and lower from
-0.148 to 0.160 on a grid starting at 0.100 with spacing 0.001.
-These intervals describe sampled settings. They do not locate a
-continuous boundary.
+% data/mount_heave/tables/pairs.csv, phase_0010, phase_0040, phase_0043 and the damping sweep.
+At $r=0.25$ and $\zeta=0.10$, the passive peak was higher at every
+$0.05\dg$ sample from $90.50\dg$ to $92.30\dg$ (Figure~\ref{fig:local}c).
+The increase was 2.90\% at the $91.5\dg$ reference used for the
+touchdown controls. It reached a maximum of 2.98\% on this sweep at
+$91.65\dg$. Minimum reaction stayed positive only through $91.75\dg$
+within this interval.
+
+At $91.5\dg$, the damping scan in steps of 0.001 gave amplification
+for $\zeta=0.100$--0.132, undecided results for 0.133--0.147 and
+reduction for 0.148--0.160. The sign change between 0.139 and 0.140
+lay inside the guard. The first sampled reduction beyond it, at 0.148,
+does not establish a continuous threshold.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{mount_heave/mount_heave.pdf}
-\caption{Local amplification at $1.25\unit{Hz}$, $U=0.93\unit{m/s}$ and
-$V=1\unit{m/s}$ with immediate thrust cutoff. (a) At $r=0.25$ and $91.5\dg$, each
-history starts at its own touchdown. Numbers in the legend denote $\zeta$. Dots mark the largest B and $\zeta=0.10$ samples
-at $0.25\unit{ms}$ spacing in the first $180\unit{ms}$.
-(b) Whole-landing classifications for 187 settings at $91.5\dg$.
-Open circles in (b)--(d) mark $r=0.25$, $\zeta=0.10$, $91.5\dg$.
-At fixed $r=0.25$, (c) varies phase at $\zeta=0.10$ and (d) varies
-damping at $91.5\dg$. Gray denotes the $\pm0.5\%$ guard.
-Lines connect samples.}
+\caption{Heave at $1.25\unit{Hz}$, $U=0.93\unit{m/s}$ and $V=1\unit{m/s}$
+with immediate cutoff. $\varphi$ is nominal arrival phase.
+(a) Traces start at each touchdown. Dots show fine-grid whole peaks on
+$0.25\unit{ms}$ traces. (b) The dashed segment on the 187-setting map
+marks the scan in (d). Open circles mark the $91.5\dg$ reference.
+(c) Phase sweep. (d) Damping sweep. Gray marks the $\pm0.5\%$ guard.
+Lines join samples.}
 \label{fig:local}
 \end{figure}
 
