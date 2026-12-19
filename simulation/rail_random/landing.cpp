@@ -194,8 +194,6 @@ int main(){
         if(j){
             auto q=L.step(p,(j-1)*dt,dt,L.depth);
             if(!isfinite(q.energy+q.power)){status="numerical"; break;}
-            work+=dt*(p.power+q.power)/2;
-            error=max(error,abs(q.energy-e0-work));
             vector<pair<double,int>> events;
             // A cubic clearance minimum can precede an observed endpoint stop.
             auto checkStop=[&](double x,double y,double a,double b,const char* label){
@@ -244,9 +242,26 @@ int main(){
                         unresolved=true;
                 }
             }
-            if(stop!=missing) break;
+            // Keep the trial endpoint only for root finding. Reconstruct the
+            // physical state and rates at the earliest stop, before quadrature.
+            double elapsed=dt;
+            if(stop!=missing){
+                elapsed=stop-(t-dt);
+                const double f=elapsed/dt;
+                State u;
+                for(int i=0;i<4;i++){
+                    double x=p.u[i],y=q.u[i],a=dt*p.u[i+4],b=dt*q.u[i+4];
+                    u[i]=cubic(x,y,a,b,f);
+                    u[i+4]=(a+f*(2*(3*(y-x)-2*a-b)+f*3*(2*(x-y)+a+b)))/dt;
+                }
+                t=stop;
+                q=L.eval(t,u);
+            }
+            work+=elapsed*(p.power+q.power)/2;
+            error=max(error,abs(q.energy-e0-work));
             sort(events.begin(),events.end());
             for(auto [when,sign]:events){
+                if(stop!=missing && when>stop) break;
                 printf("E %d %.16g\n",sign,when);
                 if(sign>0 && !engaged){
                     if(!open || when-left<=1e-8) unresolved=true;
@@ -263,8 +278,7 @@ int main(){
             if(q.comp<p.comp) falling=true;
             p=q;
         }
-        if(stop!=missing) break;
-        if(L.trace && (t<=.4 || j%20==0))
+        if(L.trace && (t<=.4 || j%20==0 || stop!=missing))
             printf("T %.12g %.12g %.12g %.12g %.12g %.12g %.12g\n",
                    t,p.force,1000*p.u[3],p.base.b.x,p.base.p.x,p.base.b.v,p.base.b.a);
         if(p.force>peak){peak=p.force;tp=t;}
@@ -285,6 +299,7 @@ int main(){
         stable.test(t,engaged==4 && speed<.02,.5);
         shorter.test(t,engaged==4 && speed<.02,.25);
         stricter.test(t,engaged==4 && speed<.01,.5);
+        if(stop!=missing) break;
     }
     if(unresolved && stop==missing) status="numerical";
     printf("%s %s",status,feet.c_str());
