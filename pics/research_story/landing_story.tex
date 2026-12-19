@@ -1,0 +1,141 @@
+% Run build.py to extract the two force histories and compile this drawing.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath,sourcesans}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{Ink}{HTML}{122E43}
+\definecolor{Slate}{HTML}{425F71}
+\definecolor{Teal}{HTML}{006D70}
+\definecolor{Rust}{HTML}{B03814}
+\definecolor{Ice}{HTML}{EDF4F8}
+\definecolor{Mint}{HTML}{E4F4F0}
+\definecolor{Sand}{HTML}{FEF0E6}
+\definecolor{Rule}{HTML}{ABC3CF}
+\newcommand{\sz}[2]{\sffamily\fontsize{#1}{#2}\selectfont}
+\newcommand{\degmark}{^{\circ}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt,line cap=round,line join=round,
+  every node/.style={text=Ink,font=\sz{9.4}{11}},
+  title/.style={font=\sz{18.5}{20}\bfseries},
+  head/.style={font=\sz{12.2}{14}\bfseries},
+  tag/.style={font=\sz{8.3}{9.5}\bfseries,text=Teal},
+  small/.style={font=\sz{8.2}{9.5},text=Slate},
+  next/.style={-{Stealth[length=2.2mm,width=1.8mm]},line width=.65pt,draw=Slate},
+  stem/.style={line width=.65pt,draw=Slate},
+  icon/.style={line width=.8pt,draw=Teal}]
+\fill[white] (0,0) rectangle (186,238);
+\node[tag,anchor=west] at (7,7) {UAV LANDING DYNAMICS\quad / \quad RESEARCH FINDINGS};
+\node[small,anchor=east] at (179,7) {N4 \enspace $\cdot$ \enspace Numerical evidence};
+\node[title,anchor=west] at (7,15) {When does a passive pad reduce landing load?};
+\draw[Teal,line width=.95pt] (7,21)--(179,21);
+
+% Matched hardware comparison.
+\node[head,anchor=west] at (7,28) {Compare the same descent on two moving pads};
+\node[anchor=west] at (7,34) {Match carrier motion and nominal arrival. Let contact occur};
+\node[anchor=west] at (7,38.6) {at its own time. Compare peak total force across the four feet.};
+\begin{scope}[shift={(127,24)}]
+  \foreach \x/\col in {9/Ink,38/Teal}{
+    \draw[\col,line width=.85pt] (\x-6,1)--(\x+6,1);
+    \foreach \q in {-5,5}{
+      \draw[\col,line width=.65pt] (\x+\q-2,0)--(\x+\q+2,0);
+      \draw[\col] (\x+\q,0)--(\x+\q,1);
+    }
+    \fill[\col] (\x-2,0) rectangle (\x+2,2);
+    \draw[\col,line width=.6pt] (\x-1.4,1.6)--(\x-3,3.5) (\x+1.4,1.6)--(\x+3,3.5);
+    \draw[\col,line width=1.5pt] (\x-7,5)--(\x+7,5);
+    \draw[Slate,line width=1.1pt] (\x-8,10)--(\x+8,10);
+  }
+  \foreach \q in {6,12}{\draw[Ink,line width=1pt] (\q,5)--(\q,10);}
+  \draw[Teal,thick] (35,5)--(35,5.7)--(33.6,6.4)--(36.4,7.1)--(33.6,7.8)--(36.4,8.5)--(35,9.2)--(35,10);
+  \draw[Teal,thick] (41,5)--(41,7.6) (39.6,7.6)--(42.4,7.6) (39,6.5)--(39,8.6)--(43,8.6)--(43,6.5) (41,8.6)--(41,10);
+  \node[tag,text=Ink] at (9,13.7) {B \enspace Rigid};
+  \node[tag] at (38,13.7) {C \enspace Passive};
+\end{scope}
+\draw[stem] (93,42)--(93,44) (34,44)--(152,44);
+\foreach \x in {34,93,152}{\draw[next] (\x,44)--(\x,48);}
+
+% Three parallel inputs, with the controlled case leading to a closer look.
+\fill[Ice] (7,49) rectangle (61,82);
+\fill[Ice] (66,49) rectangle (120,82);
+\fill[Sand] (125,49) rectangle (179,82);
+\begin{scope}[shift={(34,55)},icon]
+  \draw (-8,2)--(-8,-1.5) [rounded corners=1mm] --(-7,-3)--(5,-3)--(8,0)--(8,2)--cycle;
+  \draw (-10,4.3)--(10,4.3);
+  \foreach \x in {-5,5}{\draw[fill=white] (\x,3) circle (1);}
+  \foreach \x in {-6,-3,0,3}{\fill[Teal] (\x,-1.8) rectangle (\x+1.8,-.2);}
+\end{scope}
+\begin{scope}[shift={(93,55)},icon]
+  \draw (-8,0)--(8,0)--(5,3)--(-6,3)--cycle;
+  \draw (-5,0)--(-5,-2.7)--(1,-2.7)--(1,0) (-3,-2.7)--(-3,-4.2);
+  \foreach \x in {-8,-4,0,4}{\draw (\x,4.4) .. controls + (1,-1) and +(-1,1) .. (\x+4,4.4);}
+\end{scope}
+\begin{scope}[shift={(152,55)},draw=Rust]
+  \draw[Rust!45] (-10,0)--(10,0);
+  \draw[Rust,line width=1pt] plot[domain=-9:9,samples=60] (\x,{3*sin(40*\x)});
+\end{scope}
+\node[head] at (34,64) {Rail benchmark};
+\node[head] at (93,64) {Vessel in waves};
+\node[head,text=Rust] at (152,64) {Controlled heave};
+\node[align=center] at (34,72.7) {Lower peak in 288/288 pairs\\Seven of twelve mounts\\avoided tension in all runs.};
+\node[align=center] at (93,72.7) {18.81--18.93\% lower peaks\\Eight phases at zero speed\\Pitch changed 4 return counts.};
+\node[align=center] at (152,72.7) {Same mount, different phase\\$90\degmark$ \ \ 15.16\% lower\\$91.5\degmark$ \ \ \textbf{\color{Rust}2.90\% higher}};
+\draw[next,draw=Rust] (152,82)--(152,85.5)--(93,85.5)--(93,89);
+
+\node[head] at (93,93) {At $91.5\degmark$, a second compression reverses the ranking};
+\node[small] at (93,99) {Prescribed heave 1.25 Hz \quad / \quad Peak base speed 0.93 m/s \quad / \quad Descent 1 m/s \quad / \quad Pad 5 Hz, $\zeta=0.10$};
+% Time histories in ms and N from the sampled restart records.
+\begin{scope}[shift={(15,139)}]
+  \foreach \y in {0,20,40,60}{
+    \draw[Rule!65,line width=.35pt] (0,-.39*\y)--(76,-.39*\y);
+    \node[small,anchor=east] at (-1.6,-.39*\y) {\y};
+  }
+  \foreach \x in {0,45,90,135,180}{\node[small] at ({76*\x/180},3.5) {\x};}
+  \node[small] at (38,8) {Time from first touch (ms)};
+  \node[tag,text=Ink,anchor=west] at (-6,-32) {Total gear force (N)};
+  \draw[Ink,densely dashed,thick] (27,-32)--(33,-32);
+  \node[small,anchor=west] at (34.5,-32) {Rigid};
+  \draw[Rust,line width=1.2pt] (50,-32)--(56,-32);
+  \node[small,anchor=west] at (57.5,-32) {Passive};
+  \begin{scope}[x=.42222222mm,y=.39mm]
+    \draw[Ink,line width=1pt,densely dashed] plot file {rigid.dat};
+    \draw[Rust,line width=1.25pt] plot file {passive.dat};
+    \fill[Ink] (134.25,62.91) circle (1.05mm);
+    \fill[Rust] (105.875,64.74) circle (1.05mm);
+  \end{scope}
+\end{scope}
+\draw[Rule] (98,105)--(98,147);
+\node[tag,anchor=west] at (104,107) {FIRST COMPRESSION CYCLE};
+\node[head,anchor=west] at (104,113) {62.51 N to 48.76 N};
+\node[tag,anchor=east] at (179,113) {22.00\% lower};
+\draw[Rule!75] (104,118)--(179,118);
+\node[tag,text=Rust,anchor=west] at (104,123) {WHOLE LANDING};
+\node[head,anchor=west] at (104,129) {62.91 N to 64.74 N};
+\node[tag,text=Rust,anchor=east] at (179,129) {2.90\% higher};
+\node[align=left,anchor=west] at (104,140) {The passive peak occurs at 105.88 ms.\\All feet stay in contact until 508.58 ms.\\Both peaks precede lift-off.};
+\draw[next] (93,150)--(93,155);
+\node[head] at (93,159) {Separate pad motion from the change in touchdown state};
+\node[small] at (93,165) {Each arrow compares two runs. First change the pad at fixed state, then the state at fixed hardware.};
+\foreach \x/\val/\col in {32/62.91/Ink,93/61.59/Teal,154/64.74/Rust}{
+  \node[font=\sz{15}{16}\bfseries,text=\col] at (\x,176) {\val\ N};
+}
+\draw[next] (47,176)--(78,176);
+\draw[next] (108,176)--(139,176);
+\node[tag] at (62.5,172.8) {$-1.32$ N};
+\node[tag,text=Rust] at (123.5,172.8) {$+3.15$ N};
+\node[small] at (32,182) {Rigid pad, own start};
+\node[small] at (93,182) {Passive pad, rigid start};
+\node[small] at (154,182) {Passive pad, own start};
+\draw[next] (93,185)--(93,189);
+\fill[Mint] (7,190) rectangle (179,210);
+\node[tag] at (93,194) {VARY ONE TOUCHDOWN COORDINATE AT A TIME \quad / \quad EIGHT CONTRASTS EACH};
+\node[head,text=Teal] at (50,200) {Base angle \ \ $+3.43$ to $+3.52$ N};
+\node[head,text=Teal] at (136,200) {Closing speed \ \ $+0.36$ to $+0.42$ N};
+\node[small] at (93,206) {These local changes are not additive. Two angle contrasts kept both guide reactions positive.};
+\draw[next] (93,210)--(93,214);
+\fill[Ink] (7,215) rectangle (179,231);
+\node[head,text=white] at (93,220.5) {Check peak force, available travel and guide reaction together};
+\node[font=\sz{9.3}{11},text=white] at (93,226.4) {In the rail sample, 5.57 mm less travel cost 0.54 N more peak force. Hardware tests remain open.};
+\node[small,anchor=west] at (7,235) {Project simulations \quad / \quad H029, H037, H039, H044 and H045};
+\node[small,anchor=east] at (179,235) {Sampled conditions only};
+\end{tikzpicture}
+\end{document}

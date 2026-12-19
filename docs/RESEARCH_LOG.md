@@ -391,6 +391,15 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Verification** · [Commands](../simulation/n4/README.md) reproduced all N4 tables, inputs, histories, traces and three figures. Checked 200 state integrations, 100 pilot replays, 15 H044 overlaps on both grids, work, 24 similarity integrations and 12 relative-coordinate checks. Rebuilt H029 and H039 source summaries. Equation, carrier, cross-level, H044 and six cross-study checks passed. The state audit rejected 18 altered copies.
 - **Resume** · The N4 numerical stage is done. Use the [map](../data/n4/map/cells.csv) and paired evidence for the proposed Chapters 4–5. Retain travel, reaction, sampling and calibration limits. No physical validation, hardware qualification or thesis completion.
 
+## H046
+
+**19 December 2026 · Progress report through N4 · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13)**
+
+- **Document** · The [English report](progress_report/landing_progress.pdf) covers the model, rail and vessel comparisons, parameter map, peak reversal and numerical limits under [D041](DECISIONS.md#d041). The [master](progress_report/landing_progress.tex), [portable archive](progress_report/landing_progress_sources.zip) and [guide](progress_report/README.md) preserve sources and evidence locations.
+- **Provenance** · [H044](#h044) at `83c7cd7` and [H045](#h045) at `012a690` remain under review. Their numerical CSVs and four figures reproduced. Only the compiler build identifier changed in three input manifests. The report uses leg compression directly for rigid runs and excludes the erroneous guide allowance in the H044 replay margin. Separate checks found finite numerical fields and in-range peak times in both original state archives. Altered copies exposed gaps in the offline checks for nonfinite data, timing and reaction magnitude.
+- **Checks** · Rebuilt the mechanics note in a temporary directory to verify numbering. Corrected the report bookmark identifiers and page breaks during typesetting. Both fresh TeX Live 2026 builds finished without warnings. Checked all ten pages, citations, links and figure inputs. The checkout and extracted archive produced identical rendered pages at the documented resolution.
+- **Resume** · [H045](#h045) remains the numerical stopping point. Recheck the cited inputs and rebuild after any changes to the two study drafts. This handoff adds no physical validation or thesis approval.
+
 ## H047
 
 **19 December 2026 · [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9) · [H044](#h044) review correction · [D040](DECISIONS.md#d040)**
@@ -406,3 +415,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · [Check each numeric input](research/n4/audit_states.py) before calculating maxima. Bound event and peak times and compare minimum reaction magnitudes as well as signs. Use the [documented tolerances](../simulation/n4/README.md#review-checks-at-h048) for the observed windows.
 - **Verification** · The [regression test](research/n4/test_audit_states.py) reproduced five tables and rejected 17 altered copies, including a nonfinite guide maximum. After [H047](#h047), reran both study audits, the six cross-study checks, 1,146 map comparisons, 200 state integrations, 100 replays and 24 similarity runs with 12 relative checks. All numerical CSVs matched byte for byte. The state and similarity manifests differed only in the compiler build string. Preserved the original archives.
 - **Resume** · The scientific result remains H045. Carry the checked evidence into the progress report. H046 is reserved for that draft.
+
+## H049
+
+**19 December 2026 · Report and research diagram · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13) · [D041](DECISIONS.md#d041)**
+
+- **Evidence** · Updated the [report](progress_report/landing_progress.pdf) after [H047](#h047) and [H048](#h048). The pending reviews and rigid travel error recorded in [H046](#h046) are resolved at `5e0ae85` and `b383aee`. The peak comparisons are unchanged.
+- **Diagram** · [Page 11](../pics/research_story/landing_story.pdf) connects the rail, vessel and prescribed-heave comparisons to the 91.5° example and the separate touchdown controls. The [builder](../pics/research_story/build.py) checks the annotations and extracts 721 force samples per curve. Corrected the vertical axis during plotting and checked both peak markers against the fine-grid records.
+- **Verification** · The [editable diagram](../pics/research_story/landing_story_sources.zip) reproduced the 300 dpi PNG. Fresh checkout and [portable report](progress_report/landing_progress_sources.zip) builds rendered identically across all 11 pages at the [documented resolution](progress_report/README.md#build). Checked citations, equation numbers, links, bookmarks and figure inputs.
+- **Resume** · [H045](#h045) remains the numerical stopping point. Use the comparisons in the proposed Chapters 4–5 with the original sampling, travel and reaction limits. Hardware tests remain open.

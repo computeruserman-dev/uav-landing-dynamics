@@ -1,0 +1,264 @@
+% Compile with pdfLaTeX via latexmk in this directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=21mm,top=24mm,bottom=23mm,headheight=23pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,array,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage{newtxtext,newtxmath,sourcesans,microtype}
+\usepackage{hyperref}
+\definecolor{Ink}{HTML}{142C40}
+\definecolor{Blue}{HTML}{155E7D}
+\definecolor{Rust}{HTML}{B03F1A}
+\definecolor{Grey}{HTML}{425C6B}
+\definecolor{Line}{HTML}{BDD1D9}
+\definecolor{Ice}{HTML}{EFF5F7}
+\hypersetup{pdftitle={UAV landings on moving platforms},pdfsubject={Research progress through the N4 numerical study},colorlinks=true,linkcolor=Blue,urlcolor=Blue,citecolor=Blue}
+\IfFileExists{pics/rail_pilot/rail_response.pdf}{\graphicspath{{pics/}}}{\graphicspath{{../../pics/}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Blue} UAV LANDING DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{Grey} RESEARCH PROGRESS \quad / \quad 19 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{Grey} Bachelor's thesis \quad / \quad Numerical study through N4}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Blue}\thepage\enspace / \enspace\pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Rust}#1\par}\vspace{1mm}}
+\newcommand{\topic}[3]{\clearpage\pdfbookmark[0]{#2}{report.\thepage}\kicker{#1}\noindent{\sffamily\bfseries\fontsize{22}{24}\selectfont #2\par}\vspace{1mm}{\sffamily\large\color{Grey}#3\par}\vspace{1mm}}
+\newcommand{\subt}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{Blue}#1\par}\nobreak}
+\newcommand{\note}[2]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{Ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\color{Ink}\textbf{\color{Blue}#1}\quad #2}}\par\endgroup}
+\newcommand{\smalltext}[1]{\par{\small\sffamily\color{Grey}#1\par}}
+\newcounter{chart}
+\newcommand{\chart}[3][]{\par\addvspace{4pt}\refstepcounter{chart}\noindent\includegraphics[width=\linewidth,#1]{#2}\par\nobreak\vspace{-2pt}\smalltext{\textbf{\color{Blue}Figure \thechart.}\enspace #3}}
+\newcommand{\hsrc}[1]{\hyperlink{records}{\textsf{#1}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+\begin{document}
+\color{Ink}
+\pdfbookmark[0]{Research summary}{start}
+\kicker{RESEARCH SUMMARY}
+{\sffamily\bfseries\fontsize{29}{31}\selectfont UAV landings on moving platforms\par}
+{\sffamily\large\color{Blue}When does a passive pad reduce the peak landing load?\par}
+\vspace{2mm}
+
+The same spring-mounted pad that cushions a first compression can produce a larger force later in the landing. This study follows all four feet from first touch through settling to find when that distinction matters. A rail vehicle provides the main application. A second application considers a vessel in waves at zero forward speed. Prescribed heave isolates the effects of speed, phase and support dynamics.
+
+\chart[page=1]{x500_landing/landing_schematics.pdf}{The aircraft can rise, roll and pitch. The passive pad moves vertically relative to the carrier. Each of the four feet can lose contact independently. Project mechanics drawing, sheet 1.}
+
+\subt{Three findings from the simulations}
+\textbf{Rail response.} At the reference arrival the passive pad reduced the peak from 165.99 to 134.69 N. Its maximum downward travel occurred 48.5 ms after the force peak, when all four feet were already clear. A force measurement alone would miss the required clearance. \hsrc{H025}
+
+\textbf{Design trade-off.} Seven of twelve mounts avoided a tensile guide reaction across the three sampled descent speeds and eight phases. Among them, a change in tuning saved 5.57 mm of worst-case downward travel at a cost of 0.54 N in worst-case force. \hsrc{H029, H045}
+
+\textbf{A local reversal.} At one fast vertical input the first compression peak fell by 22.00\%, but the whole peak rose by 2.90\%. The second compression occurred before lift-off. The shift in actual touchdown phase explained more of this change than the shift in closing speed over the tested intervals. \hsrc{H039, H044--H045}
+
+\note{Status}{The numerical study is complete for the sampled inputs. The leg properties, guide limits and thrust schedules remain trial assumptions. Independent tests are needed before selecting hardware.}
+
+\topic{01 \quad / \quad MECHANICS}{From carrier motion to four contact forces}{An aligned terminal descent isolates the mechanical response to a moving support.}
+\subt{Geometry and evidence}
+Garlow and Rogers \cite[Tables 1 and 3]{gar} supply the X500 v2 mass $m=2.35\unit{kg}$, inertias and footprint. The four tip offsets have $x_i=\pm119.1\unit{mm}$ forward and $y_i=\pm120.8\unit{mm}$ to the right, with free depth $h=228.6\unit{mm}$. The present model substitutes compliant branches for an impulse law. The four-leg layout follows the approach in \cite[\S2.1]{dur}. The contact coefficients are trial values.
+
+Aircraft height $z$ and local base height $b$ are positive upward. Positive roll lowers the right side and positive pitch raises the nose. Lowercase $(\phi,\theta)$ denote aircraft angles and capitals $(\Phi,\Theta)$ denote carrier angles. In case C the pad follows the carrier attitude and travels downward by $s$ from its unloaded equilibrium. In rigid case B, $s=0$. The stationary control A also sets all carrier motion to zero.
+
+\subt{Contact, reaction and motion}
+With $[a]_+=\max(0,a)$, a positive gap means clearance. Each massless branch transmits the upward force $N_i$ while compressed. The equation numbers refer to the project mechanics note \cite{model}.
+\begin{align}
+g_i &= z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi), \tag{6}\\
+\dot g_i &= \dot z-\dot b+\dot s+x_i(\dot\theta-\dot\Theta)-y_i(\dot\phi-\dot\Phi), \tag{7}\\
+\delta_i &= [-g_i]_+,\qquad \dot\delta_i=-\dot g_i\quad(g_i<0),\qquad v_{c,i}=-\dot g_i(t_i^-), \tag{8}\\
+N_i &= k_g\delta_i[1+\alpha_g\dot\delta_i]_+ \quad(g_i<0),\qquad N_i=0\quad(g_i\geq0). \tag{9}
+\end{align}
+At closing contact $t_i$, the approach speed $v_{c,i}$ is positive. The simultaneous load is $F_\Sigma=\sum_i N_i$. Thrust $T$ acts through the center of mass. The guide carries the pad weight as preload. With $z_p=b-s$, the balances are
+\begin{align}
+m\ddot z &= T-mg+F_\Sigma, \tag{10}\\
+I_x\ddot\phi &= -\sum_i y_i N_i,\qquad I_y\ddot\theta=\sum_i x_i N_i, \tag{12--13}\\
+R &= m_p g+K_p s+C_p\dot s, \qquad m_p\ddot z_p=R-m_pg-F_\Sigma, \tag{14}\\
+m_p\ddot s+C_p\dot s+K_p s &= m_p\ddot b+F_\Sigma. \tag{15}
+\end{align}
+A negative $R$ requires a guide that can pull downward. The feet themselves cannot carry tension. For a compression-only mount the simulation would need to model separation at the guide as well.
+
+\subt{Trial properties and comparison rule}
+The model uses $k_g=2{,}500\unit{N/m}$ per foot and $\alpha_g=1/3\unit{s/m}$. The reference moving mass is $m_p=4.70\unit{kg}$, with unloaded frequency 5 Hz and damping ratio 0.25. Stop at 30 mm of leg compression or at a guide displacement of $-20$ or $+30$ mm. The model excludes post-stop loads.
+
+Pair B and C at the same base motion and nominal arrival, when undisturbed descent would reach the mean surface. The actual contacts can occur at different times. For a complete pair, $P_j=\max_t F_{\Sigma,j}(t)$ over the specified observation. The percentage reduction is $100(1-P_C/P_B)$. Negative values indicate amplification. A directional result requires agreement beyond the $\pm0.5\%$ band on both grids.
+
+\topic{02 \quad / \quad RAIL BENCHMARK}{The pad keeps moving after release}{The gear force peaks at 16.5 ms on the passive pad. Guide travel peaks at 65 ms.}
+A car at 10 m/s crosses a sinusoidal track profile of 1 mm amplitude and 8 m wavelength. A reduced model with suspension data from Dumitriu et al.\ \cite[Table 1]{dum} gives 0.951 mm of heave and a pitch oscillation at 1.25 Hz. The aircraft descends at 1 m/s and thrust ends at first touch.
+
+\chart{rail_pilot/rail_response.pdf}{Rigid and passive histories at $0\dg$ nominal phase. Each time axis starts at its own touchdown. The pad continues downward after the first release at 48.77 ms. \hsrc{H025}}
+
+\subt{The same descent on three surfaces}
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Response over 16 s & A \quad Stationary & B \quad Rigid & C \quad Passive\\
+\midrule
+Peak total gear force (N) & 166.08 & 165.99 & 134.69\\
+Peak upward acceleration (m/s$^2$) & 60.86 & 60.82 & 47.51\\
+Maximum leg compression (mm) & 15.84 & 15.83 & 12.89\\
+Maximum downward guide travel (mm) & Fixed & Fixed & 17.37\\
+Returns after full separation & 9 & 9 & 3\\
+\bottomrule
+\end{tabularx}\par}
+Prescribing the passive pad's unloaded trajectory throughout impact gives 165.99 N at this phase. Allowing it to respond to the contact forces reduces the peak by 31.30 N. This control isolates the importance of loaded motion even when the two surfaces meet the feet at nearly the same speed.
+
+\topic{03 \quad / \quad RAIL SENSITIVITY}{How much travel buys a smaller peak?}{Twelve mounts share the same 4.70 kg pad. Each sees three descent speeds and eight arrival phases.}
+C reduced peak force in all 288 pairs. At 0.5, 1.0 and 1.5 m/s, respectively, 8, 22 and 40 of the 96 passive runs required a tensile guide reaction. Only seven mounts kept $R\geq0$ in all 24 runs per mount. A separate trial of 33 softer settings found that only 14 completed all eight phases despite passing the static check. \hsrc{H027--H029}
+
+\chart{n4/design/design.pdf}{Each point uses separate maxima across 24 landings. C25D10 denotes a frequency ratio of 0.25 and a damping ratio of 0.10. The dashed line marks the assumed 30 mm travel limit. \hsrc{H045}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Mount & Peak force (N) & Leg (mm) & Stroke (mm) & Minimum $R$ (N)\\
+\midrule
+C25D10 & 193.17 & 17.73 & 27.88 & 15.17\\
+C20D10 & 193.71 & 17.80 & 22.31 & 15.96\\
+C15D50 & 201.00 & 18.58 & 11.16 & 3.31\\
+\bottomrule
+\end{tabularx}\par}
+For these three mounts the worst force occurs at $270\dg$ and the greatest downward stroke at $225\dg$, both at 1.5 m/s. Moving from C25D10 to C20D10 saves 5.57 mm for 0.54 N more force. Whether this trade is useful depends on the available stroke and allowable load.
+
+\subt{What else changes the comparison?}
+\textbf{Mass and tuning.} Halving pad mass while retaining frequency and damping ratios increased travel in all 88 complete comparisons. Eight other pairs reached a stop. Keeping the original spring and damper instead reduced travel in 40 of 48 comparisons on six mounts. \hsrc{H030}
+
+\textbf{Thrust.} Extending the prescribed decay from 15.6 to 80 ms lowered the largest passive gear force over eight phases from 127.44 to 122.30 N. Peak upward acceleration rose from 44.43 to 50.15 m/s$^2$. The remaining thrust adds directly to the total force on the aircraft in Eq.~(10). \hsrc{H033}
+
+\topic{04 \quad / \quad CARRIER COMPARISON}{Pitch changes the pattern of rebound}{Removing pitch changes the return count at four of eight arrival phases.}
+For a 0.10 m wave amplitude at zero forward speed, the vessel response \cite{mss} gives 47.601 mm heave and 4.202 mrad pitch near 0.125 Hz. The simulation preserves their relative phase at the vessel origin and uses the rail reference mount and 1 m/s descent.
+
+\chart{ship_landing/ship_landing.pdf}{A and B use the full vessel input. C shows the largest minimum foot gap from 0.23 to 0.27 s. Positive values indicate full separation. D compares two vertical inputs at the same peak speed of 7.466 mm/s. \hsrc{H037}}
+
+\subt{Why one vertical channel is insufficient}
+Over five periods, rigid peaks ranged from 161.31 to 171.74 N and passive peaks from 130.77 to 139.43 N. Paired reductions ranged from 18.81 to 18.93\%. Passive stroke reached 17.97 mm. Removing pitch changed passive peaks by at most 0.47 N. Gaps near release were sometimes only micrometres.
+
+In the rail case with 0.50 mrad roll at 0.65 Hz, a single foot struck first in 28 of 32 passive runs under a 10 ns grouping rule. A new foot strike counts as a return only after all feet separate. \hsrc{H032}
+
+\textbf{Frequency.} At equal peak base speed $U$, peak acceleration $U\Omega$ rises with angular frequency $\Omega$. The phase span in D grew from 0.024 to 0.095 percentage points. The rail sweep also found greater phase sensitivity at higher frequency. \hsrc{H031, H037}
+
+\topic{05 \quad / \quad PARAMETER STUDY}{Which settings complete the landing?}{The map separates reductions in peak force from cases that run out of travel.}
+Use the ratios in \cite[Eq.~29]{model}, with descent speed $V_d$ and peak vertical base speed $U>0$.
+\[
+ r=\Omega/\sqrt{K_p/m_p},\qquad \zeta=C_p/(2\sqrt{K_p m_p}),\qquad \lambda=V_d/U .
+\]
+Each setting combines an input family, a speed ratio and a mount. The 1.25 Hz inputs span 16 s for rail with pitch and 40 s for purely vertical motion.
+
+\chart{n4/map/map.pdf}{A and B show the smallest percentage reduction over a complete regular set. Amber fractions show completed pairs. Panel C uses one additional phase. A dark corner flags a tensile reaction. \hsrc{H029, H039, H045}}
+
+\subt{Read the denominator before the percentage}
+Of 84 candidate settings, 15 failed the unloaded travel or approach screen. Another 23 lacked a complete set of regular phases because at least one run reached a limit. All 46 complete settings reduced force at each regular phase. Nineteen required tension at least once, including all ten complete heave settings.
+
+Of 1,080 regular pairs, 760 completed and reduced force. The other 320 stopped. Among 66 additional pairs at $85\dg$ and $91.5\dg$, 53 reduced force, one increased it and 12 stopped. No setting at $U=0.93\unit{m/s}$ completed all 24 regular phases. The map gives no continuous protection boundary.
+
+\note{Why targeted tests matter}{At $r=0.25$, $\zeta=0.10$ and $U=0.93\unit{m/s}$, C lowered the peak by 15.16\% at $90\dg$ and raised it by 2.90\% at $91.5\dg$. The unloaded displacement gain was 1.0665 in both cases.}
+
+\topic{06 \quad / \quad CONTROLLED HEAVE}{A second compression reverses the ranking}{The first peak favors the passive pad. The largest force arrives later while the feet are still in contact.}
+At 1.25 Hz, $V_d=1\unit{m/s}$, $U=0.93\unit{m/s}$ and nominal phase $91.5\dg$, the rigid surface meets the aircraft 36.01 ms after nominal arrival. The passive pad at $\zeta=0.10$ meets it 59.11 ms after nominal arrival. Here C10, C25 and C50 denote damping ratios 0.10, 0.25 and 0.50 at the same 5 Hz tuning.
+
+\chart{touchdown_restart/touchdown_restart.pdf}{A compares two starts on the same C10 hardware. B holds the C10 touchdown state fixed. C shows five selected phases. D changes damping at each fixed start. Gray shading marks the numerical guard. \hsrc{H044}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Approach $\rightarrow$ after touch & First cycle (N) & Whole peak (N) & Peak time (ms)\\
+\midrule
+B $\rightarrow$ B & 62.51 & 62.91 & 134.25\\
+B $\rightarrow$ C10 & 37.47 & 61.59 & 105.69\\
+C10 $\rightarrow$ C10 & 48.76 & 64.74 & 105.88\\
+C10 $\rightarrow$ C25 & 50.91 & 59.35 & 106.75\\
+C25 $\rightarrow$ C25 & 48.03 & 58.46 & 107.75\\
+\bottomrule
+\end{tabularx}\par}
+The natural C10 peak comes before the first release at 508.58 ms. The initial cycle alone gives a 22.00\% reduction against B. The full force history gives a 2.90\% increase. Peak upward acceleration rises from 16.96 to 17.74 m/s$^2$. Both whole peaks occur in the first contact episode. \hsrc{H039}
+
+From the B start, releasing the guide lowers the peak by 1.32 N. Using C10's own start adds 3.15 N. At that same C10 start, switching the damper to C25 raises the initial peak but lowers the whole peak by 8.32\%. All 20 fixed-start comparisons show this trade-off. The restarts assume ideal switching without a velocity impulse.
+
+\topic{07 \quad / \quad TOUCHDOWN STATE}{Which change at first touch matters most?}{The actual base angle has the largest local effect at $91.5\dg$ nominal arrival.}
+Each of five phase tests combines the B and C10 values of actual base angle, closing speed $q$, stroke $s$ and rate $\dot s$. The 16 passive starts and four compatible rigid starts ($s=\dot s=0$) give 100 cases. Aircraft height and speed adjust to maintain zero gap and the chosen closure.
+
+\chart{n4/states/states.pdf}{A and B vary angle alone. C shows means over 24 orders and ranges across eight contrasts. D separates guide release from the change in starting state. \hsrc{H045}}
+
+\subt{A comparison that keeps both guide reactions positive}
+At $91.5\dg$, hold $q=0.123512\unit{m/s}$, $s=3.337\unit{mm}$ and $\dot s=0.056091\unit{m/s}$. Changing the actual angle from $107.704\dg$ to $118.098\dg$ raises the peak from 61.27 to 64.74 N. Both starts have the same initial force slope. Their subsequent base accelerations differ, driving different guide motion. Near 106 ms, an extra 0.35 mm of compression per leg accounts for almost the entire force difference.
+
+Across all eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$ from 0.114043 to 0.123512 m/s adds 0.36--0.42 N. Only two angle contrasts maintain positive guide reactions at both endpoints. Each gives a 3.46 N increase.
+
+\note{Interpretation}{Mixed starts need not occur in free descent. The split depends on intervals and order. At $90\dg$ the actual angle shifts earlier and the phase effect changes sign.}
+
+\topic{08 \quad / \quad VERIFICATION}{What the numerical evidence supports}{The calculations resolve a local reversal and a travel trade-off. The range of useful hardware remains an experimental question.}
+\subt{Distinguishing rebound from sustained contact}
+A first compression cycle ends at the first minimum of summed compression after its initial maximum, or at release if it comes first. The initial contact episode lasts to full separation. If no release occurs, the study substitutes the first cycle for its initial window and flags comparisons with unlike endpoints. An aircraft return requires all four gaps to exceed 10 nm together for a positive interval before renewed contact.
+
+In the speed sweep, 881 distinct pairs completed with a lower passive peak and 172 stopped. At $U=0.80\unit{m/s}$ and 1.25 Hz a rebound set the rigid peak at 12 of 24 phases. At $0\dg$ B rose from 223.28 N in the first episode to 309.21 N later. The passive peak was 189.84 N, with a minimum guide reaction of $-23.64$ N. \hsrc{H038}
+
+In the separate stiffness and damping study, 1,510 distinct inputs yielded 437 stops, 930 reductions, 40 undecided results and 103 increases. All 103 increases followed a smaller initial cycle peak and occurred before release. Targeted inputs overlap the map on page 6. Adding the counts would double-count cases. \hsrc{H039}
+
+\subt{Checks on numerical resolution}
+The fourth-order Runge--Kutta integration subdivides steps near contact changes. The tests compare event order, force, stroke and energy. For example, a 0.50 ms rail step missed a 0.241 ms flight. Steps of 0.25 and 0.125 ms recovered five returns. A separate 0.0625 ms check confirmed the count. \hsrc{H029}
+
+The 65 restart cases and 100 state controls each used two grids, 125 and 62.5 $\mu$s, over 40 s. Finer four-foot replays at 31.25 $\mu$s covered the transient. Checks included recurrence over the last three periods and work through 180 ms. Nine restart peaks and seven state-control peaks occurred later than this work interval. The short energy budget cannot determine those peaks. \hsrc{H044--H045}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Numerical check & Acceptance limit & Restarts & State controls\\
+\midrule
+Maximum relative force change (\%) & 0.1 & 0.000547 & 0.000658\\
+Maximum travel change ($\mu$m) & 20 & 0.0215 & 0.0318\\
+Maximum event shift (ns) & 200,000 & 0.237 & 0.214\\
+Peak energy residual (\%) & 0.1 & 0.000324 & 0.000570\\
+\bottomrule
+\end{tabularx}\par}
+\smalltext{The first three rows compare the two full grids. The last uses the initial aircraft kinetic energy of each run. Small differences indicate numerical consistency within the assumed model.}
+
+\subt{Why three map coordinates are insufficient}
+At $90.73\dg$ and $92.61\dg$, scaling time by 1.2, mass by 1.3 and length by $1.2^2$, with consistent changes to the support, contact law and limits, preserved normalized vertical response. Doubling only the pad mass and retuning the spring and damper preserved $r,\zeta,\lambda$ but halved $m/m_p$. At $92.61\dg$ the peak reduction shifted from 0.434\% inside the guard to 1.405\% outside. Minimum reaction rose from $-1.78$ to $+18.95$ N. \hsrc{H045}
+
+\note{Next evidence}{Measure leg forces, stroke limits, guide restraint and thrust decay. Use independent drop trials to check the contact model, then replay synchronized heave, pitch and roll. Compare force, acceleration and displacement on a shared clock before drawing vehicle-specific conclusions.}
+
+\topic{09 \quad / \quad RESEARCH RECORD}{Sources and reproducibility}{The report draws on the project mechanics note, published model inputs and archived simulations.}
+\hypertarget{records}{}
+\subt{Evidence behind the comparisons}
+The assignment calls for a coupled model, a study of platform motion and touchdown speed, and comparisons of load, acceleration and deformation. The calculations address these questions for aligned approaches. Sliding, structural flexibility, carrier feedback and post-stop impact are outside the model.
+
+Published stationary drops \cite[Fig.~17a--b]{zhang} provide acceleration histories for a different aircraft and gear. They help identify relevant measurements. They cannot validate the present support coefficients. The vessel input comes from a single zero-speed response entry \cite{mss}.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Record & Location within the project and identifying rows\\
+\midrule
+Scope & \file{docs/REQUIREMENTS.md}, assignment \S2(2--4) and \S4 parts 3--5. Reference assumptions in \file{config/rail_pilot/benchmark.json}.\\
+H025 & \file{data/rail_pilot/runs.csv}, A, B0 and C0 on the fine grid over 20 periods. See \file{replay.csv} ($0\dg$).\\
+H027--H033 & \file{data/rail_speed/pairs.csv}, all 288 pairs. See also the grid, travel, mass, frequency, roll and thrust studies indexed in \file{docs/research/n4/evidence.md}.\\
+H037 & \file{data/ship_landing/summary.csv}, families S, H, M and V, and the corresponding phase records in \file{pairs.csv}.\\
+H038--H039 & \file{data/heave_speed/} speed sweep and \file{data/mount_heave/tables/pairs.csv}. Use \file{target_0645} for the natural low-damping reversal.\\
+H044 & \file{data/touchdown_restart/runs.csv}, phase $91.5\dg$, level 3. Compare B and C10 starts in \file{tables/comparisons.csv} and \file{work.csv}.\\
+H045 & \file{data/n4/} with \file{map/cells.csv} and \file{map/phases.csv}, \file{states/tables/edges.csv} for C0111 to C1111, and \file{similarity/pairs.csv}.\\
+\bottomrule
+\end{tabularx}\par}
+\smalltext{H numbers identify project research records. The H044 restarts and H045 state comparisons include the H047 and H048 checks at revisions \file{5e0ae85} and \file{b383aee}. \\Reproduction guides\quad \file{simulation/touchdown_restart/} and \file{simulation/n4/}.}
+
+\subt{References}
+\begingroup
+\small
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{gar} A. W. Garlow and J. D. Rogers. Simulation-Based Analysis of Multirotor Unmanned Aerial Vehicle Landings on a Moving Ground Vehicle. \emph{AIAA SCITECH}, 2024. \doi{10.2514/6.2024-1696}.
+\bibitem{dur} A. Durmu\c{s}o\u{g}lu. Robust Semi-Active Control of Quadrotor UAV--Landing Gear for Touchdown-Induced Vibration Suppression Under Uncertain Conditions. \emph{Mathematics} 14, 2195, 2026. \doi{10.3390/math14122195}.
+\bibitem{model} Project mechanics note. \emph{Touchdown dynamics of an X500 v2 on a vibrating platform}. Sections 1--8 and 10--12. \file{docs/dynamics/x500_landing.pdf}.
+\bibitem{dum} M. Dumitriu, I. I. Apostol and D. I. St\u{a}nic\u{a}. Influence of the Suspension Model in the Simulation of the Vertical Vibration Behavior of the Railway Vehicle Car Body. \emph{Vibration} 6, 512--535, 2023. \doi{10.3390/vibration6030032}.
+\bibitem{mss} Marine Systems Simulator. \href{https://github.com/cybergalactic/MSS/tree/5c737f2a15a87ca3f6454783d24288ef37b5c88a/HYDRO/vessels_capytaine/supply}{Supply vessel}, revision \file{5c737f2}. \file{supply.mat}, motion response at indices $(24,19,1)$ using \file{vessel.motionRAO.w}. Project extraction in \file{docs/research/ship_motion.md}.
+\bibitem{zhang} K. Zhang et al. Bioinspired design of a landing system with soft shock absorbers for autonomous aerial robots. \emph{Journal of Field Robotics} 36, 230--251, 2019. Accepted manuscript, p.~36. \doi{10.1002/rob.21840}.
+\end{thebibliography}
+\endgroup
+\clearpage
+\pdfbookmark[0]{Research overview diagram}{overview}
+\chart{research_story/landing_story.pdf}{The three branches represent different inputs. The force histories start at each actual touchdown. The arrows between peak values compare separate runs. The final rail trade-off changes $r$ from 0.25 to 0.20 at $\zeta=0.10$.}
+\label{last}
+\end{document}
