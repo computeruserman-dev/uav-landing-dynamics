@@ -183,7 +183,7 @@ The other two retuned half-mass pads reach the 30 mm guide stop in all 16 runs. 
 \topic{07 \quad / \quad INDEPENDENT TRACKS}{Which mount meets the limits most often?}{C20D10 gives the lowest peak on every shared arrival. C25D25 qualifies on 26 more of the 1,000 mixed arrivals.}
 Each of two sets uses 1,000 independent synthetic profiles at 10 m/s, with one arrival per profile. With 1.5 m/s descent, nominal aircraft properties and immediate cutoff, all three mounts qualify on all 1,000 arrivals. In the mixed set, descent varies by $\pm10\%$, mass and stiffness by $\pm20\%$, and initial roll and pitch by $\pm2\dg$. Thrust decays over 0, 15.6 or 80 ms from first touch.
 
-\chart{rail_sensitivity/holdout.pdf}{In (a), labels give the 5th--95th percentiles, quartiles in brackets and 95\% bootstrap intervals for force. Right, colour marks arrivals qualifying at 25 mm and grey marks other completed pairs. \esrc{H058}}
+\chart{rail_sensitivity/holdout.pdf}{In (a), brackets enclose the quartiles. The shaded column lists 95\% bootstrap intervals for the 95th percentile force, all below 200 N. Right, colour marks arrivals qualifying at 25 mm and grey marks other completed pairs. \esrc{H058}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
@@ -257,10 +257,12 @@ Of 1,080 regular pairs, 760 completed and reduced force. The other 320 stopped. 
 
 \note{Why targeted tests matter}{At $r=0.25$, $\zeta=0.10$ and $U=0.93\unit{m/s}$, C lowered the peak by 15.16\% at $90\dg$ and raised it by 2.90\% at $91.5\dg$. Both have an unloaded gain of 1.0665. The $91.5\dg$ reference is distinct from the largest increase on the fine phase sweep, 2.98\% at $91.65\dg$.}
 
-\topic{11 \quad / \quad CONTROLLED HEAVE}{A second compression reverses the ranking}{The first peak favours the passive pad. The largest force arrives later while the feet are still in contact.}
-At 1.25 Hz, $V_d=1\unit{m/s}$, $U=0.93\unit{m/s}$ and nominal phase $91.5\dg$, the rigid surface meets the aircraft 36.01 ms after nominal arrival. The passive pad at $\zeta=0.10$ meets it 59.11 ms after nominal arrival. Here C10, C25 and C50 denote damping ratios 0.10, 0.25 and 0.50 at the same 5 Hz tuning.
+\topic{11 \quad / \quad CONTROLLED HEAVE}{A second compression reverses the ranking}{The passive pad lowers the first peak but transmits a larger force before release.}
+At 1.25 Hz, $V_d=1\unit{m/s}$, $U=0.93\unit{m/s}$ and $91.5\dg$, contact occurs 36.01 ms after nominal arrival on B and 59.11 ms after it on C10. C10, C25 and C50 share a 5 Hz tuning with damping ratios 0.10, 0.25 and 0.50.
 
-\chart{touchdown_restart/touchdown_restart.pdf}{At $91.5\dg$, (a) varies the C10 start and (b) fixes it. Markers show sampled peaks. (c) Five phases relative to B with the $\pm0.5\%$ guard. (d) At each matched start, C25 uses the C10 first-cycle peak $Q_{\mathrm{C10}}$ or whole peak $P_{\mathrm{C10}}$ as its baseline. \hsrc{H044}}
+\chart{touchdown_restart/touchdown_restart.pdf}{At $91.5\dg$, (a) varies the C10 start and (b) fixes it. Markers show sampled peaks. (c) Five phases relative to B with the $\pm0.5\%$ guard. (d) For each matched start, the percentage reductions from C10 to C25 in first-cycle peak $Q$ and whole peak $P$ are given below. \hsrc{H044}
+\par\smallskip{\centering $G_{\mathrm{cycle}}=100\left(1-\dfrac{Q_{\mathrm{C25}}}{Q_{\mathrm{C10}}}\right),\qquad
+G_{\mathrm{whole}}=100\left(1-\dfrac{P_{\mathrm{C25}}}{P_{\mathrm{C10}}}\right).$\par}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
@@ -274,9 +276,9 @@ C10 $\rightarrow$ C25 & 50.91 & 59.35 & 106.75\\
 C25 $\rightarrow$ C25 & 48.03 & 58.46 & 107.75\\
 \bottomrule
 \end{tabularx}\par}
-The natural C10 peak comes before the first release at 508.58 ms. The initial cycle alone gives a 22.00\% reduction against B. The full force history gives a 2.90\% increase. Peak upward acceleration rises from 16.96 to 17.74 m/s$^2$. Both whole peaks occur in the first contact episode. \hsrc{H039}
+Relative to B, C10 cuts the first peak by 22.00\% but raises the whole peak by 2.90\% and peak upward acceleration from 16.96 to 17.74 m/s$^2$. Both systems peak before release. C10 first releases at 508.58 ms. \hsrc{H039}
 
-From the B start, releasing the guide lowers the peak by 1.32 N. Using C10's own start adds 3.15 N. At that same C10 start, switching the damper to C25 raises the initial peak but lowers the whole peak by 8.32\%. All 20 fixed-start comparisons show this trade-off. The restarts assume ideal switching without a velocity impulse.
+Releasing the guide from B's state lowers the peak by 1.32 N. C10's own start adds 3.15 N. From that start C25 raises the first peak but lowers the whole peak by 8.32\%. All 20 matched comparisons show this trade-off under ideal switching without a velocity impulse.
 
 \topic{12 \quad / \quad TOUCHDOWN STATE}{Which change at first touch matters most?}{The phase of the vertical motion at first touch has the largest local effect at $91.5\dg$ nominal arrival.}
 Each of five phase tests combines the B and C10 values of actual base phase $\psi_c$, closing speed $q$, stroke $s$ and guide rate $u=\dot s$. The 16 passive starts and four compatible rigid starts ($s=\dot s=0$) give 100 cases. Aircraft height and speed adjust to maintain zero gap and the chosen closure.
