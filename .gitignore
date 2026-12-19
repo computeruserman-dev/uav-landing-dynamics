@@ -1,1 +1,4 @@
 .DS_Store
+
+# Keep the supplied thesis assignment local.
+/docs/assignment.docx
