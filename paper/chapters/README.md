@@ -6,6 +6,8 @@ This review draft follows the [proposed chapter questions](../../docs/research/p
 
 [Chapter 4](chapter4.tex), pp. 1–7, separates the benefit of a compliant mount on a stationary base from the additional effect of rail motion. It compares arrival phases, angular motion and broadband track inputs, then examines which quantities an independent measurement could test. [Chapter 5](chapter5.tex), pp. 8–19, considers [rail mount selection](rail_design.tex), a vessel input, controlled heave and [changes to the state at contact](contact_state.tex). References follow on p. 20.
 
+The [figure guide](../../pics/landing_figures/README.md) lists the data and checks for Figures 4.1–4.3 and 5.1–5.8. All eleven use 168 mm vector artwork with embedded Times New Roman. Ten also appear in the progress report. Figure 5.5 gives the detailed phase and damping scans for the setting outlined in Figure 5.4.
+
 ## Evidence by section
 
 LaTeX comments identify files, rows and selection rules. The [study index](../../docs/research/rail_sensitivity/evidence.md) describes the reviewed extensions. The [mechanics note](../../docs/dynamics/x500_landing.pdf) supplies the parent model. The [progress report](../../docs/progress_report/README.md#check-the-evidence) gives a shorter page guide.

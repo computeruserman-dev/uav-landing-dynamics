@@ -91,7 +91,7 @@ Pair B and C at the same base motion and nominal arrival, when undisturbed desce
 \topic{02 \quad / \quad RAIL BENCHMARK}{The pad keeps moving after release}{The gear force peaks at 16.5 ms on the passive pad. Guide travel peaks at 65 ms.}
 \label{rail}A railcar at 10 m/s crosses a sinusoidal track profile of 1 mm amplitude and 8 m wavelength. A reduced model with suspension data from Dumitriu et al.\ \cite[Table 1]{dum} gives 0.951 mm of heave and a pitch oscillation at 1.25 Hz. The aircraft descends at 1 m/s and thrust ends at first touch.
 
-\chart{rail_controls/reference.pdf}{Each history starts at its own touchdown. Triangles mark first full separation. The guide keeps moving after all feet clear the pad at 48.77 ms in C. The panels show the first 300 ms. \esrc{H057}}
+\chart{rail_controls/reference.pdf}{The first 300 ms from each touchdown. Triangles mark first full separation, at 48.77 ms in C. Squares show stroke at peak force. Both passive pads reach maximum stroke during the shaded flight interval. \esrc{H057}}
 
 \subt{Four landings with the same approach}
 {\small
@@ -118,7 +118,7 @@ Subtract the passive peak from the rigid peak on each base. Comparing those two 
  G_0=P_A-P_D=31.331\unit{N},\quad G_v=P_B-P_C=31.294\unit{N},\quad G_v-G_0=-0.037\unit{N}.
 \]
 
-\chart{rail_controls/phase.pdf}{The reference mount C25D25 has a 5 Hz unloaded frequency and damping ratio 0.25. The top row shows the change in force saved. The middle row compares peak single-foot loads. The bottom row counts returns after full separation. \esrc{H053, H057}}
+\chart{rail_controls/phase.pdf}{Top, $I=G_v-G_0$ for 12 mounts. Labels and refinement bars refer to C25D25 (5 Hz, $\zeta=0.25$). Rings flag uncertain signs for other mounts. Below, changes in peak single-foot force and returns after full separation for the reference controls. \esrc{H053, H057}}
 
 \subt{Phase changes the sign}
 At 1 m/s the reference mount's change in benefit spans $-0.111$ to $+0.115$ N across eight phases. Across all 12 mounts, three speeds and eight phases, C reduces the peak in every pair. The change in benefit spans $-0.165$ to $+0.176$ N. In ten of the 288 comparisons the sum of the four absolute peak changes under grid refinement covers the observed difference. Its sign remains uncertain.
@@ -129,7 +129,7 @@ At 1.5 m/s the moving rigid pad has one more return than its stationary counterp
 \label{screen}
 Each of twelve mounts with a 4.70 kg pad faces eight phases at 0.5, 1.0 and 1.5 m/s. Require at most 200 N total gear force, 20 mm compression of any leg and 20 mm upward pad travel on every arrival. Vary the downward allowance and check the sign of $R$ separately. These example limits apply to completed runs. The simulated downward stop remains at 30 mm.
 
-\chart{rail_selection/selection.pdf}{Each point combines separate maxima over 24 arrivals. In C20D10, 20 denotes the ratio $1.25/6.25=0.20$ of excitation to unloaded natural frequency, and 10 denotes damping ratio 0.10. Rings mark designs on the 30 mm Pareto frontier. \esrc{H050}}
+\chart{rail_selection/selection.pdf}{Each point combines maxima over 24 arrivals. Filled symbols qualify at 30 mm with (a) nonnegative reaction or (b) a bilateral guide. Rings mark the Pareto frontier. C20D10 denotes $r=1.25/6.25=0.20$ and $\zeta=0.10$. \esrc{H050}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
@@ -150,7 +150,7 @@ From the five that qualify at 25 mm with $R\geq0$, retain the reference C25D25, 
 \topic{05 \quad / \quad SYNTHETIC TRACKS}{Force and travel peak at different stations}{All three mounts meet the 25 mm requirements on three synthetic profiles. Only C20D50 also meets a 20 mm allowance.}
 A published vertical track spectrum \cite[pp.~27--28, Eq.~11 and Tables 1--2]{xin} supplies the spatial amplitudes. Random phases give three profiles. The suspension converts each profile to centre heave and pitch with zero roll. The unloaded pad responds before contact. Its spring and damper stay fixed at both train speeds.
 
-\chart{rail_random/rail_random.pdf}{The 3 Hz limit removes 0.148\% of profile variance at 10 m/s and 4.354\% at 200 km/h. Green shows an additional 10 m/s comparison restricted to the faster train's spatial band. Each line in panel D covers 36 arrivals. \esrc{H052, H056}}
+\chart{rail_random/rail_random.pdf}{The 3 Hz cutoff removes 0.148\% of profile variance at 10 m/s and 4.354\% at 200 km/h. Gold marks the 10 m/s case limited to 0.054 cycles/m. In (c), bars give predictions and dots give profile results. In (d), each line spans 36 pairs with the median marked. \esrc{H052, H056}}
 
 \subt{What the 72 arrivals establish}
 Four stations per profile, two train speeds and three descent speeds give 72 arrivals. Each has one rigid control for three mounts. All 216 comparisons complete 16 s with peak reductions of 16.73--20.96\%. For all three designs the largest force occurs at 50 m and the largest downward travel at 684 m on the same profile at 200 km/h and 1.5 m/s descent.
@@ -183,7 +183,7 @@ The other two retuned half-mass pads reach the 30 mm guide stop in all 16 runs. 
 \topic{07 \quad / \quad INDEPENDENT TRACKS}{Which mount meets the limits most often?}{C20D10 gives the lowest peak on every shared arrival. C25D25 qualifies on 26 more of the 1,000 mixed arrivals.}
 Each of two sets uses 1,000 independent synthetic profiles at 10 m/s, with one arrival per profile. With 1.5 m/s descent, nominal aircraft properties and immediate cutoff, all three mounts qualify on all 1,000 arrivals. In the mixed set, descent varies by $\pm10\%$, mass and stiffness by $\pm20\%$, and initial roll and pitch by $\pm2\dg$. Thrust decays over 0, 15.6 or 80 ms from first touch.
 
-\chart{rail_sensitivity/holdout.pdf}{Left, the median, quartiles and 5th--95th percentiles of reduction on complete pairs. Centre, the 95th percentile of peak force with bootstrap intervals. Right, qualifying arrivals in colour and completed arrivals outside the limits in grey. \esrc{H058}}
+\chart{rail_sensitivity/holdout.pdf}{Left and centre use completed pairs. In (a) the intervals are narrower than the markers. Right, colour marks arrivals qualifying at 25 mm and grey marks other completed pairs. \esrc{H058}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
@@ -198,11 +198,11 @@ C20D50 & 999 & 16.93\% & 217.06 N & 646 / 1,000\\
 \smalltext{Force statistics use each mount's completed pairs. Across both sets, all 5,996 completed pairs reduce force. Four mixed pairs remain unresolved under the original refinement rule.}
 
 \subt{Why the choice depends on the objective}
-C25D25 leads C20D10 by 2.6 percentage points in confirmed qualification. Resampling paired tasks within thrust groups gives a 95\% bootstrap interval of 0.6 to 4.7 points. The interval describes only this input mix.
+C25D25 qualifies 2.6 percentage points more often than C20D10. Resampling paired arrivals within thrust groups gives a 95\% bootstrap interval of 0.6 to 4.7 points for this input mix.
 
-On the 998 fully comparable mixed arrivals, C20D10 gives the smallest peak. After applying all limits, it leads 666 times and C25D25 leads 78 times. No candidate qualifies on the other 254. These counts rely on hindsight.
+C20D10 gives the smallest peak on all 998 shared arrivals. With hindsight, it leads among qualifying mounts on 666 arrivals and C25D25 on 78. None qualifies on the other 254.
 
-With immediate cutoff, C20D10 qualifies on 183 of 334 arrivals and C25D25 on 160. With 80 ms decay the counts are 221 and 295 out of 333, respectively. In that group C20D10 requires tension in 82 complete pairs. Other inputs also vary between groups.
+With immediate cutoff, C20D10 and C25D25 qualify on 183 and 160 of 334 arrivals. With 80 ms decay, they qualify on 221 and 295 of 333. C20D10 needs tension in 82 complete pairs in this group. Other inputs also vary across groups.
 
 \topic{08 \quad / \quad CONTACT GEOMETRY}{Small angles at peak load can hide later motion}{Rotating the feet changes the lowest-force eligible choice in 49 of 982 shared arrivals.}
 The main calculation uses the linear gap in Eq.~(6). A second calculation rotates each foot through the aircraft's roll and pitch during approach and contact. It uses the corresponding moment arms while retaining diagonal angular inertias, small carrier slope and vertical contact forces. The same 1,000 mixed arrivals test the effect of this change alone.
@@ -232,10 +232,10 @@ Requiring all three pairs in both models leaves 982 arrivals. C20D10 has the sma
 \topic{09 \quad / \quad CARRIER COMPARISON}{Pitch changes the pattern of rebound}{Removing pitch changes the return count at four of eight arrival phases.}
 \label{ship}For a 0.10 m wave amplitude at zero forward speed, the vessel response \cite{mss} gives 47.601 mm heave and 4.202 mrad pitch near 0.125 Hz. The simulation preserves their relative phase at the vessel origin and uses the rail reference mount and 1 m/s descent.
 
-\chart{ship_landing/ship_landing.pdf}{(a) Force and (b) travel use heave and pitch. (c) Maximum of the minimum foot gap over 0.23--0.27 s after touchdown. Positive values indicate full separation. (d) Enlarged view at equal peak base speed, 7.466 mm/s. Lines join the eight samples. \hsrc{H037}}
+\chart{ship_landing/ship_landing.pdf}{(a) Force and (b) travel with heave and pitch. (c) Maximum of the minimum foot gap 0.23--0.27 s after touchdown. Positive values indicate full separation. (d) At matched peak speeds, the legend gives the range across eight phases in percentage points (pp). \hsrc{H037}}
 
 \subt{Why one vertical channel is insufficient}
-Over five periods, rigid peaks ranged from 161.31 to 171.74 N and passive peaks from 130.77 to 139.43 N. Paired reductions ranged from 18.81 to 18.93\%. Passive stroke reached 17.97 mm. Removing pitch changed passive peaks by at most 0.47 N. Gaps near release were sometimes only micrometres.
+Over five periods, rigid peaks ranged from 161.31 to 171.74 N and passive peaks from 130.77 to 139.43 N. Paired reductions ranged from 18.81 to 18.93\%. Passive stroke reached 17.97 mm. Removing pitch changed passive peaks by at most 0.47 N. At $270\dg$ the clearance fell from $+6.50$ to $-118.45\unit{\mu m}$ when pitch was included, preventing full separation in the window shown.
 
 In the rail case with 0.50 mrad roll at 0.65 Hz, a single foot struck first in 28 of 32 passive runs under a 10 ns grouping rule. A new foot strike counts as a return only after all feet separate. \hsrc{H032}
 
@@ -248,7 +248,7 @@ In the rail case with 0.50 mrad roll at 0.65 Hz, a single foot struck first in 2
 \]
 Each setting combines an input family, a speed ratio and a mount. The 1.25 Hz inputs span 16 s for rail with pitch and 40 s for purely vertical motion.
 
-\chart{n4/map/map.pdf}{Minimum reduction over (a) eight rail or (b) 24 heave phases. (c) Separate $91.5\dg$ probe. Fractions count completed pairs. Dashes mark exclusions, stops preclude ranking and corners flag tension for displayed percentages. \hsrc{H029, H039, H045}}
+\chart{n4/map/map.pdf}{Minimum reduction over (a) eight rail or (b) 24 heave phases. The outlined setting completes 6/24 pairs and amplifies force in (c), the separate $91.5\dg$ test. Dashes mark exclusions, stops preclude ranking and corners flag tension in displayed percentages. \hsrc{H029, H039, H045}}
 
 \subt{Read the denominator before the percentage}
 Of 84 candidate settings, 15 failed the unloaded travel or approach screen. Another 23 lacked a complete set of regular phases because at least one run reached a limit. All 46 complete settings reduced force at each regular phase. Nineteen required tension at least once, including all ten complete heave settings.
@@ -260,7 +260,7 @@ Of 1,080 regular pairs, 760 completed and reduced force. The other 320 stopped. 
 \topic{11 \quad / \quad CONTROLLED HEAVE}{A second compression reverses the ranking}{The first peak favours the passive pad. The largest force arrives later while the feet are still in contact.}
 At 1.25 Hz, $V_d=1\unit{m/s}$, $U=0.93\unit{m/s}$ and nominal phase $91.5\dg$, the rigid surface meets the aircraft 36.01 ms after nominal arrival. The passive pad at $\zeta=0.10$ meets it 59.11 ms after nominal arrival. Here C10, C25 and C50 denote damping ratios 0.10, 0.25 and 0.50 at the same 5 Hz tuning.
 
-\chart{touchdown_restart/touchdown_restart.pdf}{At $91.5\dg$, (a) varies the C10 start, (b) fixes it and (d) compares C25 with C10 at each fixed start, using the corresponding C10 cycle or whole peak. (c) Five phases relative to B with the $\pm0.5\%$ guard. \hsrc{H044}}
+\chart{touchdown_restart/touchdown_restart.pdf}{At $91.5\dg$, (a) varies the C10 start and (b) fixes it. Markers show sampled peaks. (c) Five phases relative to B with the $\pm0.5\%$ guard. (d) At each fixed start, C25 uses the corresponding C10 cycle or whole peak as its baseline. \hsrc{H044}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
@@ -281,7 +281,7 @@ From the B start, releasing the guide lowers the peak by 1.32 N. Using C10's own
 \topic{12 \quad / \quad TOUCHDOWN STATE}{Which change at first touch matters most?}{The phase of the vertical motion at first touch has the largest local effect at $91.5\dg$ nominal arrival.}
 Each of five phase tests combines the B and C10 values of actual oscillation phase, closing speed $q$, stroke $s$ and rate $\dot s$. The 16 passive starts and four compatible rigid starts ($s=\dot s=0$) give 100 cases. Aircraft height and speed adjust to maintain zero gap and the chosen closure.
 
-\chart{n4/states/states.pdf}{(a) Actual phases at $91.5\dg$ nominal arrival. (b) Force at $118.10\dg$ minus force at $107.70\dg$. (c) Means over 24 orders and ranges of eight contrasts. (d) Diamonds sum both changes at five discrete phases. \hsrc{H045}}
+\chart{n4/states/states.pdf}{At $91.5\dg$, changing actual phase shifts the peak by 3.46 N in (a). The largest difference at equal elapsed time is 4.04 N at 84 ms in (b). (c) Means over 24 orders and ranges of eight contrasts. (d) Diamonds sum both changes at five discrete phases. \hsrc{H045}}
 
 \subt{A comparison that keeps both guide reactions positive}
 At $91.5\dg$, hold $q=0.123512\unit{m/s}$, $s=3.337\unit{mm}$ and $\dot s=0.056091\unit{m/s}$. Changing the actual phase from $107.704\dg$ to $118.098\dg$ raises the peak from 61.27 to 64.74 N. Both starts have the same initial force slope. Their subsequent base accelerations differ, driving different guide motion. Near 106 ms, an extra 0.35 mm of compression per leg accounts for almost the entire force difference.
@@ -293,7 +293,7 @@ Across all eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$
 \topic{13 \quad / \quad SPEED AND THRUST}{The speed ratio alone cannot predict the peak}{At $91.5\dg$, halving both speeds reverses the ranking. An 80~ms thrust decay reverses it again.}
 Keep the 4.70 kg pad at 5 Hz and $\zeta=0.10$. For a 1.25 Hz sinusoid, scale peak base speed $U$ with descent speed $V_d$ so $U/V_d=0.93$. This preserves the approach phase while gravity and the leg properties stay fixed. Thrust falls linearly from aircraft weight at each actual touchdown.
 
-\chart{heave_limits/limits.pdf}{At $U/V_d=0.93$, (a) shows 360 regular pairs and (b) 15 at $91.5\dg$. Dots mark tension even before stops. (c) With $V_d=1$ m/s and immediate cutoff, 264 regular pairs include 24 shared with (a). The 0.95 m/s approach failed screening. Stopped pairs are unranked. \esrc{H055}}
+\chart{heave_limits/limits.pdf}{(a) Of 360 regular pairs, dashes mark increases and dots flag tension even before stops. (b) Fifteen pairs at $91.5\dg$. (c) Labels count complete pairs out of 24 per bar. Of 264 pairs, 24 also appear in (a). The 0.95 m/s input failed screening. Stops preclude ranking. \esrc{H055}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
