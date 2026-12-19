@@ -60,7 +60,7 @@ The [checker](check.py) inspects every research PDF and matching preview. For th
 Continue with the same fresh `work` directory. The eight rail scripts with fixed output locations run in a temporary copy so that comparisons preserve the checked-in files.
 
 ```sh
-mkdir -p "$work/pics/landing_figures" "$work/data" "$work/config"
+mkdir -p "$work/pics/landing_figures" "$work/pics/rail_sensitivity" "$work/data" "$work/config"
 cp pics/landing_figures/reportlab_fonts.py "$work/pics/landing_figures/"
 cp -R config/rail_pilot "$work/config/"
 for study in rail_frequency rail_grid rail_mass rail_pilot rail_roll rail_speed rail_thrust rail_travel

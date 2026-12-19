@@ -56,6 +56,15 @@ def rail_controls():
 def rail_factors(limits):
     factors = list(rows("rail_sensitivity/factors/matrix.csv"))
     assert len(factors) == 378 and sum(r["status"] == "complete" for r in factors) == 342
+    # Each stopped rigid control excludes one comparison for each of the three mounts.
+    stopped = [r for r in factors if r["status"] != "complete"]
+    assert all(r["status"] == "gear" and r["exclusions"] == "B_gear_stop" for r in stopped)
+    tasks = {r["task"] for r in stopped}
+    assert len(tasks) == 12
+    assert {(r["task"], r["mount"]) for r in stopped} == {
+        (task, mount) for task in tasks for mount in ("C20D10", "C25D25", "C20D50")
+    }
+    print("Rigid stops", len(tasks), "excluded comparisons", len(stopped))
     for factor, counts in (("mass", (36, 36, 18)), ("kg", (36, 18, 18)), ("alpha", (36, 36, 15))):
         cases = [r for r in factors if r["factor"] == factor]
         assert (len(cases), sum(r["status"] == "complete" for r in cases),
@@ -69,7 +78,8 @@ def rail_factors(limits):
     for level, expected in ranges.items():
         block = [r for r in joint if r["level"] == level]
         if expected is None:
-            assert all(r["status"] == "gear" and r["exclusions"] == "B_gear_stop" for r in block)
+            assert all(r["status"] == "gear" for r in block)
+            assert len({r["task"] for r in block}) == 6
             continue
         assert all(r["status"] == "complete" and r["eligible"] == "False" for r in block)
         peaks = [float(r["peak_N"]) for r in block]
