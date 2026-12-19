@@ -1,6 +1,6 @@
 # Can the same support qualify across new tasks?
 
-[Protocol](protocol.md) · [Reproduction](../../../simulation/rail_sensitivity/README.md) · [Anchored changes](factors.md) · [Pad mass](pad.md) · [F6](../../../pics/rail_sensitivity/holdout.pdf) · [Evidence index](evidence.md)
+[Protocol](protocol.md) · [Reproduction](../../../simulation/rail_sensitivity/README.md) · [Anchored changes](factors.md) · [Pad mass](pad.md) · [Contact geometry and threshold checks](geometry.md) · [F6](../../../pics/rail_sensitivity/holdout.pdf) · [Evidence index](evidence.md)
 
 ## Chapter 5 • sampled design choices
 
@@ -15,6 +15,8 @@ At a nominal descent speed of 1.5 m/s on independent synthetic profiles at 10 m/
 Values are separate marginal statistics from [summary](../../../data/rail_sensitivity/stats/summary.csv), stream mixed, n=1000. The force, foot and stroke maxima occurred in mixed_0153, mixed_0849 and mixed_0276 respectively. [Orders](../../../data/rail_sensitivity/stats/orders.csv) use the lowest peak **among eligible choices** per shared task. C20D10 led 666 times, C25D25 led 78 times, 254 tasks had no eligible mount and two remained unresolved under the original budget. Comparing [decisions](../../../data/rail_sensitivity/stats/decisions.csv) for C20D10 and C25D25, 52 tasks qualified only the former of the two and 78 only the latter. This is a retrospective comparison, not an in-flight switching controller.
 
 ![Distributions and qualification](../../../pics/rail_sensitivity/holdout.png)
+
+The [finite-rotation comparison](geometry.md) retains the same lowest-force mount on 982 jointly complete arrivals, but changes the eligible choice on 49. The main table uses the original linearized gap. The endpoint correction in H058 retains every primary pair classification and updates the truncated stop histories.
 
 ## Which assumption changes the choice?
 

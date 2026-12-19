@@ -12,14 +12,21 @@ root=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(root/'simulation/rail_sensitivity'))
 import sample as s
 
-source,data,out=map(Path,sys.argv[1:])
+source,data,out=map(Path,sys.argv[1:4])
+finite=sys.argv[4:]==['--finite']
+assert len(sys.argv)==4 or finite
 sys.path.insert(0,str(source/'simulation/rail_random'))
 import random_rail as rr
 s.rr=rr
+import instrument
+rr.KEYS.extend(instrument.ANGLES)
 manifest=json.loads((data/'inputs.json').read_text())
 assert __debug__ and manifest['design']==s.cfg and manifest['script']==s.digest(Path(s.__file__))
 for path,sha in manifest['source'].items():
     assert s.digest(source/path)==sha,path
+assert manifest['instrument']==s.digest(Path(instrument.__file__))
+if finite:
+    data=data/'geometry'
 out.mkdir()
 
 
@@ -58,10 +65,12 @@ tasks=list(read('tasks'))
 n=manifest['n']
 expected=list(s.anchors())+list(s.anchors(manifest['cross']))+[
     s.inputs(stream,i) for i in range(n) for stream in ('fixed','mixed')]
+if finite:
+    expected=[s.inputs('mixed',i) for i in range(n)]
 assert len(tasks)==len(expected)==len(set(x['task'] for x in tasks))
 for a,b in zip(tasks,expected):
     assert a=={k:'' if v is None else str(v) for k,v in b.items()}
-assert len({x['seed'] for x in tasks if x['stream'] in ('fixed','mixed')})==2*n
+assert len({x['seed'] for x in tasks if x['stream'] in ('fixed','mixed')})==(n if finite else 2*n)
 runs=defaultdict(list)
 for r in read('runs'):
     key=r['task'],r['mount']
@@ -72,15 +81,22 @@ for r in read('runs'):
     if row['status']=='complete':
         assert row['stop_s'] is None and 0<=row['energy_error']<=.001
         assert 0<=row['cycle_s']<=16 and 0<=row['first_s']<=16 and 0<=row['peak_s']<=16
+        for axis in ('roll_rad','pitch_rad'):
+            assert abs(row['peak_'+axis])<=row[axis]+1e-12
         assert row['gear_mm']<30 and row['cycle_N']<=row['peak_N']
         close(row['leg_N'],max(row[f'foot{i}_N'] for i in range(1,5)))
         if r['mount']!='B':
             assert -20<row['min_mm']<=row['max_mm']<30
             assert row['min_R_N']<=row['max_R_N']
     else:
-        assert row['peak_N'] is None
+        assert row['peak_N'] is None and all(row[c] is None for c in instrument.ANGLES)
+        if row['status']=='gear':
+            assert 0<=row['stop_s']<=16
+            assert abs(max(row[f'leg{i}_mm'] for i in range(1,5))-30)<1e-5
     ev=json.loads(r['events'])
     event_order(ev)
+    if row['stop_s'] is not None:
+        assert ev[-1][1]<=row['stop_s']+1e-12
     entry=(row,ev,[])
     assert (r['gate']=='True')==bool(runs[key] and s.valid(runs[key][-1],entry))
     runs[key].append(entry)
@@ -115,6 +131,9 @@ for p in read('pairs'):
 assert len(pairs)==3*len(tasks)
 save('exclusions',[p for p in pairs.values() if p['status']!='complete'])
 print('Integrations',sum(map(len,runs.values())),Counter(p['status'] for p in pairs.values()))
+
+if finite:
+    sys.exit(0)
 
 # Each independent field supplies one task. Reuse the same resampled indices across candidates.
 rng=np.random.default_rng(s.cfg['bootstrap'])

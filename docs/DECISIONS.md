@@ -334,6 +334,12 @@ The [25 mm screen](research/rail_selection/README.md) leaves five mounts with no
 
 Use three H029 candidates chosen before generating independent fields. Prefer lower whole-landing force among eligible systems for each task. For a single fixed design also report confirmed eligibility over all planned tracks. A support may rank first in force yet qualify less often due to reaction or travel. Preserve unresolved tasks in the denominator and keep finer diagnostic runs separate. Maintain D035 for prescribed thrust and D041 for sampled evidence. Revisit the [design](research/rail_sensitivity/protocol.md) if measured distributions or guide constraints become available.
 
+## D046
+
+**Geometry and numerical margins · 19 December 2026 · [H058](RESEARCH_LOG.md#h058) · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18)**
+
+Retain [D045](#d045) as the primary screen. Initial attitude alone cannot justify small rotations throughout the landing. Compare the same mixed arrivals with [rotated contact geometry](research/rail_sensitivity/geometry.md) and matching generalized forces. Distinguish the largest angle at peak force from the largest angle in the 16 s record. Keep full-rotation inertia, validation and physical thresholds open. Report an additional diagnostic when the final margin to a limit is no larger than its last step change. Preserve the original exclusions and use shared completed tasks for changes of choice. Changes to real guide constraints, inertia or contact properties would require both screens to be revisited.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

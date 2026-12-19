@@ -438,3 +438,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 **19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D045](DECISIONS.md#d045)**
 
 [Anchors and independent tracks](research/rail_sensitivity/README.md) use the separate #17 solver at e0d48ee. The [rerun](../simulation/rail_sensitivity/README.md) completed 17,188 integrations. The initial event export failed while selecting trace fields. The corrected pass reproduced the saved task, pair and event-bearing run files. All 48 H033 checks passed after including crossover rows. The 36 anchored rigid gear stops and four unresolved mixed comparisons remain outside rankings. Finer diagnostic gates passed on both affected tasks. The pad supplement separately excluded 16 guide stops. Stats, F5–F6 and archived inputs checked. See the [cross-study index](research/rail_sensitivity/evidence.md) for Chapter 5. Confirm real leg, thrust and guide properties before extrapolating.
+
+## H058
+
+**19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D046](DECISIONS.md#d046)**
+
+- **Revision** · The [H054](#h054) tree at 742714d preserves the old stop records. The [rerun](../simulation/rail_sensitivity/README.md) with e7fc1b7 corrected 24 rigid stop rows and 32 pad stop rows. All 17,188 primary integrations reproduced the task and pair tables. The 60 extra [boundary runs](../data/rail_sensitivity/checks/boundary.csv) retained all 15 candidate decisions.
+- **Checks** · [Geometry](research/rail_sensitivity/geometry.md) used 8,272 integrations and reproduced the lowest-force candidate on 982 jointly completed tasks. The lowest-force eligible choice changed in 49 cases. Balance derivatives, mirror and vertical controls, paired gates, H033 checks, F5–F6 and the [new figure](../pics/rail_sensitivity/attitude/attitude.pdf) passed. Of 32 unresolved finite-geometry pairs, 26 passed diagnostic refinement. Six still lack a resolved rigid history. Leave the primary gates intact.
+- **Next** · Use the [evidence index](research/rail_sensitivity/evidence.md) with these limits. Obtain coupled attitude and contact measurements before interpreting returns or hardware feasibility.
