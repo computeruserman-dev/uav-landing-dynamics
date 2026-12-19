@@ -1,6 +1,6 @@
 # Agent instructions for the graduation thesis
 
-These rules apply throughout the private [UAV landing dynamics repository](https://github.com/computeruserman-dev/uav-landing-dynamics). Keep `main` stable and reviewed. Use the [session prompt](docs/workflow/session_start.md) to recover context without starting work.
+These rules apply throughout the public [UAV landing dynamics repository](https://github.com/computeruserman-dev/uav-landing-dynamics). Keep `main` stable and reviewed. Use the [session prompt](docs/workflow/session_start.md) to recover context without starting work.
 
 ## 1. Scope and session start
 
@@ -45,12 +45,12 @@ Use one Issue, one working branch and normally one PR per independent substantiv
 3. For new work, branch from the freshly fetched `origin/main`. Use `<type>/<issue-number>-<short-description>` in lowercase English with hyphens. Use the actual Issue number. For example, `docs/1-thesis-workflow` belongs to [Issue #1](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/1). Push the branch with upstream tracking before editing. Never develop, experiment, edit, commit or push directly on `main`.
 4. Update checkboxes as work is verified. Comment at meaningful milestones with evidence, decisions and rationale, anomalies, blockers and next steps. Search before filing a separate linked Issue for an independent problem. Keep it outside the current scope. Leave the original Issue open through review.
 
-**Access failures.** Verify Git transport and GitHub access separately. If a connector cannot see the private repository, try an authorized CLI or signed-in GitHub page. A failed search leaves the task list unknown. If still blocked, disclose the failure and continue safe local work on an isolated branch. If the Issue number is unavailable, use a temporary local branch without a guessed number. Record the base SHA and any unverified freshness. Reconcile with live work, assign the real name and verify the base before publishing. Never invent IDs, URLs, checks, pushes or merges.
+**Access failures.** Verify Git transport and GitHub access separately. If a connector cannot access the repository, try an authorized CLI or signed-in GitHub page. A failed search leaves the task list unknown. If still blocked, disclose the failure and continue safe local work on an isolated branch. If the Issue number is unavailable, use a temporary local branch without a guessed number. Record the base SHA and any unverified freshness. Reconcile with live work, assign the real name and verify the base before publishing. Never invent IDs, URLs, checks, pushes or merges.
 
 ## 6. Commits and research artifacts
 
 - Use Conventional Commits, for example `docs(workflow): define thesis review steps (#1)`. Choose `feat`, `fix`, `docs`, `refactor`, `test`, `experiment`, `analysis` or `chore` for branches and commits. Stage only intended paths or hunks, inspect the staged diff and split distinct logical changes. Commit and push recoverable milestones. Verify the remote branch tip.
-- Never force-push, rewrite shared history or remove another task's branch. Keep the repository private. Exclude credentials, personal details, chat transcripts, private reasoning, caches, temporary runs and incidental build products.
+- Never force-push, rewrite shared history or remove another task's branch. Change repository visibility only at the student's explicit request. Exclude credentials, personal details, chat transcripts, private reasoning, caches, temporary runs and incidental build products.
 - Preserve curated results, figure sources, PDFs, portable archives and manifests. Reproduce into a fresh directory before comparing with `data/<study>/`. When an output intentionally changes, update its inputs, generation instructions, provenance and affected summaries together. Never overwrite archived evidence just to make a check pass.
 
 ## 7. Validation before review

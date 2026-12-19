@@ -2,7 +2,8 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H059](RESEARCH_LOG.md#h059) · 19 December 2026 · [Issue #25](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/25) · [Updated progress report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence). Documentation only.
+- **Last saved handoff** · [H060](RESEARCH_LOG.md#h060) · 19 December 2026 · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · [D047](DECISIONS.md#d047) · Updated the public repository instructions. Workflow only.
+- **Latest report** · [H059](RESEARCH_LOG.md#h059) · 19 December 2026 · [Issue #25](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/25) · [Updated progress report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence). Documentation only.
 - **Latest research** · [H058](RESEARCH_LOG.md#h058) · [D046](DECISIONS.md#d046) · [Sensitivity and independent tracks](research/rail_sensitivity/README.md). Use the [thesis evidence index](research/rail_sensitivity/evidence.md) with the linked review revisions. The following N4 summary is the pre-extension baseline.
 - **Rail controls** · [H057](RESEARCH_LOG.md#h057) · 19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison.
 - **Random rail** · [H056](RESEARCH_LOG.md#h056) · 19 December 2026 · [E03 synthetic rail](research/rail_random/README.md) · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043). Eight [stop checks](../data/rail_random/stops.csv) passed. All 216 primary and 132 supplementary pairs remain unchanged.

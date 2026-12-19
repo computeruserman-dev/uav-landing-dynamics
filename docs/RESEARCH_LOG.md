@@ -500,3 +500,9 @@ Corrected a 15° display offset in the rigid return bars of [F2](../pics/rail_co
 - **Report** · Extended [H049](#h049) to cover the reviewed studies through [H058](#h058) at 8f57180. The [18-page PDF](progress_report/landing_progress.pdf) distinguishes the stationary and moving comparisons, travel and reaction screens, independent profiles, contact geometry and prescribed heave. The [page guide](progress_report/README.md#check-the-evidence) links the archived data and original edition.
 - **Checks** · Traced the 288 harmonic comparisons, 216 primary synthetic pairs, 998 mixed and 982 shared geometry choices, and 716 heave pairs to saved rows. The first portable build looked for a replaced plot. Using the included aircraft schematic fixed path detection. Fresh [local and ZIP builds](progress_report/README.md#build) matched on all 18 pages at 920 pixels along the long edge. Inspected the pages, links, bookmarks, citations, equations and figure files.
 - **Resume** · No simulation, calibration or research decision changed. H058 remains the scientific stopping point. Use the [evidence index](research/rail_sensitivity/evidence.md) for Chapters 4–5. Keep unresolved pairs outside rankings and obtain physical measurements before selecting hardware.
+
+## H060
+
+**19 December 2026 · Public repository instructions · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · [D047](DECISIONS.md#d047)**
+
+Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the student made the repository public. GitHub and the CLI confirmed public visibility. The connector returned 403 on Issue creation, so the CLI opened the Issue. Checked links, handoff IDs and the documentation diff. No settings or research changes. Resume Chapters 4–5 from the [H059 report](#h059) and [H058 evidence](#h058).

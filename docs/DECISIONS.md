@@ -276,7 +276,7 @@ In the [thrust comparison](research/rail_thrust/README.md), extending the ramp f
 
 **Student direction · 19 December 2026 · [H036](RESEARCH_LOG.md#h036) · Review of repository changes**
 
-Use the [project workflow](../AGENTS.md#5-issues-and-branches) for substantive changes in this private repository. The student requested isolated work and explicit review to keep `main` stable across sessions. Track each task in an Issue, normally with one branch and one PR. Merge only the reviewed revision after explicit user approval and required checks. A GitHub review has no bearing on supervisor approval or experimental validity.
+Use the [project workflow](../AGENTS.md#5-issues-and-branches) for substantive changes regardless of [repository visibility](#d047). The student requested isolated work and explicit review to keep `main` stable across sessions. Track each task in an Issue, normally with one branch and one PR. Merge only the reviewed revision after explicit user approval and required checks. A GitHub review has no bearing on supervisor approval or experimental validity.
 
 The [initialization prompt](workflow/session_start.md) inspects remote refs without fetching because initialization must leave Git state unchanged. Fetch before authorized changes. Keep research evidence and decisions in the project files under [D003](#d003). A workflow handoff can advance the log while the scientific task remains active. Revisit the procedure if the student changes the review policy or the repository rules change.
 
@@ -353,6 +353,12 @@ Use three H029 candidates chosen before generating independent fields. Prefer lo
 **Geometry and numerical margins · 19 December 2026 · [H058](RESEARCH_LOG.md#h058) · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18)**
 
 Retain [D045](#d045) as the primary screen. Initial attitude alone cannot justify small rotations throughout the landing. Compare the same mixed arrivals with [rotated contact geometry](research/rail_sensitivity/geometry.md) and matching generalized forces. Distinguish the largest angle at peak force from the largest angle in the 16 s record. Keep full-rotation inertia, validation and physical thresholds open. Report an additional diagnostic when the final margin to a limit is no larger than its last step change. Preserve the original exclusions and use shared completed tasks for changes of choice. Changes to real guide constraints, inertia or contact properties would require both screens to be revisited.
+
+## D047
+
+**Student direction · 19 December 2026 · [H060](RESEARCH_LOG.md#h060) · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27)**
+
+The student made the repository public and retired the [requirement to keep it private](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/2ac1694c4e3643f38400924d3fe52e6177407c34/AGENTS.md#L53). Leave visibility unchanged unless the student explicitly requests a change. The [D036](#d036) review process and exclusions for sensitive information still apply.
 
 ## How to add a decision
 
