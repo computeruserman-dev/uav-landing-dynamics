@@ -27,8 +27,22 @@ def rail_controls():
         ratios[row["run"]] = 100 * abs((b - c) - (a - d)) / (a - d)
         if row["run"].startswith("V100_C25D25_") and float(row["step_s"]) == .00025:
             controls[int(row["phase_deg"])] = b, c
+            if int(row["phase_deg"]) == 0:
+                assert round((b - c) - (a - d), 4) == -.0370
+                assert round(float(row["peak_change_sum_N"]), 7) == .0000022
     assert len(ratios) == 288 and max(ratios, key=ratios.get) == "V050_C10D50_P270"
     assert round(max(ratios.values()), 2) == 0.93
+
+    # M holds peak vertical speed fixed. R holds the rail amplitude fixed.
+    spans = {(r["family"], float(r["f_Hz"])): float(r["max_reduction_pct"]) - float(r["min_reduction_pct"])
+             for r in rows("rail_frequency/summary.csv")}
+    matched = [span for (family, hz), span in sorted(spans.items()) if family == "M"]
+    rail = {hz: span for (family, hz), span in spans.items() if family == "R"}
+    assert len(matched) == len(rail) == 8
+    assert all(a < b for a, b in zip(matched, matched[1:]))
+    assert max(rail, key=rail.get) == 1.125
+    assert [round(x, 3) for x in (matched[0], matched[-1], rail[1.125], rail[2])] == [
+        .038, .366, .225, .007]
 
     replay = {int(r["nominal_base_deg"]): float(r["peak_N"]) for r in rows("rail_pilot/replay.csv")
               if float(r["step_s"]) == .00025}
@@ -311,6 +325,38 @@ def state_contrasts():
     print("State contrasts", effects)
 
 
+def heave_grid_changes(pairs):
+    """Compare the peak over each recorded history, keeping stopped pairs separate."""
+    # Reused H039 run IDs are unique only within their original batch.
+    batch = {r["pair"]: r["batch"] for r in rows("mount_heave/tables/pairs.csv")}
+    runs = {name: {r["run"]: r for r in rows(f"mount_heave/{name}/runs.csv")}
+            for name in ("primary", "local")}
+    runs["E07"] = {r["run_id"]: r for r in rows("heave_limits/runs.csv")}
+    checks = {(r["pair"], r["kind"]): float(r["load_relative"])
+              for r in rows("heave_limits/tables/checks.csv")}
+    full, stopped = [], []
+    for pair in pairs:
+        source = batch[pair["record"]] if pair["source"] == "H039" else pair["source"]
+        for side in ("B", "C"):
+            lo, hi = (runs[source][pair[prefix + side]] for prefix in ("low_", ""))
+            assert lo["kind"] == hi["kind"] == side
+            assert float(lo["phase_deg"]) == float(hi["phase_deg"]) == float(pair["phase_deg"])
+            assert lo["stop"] == hi["stop"] == pair[side + "_stop"]
+            if pair["pair"] == "S10_P210" and side == "C":
+                assert hi["stop"] == "compression" and round(1000 * float(hi["elapsed_s"]), 2) == 47.74
+            # The solver checks three force measures. Section 5.7 reports the peak alone.
+            changes = {k: abs(float(lo[k]) / float(hi[k]) - 1)
+                       for k in ("first_N", "cycle_N", "peak_N")}
+            assert isclose(max(changes.values()), checks.pop((pair["pair"], side)), abs_tol=2e-16)
+            group = stopped if pair["B_stop"] or pair["C_stop"] else full
+            group.append((100 * changes["peak_N"], pair["pair"], side))
+    assert not checks and len(full) == 2 * 589 and len(stopped) == 2 * 127
+    for group, expected, key in ((full, .00414, "S08_P45"), (stopped, .00727, "S10_P210")):
+        peak, name, side = max(group)
+        assert (round(peak, 5), name, side) == (expected, key, "C")
+    print("Peak changes (%) in complete and stopped pairs", max(full), max(stopped))
+
+
 def thrust():
     settings = {r["setting"]: r for r in rows("heave_limits/settings.csv")}
     assert Counter(r["path"] for r in settings.values()) == {
@@ -319,6 +365,15 @@ def thrust():
         "admit": 27, "approach": 2, "travel+approach": 1}
     pairs = list(rows("heave_limits/tables/pairs.csv"))
     assert Counter(r["stage"] for r in pairs) == {"regular": 648, "local": 41, "target": 27}
+    heave_grid_changes(pairs)
+    raw = {r["pair"] for r in pairs if r["pct"] and float(r["C_peak_N"]) > float(r["B_peak_N"])}
+    amplified = [r for r in pairs if r["pct"] and max(float(r["pct"]), float(r["low_pct"])) < -.5]
+    guarded = {r["pair"] for r in amplified}
+    assert guarded == {r["pair"] for r in pairs if r["label"] == "higher"}
+    assert len(raw) == 35 and len(guarded) == 34 and raw - guarded == {"S19_P105"}
+    assert all(float(r["C_episode"]) == 1 for r in amplified)
+    early = [r for r in amplified if float(r["C_cycle_N"]) > float(r["B_cycle_N"])]
+    assert len(early) == 9 and all(settings[r["setting"]]["ramp_ms"] == "80" for r in early)
     regular = [r for r in pairs if r["stage"] == "regular"]
     higher = [r for r in regular if r["label"] == "higher"]
     assert len(higher) == 19 and all(settings[r["setting"]]["ramp_ms"] == "80" for r in higher)

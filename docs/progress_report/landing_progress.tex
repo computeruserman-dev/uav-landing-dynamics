@@ -18,7 +18,7 @@
 \setlength{\parskip}{5pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{Blue} UAV LANDING DYNAMICS}
-\fancyhead[R]{\sffamily\small\color{Grey} RESEARCH PROGRESS \quad / \quad 19 DEC 2026}
+\fancyhead[R]{\sffamily\small\color{Grey} RESEARCH PROGRESS \quad / \quad 20 DEC 2026}
 \fancyfoot[L]{\sffamily\small\color{Grey} Bachelor's thesis \quad / \quad Numerical study through H058}
 \fancyfoot[R]{\sffamily\small\bfseries\color{Blue}\thepage\enspace / \enspace\pageref{last}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .55pt\hfill}}
@@ -86,7 +86,7 @@ A negative $R$ requires a guide that can pull downward. The feet themselves cann
 \subt{Trial properties and comparison rule}
 The model uses $k_g=2{,}500\unit{N/m}$ per foot and $\alpha_g=1/3\unit{s/m}$. The reference moving mass is $m_p=4.70\unit{kg}$, with unloaded frequency 5 Hz and damping ratio 0.25. Stop at 30 mm of leg compression or at a guide displacement of $-20$ or $+30$ mm. The model excludes post-stop loads.
 
-Pair B and C at the same base motion and nominal arrival, when undisturbed descent would reach the mean surface. The actual contacts can occur at different times. For a complete pair, $P_j=\max_t F_{\Sigma,j}(t)$ over the specified observation. The percentage reduction is $100(1-P_C/P_B)$. Negative values indicate amplification. A directional force comparison requires agreement beyond the $\pm0.5\%$ band on both grids.
+Pair B and C at the same base motion and nominal arrival, when undisturbed descent would reach the mean surface. The actual contacts can occur at different times. For a complete pair, $P_j=\max_t F_{\Sigma,j}(t)$ over the specified observation. The percentage reduction is $100(1-P_C/P_B)$. Negative values mean $P_C>P_B$. A directional force comparison requires agreement beyond the $\pm0.5\%$ band on both grids.
 
 \topic{02 \quad / \quad RAIL BENCHMARK}{The pad keeps moving after release}{The gear force peaks at 16.5 ms on the passive pad. Guide travel peaks at 65 ms.}
 \label{rail}A railcar at 10 m/s crosses a sinusoidal track profile of 1 mm amplitude and 8 m wavelength. A reduced model with suspension data from Dumitriu et al.\ \cite[Table 1]{dum} gives 0.951 mm of heave and a pitch oscillation at 1.25 Hz. The aircraft descends at 1 m/s and thrust ends at first touch.
@@ -118,10 +118,10 @@ Subtract the passive peak from the rigid peak on each base. Comparing those two 
  G_0=P_A-P_D=31.331\unit{N},\quad G_v=P_B-P_C=31.294\unit{N},\quad G_v-G_0=-0.037\unit{N}.
 \]
 
-\chart{rail_controls/phase.pdf}{Top, $I=G_v-G_0$ for 12 mounts. Labels and refinement bars refer to C25D25 (5 Hz, $\zeta=0.25$). Above each phase, $n$ counts uncertain signs among the other eleven mounts. Below, changes in peak single-foot force and returns after full separation for the reference controls. \esrc{H053, H057}}
+\chart{rail_controls/phase.pdf}{Top, $I=G_v-G_0$ for 12 mounts. Labels and refinement bars refer to C25D25. Some bars are shorter than the markers. Above each phase, $n$ counts uncertain signs among the other eleven mounts. Below, changes in peak single-foot force and returns after full separation. \esrc{H053, H057}}
 
 \subt{Phase changes the sign}
-At 1 m/s the reference mount's change in benefit spans $-0.111$ to $+0.115$ N across eight phases. Across all 12 mounts, three speeds and eight phases, C reduces the peak in every pair. The change in benefit spans $-0.165$ to $+0.176$ N. In ten of the 288 comparisons the sum of the four absolute peak changes under grid refinement covers the observed difference. At 1 m/s and $0\dg$ the sign is uncertain for C20D25 alone ($-0.0345$ N). The reference C25D25 gives a resolved $-0.0370$ N.
+At 1 m/s, $I$ ranges from $-0.111$ to $+0.115$ N for C25D25. Across all 288 pairs, C lowers the peak and $I$ ranges from $-0.165$ to $+0.176$ N. In ten pairs, $|I|$ falls within the sum of the four absolute peak shifts under step refinement. At 1 m/s and $0\dg$, only C20D25 falls within this scale ($-0.0345$ N). For C25D25, $I=-0.0370$ N and the observed scale is $0.0000022$ N. This scale gives no error bound.
 
 At 1.5 m/s the moving rigid pad has one more return than its stationary counterpart at $0\dg$, $45\dg$ and $315\dg$. A small change in peak force can therefore accompany a different sequence of contacts.
 
@@ -239,7 +239,7 @@ Over five periods, rigid peaks ranged from 161.31 to 171.74 N and passive peaks 
 
 In the rail case with 0.50 mrad roll at 0.65 Hz, a single foot struck first in 28 of 32 passive runs under a 10 ns grouping rule. A new foot strike counts as a return only after all feet separate. \hsrc{H032}
 
-\textbf{Frequency.} At equal peak base speed $U$, peak acceleration $U\Omega$ rises with angular frequency $\Omega$. The span of force reduction across phases in panel (d) grew from 0.024 to 0.095 percentage points. The rail sweep also found greater phase sensitivity at higher frequency. \hsrc{H031, H037}
+\textbf{Frequency.} At fixed peak vertical base speed, the span of force reduction across phases grew from 0.024 to 0.095 percentage points in (d). With a fixed 1 mm rail amplitude and pitch retained, the span peaked at 1.125 Hz (0.225 points) and fell to 0.007 points at 2 Hz. \hsrc{H031, H037}
 
 \topic{10 \quad / \quad PARAMETER STUDY}{Which settings complete the landing?}{The map separates reductions in peak force from cases that run out of travel.}
 \label{map}Use the ratios in \cite[Eq.~29]{model}, with descent speed $V_d$ and peak vertical base speed $U>0$.
@@ -288,9 +288,9 @@ Each of five phase tests combines the B and C10 values of actual base phase $\ps
 \subt{A comparison that keeps both guide reactions positive}
 At $91.5\dg$, hold $q=0.123512\unit{m/s}$, $s=3.337\unit{mm}$ and $\dot s=0.056091\unit{m/s}$. Changing the actual phase from $107.704\dg$ to $118.098\dg$ raises the sampled peak from 61.2733 N at 106.00 ms to 64.7377 N at 105.75 ms. Both starts have the same initial force slope. Their subsequent base accelerations differ, driving different guide motion. Near 106 ms, an extra 0.35 mm of compression per leg accounts for almost the entire force difference.
 
-Across all eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$ from 0.114043 to 0.123512 m/s adds 0.36--0.42 N. Only two phase contrasts maintain positive guide reactions at both endpoints. Each gives a 3.46 N increase.
+Across eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$ from 0.114043 to 0.123512 m/s adds 0.36--0.42 N. In two phase contrasts the guide reaction stays positive throughout both runs. Each gives a 3.46 N increase.
 
-\note{Interpretation}{Mixed starts need not occur in free descent. The split depends on intervals and order. At $90\dg$ the actual angle shifts earlier and the phase effect changes sign.}
+\note{Interpretation}{Mixed starts need not occur in free descent. The split depends on intervals and order. At $90\dg$ the base phase at touchdown shifts earlier and the phase effect changes sign.}
 
 \topic{13 \quad / \quad SPEED AND THRUST}{The speed ratio alone cannot predict the peak}{At $91.5\dg$, halving both speeds reverses the ranking. An 80~ms thrust decay reverses it again.}
 Keep the 4.70 kg pad at 5 Hz and $\zeta=0.10$. For a 1.25 Hz sinusoid, scale peak base speed $U$ with descent speed $V_d$ so $U/V_d=0.93$. This preserves the approach phase while gravity and the leg properties stay fixed. Thrust falls linearly from aircraft weight at each actual touchdown.
@@ -306,7 +306,7 @@ $V_d=1.00$ m/s & 0.930 & $-2.90\%$ & $-5.00\%$ & $-7.14\%$\\
 $V_d=0.50$ m/s & 0.465 & $+1.99\%$ & $+0.04\%$ (undecided) & $-15.54\%$\\
 \bottomrule
 \end{tabularx}\par}
-Across all phase sets on page~\pageref{implications}, all 34 higher C peaks occur before first release. In nine cases with 80 ms decay even the first cycle has a higher peak. At 0.05 m/s and $91.5\dg$, B and C reach 27.31 and 30.56 N in that cycle. A second compression explains the original reversal but need not cause every increase.
+Of 35 pairs with $P_C>P_B$ on page~\pageref{implications}, 34 exceed the amplification guard. In all 34, C peaks during the first contact episode. In nine cases with 80 ms decay, C already has the higher first-cycle peak. At 0.05 m/s and $91.5\dg$, B and C reach 27.31 and 30.56 N in that cycle.
 
 \topic{14 \quad / \quad VERIFICATION}{What the numerical evidence supports}{The calculations resolve a local reversal and a travel trade-off. The range of useful hardware remains an experimental question.}
 \subt{Distinguishing rebound from sustained contact}
@@ -314,7 +314,7 @@ Across all phase sets on page~\pageref{implications}, all 34 higher C peaks occu
 
 In the speed sweep, 881 distinct pairs completed with a lower passive peak and 172 stopped. At $U=0.80\unit{m/s}$ and 1.25 Hz a rebound set the rigid peak at 12 of 24 phases. At $0\dg$ B rose from 223.28 N in the first episode to 309.21 N later. The passive peak was 189.84 N, with a minimum guide reaction of $-23.64$ N. \hsrc{H038}
 
-In the separate stiffness and damping study, 1,510 distinct inputs yielded 437 stops, 930 reductions, 40 undecided results and 103 increases. In that study all 103 increases followed a smaller initial cycle peak and occurred before release. Targeted inputs overlap the map on page~\pageref{map}. Adding the counts would double-count cases. \hsrc{H039}
+In the separate stiffness and damping study, 1,510 distinct inputs yielded 437 stops, 930 reductions, 40 undecided results and 103 increases. In all 103 cases, C had a lower first-cycle peak but a higher peak later in the same contact episode. Targeted inputs overlap the map on page~\pageref{map}. Adding the counts would double-count cases. \hsrc{H039}
 
 \subt{Checks on numerical resolution}
 The fourth-order Runge--Kutta integration subdivides steps near contact changes. The tests compare event order, force, stroke and energy. For example, a 0.50 ms rail step missed a 0.241 ms flight. Steps of 0.25 and 0.125 ms recovered five returns. A 0.0625 ms check confirmed the count. \hsrc{H029}
@@ -352,14 +352,14 @@ At $90.73\dg$ and $92.61\dg$, scaling time by 1.2, mass by 1.3 and length by $1.
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
 \toprule
-Phase set & Pairs & Lower C & Undecided & Higher C & Stopped\\
+Phase set & Pairs & Reduction & Undecided & Amplification & Stopped\\
 \midrule
 Every $15\dg$ & 648 & 517 & 2 & 19 & 110\\
 Target at $91.5\dg$ & 27 & 19 & 1 & 7 & 0\\
 Additional midpoints & 41 & 14 & 2 & 8 & 17\\
 \bottomrule
 \end{tabularx}\par}
-The 716 pairs include 50 from the earlier mount study. The 127 stopped comparisons include a midpoint at $277.5\dg$ where the rigid leg and passive guide reach their respective limits. The targeted phases probe changes in behaviour. Their frequency of amplification has no probabilistic interpretation.
+Reduction requires $P_C/P_B<0.995$ on both grids and amplification requires $P_C/P_B>1.005$ on both. The 716 pairs include 50 from the earlier study. Of 127 stopped pairs, one midpoint at $277.5\dg$ reached both the rigid leg and passive guide limits. Targeted phases cannot establish the probability of amplification.
 
 \subt{Evidence for the extended comparisons}
 {\small

@@ -6,7 +6,7 @@
 
 ## Reading the diagram
 
-The branches compare a [rail benchmark](../../docs/research/rail_speed/README.md), a [zero-speed supply vessel](../../docs/research/ship_landing/README.md) and [prescribed heave](../../docs/research/mount_heave/README.md). Only the third branch leads to the 91.5° example. The endpoint of each horizontal arrow comes from a different run. The 1.32 N decrease and 3.15 N increase describe one comparison path. The separate angle and closing-speed ranges each hold the other three coordinates fixed. They include trials with tensile guide forces. Signs refer to the change in peak total gear force.
+The branches compare a [rail benchmark](../../docs/research/rail_speed/README.md), a [zero-speed supply vessel](../../docs/research/ship_landing/README.md) and [prescribed heave](../../docs/research/mount_heave/README.md). Only the third branch leads to the 91.5° example. The endpoint of each horizontal arrow comes from a different run. The 1.32 N decrease and 3.15 N increase describe one comparison path. The base phase and closing speed ranges describe separate changes with the other three coordinates held fixed. The effects depend on the starting state, so the ranges cannot be added. They include trials with tensile guide forces. Signs refer to the change in peak total gear force.
 
 | Evidence | Source and selection |
 | --- | --- |

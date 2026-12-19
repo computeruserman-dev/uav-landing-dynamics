@@ -2,24 +2,36 @@
 
 [Protocol](../../docs/research/rail_random/protocol.md) · [Inputs](../../config/rail_random/design.json) · [Results](../../docs/research/rail_random/README.md) · [Observation check](../../docs/research/rail_random/external.md)
 
-Use the repository root, Python 3.9.6 with assertions and NumPy 2.0.2, and clang++ with C++17. The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. The separate observation comparison adds SciPy 1.13.1 and curl. Use a fresh child directory for each action that writes output.
+Run the blocks from the repository root in one shell with assertions enabled. Set `NUM_PY` and `PLOT_PY` to the respective interpreter paths if the command names below differ on your system.
+
+- `NUM_PY` runs the solver and audits with Python 3.9.6 and NumPy 2.0.2. The [run manifest](../../data/rail_random/inputs.json) also records the C++17 compiler, Apple clang 21.0.0 (clang-2100.5.3.3). The separate observation comparison adds SciPy 1.13.1 and curl.
+- `PLOT_PY` rebuilds the [current figure](../../pics/rail_random/figure.json) with Python 3.12, NumPy 2.5.5, Matplotlib 3.10.8 and [Times New Roman](../../pics/landing_figures/README.md#rebuild). Both manifests record the NumPy version, so one environment cannot reproduce both byte for byte.
+
+## Check the archive and rebuild the figure
 
 ~~~sh
-set -e
+set -eu
+NUM_PY=${NUM_PY:-python3.9}
+PLOT_PY=${PLOT_PY:-python3.12}
 work=$(mktemp -d)
-python3 -B docs/dynamics/check_equations.py
-python3 -B docs/dynamics/check_carriers.py
-python3 -B docs/research/rail_cross_level/check_cross_level.py
-python3 -B simulation/rail_random/check_stops.py "$work/stops.csv"
-cmp "$work/stops.csv" data/rail_random/stops.csv
-python3 -B simulation/rail_random/run.py "$work/pilot" --pilot
-python3 -B docs/research/rail_random/audit.py "$work/pilot"
-python3 -B simulation/rail_random/run.py "$work/full"
-python3 -B docs/research/rail_random/audit.py "$work/full"
-python3 -B docs/research/rail_random/audit.py data/rail_random
-for f in "$work/full/"*; do cmp "$f" "data/rail_random/$(basename "$f")"; done
-python3 -B pics/rail_random/plot.py "$work/figure"
+"$NUM_PY" -B docs/research/rail_random/audit.py data/rail_random
+"$PLOT_PY" -B pics/rail_random/plot.py "$work/figure"
 for f in "$work/figure/"*; do cmp "$f" "pics/rail_random/$(basename "$f")"; done
+~~~
+
+## Reproduce the simulations
+
+~~~sh
+"$NUM_PY" -B docs/dynamics/check_equations.py
+"$NUM_PY" -B docs/dynamics/check_carriers.py
+"$NUM_PY" -B docs/research/rail_cross_level/check_cross_level.py
+"$NUM_PY" -B simulation/rail_random/check_stops.py "$work/stops.csv"
+cmp "$work/stops.csv" data/rail_random/stops.csv
+"$NUM_PY" -B simulation/rail_random/run.py "$work/pilot" --pilot
+"$NUM_PY" -B docs/research/rail_random/audit.py "$work/pilot"
+"$NUM_PY" -B simulation/rail_random/run.py "$work/full"
+"$NUM_PY" -B docs/research/rail_random/audit.py "$work/full"
+for f in "$work/full/"*; do cmp "$f" "data/rail_random/$(basename "$f")"; done
 ~~~
 
 The stop checks and the two matrix commands each build the solver in a temporary directory. [run.py](run.py) checks the deterministic controls and spectral inputs before the matrix. The pilot integrates B and C25D25 over the first two positions at 10 m/s, descent 1 m/s. The main run includes those cases again. The archive audit checks the specific realized two-grid matrix, including no exclusions. Altered designs or outcomes require a separate audit. Compiler, floating-point, compression or plotting environment changes can break byte identity. The figure reads the archive. The measured pass has an [independent command and provenance](../../docs/research/rail_random/external.md).

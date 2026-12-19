@@ -118,7 +118,7 @@ from $mg$ to zero over a time $t_d$.
 \begin{table}[htbp]
 \centering
 \caption{Whole-landing force reduction $G$ (\%) at $91.5\dg$ nominal
-phase and $1.25\unit{Hz}$. Negative values denote amplification.
+phase and $1.25\unit{Hz}$. All negative entries meet the amplification criterion.
 The $+0.04\%$ entry lies within the numerical guard.}
 \label{tab:ramps}
 \small
@@ -171,7 +171,7 @@ Stopped pairs have no ranking.}
 \Needspace{6\baselineskip}
 % Match regular increases to the same Hz, V, U, mount and nominal phase at each ramp.
 % data/heave_limits/tables/pairs.csv, S14_P90, S15_P90, S16_P90 and S10_P90 vs S13_P90.
-All 19 regular increases occurred with $80\unit{ms}$ decay. At the
+All 19 regular pairs classified as amplification had $80\unit{ms}$ decay. At the
 same speeds, frequencies and phases, C had a lower peak than B under
 both immediate cutoff and $15.6\unit{ms}$ decay. Extending the decay
 from zero to $80\unit{ms}$ lowered the rigid peak in all 19 cases.
@@ -225,10 +225,14 @@ probes and 41 midpoints added 17 stopped pairs, bringing the total to
 127 exclusions in 716 comparisons. Fifty pairs reused earlier histories
 and must not be counted twice across studies.
 
+% data/heave_limits/tables/{checks,pairs}.csv. S08_P45 and S10_P210, both C.
+Across the 589 complete pairs, the largest relative change in peak
+force between accepted time grids was 0.00414\%. Including histories
+up to a stop raised this maximum to 0.00727\%, in a passive run that
+reached the guide limit after $47.74\unit{ms}$.
+
 % data/heave_limits/tables/pairs.csv, S15 regular, S15_P90.75 and S15_P91.5.
-The largest relative change in peak force between accepted time grids
-was below 0.0073\%. Refining the time step tests the integration at a
-given arrival phase. It leaves gaps between sampled phases. At
+Refining the time step leaves gaps between sampled phases. At
 $V=0.50\unit{m/s}$, $U=0.465\unit{m/s}$ and $t_d=15.6\unit{ms}$,
 all 24 regular phases showed reduction. At $91.5\dg$,
 $G=+0.03522\%$ fell inside the guard. At the intervening $90.75\dg$
