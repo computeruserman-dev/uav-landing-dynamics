@@ -312,6 +312,14 @@ Retain [D039](#d039) for free hardware comparisons. For a separate restart, free
 
 Keep both orders of changing the state and damper. The difference between paths prevents a unique additive attribution. Compare work at the same elapsed time and distinguish base work from the relative-coordinate input terms. Mark unlike first-window definitions and retain the cycle and whole peaks. Revisit these controls for a real switching mechanism, loss of guide restraint, nonzero attitude or revised thrust. Actual phase, stroke and rate still change together across natural donors.
 
+## D041
+
+**Numerical scope and interpretation · 19 December 2026 · [H045](RESEARCH_LOG.md#h045) · N4**
+
+Use the [Level 2 target](research/research_scope_and_undermind_prompts.md#2-research-content-outline) under [D011](#d011) to close the [numerical study](research/n4/README.md). Retain [D039](#d039) for natural comparisons and [D040](#d040) for common-state restarts. Map the regular samples separately from targeted and variable-input probes. Only a complete regular set receives an aggregate ranking. Keep observed adverse phases, exclusions and tensile reactions visible. This matters because all complete regular pairs reduced force but an additional phase at 91.5° showed amplification.
+
+Use actual base angle, closure, guide displacement and guide rate for the [mechanism controls](research/n4/states.md). Preserve initial contact geometry by adjusting aircraft height and velocity. Compare the change over each donor interval, including interactions. A mixed state need not arise from a unique free approach. Preserve the rail-first scope and regard the [two scaling checks](research/n4/similarity.md) as internal tests of the symmetric model. Reopen the relevant comparison if measured inputs, unilateral guide support or other landing dynamics change those assumptions. Hardware suitability and continuous protection remain open.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

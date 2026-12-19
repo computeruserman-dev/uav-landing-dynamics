@@ -1,6 +1,6 @@
 # Assignment requirements and evidence
 
-16 December 2026 · H009 · P0.1 and P0.2 · Updated 18 December 2026 at H033
+16 December 2026 · H009 · P0.1 and P0.2 · Updated 19 December 2026 at [H045](RESEARCH_LOG.md#h045)
 
 The original [assignment](assignment.docx) controls the academic work. The plan follows dependencies under [D002](DECISIONS.md#d002). Its calendar has not been used to infer progress. Each row below is an English paraphrase. Preparation products and eventual thesis evidence are tracked separately.
 
@@ -15,6 +15,12 @@ The original [assignment](assignment.docx) controls the academic work. The plan 
 | §4 part 6 and final review | Synthesize, write, revise and prepare to defend the work | P3.2 chapter plan, P3.3 discussion brief | English thesis under D001, revisions and defense materials |
 
 Section 3 describes training objectives. Rail transport and periodic or random vibration in §1 provide context. No particular route, measured input, mandatory pair of waveforms or specific model order follows from that passage. See the [inventory](STATUS.md#workspace-inventory).
+
+## Numerical evidence through H045
+
+For §2(3) and §4 part 4, [H037](research/ship_landing/README.md) extends the rail benchmark to zero-speed vessel motion. [H038](research/heave_speed/README.md) varies vertical excitation and resolves rebound and slow closure. [H044](research/touchdown_restart/README.md) controls the state at first contact. [H045](research/n4/states.md) separates the actual base phase, closing speed and guide state in the symmetric limit.
+
+For §2(4) and §4 part 5, [H039](research/mount_heave/README.md) identifies a reversal during sustained contact. The [N4 map](research/n4/map.md) connects the joint stiffness and damping comparisons to the three-speed rail results. The [design comparison](research/n4/evidence.md) retains absolute force, upward acceleration, leg deformation and guide travel. [Similarity checks](research/n4/similarity.md) apply to the reduced equations. The [synthesis](research/n4/README.md) supplies evidence for §4 part 6. Formal writing and defense remain separate.
 
 ## Boundaries and remaining decisions
 

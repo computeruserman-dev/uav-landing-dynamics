@@ -382,6 +382,15 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks** · The first worker pool imported the older replay module and failed the travel check. Renamed the restart module. Two fresh runs reproduced 130 integrations, 65 pilot replays, the 180 ms balances and all tables byte for byte. Four H039 controls matched. The [audit](research/touchdown_restart/audit.py) rejected 11 altered archives. The equation, carrier and cross-level checks passed. Repeated figure exports matched. The sampled time of a repeated stroke maximum was grid sensitive.
 - **Resume** · N4 remains active. The restarts assume ideal switching and uncalibrated bilateral support. A proposed follow-up would vary approach velocity at fixed guide state and base clock, checking closure, energy and travel before comparing peaks.
 
+## H045
+
+**19 December 2026 · N4 numerical synthesis · [Issue #11](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/11) · Depends on [H044](#h044) in [PR #10](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/10)**
+
+- **Scope** · [D041](DECISIONS.md#d041), [protocol](research/n4/protocol.md), [synthesis](research/n4/README.md), [rail and vessel evidence](research/n4/evidence.md). The [map](research/n4/map.md) covers 1,146 nominal pairs across 84 candidate settings. All 46 complete regular sets reduced force. Nineteen required tension at least once. Separate 15 screened and 23 incomplete sets from these totals.
+- **Mechanism** · [100 cases](research/n4/states.md) cross actual phase, closure, stroke and rate. At 91.5° the eight phase differences were +3.43 to +3.52 N and the closure differences +0.36 to +0.42 N. Retained two additional traces for comparisons with positive reactions. [Off-grid checks](research/n4/similarity.md) preserved normalized responses under complete scaling. Retuning a heavier pad changed the loaded response at unchanged map coordinates.
+- **Verification** · [Commands](../simulation/n4/README.md) reproduced all N4 tables, inputs, histories, traces and three figures. Checked 200 state integrations, 100 pilot replays, 15 H044 overlaps on both grids, work, 24 similarity integrations and 12 relative-coordinate checks. Rebuilt H029 and H039 source summaries. Equation, carrier, cross-level, H044 and six cross-study checks passed. The state audit rejected 18 altered copies.
+- **Resume** · The N4 numerical stage is done. Use the [map](../data/n4/map/cells.csv) and paired evidence for the proposed Chapters 4–5. Retain travel, reaction, sampling and calibration limits. No physical validation, hardware qualification or thesis completion.
+
 ## H047
 
 **19 December 2026 · [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9) · [H044](#h044) review correction · [D040](DECISIONS.md#d040)**
@@ -389,3 +398,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · Compute [rigid replay clearance](../simulation/touchdown_restart/fixed_replay.py) from leg travel alone. The five B values in [replay.csv](../data/touchdown_restart/replay.csv) now range from 22.858 to 24.373 mm. No guide exists on B. No force, event, work or ranking changed.
 - **Checks** · The [audit](research/touchdown_restart/audit.py) now checks finite fields, observation times and reaction magnitudes with [separate bounds](../simulation/touchdown_restart/README.md#review-checks-at-h047) for shorter replays. The [regression test](research/touchdown_restart/test_audit.py) checks all five B records and rejects 12 altered copies. Recomputed 130 integrations, 65 replays, four H039 controls and 50 comparisons. Updated the runner hash and compiler build in the input manifest. Equations, carriers and cross level passed.
 - **Resume** · Preserve the H044 results. Recheck the dependent N4 work and report against this correction. H045 and H046 are reserved for their existing drafts.
+
+## H048
+
+**19 December 2026 · [Issue #11](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/11) · [H045](#h045) state audit · [D041](DECISIONS.md#d041)**
+
+- **Correction** · [Check each numeric input](research/n4/audit_states.py) before calculating maxima. Bound event and peak times and compare minimum reaction magnitudes as well as signs. Use the [documented tolerances](../simulation/n4/README.md#review-checks-at-h048) for the observed windows.
+- **Verification** · The [regression test](research/n4/test_audit_states.py) reproduced five tables and rejected 17 altered copies, including a nonfinite guide maximum. After [H047](#h047), reran both study audits, the six cross-study checks, 1,146 map comparisons, 200 state integrations, 100 replays and 24 similarity runs with 12 relative checks. All numerical CSVs matched byte for byte. The state and similarity manifests differed only in the compiler build string. Preserved the original archives.
+- **Resume** · The scientific result remains H045. Carry the checked evidence into the progress report. H046 is reserved for that draft.
