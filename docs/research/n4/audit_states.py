@@ -4,7 +4,7 @@ import argparse
 import cmath
 from itertools import combinations, permutations
 import json
-from math import isclose, radians
+from math import isclose, isfinite, radians
 from pathlib import Path
 import sys
 
@@ -15,21 +15,43 @@ from state_grid import cfg, m, num, read, write, digest
 
 LOADS = ('cycle_N', 'first_N', 'peak_N')
 TRAVEL = ('gear_m', 'min_m', 'max_m')
+GRID_REACTION_N = 0.001
+REPLAY_REACTION_N = 0.05
 
 
 def close(a, b, tolerance=1e-10):
     assert isclose(float(a), float(b), abs_tol=tolerance, rel_tol=0), (a, b)
 
 
-def index(path, ids):
+def checked_rows(path):
+    """Reject nonfinite data before comparisons or extrema can hide them."""
     data = read(path)
+    for row in data:
+        for key, value in row.items():
+            if key in ('run', 'bits', 'kind', 'status', 'stop'):
+                continue
+            if key == 'switches_s':
+                events(row)
+                continue
+            if value == '' and key in ('r', 'zeta', 'K_N_m', 'c_N_s_m', 'initial_R_N',
+                                        'stroke_peak_s', 'reaction_N'):
+                continue  # Rigid-only blanks are checked against the design below.
+            assert value and isfinite(float(value)), (row['run'], key, value)
+    return data
+
+
+def index(path, ids):
+    data = checked_rows(path)
     table = {row['run']: row for row in data}
     assert len(table) == len(data) and set(table) == set(ids), path
     return table
 
 
 def events(row):
-    return [float(t) for t in row['switches_s'].split('|') if t]
+    raw = row['switches_s']
+    times = [float(t) for t in raw.split('|')] if raw else []
+    assert all(map(isfinite, times)), (row['run'], raw)
+    return times
 
 
 def validate(row, job, anchors):
@@ -54,26 +76,32 @@ def validate(row, job, anchors):
     assert 0 <= float(row['dv_m_s']) <= num['repeat_m_s']
     assert 0 < float(row['gear_m']) < m.limit
     assert -m.pad['extension_m'] < float(row['min_m']) <= s <= float(row['max_m']) < m.pad['compression_m']
+    duration = float(row['elapsed_s'])
     if row['kind'] == 'C':
+        assert 0 <= float(row['stroke_peak_s']) <= duration
         close(row['K_N_m'], m.kp)
         close(row['c_N_s_m'], .2*m.mp*m.wp)
         close(row['initial_R_N'], m.mp*m.g+m.kp*s+.2*m.mp*m.wp*u)
         assert float(row['reaction_N']) <= float(row['initial_R_N'])
     else:
         assert s == u == float(row['min_m']) == float(row['max_m']) == 0
-        assert not any(row[k] for k in ('K_N_m', 'c_N_s_m', 'initial_R_N', 'reaction_N'))
+        assert not any(row[k] for k in ('K_N_m', 'c_N_s_m', 'initial_R_N', 'reaction_N', 'stroke_peak_s'))
     t, peak = float(row['peak_s']), float(row['peak_N'])
     close(row['increment_N'], peak-m.m*m.g)
     close(row['az_m_s2'], peak/m.m-m.g)
     close(row['foot_N'], peak/4)
     times = events(row)
-    assert 0 < t <= 40 and len(times) == 2*int(row['returns'])
-    assert all(x < y for x, y in zip([0]+times, times+[40]))
+    assert 0 < float(row['first_s']) <= t <= duration
+    assert len(times) == 2*int(row['returns'])
+    assert all(x < y for x, y in zip([0]+times, times+[duration]))
     count = sum(x <= t for x in times)
     assert count % 2 == 0 and float(row['episode']) == 1+count//2
     assert 0 < float(row['cycle_N']) <= float(row['first_N']) <= peak
     if times:
-        assert 0 < float(row['first_s']) < times[0]
+        assert float(row['first_s']) < times[0]
+        if count == 0:
+            close(row['first_s'], t)
+            close(row['first_N'], peak)
         close(peak, max(float(row['first_N']), float(row['later_N'])))
     else:
         close(row['first_N'], row['cycle_N'])
@@ -120,7 +148,16 @@ def refinement(a, b, p):
     assert 0 <= float(p['energy_error']) < num['balance_relative']
     close(p['step_s'], .00003125)
     last = max([float(b['first_s']), float(b['peak_s']), float(b['stroke_peak_s'] or 0)]+events(b))
-    assert last <= float(p['end_s']) <= 40+1e-8
+    end = float(p['end_s'])
+    assert last <= end <= float(b['elapsed_s'])+1e-8
+    assert 0 < float(p['peak_s']) <= end
+    times = events(p)
+    assert all(x < y for x, y in zip([0]+times, times+[end]))
+    close(a['first_s'], b['first_s'], num['event_s'])
+    if b['kind'] == 'C':
+        close(a['stroke_peak_s'], b['stroke_peak_s'], num['event_s'])
+    else:
+        assert not p['reaction_N']
     q = float(b['closing_m_s'])
     close(p['slope_N_s'], 4*m.kg*q*(1+m.ac['alpha_s_m']*q))
     assert 0 <= float(p['slope_relative']) < 1e-5
@@ -134,6 +171,10 @@ def refinement(a, b, p):
         close(x['peak_s'], b['peak_s'], num['event_s'])
         if b['kind'] == 'C':
             assert float(b['reaction_N'])*float(x['reaction_N']) > 0
+            # The pilot can end before the last cycles of the full histories.
+            delta = float(x['reaction_N'])-float(b['reaction_N'])
+            upper = GRID_REACTION_N if x is a else REPLAY_REACTION_N
+            assert -GRID_REACTION_N <= delta <= upper, (x['run'], delta)
         load = max(abs(float(x[k])/float(b[k])-1) for k in LOADS)
         travel = max(abs(float(x[k])-float(b[k])) for k in TRAVEL)
         event = max((abs(t-u) for t, u in zip(events(x), events(b))), default=0.)
@@ -148,7 +189,7 @@ def refinement(a, b, p):
 
 def check_trace(folder, fine):
     traces = defaultdict(list)
-    for row in read(folder/'trace.csv'):
+    for row in checked_rows(folder/'trace.csv'):
         traces[row['run']].append(row)
     primary = {r['run']: r for r in fine.values() if float(r['phase_deg']) == cfg['primary_deg']
                and (r['kind'] == 'C' and r['bits'] in cfg['trace_bits'] or r['bits'] == '0000')}

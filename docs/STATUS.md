@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H045](RESEARCH_LOG.md#h045) · 19 December 2026 · [N4 numerical synthesis](research/n4/README.md) · [Issue #11](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/11).
+- **Last saved handoff** · [H048](RESEARCH_LOG.md#h048) · 19 December 2026 · [State audit](../simulation/n4/README.md#review-checks-at-h048) for the [H045](RESEARCH_LOG.md#h045) [N4 synthesis](research/n4/README.md) · [Issue #11](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/11).
 - **Current position** · N4 numerical work is complete within the [declared scope](research/n4/protocol.md). The [map](research/n4/map.md) separates 46 complete regular settings, 23 incomplete settings and 15 screened settings. At 91.5° nominal arrival, the [angle change](research/n4/states.md) contributed more than the change in closing speed to the observed peak reversal.
 - **Review records** · [D036](DECISIONS.md#d036) defines the [review workflow](../AGENTS.md#5-issues-and-branches). [H041](RESEARCH_LOG.md#h041) covers the vessel checks and [H042](RESEARCH_LOG.md#h042) the speed sweep. [H040](RESEARCH_LOG.md#h040) and [H043](RESEARCH_LOG.md#h043) verify the mount study.
 - **Next action** · Use the [cross-study evidence](research/n4/evidence.md) and the [state controls](research/n4/states.md) in the proposed thesis Chapters 4–5. Keep calibration, continuous boundaries and hardware claims open.
