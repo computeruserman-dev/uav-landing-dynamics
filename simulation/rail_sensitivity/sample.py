@@ -1,5 +1,6 @@
 """Paired exploratory samples using the external E03 worktree."""
 import argparse
+import instrument
 import csv
 import gzip
 import hashlib
@@ -79,6 +80,9 @@ def block(x):
         new = {k:solve(x,dt,k) for k in mounts}
         ok = {k:bool(last) and valid(last[k],new[k]) for k in mounts}
         for k,(r,ev,_) in new.items():
+            if r['status']!='complete':
+                for col in instrument.ANGLES:
+                    r[col]=None
             runs.append(dict(task=x['task'],mount=k,dt_s=dt,gate=ok[k],events=json.dumps(ev,separators=(",",":")),**r))
         if all(ok.values()) or dt==cfg['steps_s'][-1]:
             break
@@ -143,7 +147,7 @@ if __name__=='__main__':
     import random_rail as rr
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'solve'
-        rr.build(exe)
+        instrument.build(rr,exe)
         start=time.monotonic()
         if args.smoke:
             for i in range(10):
@@ -159,7 +163,7 @@ if __name__=='__main__':
                 allruns.extend(runs)
                 allpairs.extend(pairs)
             print(len(tasks),len(allruns),time.monotonic()-start,flush=True)
-        with ThreadPoolExecutor(2) as pool:
+        with ThreadPoolExecutor(4) as pool:
             collect(list(anchors()))
             cross,scores=select(allpairs)
             print(cross,scores,flush=True)
@@ -191,5 +195,5 @@ if __name__=='__main__':
                 ('random_rail.py','landing.cpp')]+['config/rail_random/design.json',
                 'config/rail_pilot/benchmark.json','docs/dynamics/check_carriers.py']}
         (out/'inputs.json').write_text(json.dumps(dict(source=hashes,scores=scores,cross=cross,
-            solver_commit='e0d48ee6cbcdb09554ef75fccd0f154f5e31f6b5',
-            python=sys.version.split()[0],design=cfg,script=digest(Path(__file__)),n=args.n),indent=2)+'\n')
+            solver_commit='e7fc1b7c3432d6eae9d0775a171848b8f447caed',
+            instrument=digest(Path(instrument.__file__)),python=sys.version.split()[0],design=cfg,script=digest(Path(__file__)),n=args.n),indent=2)+'\n')
