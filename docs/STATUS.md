@@ -2,8 +2,8 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H062](RESEARCH_LOG.md#h062) · 19 December 2026 · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [Chapters 4 and 5](../paper/chapters/landing_response.pdf), [evidence guide](../paper/chapters/README.md) and [research figures](../pics/landing_figures/README.md). Manuscript and presentation changes only.
-- **Progress report** · [H059](RESEARCH_LOG.md#h059) covers results through H058. [Report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence) refreshed at H062 with the ten figures shared with the thesis.
+- **Last saved handoff** · [H063](RESEARCH_LOG.md#h063) · 19 December 2026 · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [Chapters 4 and 5](../paper/chapters/landing_response.pdf), [evidence guide](../paper/chapters/README.md) and [research figures](../pics/landing_figures/README.md). Manuscript and presentation changes only.
+- **Progress report** · [H059](RESEARCH_LOG.md#h059) covers results through H058. [Report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence) refreshed at H063. Ten figures are shared with the thesis.
 - **Latest research** · [H058](RESEARCH_LOG.md#h058) · [D046](DECISIONS.md#d046) · [Sensitivity and independent tracks](research/rail_sensitivity/README.md). Use the [thesis evidence index](research/rail_sensitivity/evidence.md) with the linked review revisions. The following N4 summary is the pre-extension baseline.
 - **Rail controls** · [H057](RESEARCH_LOG.md#h057) · 19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison.
 - **Random rail** · [H056](RESEARCH_LOG.md#h056) · 19 December 2026 · [E03 synthetic rail](research/rail_random/README.md) · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043). Eight [stop checks](../data/rail_random/stops.csv) passed. All 216 primary and 132 supplementary pairs remain unchanged.
@@ -44,7 +44,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 | E05 initial screen | done | [H050](RESEARCH_LOG.md#h050) · [F4](../pics/rail_selection/selection.pdf) · [Checks](../simulation/rail_selection/README.md) | Checked 288 pairs, 96 decisions and eight frontiers | Actual travel and ratings | Check D042 candidates on new inputs |
 | E06 | done | [H058](RESEARCH_LOG.md#h058) · [Holdout](research/rail_sensitivity/README.md) | 5,996 complete primary pairs, four unranked. [Rotated feet](research/rail_sensitivity/geometry.md) changed 49 choices in 982 shared tasks | Measured distributions | Report observed qualification and coverage separately |
 | E07 | done | [H055](RESEARCH_LOG.md#h055) · [Study](research/heave_limits/README.md) · [Runner](../simulation/heave_limits/README.md) | Reproduced 716 pairs including 50 archive references, 1,432 grid checks and 68 four-foot replays | Measured thrust and guide response | Retain the speed and thrust conditions in Chapters 4–5 |
-| Chapters 4–5 | active | [H062](RESEARCH_LOG.md#h062) · [Chapter sources](../paper/chapters/README.md) | Verified the 20-page draft and portable build with 11 full-width vector figures and seven tables | Final thesis layout and experimental evidence | Review scope, captions and numbering for integration |
+| Chapters 4–5 | active | [H063](RESEARCH_LOG.md#h063) · [Chapter sources](../paper/chapters/README.md) | Revised nine figures and verified the 20-page draft, 18-page report and portable builds | Final thesis layout and experimental evidence | Review scope, captions and numbering for integration |
 
 ## Workspace inventory
 
