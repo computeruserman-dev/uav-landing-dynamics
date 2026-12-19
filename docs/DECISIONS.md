@@ -14,7 +14,7 @@ The student requested an English thesis. Write project materials in English and 
 
 **Adopted · 2026-12-15 · H000 · Task order**
 
-The student asked to disregard the assignment's timetable. Organize work by evidence and prerequisites. Keep the academic deliverables in the [assignment](assignment.docx) in scope.
+The student asked to disregard the assignment's timetable. Organize work by evidence and prerequisites. Keep the academic deliverables in the [assignment](REQUIREMENTS.md) in scope.
 
 ## D003
 
@@ -28,19 +28,19 @@ The student deferred detailed solution rules until the research design is develo
 
 **Proposed · 2026-12-15 · H001 · Vehicle-mounted landing platform**
 
-The student identified moving trains or other transport vehicles as the intended setting and wants to understand which platform properties most affect landing response and whether isolation is warranted. The motivation is possible interaction between vehicle motion and touchdown. The specific vehicle, need to model platform dynamics, isolation interface and evaluation criteria remain open for P0.2 and P2.1. The [assignment](assignment.docx), Sections 1 and 2(2–4), focuses on landing. Takeoff and an isolation design are unconfirmed extensions.
+The student identified moving trains or other transport vehicles as the intended setting and wants to understand which platform properties most affect landing response and whether isolation is warranted. The motivation is possible interaction between vehicle motion and touchdown. The specific vehicle, need to model platform dynamics, isolation interface and evaluation criteria remain open for P0.2 and P2.1. The [assignment](REQUIREMENTS.md), Sections 1 and 2(2–4), focuses on landing. Takeoff and an isolation design are unconfirmed extensions.
 
 ## D005
 
 **Student preference · 2026-12-15 · H002 · Platform isolation and peak force**
 
-Refining [D004](#d004), the student prioritizes isolation between the vehicle and landing platform and a reduction in peak landing impact force because of concern about touchdown loads on heavier UAVs. Airframe acceleration and absorber deformation remain required under [assignment](assignment.docx) Section 2(4). Force location, comparison baseline, acceptable trade-offs and a criterion for necessity remain open. Revisit in P0.2 and P2.1–P2.3.
+Refining [D004](#d004), the student prioritizes isolation between the vehicle and landing platform and a reduction in peak landing impact force because of concern about touchdown loads on heavier UAVs. Airframe acceleration and absorber deformation remain required under [assignment](REQUIREMENTS.md) Section 2(4). Force location, comparison baseline, acceptable trade-offs and a criterion for necessity remain open. Revisit in P0.2 and P2.1–P2.3.
 
 ## D006
 
 **Student interpretation · 2026-12-15 · H003 · Isolation scope and load margin**
 
-The student interprets the absorber in [assignment](assignment.docx) Section 2(2–4) as the platform isolator and values additional load margin under more severe conditions, subject to available travel. The text does not specify the mounting location. Confirm the intended deformation measure and scope in P0.2 before adopting this interpretation. The operating envelope and required margin are open.
+The student interprets the absorber in [assignment](REQUIREMENTS.md) Section 2(2–4) as the platform isolator and values additional load margin under more severe conditions, subject to available travel. The text does not specify the mounting location. Confirm the intended deformation measure and scope in P0.2 before adopting this interpretation. The operating envelope and required margin are open.
 
 ## D007
 
@@ -48,7 +48,7 @@ The student interprets the absorber in [assignment](assignment.docx) Section 2(2
 
 Building on [D005](#d005) and [D006](#d006), the student prioritizes identifying and explaining when platform isolation protects the UAV and when it amplifies landing impact. The aim is to map these regimes across operating conditions because an optimum may depend on one vehicle and loading case. Generality remains untested.
 
-For airframe protection the student prioritizes peak gear-to-airframe force (F1) and also tracks gear-to-platform contact force (F2) for gear safety. The baseline, phase matching, peak window and treatment of conflicting outcomes remain open. Retain the responses in [assignment](assignment.docx) Section 2(4).
+For airframe protection the student prioritizes peak gear-to-airframe force (F1) and also tracks gear-to-platform contact force (F2) for gear safety. The baseline, phase matching, peak window and treatment of conflicting outcomes remain open. Retain the responses in [assignment](REQUIREMENTS.md) Section 2(4).
 
 ## D008
 
@@ -90,7 +90,7 @@ The core target is a numerically supported map of impact reduction and amplifica
 
 **Student-confirmed interpretation · 2026-12-16 · H009 · Platform-side absorber**
 
-The student confirmed that the absorber in [assignment](assignment.docx) Section 2(2–4) may be interpreted as the isolator between the vehicle and landing platform. This resolves the student scope question in [D006](#d006) and [D011](#d011). Use platform isolator deformation as a required response in this interpretation. Keep gear compression distinct so changes in load transfer remain interpretable. The brief itself leaves the mounting location unspecified. No separate supervisor endorsement is recorded. Revisit if formal instructions require a different interface.
+The student confirmed that the absorber in [assignment](REQUIREMENTS.md) Section 2(2–4) may be interpreted as the isolator between the vehicle and landing platform. This resolves the student scope question in [D006](#d006) and [D011](#d011). Use platform isolator deformation as a required response in this interpretation. Keep gear compression distinct so changes in load transfer remain interpretable. The brief itself leaves the mounting location unspecified. No separate supervisor endorsement is recorded. Revisit if formal instructions require a different interface.
 
 The student requested a literature assessment before parameter selection. Preserve the comparisons and evidence limits in [D008](#d008)–[D010](#d010). Numerical inputs, model form and novelty remain open.
 
@@ -108,7 +108,7 @@ For the next discussion, first consider the Son21b guided drop as a vertical met
 
 **Adopted · 2026-12-16 · [H012](RESEARCH_LOG.md#h012) · Preparation scope**
 
-On 16 December 2026 the student removed T1 and T2 from the work plan. Omit translation from the task register, schedule and handoffs. Keep the English thesis and project documentation under [D001](#d001). Preserve the original [assignment](assignment.docx) §4 part 1 and its [mapping](REQUIREMENTS.md) for traceability. This change records the student's workflow decision only. No institutional waiver is documented.
+On 16 December 2026 the student removed T1 and T2 from the work plan. Omit translation from the task register, schedule and handoffs. Keep the English thesis and project documentation under [D001](#d001). Preserve the original assignment §4 part 1 and its [mapping](REQUIREMENTS.md) for traceability. This change records the student's workflow decision only. No institutional waiver is documented.
 
 ## D015
 
@@ -359,6 +359,12 @@ Retain [D045](#d045) as the primary screen. Initial attitude alone cannot justif
 **Student direction · 19 December 2026 · [H060](RESEARCH_LOG.md#h060) · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27)**
 
 The student made the repository public and retired the [requirement to keep it private](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/2ac1694c4e3643f38400924d3fe52e6177407c34/AGENTS.md#L53). Leave visibility unchanged unless the student explicitly requests a change. The [D036](#d036) review process and exclusions for sensitive information still apply.
+
+## D048
+
+**Student direction · 20 December 2026 · [H068](RESEARCH_LOG.md#h068) · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27)**
+
+Keep the supplied assignment local to the student’s workspace in the [public repository](#d047). Ignore only the original file at `docs/assignment.docx`. Retain the [requirements map](REQUIREMENTS.md) and section locators so that readers can trace the academic scope. The literature collection stays unchanged. Earlier Git revisions still contain the original.
 
 ## How to add a decision
 

@@ -33,6 +33,7 @@ For read-only checks use `git --no-optional-locks status --short --branch`, `git
 
 - Follow the seven-directory [workspace map](README.md#3-workspace-map). Use project-relative paths and descriptive filenames. Create or reuse a descriptively named subdirectory for each related set of outputs so readers can find them by topic or task.
 - Keep figures, editable sources, shared styles and generation scripts together under `pics/<topic>/`. Keep derivations and their checks under `docs/<topic>/`. Link related folders from the relevant README and update build paths and portable archives when files move.
+- Keep the supplied assignment at `docs/assignment.docx` local and untracked. Cite its sections through the [requirements map](docs/REQUIREMENTS.md).
 - Preserve originals and unrelated edits. Avoid silent replacement, duplicate files and unnecessary moves or renames.
 - Protect staged, unstaged and untracked work. Never stash, reset, clean, discard, publish or commit someone else's work without authorization. Prefer a separate Git worktree for parallel tasks or a busy checkout. Inspect worktree ownership before switching branches or cleaning up.
 

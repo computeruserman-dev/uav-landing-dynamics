@@ -4,7 +4,7 @@
 **Scope** · Twelve preparation tasks under [D014](DECISIONS.md#d014). See the [status register](STATUS.md) for their outcomes.  
 **Target** · Prepare a defensible research proposal for discussion with the supervisor. A reader should be able to identify the question, the evidence behind it, the information still missing and the decisions needed before detailed design.
 
-Use the technical requirements in the [assignment](assignment.docx). Progress depends on available evidence and completed prerequisites. The preparation stage leaves the model, equations, software, solution procedure and numerical criteria open.
+Use the technical requirements in the [assignment](REQUIREMENTS.md). Progress depends on available evidence and completed prerequisites. The preparation stage leaves the model, equations, software, solution procedure and numerical criteria open.
 
 ## 1. Choose the next task
 

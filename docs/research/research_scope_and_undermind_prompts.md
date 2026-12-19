@@ -23,7 +23,7 @@ A vehicle-mounted landing pad can move before the UAV arrives and deflect under 
 
 | Basis | What it establishes | What remains open |
 | --- | --- | --- |
-| [Assignment](../assignment.docx), Section 1 | Rail transport and other moving supports motivate the study. Periodic and random vibrations appear in the background. | A particular train, vehicle, route and measured excitation are unspecified. |
+| [Assignment](../REQUIREMENTS.md), Section 1 | Rail transport and other moving supports motivate the study. Periodic and random vibrations appear in the background. | A particular train, vehicle, route and measured excitation are unspecified. |
 | Assignment, Section 2(1–2) and Section 4, parts 1–3 | Review the mechanics and literature, complete a separate English-paper translation, develop a physical model and draw its dynamics schematic. | The translation source, language, extent and submission format require confirmation. |
 | Assignment, Section 2(3–4) and Section 4, parts 4–6 | Derive and solve multi-degree-of-freedom equations. Vary platform vibration, landing conditions and absorber parameters. Analyze impact force, airframe acceleration and absorber deformation, then explain design implications. | The assignment leaves the force location, model order, contact law, solver and numerical tolerances open. |
 | [D004–D006](../DECISIONS.md#d004) and [D007](../DECISIONS.md#d007) | The student prioritizes a vehicle-mounted pad, airframe protection, gear loading, additional load margin and available travel. | The assignment does not specify the absorber mounting location. Confirm whether platform isolation alone satisfies it. Retain gear deformation and isolator travel separately until clarified. |
