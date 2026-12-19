@@ -1,7 +1,9 @@
 % Run build.py to extract the two force histories and compile this drawing.
 \documentclass[tikz,border=0pt]{standalone}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,newtxtext,newtxmath,sourcesans}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+% Keep all symbols in the same font as the surrounding text.
+\tracinglostchars=3
 \usetikzlibrary{arrows.meta,calc}
 \definecolor{Ink}{HTML}{122E43}
 \definecolor{Slate}{HTML}{425F71}
@@ -11,8 +13,7 @@
 \definecolor{Mint}{HTML}{E4F4F0}
 \definecolor{Sand}{HTML}{FEF0E6}
 \definecolor{Rule}{HTML}{ABC3CF}
-\newcommand{\sz}[2]{\sffamily\fontsize{#1}{#2}\selectfont}
-\newcommand{\degmark}{^{\circ}}
+\newcommand{\sz}[2]{\rmfamily\fontsize{#1}{#2}\selectfont}
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt,line cap=round,line join=round,
   every node/.style={text=Ink,font=\sz{9.4}{11}},
@@ -25,7 +26,7 @@
   icon/.style={line width=.8pt,draw=Teal}]
 \fill[white] (0,0) rectangle (186,238);
 \node[tag,anchor=west] at (7,7) {UAV LANDING DYNAMICS\quad / \quad RESEARCH FINDINGS};
-\node[small,anchor=east] at (179,7) {N4 \enspace $\cdot$ \enspace Numerical evidence};
+\node[small,anchor=east] at (179,7) {N4 \enspace · \enspace Numerical evidence};
 \node[title,anchor=west] at (7,15) {When does a passive pad reduce landing load?};
 \draw[Teal,line width=.95pt] (7,21)--(179,21);
 
@@ -78,11 +79,11 @@
 \node[head,text=Rust] at (152,64) {Controlled heave};
 \node[align=center] at (34,72.7) {Lower peak in 288/288 pairs\\Seven of twelve mounts\\avoided tension in all runs.};
 \node[align=center] at (93,72.7) {18.81--18.93\% lower peaks\\Eight phases at zero speed\\Pitch changed 4 return counts.};
-\node[align=center] at (152,72.7) {Same mount, different phase\\$90\degmark$ \ \ 15.16\% lower\\$91.5\degmark$ \ \ \textbf{\color{Rust}2.90\% higher}};
+\node[align=center] at (152,72.7) {Same mount, different phase\\90° \ \ 15.16\% lower\\91.5° \ \ \textbf{\color{Rust}2.90\% higher}};
 \draw[next,draw=Rust] (152,82)--(152,85.5)--(93,85.5)--(93,89);
 
-\node[head] at (93,93) {At $91.5\degmark$, a second compression reverses the ranking};
-\node[small] at (93,99) {Prescribed heave 1.25 Hz \quad / \quad Peak base speed 0.93 m/s \quad / \quad Descent 1 m/s \quad / \quad Pad 5 Hz, $\zeta=0.10$};
+\node[head] at (93,93) {At 91.5°, a second compression reverses the ranking};
+\node[small] at (93,99) {Prescribed heave 1.25 Hz \quad / \quad Peak base speed 0.93 m/s \quad / \quad Descent 1 m/s \quad / \quad Pad 5 Hz, \textit{ζ} = 0.10};
 % Time histories in ms and N from the sampled restart records.
 \begin{scope}[shift={(15,139)}]
   \foreach \y in {0,20,40,60}{
@@ -120,16 +121,16 @@
 }
 \draw[next] (47,176)--(78,176);
 \draw[next] (108,176)--(139,176);
-\node[tag] at (62.5,172.8) {$-1.32$ N};
-\node[tag,text=Rust] at (123.5,172.8) {$+3.15$ N};
+\node[tag] at (62.5,172.8) {−1.32 N};
+\node[tag,text=Rust] at (123.5,172.8) {+3.15 N};
 \node[small] at (32,182) {Rigid pad, own start};
 \node[small] at (93,182) {Passive pad, rigid start};
 \node[small] at (154,182) {Passive pad, own start};
 \draw[next] (93,185)--(93,189);
 \fill[Mint] (7,190) rectangle (179,210);
 \node[tag] at (93,194) {VARY ONE TOUCHDOWN COORDINATE AT A TIME \quad / \quad EIGHT CONTRASTS EACH};
-\node[head,text=Teal] at (50,200) {Base angle \ \ $+3.43$ to $+3.52$ N};
-\node[head,text=Teal] at (136,200) {Closing speed \ \ $+0.36$ to $+0.42$ N};
+\node[head,text=Teal] at (50,200) {Base angle \ \ +3.43 to +3.52 N};
+\node[head,text=Teal] at (136,200) {Closing speed \ \ +0.36 to +0.42 N};
 \node[small] at (93,206) {These local changes are not additive. Two angle contrasts kept both guide reactions positive.};
 \draw[next] (93,210)--(93,214);
 \fill[Ink] (7,215) rectangle (179,231);

@@ -1,16 +1,19 @@
 {
-  "matplotlib": "3.9.4",
+  "matplotlib": "3.10.8",
   "source": {
     "reference": "956057d48bd097a762d6de093060cfda36cecd784d3eed05afbda4646d68abd9",
     "stationary_runs": "020c83f075854015ee7ccb8eacfbf69dec5259d027cea8d1a6702fafa757a505",
     "moving_runs": "abfd93ac5177cbbf65eecb11418f4815deaa00ca3603e8fe8bc85af0999e9350",
     "factorial_pairs": "13ed5a1491360451fd3fc232328384c0d138c9c7c9e16b6da84782b2bdff1d9a"
   },
-  "script_sha256": "c412eb4b198f7cee3c4e1ff1ebd475690aa61702170f9b713f414a4c253ac4da",
+  "font": "Times New Roman",
+  "dpi": 240,
+  "style_sha256": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+  "script_sha256": "e8f9b556333d60d43ea92f7483407a0f22a4d64b753d7098220403619c180c3d",
   "outputs": {
-    "phase.pdf": "7bb8b61a948b26f174a80de619f59d521013f881618b1f2cf48675aa419f5e0f",
-    "phase.png": "1267ad9c9573baaf8cdd451f8b5aa25db21108e3af60799ba25093deb36f66c8",
-    "reference.pdf": "da8694f12b1081512880ac568dbeb478d1d997c872decf0b52b36803986f45e9",
-    "reference.png": "be7a6c4521930927b6c332e13cdf2548be79c7541c1696695df7362afd62ce2e"
+    "phase.pdf": "67c0e9bfdac9a38a769b1354f234193ca6b1ae155570ec08914554dfa33a1f8f",
+    "phase.png": "90aaa4199a665a554419d24fef807e181ceb58e1d8b48ff9d316bf56ad253712",
+    "reference.pdf": "144f1f54e0dfd79c4730c670370558b03c2ea7f482e76fa55677eb8a5c4c3b76",
+    "reference.png": "1e3462e264dba875c5b13cf96db1700c386480d0d6d8edbefc4424dab5902a93"
   }
 }

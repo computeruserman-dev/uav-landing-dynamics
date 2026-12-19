@@ -2,11 +2,15 @@
 import argparse
 import csv
 from pathlib import Path
+import sys
 from statistics import mean
 
 import matplotlib as mpl
 mpl.use('Agg')
 from matplotlib import pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'pics/landing_figures'))
+import style as st
 
 
 def draw(data, out):
@@ -19,6 +23,7 @@ def draw(data, out):
     ink = '#19334A'
     plt.rcParams.update({'text.color': ink, 'axes.labelcolor': ink, 'xtick.color': ink,
                          'ytick.color': ink, 'pdf.fonttype':42, 'font.size':10})
+    st.typography()
     fig = plt.figure(figsize=(11.5,6.8))
     fig.text(.055,.93,'Stiffness and aircraft mass change which mounts qualify',
              fontsize=17, weight='bold')

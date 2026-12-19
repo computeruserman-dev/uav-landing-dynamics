@@ -1,8 +1,11 @@
 {
-  "matplotlib": "3.9.4",
-  "numpy": "2.0.2",
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
+  "dpi": 600,
+  "font": "Times New Roman",
   "sha256": {
-    "pics/heave_limits/plot.py": "4c98d7f35eba5e0e990da4296b5bb9fd94ac87bcacd86df92bfcba29d0dcbd94",
+    "pics/heave_limits/plot.py": "c276e410b8d2f33abbd187bf59b884d24b4e512ca584c94357257e6655c71dc7",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
     "data/heave_limits/tables/summary.csv": "aa863ffee9bad5bdce981ec82748cdf635bbf19139f71cb09f51ff479a234dde",
     "data/heave_limits/tables/pairs.csv": "82cff54c5d0defd42d22314b1b5f7615315038d82789b4c0c1b2f273afc4c1ce"
   }

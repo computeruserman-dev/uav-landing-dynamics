@@ -1,6 +1,6 @@
 # Reproduce E00–E02
 
-Use the root of the review branch. Python 3.9.6 with assertions ran the solver and archive audit. Full assembly and the independent test used SciPy 1.13.1, and the plots used Matplotlib 3.9.4 with NumPy 2.0.2. Use a clean environment with those packages for all commands. No changes to legacy dependencies. Every destination must be new. [Results and definitions](../../docs/research/rail_controls/README.md).
+Use the root of the review branch. Python 3.9.6 with assertions ran the solver and archive audit. Full assembly and the independent test used SciPy 1.13.1. The original plots used Matplotlib 3.9.4 with NumPy 2.0.2. The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Every destination must be new. [Results and definitions](../../docs/research/rail_controls/README.md).
 
 ## Baseline and archived checks
 

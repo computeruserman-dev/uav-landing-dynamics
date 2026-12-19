@@ -2,9 +2,11 @@
   "matplotlib": "3.10.8",
   "numpy": "2.5.5",
   "dpi": 600,
+  "font": "Times New Roman",
   "sha256": {
-    "pics/n4/design/plot.py": "da15641bd0a231b676887be9bf962f47e0336bed997ee714235a0e0a06d30855",
-    "data/rail_speed/pairs.csv": "5c34e5a83dd02587bda5dab97951ee53f8c360becf03ffc029c8ffc681d4007f"
+    "pics/n4/design/plot.py": "6db071b125c140fdee7baaf5d5a8dcf7dd5e8d79d458516158f09ab097f8449c",
+    "data/rail_speed/pairs.csv": "5c34e5a83dd02587bda5dab97951ee53f8c360becf03ffc029c8ffc681d4007f",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
   },
   "processing": "Each coordinate is a separate maximum across 3 descents and 8 phases per mount. Tension means any negative minimum total reaction over these 24 histories."
 }

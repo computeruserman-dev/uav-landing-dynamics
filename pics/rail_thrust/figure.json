@@ -1,9 +1,11 @@
 {
   "sha256": {
-    "pics/rail_thrust/plot.py": "6860da3bc4fa037fd0e23d2893dbf807dddf7930cbe2995a1f7b26b33e92223c",
+    "pics/rail_thrust/plot.py": "2ff0fa038649190bf60e232dbbd6dc91f467b154c71d8c16057e121a6111aa85",
+    "pics/landing_figures/reportlab_fonts.py": "f5ff28da5195e0fab3345e688e6973eadb0dba16c52886f87b86884be1722a09",
     "data/rail_thrust/summary.csv": "43162dbb65af0cc5ab6f16ed1172ac4e90760461f7ebc8bad6c5a644788114c1",
     "data/rail_thrust/crossover/timing.csv": "f4f505200a23065058877c69eb521152ab8bd526d209a3d77c839ecc8eeca843"
   },
+  "font": "Times New Roman",
   "pdf_points": [
     604,
     500

@@ -9,6 +9,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'pics/landing_figures'))
+import style as st
+
 data,stats,out=map(Path,sys.argv[1:])
 out.mkdir()
 with gzip.open(data/'pairs.csv.gz','rt') as f:
@@ -17,6 +20,7 @@ with (stats/'summary.csv').open() as f:
     summary=list(csv.DictReader(f))
 plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
                      'axes.spines.left':False,'axes.edgecolor':'#B9C6CC','pdf.fonttype':42})
+st.typography()
 fig,axs=plt.subplots(2,3,figsize=(10,5.8),gridspec_kw={'width_ratios':[1.03,1,1.23]})
 fig.subplots_adjust(left=.105,right=.98,bottom=.22,top=.73,hspace=.62,wspace=.23)
 fig.text(.025,.925,'F6    Lower impact does not guarantee an eligible mount',weight='bold',fontsize=15)

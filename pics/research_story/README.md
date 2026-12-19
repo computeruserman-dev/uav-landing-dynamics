@@ -18,7 +18,7 @@ The branches compare a [rail benchmark](../../docs/research/rail_speed/README.md
 
 ## Rebuild
 
-From the repository root, use Python 3.9 or later, TeX Live with pdfLaTeX, TikZ, newtx, Source Sans and latexmk, and Poppler. The [builder](build.py) verifies the numerical labels and extracts both curves into a temporary directory. The [drawing](landing_story.tex) reads those coordinates in milliseconds and newtons.
+From the repository root, use Python 3.9 or later, TeX Live with XeLaTeX, TikZ, fontspec and latexmk, and Poppler. Install Times New Roman in regular, bold and italic faces. The drawing uses that system font for text, Greek letters, degree marks and signed values. The font files are not included in the source bundle. The [builder](build.py) verifies the numerical labels and extracts both curves into a temporary directory. The [drawing](landing_story.tex) reads those coordinates in milliseconds and newtons.
 
 ```sh
 set -e
@@ -28,4 +28,4 @@ cmp pics/research_story/landing_story.png "$work/diagram/landing_story.png"
 cmp pics/research_story/landing_story_sources.zip "$work/diagram/landing_story_sources.zip"
 ```
 
-To edit without the repository, unpack the diagram ZIP and run `latexmk -pdf -interaction=nonstopmode -halt-on-error landing_story.tex` beside the two data files. The PDF may differ in metadata across builds. Compare rendered pages with the same TeX and Poppler versions. Rebuild the [report and its source bundle](../../docs/progress_report/README.md#build) after changing the diagram.
+To edit without the repository, unpack the diagram ZIP and run `latexmk -xelatex -interaction=nonstopmode -halt-on-error landing_story.tex` beside the two data files. The PDF may differ in metadata across builds. Compare rendered pages with the same font, TeX and Poppler versions. Rebuild the [report and its source bundle](../../docs/progress_report/README.md#build) after changing the diagram.

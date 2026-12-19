@@ -52,7 +52,7 @@ diff -qr data/n4/states/tables "$work/tables"
 
 ## Rebuild F7
 
-Only the figure requires Matplotlib 3.9.4 and NumPy 2.0.2.
+The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5.
 
 ```sh
 set -e

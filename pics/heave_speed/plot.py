@@ -12,7 +12,10 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 root = Path(__file__).resolve().parents[2]
-sources = [Path(__file__)]
+sys.path.insert(0, str(root / 'pics/landing_figures'))
+import style as st
+
+sources = [Path(__file__), Path(st.__file__)]
 out = Path(sys.argv[1])
 out.mkdir()
 
@@ -25,7 +28,8 @@ def load(name):
 
 main, extra = load('pairs.csv'), load('additional.csv')
 blue, orange, ink = '#006689', '#B44D12', '#142D3F'
-mpl.rcParams.update({'font.family':'DejaVu Sans', 'font.size':10, 'pdf.fonttype':42,
+st.typography()
+mpl.rcParams.update({'font.size':10,
                      'axes.spines.right':False, 'axes.spines.top':False, 'axes.axisbelow':True,
                      'axes.edgecolor':'#85959D', 'axes.labelcolor':ink,
                      'xtick.color':ink,'ytick.color':ink})
@@ -99,7 +103,7 @@ for ax, title, ylabel in [(a,'A   Passive surface at first touch','Actual surfac
 fig.savefig(out/'approach.pdf',metadata={'CreationDate':None})
 fig.savefig(out/'approach.png',dpi=600)
 plt.close(fig)
-meta = dict(matplotlib=mpl.__version__,numpy=np.__version__,dpi=600,
+meta = dict(matplotlib=mpl.__version__,numpy=np.__version__,dpi=600,font=st.FONT,
             sha256={str(p.relative_to(root)):sha256(p.read_bytes()).hexdigest() for p in sources},
             processing='A–C use the 15 degree grid. D uses local 0.05 degree probes. Approach uses 18 inverse-map phases. Lines join samples.')
 (out/'figure.json').write_text(json.dumps(meta,indent=2)+'\n')

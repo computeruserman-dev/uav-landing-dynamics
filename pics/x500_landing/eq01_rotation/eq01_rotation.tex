@@ -1,8 +1,23 @@
-\documentclass[tikz,border=4mm]{standalone}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,newtxtext,newtxmath}
+\documentclass[border=4mm]{standalone}
+\input{../figure_fonts.tex}
+\usepackage{tikz,accsupp}
 \usetikzlibrary{arrows.meta,calc}
+% Times New Roman lacks U+2243 and U+211B. Stack a tilde and a minus for
+% the relation, and give the italic rotation R a small calligraphic stroke.
+% Keep both Unicode characters available to ActualText-aware PDF readers.
+\renewcommand{\simeq}{\mathrel{\vcenter{\hbox{%
+  \BeginAccSupp{method=hex,unicode,ActualText=2243}\ooalign{%
+  \hfil\raise.12em\hbox{\char"007E}\hfil\cr
+  \hfil\lower.11em\hbox{\char"2212}\hfil\cr}\EndAccSupp{}}}}}
+\newsavebox{\rotationFlourish}
+\newcommand{\rotationR}{\mathord{\text{%
+  \BeginAccSupp{method=hex,unicode,ActualText=211B}%
+  \itshape\rlap{\usebox{\rotationFlourish}}R\EndAccSupp{}}}}
 \begin{document}
+\sbox{\rotationFlourish}{\tikz[baseline=0pt,x=1em,y=1em]{%
+  \path[use as bounding box] (0,0);
+  \draw[overlay,line width=.028em,line cap=round] (.31,.63)
+    ..controls(-.09,.77) and (-.18,.45)..(.016,.42);}}
 % Orthographic projection. World coordinates are forward, starboard, down.
 \begin{tikzpicture}[x={(.866025cm,.286788cm)},y={(.5cm,-.496732cm)},z={(0cm,-.819152cm)},
  line cap=round,line join=round, >={Latex[length=2.6mm,width=1.7mm]},
@@ -30,7 +45,7 @@
 \node at (3.4,0,-1.23) {$\phi$};
 \node at (0,2.84,1.08) {$\theta$};
 \draw[vec] (O)--(Q) node[pos=.46,below=6pt,lab] {$\boldsymbol r$};
-\draw[vec] (O)--(T) node[pos=.58,above=5pt,lab] {$\mathcal R\boldsymbol r$};
+\draw[vec] (O)--(T) node[pos=.58,above=5pt,lab] {$\rotationR\boldsymbol r$};
 \draw[guide] (Q)--(H);
 \draw[guide] (H)--(T);
 % Right angle between the horizontal displacement and the vertical projection.

@@ -7,6 +7,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'pics/landing_figures'))
+import style as st
+
 source,out=map(Path,sys.argv[1:])
 out.mkdir()
 with (source/'angles.csv').open() as f:
@@ -15,6 +18,7 @@ plt.rcParams.update({'font.size':9,'pdf.fonttype':42,'axes.spines.top':False,
                      'axes.spines.right':False,'axes.spines.left':False,
                      'axes.edgecolor':'#bbc5c8','text.color':'#193047',
                      'xtick.color':'#374957','ytick.color':'#193047'})
+st.typography()
 fig,(a,b)=plt.subplots(1,2,figsize=(9.6,3.65))
 fig.subplots_adjust(left=.10,right=.975,top=.73,bottom=.23,wspace=.33)
 fig.text(.025,.922,'Sensitivity to the foot geometry',size=14,weight='bold')

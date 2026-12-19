@@ -9,6 +9,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'pics/landing_figures'))
+import style as st
+
 root = Path(__file__).resolve().parents[2]
 data = root/'data/rail_random'
 out = Path(sys.argv[1])
@@ -26,6 +29,7 @@ colors = ['#18568D','#C15A17','#158574']
 labels = ['10 m/s','200 km/h','10 m/s, common band']
 plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
                      'axes.labelcolor':'#203445','axes.titlecolor':'#112F49','pdf.fonttype':42})
+st.typography()
 fig,axs = plt.subplots(2,2,figsize=(9.5,6.7))
 a,b,c,d = axs.flat
 for ax,title in zip(axs.flat, ['A   Vertical rail profile','B   Rail to body centre',
@@ -69,6 +73,7 @@ fig.text(.095,.043,'B rigid vs C passive   /   16 s from first contact   /   3 p
 fig.text(.095,.015,'Synthetic inputs only. The DR-Train channel clock and physical scaling remain unresolved.',fontsize=8,color='#576978')
 fig.savefig(out/'rail_random.pdf', metadata={'CreationDate':None})
 fig.savefig(out/'rail_random.png',dpi=200)
-manifest = dict(matplotlib=matplotlib.__version__,numpy=np.__version__,
+files.append(Path(st.__file__))
+manifest = dict(font=st.FONT, dpi=200, matplotlib=matplotlib.__version__,numpy=np.__version__,
                 inputs={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
 (out/'figure.json').write_text(json.dumps(manifest,indent=2)+'\n')

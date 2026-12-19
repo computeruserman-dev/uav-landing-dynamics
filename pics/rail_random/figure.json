@@ -1,11 +1,14 @@
 {
-  "matplotlib": "3.9.4",
-  "numpy": "2.0.2",
+  "font": "Times New Roman",
+  "dpi": 200,
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
   "inputs": {
     "data/rail_random/modes.csv": "cd3e877d9d37584bf81c7d33e27f4dec70f43d62a3ee2630d41d641d0eaf2636",
     "data/rail_random/quality.csv": "8b63a3818bc8a31de8d58b8593dd9c8ed094646e34fce54dbcd6a699e2604756",
     "data/rail_random/summary.csv": "4df887fb3527edcadf4da151b57dcb233934ad745d75dadc28c5c193f9b7a93a",
     "config/rail_random/design.json": "889eb4716adcd53abdac70e40e517ae7447aa460a54f8b198c639d9f37853785",
-    "pics/rail_random/plot.py": "f247019bc4d249ee12d3954d8242d2733512a748a9fab0813c8c15c1f6be8563"
+    "pics/rail_random/plot.py": "051995030a50eb3ecb00406e95e730afd152be8bfc05c682fa1fa0a96b2d4d2a",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
   }
 }

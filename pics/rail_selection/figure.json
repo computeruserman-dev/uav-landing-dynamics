@@ -1,14 +1,17 @@
 {
-  "matplotlib": "3.9.4",
+  "matplotlib": "3.10.8",
   "sha256": {
     "mount_requirements.csv": "f8c5898b7f2bd2806cb343b347997c7eab49ea2eef76e18aad391bbab12dd247",
     "summary.csv": "442194e3bb30d47b8cc8936f7cbb3d7275bb31844fbbee628c3f40653a10796f",
     "pareto.csv": "54b086c1f7df7ee05c9ee545b6c8025c339c76cdae030d1136f25a91a706fe34"
   },
-  "script_sha256": "28b563e49da0582785158776d6a96b713f6ab4808a018696f413a751cad7f0d0",
+  "script_sha256": "19ba84611ab356aaa39af991508a8707335315e5b81e855b8f693801dcc59928",
+  "font": "Times New Roman",
+  "dpi": 300,
+  "style_sha256": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
   "config_sha256": "dc15e582d669b8f5569395b006f8d720ce907c629cc204387928fc848ce880bb",
   "outputs": {
-    "selection.pdf": "ce7fc21e65843e2310f2a11b923d5218a5ce6f0f092c70434927a010e6108fa7",
-    "selection.png": "534b217a8c017c29b2f13a13cd736da22842f9a16fb00293502276c7a3e69809"
+    "selection.pdf": "b815f7cfba313650c6cc94bdc1e8406d1914ffbe505fb9c695bdb89fabf9ccd6",
+    "selection.png": "6827ec9f4f51f5cbbb2e3db10e52bb96b0c5cb71509e555f0e16f02a60bb0715"
   }
 }

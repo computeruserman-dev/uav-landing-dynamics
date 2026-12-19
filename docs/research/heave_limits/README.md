@@ -8,6 +8,8 @@ At a nominal arrival phase of 91.5°, halving the descent speed and base velocit
 
 [Figure source](../../../pics/heave_limits/plot.py) · [Figure inputs](../../../pics/heave_limits/figure.json) · [Settings](../../../data/heave_limits/settings.csv) · [Summary](../../../data/heave_limits/tables/summary.csv)
 
+Panels (a) and (b) hold U/V at 0.93. The regular grid contains 360 pairs, with 43 negative guide reactions including 24 before a stop. The separate 91.5° probe contains 15 pairs. Panel (c) holds descent at 1 m/s with immediate cutoff and counts 264 regular pairs, including the 24 S10 pairs also in (a). The 0.95 m/s input failed approach screening. Stopped trajectories have no ranking.
+
 ## Replication and interpretation
 
 For S10 the base speed amplitude U = 0.93 m/s implies 118.4 mm displacement amplitude and 7.30 m/s² acceleration amplitude. This is a synthetic mechanism probe. At 90°, S10_P90 gives a 15.16% reduction. At 91.5°, S10_P91.5 reproduces [H039 target_0645](../../../data/mount_heave/tables/pairs.csv). First-cycle peaks were 62.51 N rigid and 48.76 N passive. The whole peaks were 62.91 N rigid and 64.74 N passive. The [passive record](../../../data/heave_limits/runs.csv) S10_P91.5_C_1 peaked at 105.875 ms and first separated at 508.580 ms. The second compression occurred before release. The signed minimum guide reaction was +0.67 N.
@@ -56,4 +58,4 @@ A bilateral guide, four identical simultaneous legs, prescribed vertical base mo
 
 > For a 1.25 Hz sinusoidal base input, maintaining a base-to-descent speed ratio of 0.93 did not preserve the ranking of a rigid and a passively supported landing surface. At a nominal phase of 91.5° with thrust removed at touchdown, the passive peak exceeded the rigid peak by 2.90% at a descent speed of 1.00 m/s and fell below it by 1.99% at 0.50 m/s. A prescribed 80 ms thrust decay at 0.50 m/s increased the passive peak relative to the corresponding rigid case by 15.54%. The first compression peak alone was insufficient to rank these systems.
 
-Evidence for the proposed text is in rows S10_P91.5, S14_P91.5 and S16_P91.5 of [pairs.csv](../../../data/heave_limits/tables/pairs.csv) and panel B of [F7](../../../pics/heave_limits/limits.pdf).
+Evidence for the proposed text is in rows S10_P91.5, S14_P91.5 and S16_P91.5 of [pairs.csv](../../../data/heave_limits/tables/pairs.csv) and panel (b) of [F7](../../../pics/heave_limits/limits.pdf).

@@ -4,11 +4,15 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import matplotlib as mpl
 mpl.use('Agg')
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'pics/landing_figures'))
+import style as st
 
 ROOT = Path(__file__).resolve().parents[2]
 config = ROOT/'config/rail_selection/limits.json'
@@ -38,6 +42,7 @@ def draw(data, out):
     assert len(mounts) == 12 and {m['complete'] for m in mounts} == {'24'}
     plt.rcParams.update({'font.size': 10, 'text.color': ink, 'axes.labelcolor': ink,
                          'xtick.color': ink, 'ytick.color': ink, 'pdf.fonttype': 42})
+    st.typography()
     fig, axes = plt.subplots(1, 2, figsize=(12, 7.3), sharey=True)
     fig.subplots_adjust(left=.08, bottom=.33, right=.98, top=.80, wspace=.09)
     fig.text(.08, .93, 'Travel and peak gear force under two guide assumptions',
@@ -96,6 +101,7 @@ def draw(data, out):
     fig.savefig(out/'selection.pdf', metadata={'CreationDate': None})
     fig.savefig(out/'selection.png', dpi=300)
     info = dict(matplotlib=mpl.__version__, sha256=sources, script_sha256=sha(Path(__file__)),
+                font=st.FONT, dpi=300, style_sha256=sha(Path(st.__file__)),
                 config_sha256=sha(config), outputs={p.name: sha(p) for p in sorted(out.iterdir())})
     (out/'figure.json').write_text(json.dumps(info, indent=2)+'\n')
 

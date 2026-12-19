@@ -1,4 +1,5 @@
 """Plot H026 continuous static limits and the pilot-mass clearance from the screen."""
+import argparse
 import csv
 import hashlib
 import json
@@ -8,27 +9,33 @@ from pathlib import Path
 from importlib.metadata import version
 
 import pypdfium2
-import reportlab
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0,str(root/'docs/research/mount_range'))
 import screen as s
+sys.path.insert(0, str(root / 'pics/landing_figures'))
+import reportlab_fonts as fonts
+
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument('out', type=Path, nargs='?', help='Fresh output directory (default: beside the script)')
+folder = cli.parse_args().out
+if folder is None:
+    folder = here
+else:
+    folder.mkdir()
 
 source = root/'data/mount_range/screen.csv'
 with source.open() as table:
     rows = [r for r in csv.DictReader(table) if float(r['zeta'])==s.pad['zeta']]
 assert len(rows)==51
-for name,file in [('Body','Vera.ttf'), ('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,slate,teal,copper,rule,mint,sand = map(HexColor,
         ('#142E43','#425F71','#006C70','#B8421C','#CDDAE2','#E1F2EF','#FCEBE2'))
-out = here/'rail_mount_range.pdf'
-c = Canvas(str(out),pagesize=(552,310),invariant=1)
+out = folder/'rail_mount_range.pdf'
+c = Canvas(str(out),pagesize=(552,310),invariant=1,initialFontName='Body')
 c.setTitle('Static range for a linear guided landing pad at 1.25 Hz')
 c.setAuthor('UAV landing dynamics project')
 c.setLineJoin(1)
@@ -122,9 +129,9 @@ doc = pypdfium2.PdfDocument(str(out))
 img = doc[0].render(scale=600/72).to_pil()
 img.save(out.with_suffix('.png'),dpi=(600,600))
 sources=[source,Path(s.__file__),Path(__file__),root/'config/mount_range/grid.json',
-         root/s.grid['pilot'],Path(s.carrier.__file__)]
+         root/s.grid['pilot'],Path(s.carrier.__file__),Path(fonts.__file__)]
 info=dict(source_sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in sources},pdf_points=[552,310],png_pixels=img.size,dpi=600,
-          packages={n:version(n) for n in ('reportlab','pypdfium2','Pillow')},
+          font=fonts.FONT,packages={n:version(n) for n in ('reportlab','pypdfium2','Pillow')},
           processing='Analytic boundaries. One point per mass and frequency ratio at damping ratio 0.25.')
-(here/'figure.json').write_text(json.dumps(info,indent=2)+'\n')
+(folder/'figure.json').write_text(json.dumps(info,indent=2)+'\n')

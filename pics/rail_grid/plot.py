@@ -6,13 +6,14 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import pypdfium2
-import reportlab
+import sys
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 root = here.parents[1]
 data = root/'data/rail_grid'
 config = root/'config/rail_pilot/benchmark.json'
@@ -30,13 +31,12 @@ with gzip.open(data/'early.csv.gz','rt') as f:
             reaction = (float(row['pad_kg'])*g + float(row['K_N_m'])*float(sample['stroke_m'])
                         + float(row['C_N_s_m'])*float(sample['stroke_rate_m_s']))
             signals[key].append((t,reaction))
-for name,file in [('Body','Vera.ttf'),('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,slate,teal,copper,blue,rule,sand = map(HexColor,
     ('#142E43','#425F71','#006C70','#B8421C','#305D91','#CCDAE1','#FCEBE2'))
 styles = {10:(teal,[]),25:(blue,[5,2]),50:(copper,[1.5,2])}
 out = here/'rail_grid.pdf'
-c = Canvas(str(out),pagesize=(554,426),invariant=1)
+c = Canvas(str(out),pagesize=(554,426),invariant=1,initialFontName='Body')
 c.setTitle('Landing load, travel and mount reaction | H027 rail simulations')
 c.setAuthor('UAV landing dynamics project')
 c.setLineJoin(1)
@@ -131,9 +131,9 @@ c.save()
 doc = pypdfium2.PdfDocument(str(out))
 img = doc[0].render(scale=600/72).to_pil()
 img.save(out.with_suffix('.png'),dpi=(600,600))
-src = [Path(__file__),config,data/'summary.csv',data/'early.csv.gz']
+src = [Path(__file__),Path(fonts.__file__),config,data/'summary.csv',data/'early.csv.gz']
 meta = dict(sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in src},pdf_points=[554,426],png_pixels=img.size,dpi=600,
+                    for p in src},font=fonts.FONT,pdf_points=[554,426],png_pixels=img.size,dpi=600,
             packages={k:version(k) for k in ('reportlab','pypdfium2','Pillow')},
             processing='A-C phase extrema at categorical r, markers offset by damping. D first 150 ms, all grid nodes.')
 (here/'figure.json').write_text(json.dumps(meta,indent=2)+'\n')

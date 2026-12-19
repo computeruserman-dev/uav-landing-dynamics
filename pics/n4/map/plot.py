@@ -4,6 +4,7 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 import matplotlib as mpl
 mpl.use('Agg')
@@ -11,12 +12,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle
 import numpy as np
 
-INK, SOFT = '#153248', '#465E70'
-RUST, SAND, GREY = '#BB4225', '#FAE6BC', '#E9EEF1'
-SCALE = mpl.colors.LinearSegmentedColormap.from_list('reduction', ['#E3F4F3', '#5596A6'])
-LABEL = {'color': INK, 'fontweight': 'bold', 'fontsize': 11.8}
-mpl.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10.5, 'pdf.fonttype': 42,
-                     'xtick.color': SOFT, 'ytick.color': SOFT, 'text.color': INK})
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'landing_figures'))
+import style as st
+
+SCALE = mpl.colors.LinearSegmentedColormap.from_list('reduction', ['#F2F7FC', st.BLUE])
+NORM = mpl.colors.Normalize(0, 30)
+HEIGHT = 114
 
 
 def load(path):
@@ -26,51 +27,103 @@ def load(path):
 
 def mark(row, point):
     if row['screen'] != 'admit':
-        return '–', GREY, SOFT, False
+        return '–', 'white', st.INK, False
     if point is None:
         if row['regular_class'] == 'incomplete':
-            return row['complete']+'/'+row['regular'], SAND, '#62451A', False
+            return row['complete']+'/'+row['regular'], st.SAND, st.INK, False
         reduction = float(row['least_reduction_pct'])
         tension = int(row['tension_complete']) > 0
     else:
         if point['ranking'] == 'stopped':
-            return 'stop', SAND, '#62451A', False
+            return 'stop', st.SAND, st.INK, False
         reduction = float(point['reduction_pct'])
         tension = float(point['min_R_N']) < 0
     assert abs(reduction) > .5
-    color = RUST if reduction < 0 else SCALE(reduction/30.)
-    text = 'white' if reduction < 0 else '#051F32'
+    color = st.RED if reduction < 0 else SCALE(NORM(reduction))
+    rgb = np.array(mpl.colors.to_rgb(color))
+    luminance = np.dot(np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4),
+                       [.2126, .7152, .0722])
+    text = 'white' if luminance < .21 else st.INK
     return f'{reduction:.1f}'.replace('-', '−'), color, text, tension
 
 
-def panel(ax, cells, prefix, target):
+def tile(ax, x, y, label, fill, text, tension):
+    # Thin cell edges keep screened white cells visible. Hatch only actual probe stops.
+    ax.add_patch(Rectangle((x-.5, y-.5), 1, 1, fc=fill, ec='#CFD7DE', lw=.35,
+                           clip_on=False))
+    if label == 'stop':
+        ax.add_patch(Rectangle((x-.5, y-.5), 1, 1, facecolor='none',
+                               edgecolor='#C6B18F', hatch='///', lw=0))
+    ax.text(x, y, label, color=text, ha='center', va='center', fontsize=7.7,
+            weight='bold' if fill == st.RED else 'normal')
+    if tension:
+        ax.add_patch(Polygon([(x+.31, y+.47), (x+.48, y+.47), (x+.48, y+.16)],
+                             fc=st.INK, ec='white', lw=.3))
+
+
+def panel(ax, cells, prefix, target, left, ticks):
     selected = [r for r in cells if r['cell'].startswith(prefix+'_')]
     ratios = sorted({float(p['r']) for p in selected})
     zetas = sorted({float(p['zeta']) for p in selected})
     n = len(ratios)
     assert len(selected) == 3*n
+    assert zetas == [.10, .25, .50]
     for row in selected:
         x = ratios.index(float(row['r']))
         y = zetas.index(float(row['zeta']))
         sample = target[row['cell']] if target and row['screen']=='admit' else None
-        label, fill, text, tension = mark(row, sample)
-        ax.add_patch(Rectangle((x-.5, y-.5), 1, 1, fc=fill, ec='white', lw=1.8))
-        ax.text(x, y, label, color=text, ha='center', va='center',
-                fontsize=10.2, weight='bold' if fill==RUST else 'normal')
-        if tension:
-            ax.add_patch(Polygon([(x+.30,y+.44),(x+.46,y+.44),(x+.46,y+.20)], color=INK))
-    ax.set(xlim=(-.5,n-.5), ylim=(-.5,2.5), xticks=range(n), yticks=range(3))
-    ax.set_xticklabels([f'{v:.2f}' for v in ratios])
-    ax.set_yticklabels([f'{v:.2f}' for v in zetas])
-    ax.tick_params(length=0, pad=4, labelsize=9.5)
-    for edge in ax.spines.values():
-        edge.set_visible(False)
+        tile(ax, x, y, *mark(row, sample))
+    ax.set(xlim=(-.5, n-.5), ylim=(-.5, 2.5))
+    ax.set_xticks(range(n), [f'{v:.2f}' for v in ratios])
+    ax.set_yticks(range(3), [f'{v:.2f}' for v in zetas])
+    ax.tick_params(length=0, pad=2.7, labelsize=7.5, labelleft=left, labelbottom=ticks)
+    if left:
+        ax.set_ylabel(r'$\zeta$', rotation=0, labelpad=5, va='center', fontsize=9)
+    ax.spines[:].set_visible(False)
     ref = selected[0]
     rail = prefix.startswith('R')
     speed = float(ref['descent_m_s' if rail else 'base_speed_m_s'])
-    variable = 'Descent' if rail else 'Peak base speed'
-    ax.set_title(f"{variable} {speed:.2f} m/s     λ = {float(ref['speed_ratio']):.3f}",
-                 pad=7, color=SOFT, fontsize=10.2)
+    variable = r'V_d' if rail else 'U'
+    ax.set_title(fr'${variable}={speed:.2f}$ m/s   $\lambda={float(ref["speed_ratio"]):.3f}$',
+                 fontsize=8, pad=3.3, weight='normal')
+
+
+def legend(fig, grid):
+    group = grid.subgridspec(1, 4, width_ratios=[44, 57, 12, 41], wspace=0)
+    title = fig.add_subplot(group[0])
+    title.set_axis_off()
+    title.text(.97, .68, 'Peak force reduction (%)', fontsize=8.5, ha='right', va='center')
+    stripe = group[1].subgridspec(3, 1, height_ratios=[.16, .40, .44])
+    cb = fig.colorbar(mpl.cm.ScalarMappable(norm=NORM, cmap=SCALE),
+                      cax=fig.add_subplot(stripe[1]), orientation='horizontal',
+                      ticks=range(0, 31, 5))
+    cb.ax.tick_params(length=0, labelsize=7.5, pad=1.5)
+    cb.solids.set_rasterized(False)
+    cb.solids.set_edgecolor('face')
+    cb.outline.set_linewidth(.4)
+    cb.outline.set_edgecolor('#A4B0B9')
+    neg = fig.add_subplot(group[3])
+    neg.set_axis_off()
+    neg.add_patch(Rectangle((0, .48), .14, .39, fc=st.RED))
+    neg.text(.19, .68, 'Amplification', fontsize=8, va='center')
+
+
+def key(ax):
+    ax.set(xlim=(0, 156), ylim=(0, 6))
+    ax.set_axis_off()
+    for start, sym, desc in [(0, 'n/24', 'Completed pairs'), (45, 'stop', 'Travel limit'),
+                             (81, '–', 'Screened out'), (120, '', 'Guide tension')]:
+        sand = sym in ('n/24', 'stop')
+        ax.add_patch(Rectangle((start, .45), 10, 5.1, fc=st.SAND if sand else 'white',
+                               ec='#C6B18F' if sand else '#CFD7DE', lw=.4,
+                               hatch='///' if sym == 'stop' else None))
+        if sym:
+            ax.text(start+5, 3, r'$n$/24' if sym == 'n/24' else sym,
+                    fontsize=7.7, ha='center', va='center')
+        else:
+            ax.add_patch(Polygon([(start+8,5.4), (start+9.85,5.4), (start+9.85,3.8)],
+                                 fc=st.INK))
+        ax.text(start+11.5, 3, desc, fontsize=8, va='center')
 
 
 def main(folder, out):
@@ -78,40 +131,40 @@ def main(folder, out):
     cells, phases = map(load, paths)
     probe = {p['cell']:p for p in phases if p['sample']=='extra' and p['phase_deg']=='91.5'}
     assert len(cells)==84 and len(probe)==33
-    fig = plt.figure(figsize=(11.5,8.25))
-    fig.text(.069,.956,'Whole-landing peak force reduction (%)',fontsize=16.5,weight='bold')
-    fig.text(.069,.918,'Rows show damping ratio ζ. Columns show frequency ratio r. '
-             'Percentages compare the passive pad with the rigid pad.',color=SOFT)
+    st.configure()
+    mpl.rcParams['hatch.linewidth'] = .4
+    fig = plt.figure(figsize=st.SIZE(HEIGHT))
+    layout = fig.add_gridspec(9, 1, left=.08, right=.988, top=.993, bottom=.012,
+                              height_ratios=[10, 15, 15, 15, 11, 15, 10, 12, 7], hspace=0)
     sections = [
-        ('A    Rail heave and pitch   ·   Smallest reduction over eight nominal phases',
-         ['R50','R100','R150'],None),
-        ('B    Prescribed heave   ·   Smallest reduction over 24 nominal phases',
-         ['V80','V93'],None),
-        ('C    Prescribed heave   ·   Separate comparison at 91.5° nominal arrival',
-         ['V80','V93'],probe)]
-    for i, (title, keys, target) in enumerate(sections):
-        top = .855-.258*i
-        fig.text(.069, top, title, **LABEL)
-        gap = .063
-        width = (.908-gap*(len(keys)-1))/len(keys)
+        ('(a)', 'Rail motion · minimum over 8 phases', ['R50','R100','R150'], None),
+        ('(b)', 'Prescribed heave · minimum over 24 phases', ['V80','V93'], None),
+        ('(c)', 'Prescribed heave · 91.5° probe', ['V80','V93'], probe)]
+    for i, (letter, title, keys, target) in enumerate(sections):
+        head = fig.add_subplot(layout[2*i])
+        head.set_axis_off()
+        y = [.75, .53, .685][i]
+        head.text(-.071, y, letter, weight='bold', fontsize=9.5, va='center')
+        head.text(-.013, y, title, weight='semibold', fontsize=9, va='center')
+        row = layout[2*i+1].subgridspec(1, len(keys), wspace=.085 if i == 0 else .055)
         for j, code in enumerate(keys):
-            ax = fig.add_axes([.069+j*(width+gap),top-.181,width,.129])
-            panel(ax, cells, code, target)
-    fig.text(.069,.072,'Blue shows reduction and red shows amplification. '
-             'A dark corner marks a complete set with at least one negative guide reaction.',color=SOFT,fontsize=10)
-    fig.text(.069,.039,'Amber cells give completed pairs out of 24 or a travel stop at 91.5°. '
-             'A dash marks a setting excluded before touchdown.',color=SOFT,fontsize=10)
+            panel(fig.add_subplot(row[j]), cells, code, target, j == 0, i != 1)
+    xlab = fig.add_subplot(layout[6])
+    xlab.set_axis_off()
+    xlab.text(.5, .26, r'Frequency ratio $r$', ha='center', fontsize=8.5, va='center')
+    legend(fig, layout[7])
+    key(fig.add_subplot(layout[8]))
     out.mkdir(parents=True)
-    fig.savefig(out/'map.pdf', metadata={'CreationDate':None})
-    fig.savefig(out/'map.png', dpi=320)
+    st.save(fig, out, 'map')
     plt.close(fig)
-    info = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=320,
-                processing='A and B use complete regular samples only for extrema. '
-                           'C uses a separate phase. Blue shading spans 0 to 30 percent reduction. '
+    info = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=st.DPI,
+                width_mm=168, height_mm=HEIGHT, font=st.FONT,
+                processing='(a) and (b) use complete regular samples only for extrema. '
+                           '(c) uses a separate phase. Blue shading spans 0 to 30 percent reduction. '
                            'Corners flag tension in at least one pair in a displayed percentage.',
                 sha256={name:sha256(p.read_bytes()).hexdigest() for name,p in
-                        zip(['pics/n4/map/plot.py','data/n4/map/cells.csv','data/n4/map/phases.csv'],
-                            [Path(__file__),*paths])})
+                        zip(['pics/n4/map/plot.py','data/n4/map/cells.csv','data/n4/map/phases.csv',
+                             'pics/landing_figures/style.py'], [Path(__file__),*paths,Path(st.__file__)])})
     (out/'figure.json').write_text(json.dumps(info,indent=2)+'\n')
 
 

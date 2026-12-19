@@ -8,7 +8,7 @@ The passive pad reduced peak total gear force by **18.81–18.93%** across eight
 
 [![Vessel force and travel, simultaneous foot separation and phase sensitivity at equal peak base speed](../../../pics/ship_landing/ship_landing.png)](../../../pics/ship_landing/ship_landing.pdf)
 
-Panels A and B use the prescribed vessel motion. Panel C compares the passive response with and without pitch from 0.23 to 0.27 s after first touch. Positive values indicate that all four feet cleared the surface together. Panel D uses vertical controls at 7.466 mm/s peak base speed. The lines connect samples. [Figure source](../../../pics/ship_landing/plot.py)
+Panels (a) and (b) use the prescribed vessel motion. Panel (c) compares the passive response with and without pitch from 0.23 to 0.27 s after first touch. Positive values indicate that all four feet cleared the surface together. Panel (d) enlarges the matched vertical controls at 7.466 mm/s peak base speed. The ranges span 0.024 and 0.095 percentage points for slow and fast heave. The lines connect samples. [Figure source](../../../pics/ship_landing/plot.py)
 
 ## From a wave to four foot velocities
 

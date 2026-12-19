@@ -8,7 +8,7 @@ At 91.5° the low-damping pad reached **64.74 N** after its own free approach an
 
 [![Comparison of passive starts, fixed-state damping changes and phase sensitivity](../../../pics/touchdown_restart/touchdown_restart.png)](../../../pics/touchdown_restart/touchdown_restart.pdf)
 
-B denotes the rigid surface. C10, C25 and C50 use damping ratios 0.10, 0.25 and 0.50. In A and C, “Rigid start” releases the passive pad from B's state. In B the C10 touchdown state is common to all three post-touch dampers. D holds the state fixed within each column. Negative reduction means a higher peak. Dots on the curves mark maxima in the [0.25 ms samples](../../../data/touchdown_restart/trace.csv). The comparisons use the finer integration records. The gray band in C marks the ±0.5% guard. [Plot source](../../../pics/touchdown_restart/plot.py)
+B denotes the rigid surface. C10, C25 and C50 use damping ratios 0.10, 0.25 and 0.50. In (a) and (c), “C10 from B” releases the passive pad from B's state. In (b) the C10 touchdown state is common to all three post-touch dampers. In (d) each pair of bars uses one fixed start. Both reductions use C10 from that state as reference, with separate denominators for cycle and whole peaks. Negative reduction means a higher peak. Dots on the curves mark maxima in the [0.25 ms samples](../../../data/touchdown_restart/trace.csv). The comparisons use the finer integration records. The gray band in (c) marks the ±0.5% guard. [Plot source](../../../pics/touchdown_restart/plot.py)
 
 ## What is held fixed
 

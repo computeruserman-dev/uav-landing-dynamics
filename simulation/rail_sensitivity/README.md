@@ -1,6 +1,6 @@
 # Reproduce E04 and E06
 
-Use the root of this branch. Python 3.9.6 with assertions, Apple clang 21.0.0 with C++17, NumPy 2.0.2 and Matplotlib 3.9.4 produced the tables and plots. Run on a fresh output path. The independent dependency is the exact solver from [PR #22](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/22), not a second copy of its source. H058 used an extracted tree at the pinned revision. If the source hashes match, the integrated repository root can also supply SOURCE. To extract the same version from Git when it is absent, use the following commands.
+Use the root of this branch. Python 3.9.6 with assertions, Apple clang 21.0.0 with C++17, NumPy 2.0.2 and Matplotlib 3.9.4 produced the H058 tables and plots. The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Run on a fresh output path. The independent dependency is the exact solver from [PR #22](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/22), not a second copy of its source. H058 used an extracted tree at the pinned revision. If the source hashes match, the integrated repository root can also supply SOURCE. To extract the same version from Git when it is absent, use the following commands.
 
 ```sh
 set -eu

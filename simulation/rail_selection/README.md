@@ -1,6 +1,6 @@
 # Reproduce the rail design screen
 
-Run with Python 3.9+ and assertions from the repository root. Only the plot requires Matplotlib (3.9.4 here). The [protocol](../../docs/research/rail_selection/protocol.md) fixes the discrete sample and limits. The H029 [audit](../../docs/research/rail_speed/audit.py) verifies the retained grids and reconstructs both original tables in temporary storage before each screen. Output directories must be new.
+Run with Python 3.9+ and assertions from the repository root. The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. The [protocol](../../docs/research/rail_selection/protocol.md) fixes the discrete sample and limits. The H029 [audit](../../docs/research/rail_speed/audit.py) verifies the retained grids and reconstructs both original tables in temporary storage before each screen. Output directories must be new.
 
 ## Check the archive and rebuild without new integration
 

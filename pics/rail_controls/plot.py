@@ -9,10 +9,14 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'pics/landing_figures'))
+import style as st
+
 source,out=map(Path,sys.argv[1:])
 out.mkdir()
 mpl.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
                      'axes.edgecolor':'#bac3cc','axes.titlelocation':'left','pdf.fonttype':42})
+st.typography()
 colors=['#667281','#007099','#bb501d','#058476']
 used={}
 
@@ -110,5 +114,6 @@ fig.text(.06,.065,'Moving gain = static gain + plotted difference. Bars on point
 fig.text(.06,.031,'Returns after full separation   /   green dots  C − D      grey bars  B − A. All 288 comparisons completed.')
 save(fig,'phase')
 (out/'inputs.json').write_text(json.dumps(dict(matplotlib=mpl.__version__,source=used,
+    font=st.FONT,dpi=240,style_sha256=hashlib.sha256(Path(st.__file__).read_bytes()).hexdigest(),
     script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())}),indent=2)+'\n')

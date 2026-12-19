@@ -34,7 +34,7 @@ python3 -B docs/research/mount_heave/report.py data/mount_heave "$work/audit"
 diff -qr data/mount_heave/tables "$work/audit"
 ```
 
-For the figure use Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Compare the PDF, 600 dpi PNG and [input hashes](../../pics/mount_heave/figure.json) against the archived files.
+The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Compare the PDF, 600 dpi PNG and [input hashes](../../pics/mount_heave/figure.json) against the archived files.
 
 ```sh
 work=$(mktemp -d)

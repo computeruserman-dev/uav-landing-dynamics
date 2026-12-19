@@ -2,10 +2,12 @@
   "matplotlib": "3.10.8",
   "numpy": "2.5.5",
   "dpi": 600,
+  "font": "Times New Roman",
   "sha256": {
-    "pics/mount_heave/plot.py": "f3956358b6e7c1ad4555e9e0a7e95b7bb6bb625ed7dbc04ca0cdb7cb8f056438",
+    "pics/mount_heave/plot.py": "9bafca45d39c937025af283e8acdeebb442e8133c8c57d367abb643608831670",
     "data/mount_heave/tables/pairs.csv": "05a955f0499512442f5b9870df87e98dc39fc28e85f2860d2c0389252b3ab73f",
-    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f"
+    "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
   },
-  "processing": "U = 0.93 m/s throughout. A uses 0.25 ms trace samples. B cells are centered on sampled r and damping ratios. C and D show positive reduction and negative amplification. Gray indicates the 0.5 percentage point guard. Lines join samples."
+  "processing": "U = 0.93 m/s throughout. (a) uses 0.25 ms trace samples. (b) cells are centered on sampled r and damping ratios. (c) and (d) show positive reduction and negative amplification. Gray indicates the 0.5 percentage point guard. Lines join samples."
 }

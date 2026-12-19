@@ -1,0 +1,45 @@
+% XeLaTeX. Use installed Times New Roman for both text and the short labels.
+\usepackage{fix-cm,amsmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}[NFSSFamily=LandingTimes]
+\setsansfont{Times New Roman}
+% These small diagrams need only single glyphs and scripts, no extensible
+% delimiters. Keep TeX's spacing classes and select actual Unicode glyphs.
+\DeclareSymbolFont{figRoman}{TU}{LandingTimes}{m}{n}
+\DeclareSymbolFont{figItalic}{TU}{LandingTimes}{m}{it}
+\newcommand{\figVector}[1]{\text{\bfseries\itshape #1}}
+\AtBeginDocument{%
+  \let\boldsymbol\figVector
+  \newcount\figChar
+  \def\figRange#1#2#3{%
+    \figChar=#1\relax
+    \loop\Umathcode\figChar=0 #3 \figChar
+      \advance\figChar by 1
+    \ifnum\figChar<#2\repeat}
+  \figRange{65}{91}\symfigItalic
+  \figRange{97}{123}\symfigItalic
+  \figRange{48}{58}\symfigRoman
+  \Umathcode"2B=2 \symfigRoman "002B
+  \Umathcode"2D=2 \symfigRoman "2212
+  \Umathcode"3C=3 \symfigRoman "003C
+  \Umathcode"3D=3 \symfigRoman "003D
+  \Umathcode"3E=3 \symfigRoman "003E
+  \Umathcode"28=4 \symfigRoman "0028
+  \Umathcode"29=5 \symfigRoman "0029
+  \Umathcode"5B=4 \symfigRoman "005B
+  \Umathcode"5D=5 \symfigRoman "005D
+  \Umathcode"2C=6 \symfigRoman "002C
+  \Umathcode"2E=0 \symfigRoman "002E
+  \Umathchardef\alpha=0 \symfigItalic "03B1
+  \Umathchardef\beta=0 \symfigItalic "03B2
+  \Umathchardef\delta=0 \symfigItalic "03B4
+  \Umathchardef\theta=0 \symfigItalic "03B8
+  \Umathchardef\phi=0 \symfigItalic "03D5
+  \Umathchardef\Delta=0 \symfigRoman "0394
+  \Umathchardef\Theta=0 \symfigRoman "0398
+  \Umathchardef\Phi=0 \symfigRoman "03A6
+  \Umathchardef\prime=0 \symfigRoman "2032
+  \Umathchardef\cdot=2 \symfigRoman "00B7
+  \Umathchardef\to=3 \symfigRoman "2192
+  \def\dot{\Umathaccent 0 \symfigRoman "02D9 }
+}

@@ -67,7 +67,7 @@ def main(out):
         work = Path(temp)
         histories(work)
         shutil.copyfile(HERE/'landing_story.tex', work/'landing_story.tex')
-        subprocess.run(['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error',
+        subprocess.run(['latexmk', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
                         'landing_story.tex'], cwd=work, check=True)
         subprocess.run(['pdftoppm', '-singlefile', '-png', '-r', '300',
                         'landing_story.pdf', 'landing_story'], cwd=work, check=True)

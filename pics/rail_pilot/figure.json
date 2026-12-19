@@ -2,13 +2,15 @@
   "source_sha256": {
     "B0.csv.gz": "f3a408a8c9f680efd820ecffc8f81471f304902a7334b3689ca19c7cffceb49c",
     "C0.csv.gz": "3112beb8478500d23e0fe4b4bf72c4f215daa1f86a1acb8c2b921df67e27621e",
-    "plot.py": "7e2a4eea6a46d90eeaf62eeafe2f5daec92c7240b21ce8e3a7fe43258ef13720"
+    "plot.py": "193bafa543827b477e4fc76f885fe9d2e35627d501326eba4ed438c4dfc75b82",
+    "reportlab_fonts.py": "f5ff28da5195e0fab3345e688e6973eadb0dba16c52886f87b86884be1722a09"
   },
   "packages": {
     "reportlab": "4.4.10",
     "pypdfium2": "5.13.0",
     "Pillow": "13.0.0"
   },
+  "font": "Times New Roman",
   "pdf_points": [
     530,
     400

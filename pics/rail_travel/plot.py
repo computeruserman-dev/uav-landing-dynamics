@@ -7,13 +7,14 @@ import json
 from pathlib import Path
 
 import pypdfium2
-import reportlab
+import sys
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 root = here.parents[1]
 data = root/'data/rail_travel'
 config = root/'config/rail_pilot/benchmark.json'
@@ -30,13 +31,12 @@ with gzip.open(data/'traces.csv.gz','rt') as f:
             traces[p['run']].append((t,1000*float(p['s_m']),float(p['F1_N'])))
 with (data/'pairs.csv').open() as f:
     pairs = {r['run']:r for r in csv.DictReader(f) if r['run'] in traces}
-for name,file in [('Body','Vera.ttf'),('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,slate,teal,red,blue,rule,fog,ice,sand = map(HexColor,
     ('#142E43','#425F71','#006B69','#A43E17','#265B91','#C4D2DA','#EDF1F3','#DEF1EF','#FBE8DC'))
 out = here/'rail_travel.pdf'
 size = (554,478)
-c = Canvas(str(out),pagesize=size,invariant=1)
+c = Canvas(str(out),pagesize=size,invariant=1,initialFontName='Body')
 c.setTitle('When does the rail pad reach its compression limit? | H028')
 c.setAuthor('UAV landing dynamics project')
 c.setLineJoin(1)
@@ -144,9 +144,9 @@ c.save()
 doc=pypdfium2.PdfDocument(str(out))
 img=doc[0].render(scale=600/72).to_pil()
 img.save(out.with_suffix('.png'),dpi=(600,600))
-sources=[Path(__file__),config,data/'summary.csv',data/'pairs.csv',data/'traces.csv.gz']
+sources=[Path(__file__),Path(fonts.__file__),config,data/'summary.csv',data/'pairs.csv',data/'traces.csv.gz']
 meta=dict(sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in sources},pdf_points=size,png_pixels=img.size,dpi=600,
+                  for p in sources},font=fonts.FONT,pdf_points=size,png_pixels=img.size,dpi=600,
           packages={k:version(k) for k in ('reportlab','pypdfium2','Pillow')},
           processing='A shows the main grid only. B uses every saved node to 200 ms or the first travel limit.')
 (here/'figure.json').write_text(json.dumps(meta,indent=2)+'\n')

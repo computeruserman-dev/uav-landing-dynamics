@@ -2,7 +2,7 @@
 
 [Protocol](../../docs/research/rail_random/protocol.md) · [Inputs](../../config/rail_random/design.json) · [Results](../../docs/research/rail_random/README.md) · [Observation check](../../docs/research/rail_random/external.md)
 
-Use the repository root, Python 3.9.6 with assertions and NumPy 2.0.2, and clang++ with C++17. The figure adds Matplotlib 3.9.4. The separate observation comparison adds SciPy 1.13.1 and curl. Use a fresh child directory for each action that writes output.
+Use the repository root, Python 3.9.6 with assertions and NumPy 2.0.2, and clang++ with C++17. The [current plots](../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. The separate observation comparison adds SciPy 1.13.1 and curl. Use a fresh child directory for each action that writes output.
 
 ~~~sh
 set -e
