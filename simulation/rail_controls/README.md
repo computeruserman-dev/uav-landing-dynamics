@@ -1,6 +1,6 @@
 # Reproduce E00–E02
 
-Use the root of the review branch. Python 3.9.6 with assertions ran the solver and archive audit. The optional independent test used SciPy 1.13.1, and the plots used Matplotlib 3.9.4 with NumPy 2.0.2. Use a clean environment with those packages for all commands. No changes to legacy dependencies. Every destination must be new. [Results and definitions](../../docs/research/rail_controls/README.md).
+Use the root of the review branch. Python 3.9.6 with assertions ran the solver and archive audit. Full assembly and the independent test used SciPy 1.13.1, and the plots used Matplotlib 3.9.4 with NumPy 2.0.2. Use a clean environment with those packages for all commands. No changes to legacy dependencies. Every destination must be new. [Results and definitions](../../docs/research/rail_controls/README.md).
 
 ## Baseline and archived checks
 
@@ -33,13 +33,14 @@ work=$(mktemp -d)
 python3 -B simulation/rail_controls/controls.py "$work/small" --small --workers 4
 python3 -B simulation/rail_controls/controls.py "$work/full" --workers 4
 python3 -B simulation/rail_controls/assemble.py "$work/full" "$work/result"
-python3 -B simulation/rail_controls/verify.py "$work/result/independent.csv"
 python3 -B docs/research/rail_controls/audit.py "$work/result"
 diff -qr data/rail_controls "$work/result"
 python3 -B pics/rail_controls/plot.py data/rail_controls "$work/fig"
 cmp "$work/fig/reference.pdf" pics/rail_controls/reference.pdf
 cmp "$work/fig/phase.pdf" pics/rail_controls/phase.pdf
 ```
+
+Assembly runs [the independent check](verify.py) before writing the complete result manifest. The archive audit needs only Python, verifies both independent peak rows against the stationary runs, and checks the hashes of the verifier and independent table. To perform the independent check alone, run `python3 -B simulation/rail_controls/verify.py "$work/independent.csv"` into a fresh file outside the assembled results.
 
 The small run took 12.71 s for 16 integrations. The full directory holds 394 numbered JSON intermediates ordered by the job generator, including accepted extra steps. Keep these files if rebuilding the reaction extract in #16. Reassembly requires all planned keys. Only the CSV products are curated. This is a fixed baseline regression, so a new unresolved case aborts publication. The H028 stop test is separate. Platform and library versions may change binary plots or last digits.
 

@@ -93,10 +93,12 @@ for col,speed in enumerate((.5,1.,1.5)):
         if r['within_step_scale']=='True':
             top.scatter(float(r['phase_deg']),float(r['I_N']),facecolor='white',edgecolor=colors[1],zorder=5)
     mid.plot(x,values('C_minus_D_leg_N'),'o-',color=colors[2],ms=4)
-    bot.bar(x,values('C_minus_D_returns'),width=21,color=colors[3])
-    bot.bar(x+15,values('B_minus_A_returns'),width=10,color=colors[0])
+    # Draw both series at the true phase, including the zero return differences.
+    bars=bot.bar(x,values('B_minus_A_returns'),width=13,color=colors[0])
+    np.testing.assert_allclose([b.get_x()+b.get_width()/2 for b in bars],x)
+    bot.scatter(x,values('C_minus_D_returns'),s=17,color=colors[3],zorder=3)
     bot.set_yticks([-1,0,1])
-    bot.set_xticks([0,90,180,270,315])
+    bot.set_xticks(x)
     bot.set_xlabel('Nominal phase (°)')
     for a in (top,mid,bot):
         a.grid(axis='y',alpha=.2)
@@ -105,6 +107,8 @@ axes[0,0].set_ylabel('Moving − static gain (N)')
 axes[1,0].set_ylabel('Peak foot load, C − D (N)')
 axes[2,0].set_ylabel('Change in returns')
 fig.text(.06,.065,'Moving gain = static gain + plotted difference. Bars on points sum absolute grid shifts. Open points fall within that scale.')
-fig.text(.06,.031,'Returns after full separation   /   green  C − D      grey  B − A. All 288 comparisons completed.')
+fig.text(.06,.031,'Returns after full separation   /   green dots  C − D      grey bars  B − A. All 288 comparisons completed.')
 save(fig,'phase')
-(out/'inputs.json').write_text(json.dumps(dict(matplotlib=mpl.__version__,source=used),indent=2)+'\n')
+(out/'inputs.json').write_text(json.dumps(dict(matplotlib=mpl.__version__,source=used,
+    script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())}),indent=2)+'\n')

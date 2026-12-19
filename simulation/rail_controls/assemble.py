@@ -6,6 +6,7 @@ from statistics import median
 import sys
 from pathlib import Path
 from controls import ROOT, design, batch, jobs, pairs, keys, medium, fine, extra, metrics, write
+from verify import checks as independent_checks
 
 
 def archive():
@@ -88,7 +89,9 @@ def assemble(raw,out):
             for f in (min,median,max):
                 s[f.__name__+'_'+k]=f(r[k] for r in group)
         summary.append(s)
+    independent = independent_checks()
     out.mkdir()
+    write(out/'independent.csv',independent)
     for kinds,filename in [('AD','stationary_runs'),('BC','moving_runs')]:
         write(out/(filename+'.csv'),[r for r in rows.values() if r['kind'] in kinds])
     for name,table in [('reference',trace),('refinement',checks),('factorial_pairs',contrasts),
@@ -99,7 +102,8 @@ def assemble(raw,out):
              ROOT/'config/rail_grid/first_batch.json',batch.screen,ROOT/'docs/dynamics/check_carriers.py']
     paths += [ROOT/f'data/{n}/{s}.csv' for n in ('rail_grid','rail_speed') for s in ('runs','refinement')]
     paths += [ROOT/f'simulation/{n}.py' for n in ('rail_pilot/model','rail_pilot/metrics','rail_grid/batch',
-                                                 'rail_controls/controls','rail_controls/assemble')]
+                                                 'rail_controls/controls','rail_controls/assemble',
+                                                 'rail_controls/verify')]
     manifest=dict(design=design,python=platform.python_version(),solver='H025 RK4, natural approach',
                   sha256={('data/rail_controls/'+p.name if p.parent==out else str(p.relative_to(ROOT))):batch.digest(p) for p in paths+sorted(out.glob('*.csv'))})
     (out/'inputs.json').write_text(json.dumps(manifest,indent=2)+'\n')

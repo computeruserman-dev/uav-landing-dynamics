@@ -14,6 +14,8 @@ Across 12 mounts, three descent speeds and eight phases, all 288 moving comparis
 
 Changes in passive peak foot force spanned −0.234 to +0.244 N (V150_C25D50_P090 and P270), and changes in downward travel spanned −0.117 to +0.125 mm (V100_C25D10_P045 and V050_C25D10_P225). Passive returns changed by −1 at V050_C20D10_P090 and +1 at V100_C20D10_P225. Both magnitudes and contact sequence matter. Tension flags in the [moving runs](../../../data/rail_controls/moving_runs.csv) limit what a compression-only support can reproduce.
 
+At 1.5 m/s, the rigid moving pad recorded one additional return relative to the stationary rigid pad at 0°, 45° and 315°. The grey bars mark the nominal phases in V150_C25D25_P000, P045 and P315. The green dots show the passive comparison at every sampled phase.
+
 ![Phase effects](../../../pics/rail_controls/phase.png)
 
 ## Chapter 3 • baseline and verification
@@ -29,4 +31,4 @@ Changes in passive peak foot force spanned −0.234 to +0.244 N (V150_C25D50_P09
 
 The independent elastic turning point was 17.807435 mm at 1 m/s and 178.07435 N. The historical algebra script uses 1.5 m/s. Static balance, mirrored one-foot moments, 360° periodicity and H028 C40D10_P000 compression termination passed. The first-period V150_C25D10_P270 flight counts were 4, 5, 5 and 5 as the step halved from 0.5 to 0.0625 ms. The coarsest missed a 0.241 ms flight. Matching all four systems at 0.125 ms for that task slightly changes the B peak from the retained H029 value. The original ranking remains unchanged.
 
-Of 394 integrations, 22 failed the 8 s recurrence check and all passed at 16 s. The [audit](audit.py) rejected nine altered inputs, including nonfinite values, step or case mismatches, wrong distance scale, termination and reaction sign errors. The independent tests verify model behavior. Experimental validation and guide capacity remain open.
+Of 394 integrations, 22 failed the 8 s recurrence check and all passed at 16 s. The [audit](audit.py) rejected 16 altered inputs at [H057](../../RESEARCH_LOG.md#h057), including nonfinite values, step or case mismatches, wrong distance scale, termination and reaction sign errors. The independent tests verify model behavior. Experimental validation and guide capacity remain open.

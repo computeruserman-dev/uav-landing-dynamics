@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison. The following N4 summary is the pre-extension baseline.
+- [H057](RESEARCH_LOG.md#h057) · Review of [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison. The following N4 summary is the pre-extension baseline.
 
 - **N4 report handoff** · [H049](RESEARCH_LOG.md#h049) · 19 December 2026 · [Report and research diagram](progress_report/README.md) · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13). The N4 numerical result remains [H045](RESEARCH_LOG.md#h045), checked at [H047](RESEARCH_LOG.md#h047) and [H048](RESEARCH_LOG.md#h048).
 - **Current position** · N4 numerical work is complete within the [declared scope](research/n4/protocol.md). The [map](research/n4/map.md) separates 46 complete regular settings, 23 incomplete settings and 15 screened settings. At 91.5° nominal arrival, the [angle change](research/n4/states.md) contributed more than the change in closing speed to the observed peak reversal.
@@ -33,7 +33,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 | N2 | done | [H025](RESEARCH_LOG.md#h025) · [Solver](../simulation/rail_pilot/README.md) · [Checks](../data/rail_pilot/refinement.csv) | Verified the selected harmonic cases across time grids and horizons | Nonmonotone approach, broadband events | Recheck for each new input |
 | N3 | done | [H025](RESEARCH_LOG.md#h025) · [Results](research/rail_pilot/README.md) | Tested phase, speed, damping, roll and replay at one frequency | Wider ranges and experimental evidence | Extend the map |
 | N4 | done | [H045](RESEARCH_LOG.md#h045) · [Synthesis](research/n4/README.md) · [Reproduction](../simulation/n4/README.md) | Verified the phase map, travel and tension, 100 touchdown controls and two off-grid similarity cases | Hardware calibration and independent validation remain open | Carry the limits into the thesis |
-| E00–E02 | done | [H053](RESEARCH_LOG.md#h053) · [Rerun](../simulation/rail_controls/README.md) | H025 regression and 288 four-way controls checked | Calibration | Use the phase envelope in Chapter 4 |
+| E00–E02 | done | [H057](RESEARCH_LOG.md#h057) · [Rerun](../simulation/rail_controls/README.md) | 288 controls checked, F2 aligned, independent peaks audited | Calibration | Use the phase envelope in Chapter 4 |
 
 ## Workspace inventory
 

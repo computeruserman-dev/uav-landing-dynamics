@@ -21,6 +21,21 @@ def near(x,y):
     assert math.isclose(float(x),float(y),rel_tol=2e-10,abs_tol=1e-9),(x,y)
 
 
+def check_independent(table,rows):
+    assert len(table)==2 and {r['kind'] for r in table}=={'A','D'}
+    for r in table:
+        keys={'kind','continuous_N','continuous_s','node_N','node_s','delta_N'}
+        assert set(r)==keys and all(math.isfinite(float(r[k])) for k in keys-{'kind'})
+        name={'A':'V100_A','D':'V100_D_C25D25'}[r['kind']]
+        case,=[v for v in rows if v['run']==name and float(v['step_s'])==.00025]
+        near(r['node_N'],case['peak_N'])
+        near(r['node_s'],case['peak_s'])
+        near(r['delta_N'],float(r['continuous_N'])-float(r['node_N']))
+        assert abs(float(r['delta_N']))<.01
+        assert 0<float(r['continuous_s'])<.1
+        assert abs(float(r['continuous_s'])-float(r['node_s']))<.00025
+
+
 def check(rows,pairs):
     assert len(rows)==394 and len(pairs)==288
     idx={}
@@ -74,6 +89,12 @@ def check(rows,pairs):
         near(p['G0_N'],a-d)
         near(p['Gv_N'],b-c)
         near(p['I_N'],(b-a)-(c-d))
+        ar,br,cr,dr=[idx[p[k+'_run'],step] for k in 'ABCD']
+        near(p['B_minus_A_returns'],int(br['recontacts'])-int(ar['recontacts']))
+        near(p['C_minus_D_returns'],int(cr['recontacts'])-int(dr['recontacts']))
+        near(p['C_minus_D_leg_N'],float(cr['max_foot_N'])-float(dr['max_foot_N']))
+        near(p['C_minus_D_down_mm'],1000*(float(cr['stroke_max_m'])-float(dr['stroke_max_m'])))
+        near(p['contact_C_minus_B_s'],float(cr['contact_s'])-float(br['contact_s']))
         near(p['reduction_pct'],100*(1-c/b))
         near(p['previous_I_N'],low[1]-low[2]-low[0]+low[3])
         near(p['previous_pct'],100*(1-low[2]/low[1]))
@@ -105,13 +126,28 @@ rows=read(out/'stationary_runs.csv')+read(out/'moving_runs.csv')
 pairs=read(out/'factorial_pairs.csv')
 summary=read(out/'summary.csv')
 check(rows,pairs)
-for path,sha in json.loads((out/'inputs.json').read_text())['sha256'].items():
+hashes=json.loads((out/'inputs.json').read_text())['sha256']
+assert {'simulation/rail_controls/verify.py','data/rail_controls/independent.csv'}<=hashes.keys()
+assert {Path(k).name for k in hashes if k.startswith('data/rail_controls/')}=={p.name for p in out.glob('*.csv')}
+for path,sha in hashes.items():
     p=out/Path(path).name if path.startswith('data/rail_controls/') else root/path
     assert hashlib.sha256(p.read_bytes()).hexdigest()==sha,path
+independent=read(out/'independent.csv')
+check_independent(independent,rows)
+invalid=[independent[:1],[independent[0]]*2]
+for key,value in [('node_N','0'),('continuous_s','0.2'),('delta_N','nan'),('continuous_N','135')]:
+    invalid.append([independent[0],dict(independent[1],**{key:value})])
+for altered in invalid:
+    try:
+        check_independent(altered,rows)
+    except AssertionError:
+        continue
+    raise AssertionError('Accepted altered independent solution')
 negative=next(r for r in rows if r['kind']=='C' and r['tension']=='True')
 tests=[(rows[0],k,v) for k,v in [('peak_N','nan'),('peak_s','inf'),('gear_max_m','15'),
        ('run',rows[2]['run']),('cycle_peak_s','17'),('stop','gear')]]
 tests.extend([(negative,'min_mount_N',str(abs(float(negative['min_mount_N'])))),
+              (pairs[0],'B_minus_A_returns','99'),
               (pairs[0],'B_run',pairs[1]['B_run']),(pairs[0],'I_N','0')])
 for row,key,value in tests:
     saved=row[key]
@@ -124,7 +160,8 @@ for row,key,value in tests:
         raise AssertionError(key)
     finally:
         row[key]=saved
-print('394 integrations, 288 contrasts, 36 summaries, 9 corruptions rejected')
+print('394 integrations, 288 contrasts, 36 summaries, 2 independent peaks,',
+      len(tests)+len(invalid),'corruptions rejected')
 print(Counter((r['kind'],r['early_repeat']) for r in rows))
 events=defaultdict(list)
 for e in read(out/'events.csv'):
