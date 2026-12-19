@@ -3,10 +3,10 @@ import csv
 import gzip
 import json
 from collections import Counter
-from itertools import permutations
+from itertools import accumulate, permutations
 from math import cos, isclose, radians, sin
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,12 +20,28 @@ def rows(name):
 
 def rail_controls():
     ratios = {}
+    controls = {}
     for row in rows("rail_controls/factorial_pairs.csv"):
         a, b, c, d = (float(row[k + "_N"]) for k in "ABCD")
         assert a > d
         ratios[row["run"]] = 100 * abs((b - c) - (a - d)) / (a - d)
+        if row["run"].startswith("V100_C25D25_") and float(row["step_s"]) == .00025:
+            controls[int(row["phase_deg"])] = b, c
     assert len(ratios) == 288 and max(ratios, key=ratios.get) == "V050_C10D50_P270"
     assert round(max(ratios.values()), 2) == 0.93
+
+    replay = {int(r["nominal_base_deg"]): float(r["peak_N"]) for r in rows("rail_pilot/replay.csv")
+              if float(r["step_s"]) == .00025}
+    assert set(replay) == {0, 90, 270}
+    assert max(abs(peak - controls[p][0]) for p, peak in replay.items()) < .07
+    drops = [peak - controls[p][1] for p, peak in replay.items()]
+    assert [round(f(drops), 2) for f in (min, max)] == [31.15, 31.51]
+
+    travel = {(r["mount"], int(r["position_m"])): float(r["max_mm"])
+              for r in rows("rail_random/runs.csv") if r["task"] in ("fast_0_0_150", "fast_0_3_150")
+              and r["mount"] != "B" and float(r["step_s"]) == .00025}
+    assert [round(travel[m, 684] - travel[m, 50], 3)
+            for m in ("C20D10", "C25D25", "C20D50")] == [.002, .012, .007]
 
     gains = {}
     for r in rows("rail_random/pairs.csv"):
@@ -38,6 +54,11 @@ def rail_controls():
 
 
 def rail_selection():
+    factors = list(rows("rail_sensitivity/factors/matrix.csv"))
+    for factor, counts in (("mass", (36, 36, 18)), ("kg", (36, 18, 18)), ("alpha", (36, 36, 15))):
+        cases = [r for r in factors if r["factor"] == factor]
+        assert (len(cases), sum(r["status"] == "complete" for r in cases),
+                sum(r["eligible"] == "False" for r in cases)) == counts
     design = json.loads((ROOT / "config/rail_sensitivity/design.json").read_text())
     ref, d10, _ = mounts = design["mounts"][1:]
     assert mounts == ["C25D25", "C20D10", "C20D50"]
@@ -47,6 +68,7 @@ def rail_selection():
 
     def screen(folder):
         failures, choice = {}, {}
+        differences, percentages = [], []
         pairs = {(r["task"], r["mount"]): r for r in rows(folder + "/pairs.csv.gz")
                  if r["task"] in ramp}
         for t in ramp:
@@ -65,17 +87,33 @@ def rail_selection():
             if all(pairs[t, m]["status"] == "complete" for m in mounts):
                 order = sorted(mounts, key=lambda m: float(pairs[t, m]["C_peak_N"]))
                 assert order[0] == d10
+                baseline = float(pairs[t, ref]["C_peak_N"])
+                differences.append(baseline - float(pairs[t, d10]["C_peak_N"]))
+                percentages.append(100 * differences[-1] / baseline)
                 choice[t] = next((m for m in order if not failures[t, m]), None)
+        if folder == "rail_sensitivity":
+            assert len(differences) == 998
+            assert [round(f(differences), 3) for f in (min, median, max)] == [.584, .906, 1.309]
+            assert round(median(percentages), 2) == .50
+            print("Median paired advantage", median(differences), "N and", median(percentages), "%")
         return failures, choice
 
     base, before = screen("rail_sensitivity")
     rotated, after = screen("rail_sensitivity/geometry")
     assert Counter(before.values()) == {d10: 666, ref: 78, None: 254}
-    assert [sum(not base[t, m] for t in ramp) for m in mounts] == [692, 666, 646]
-    assert [sum(not rotated[t, m] for t in ramp) for m in mounts] == [643, 621, 577]
     # Remove only the reaction test. Incomplete comparisons remain ineligible.
-    relaxed = [sum(not (base[t, m] - {"min_R_N"}) for t in ramp) for m in mounts]
+    def passes(failures, tasks, allow_tension=False):
+        ignore = {"min_R_N"} if allow_tension else set()
+        return [sum(not (failures[t, m] - ignore) for t in tasks) for m in mounts]
+
+    assert passes(base, ramp) == [692, 666, 646]
+    assert passes(rotated, ramp) == [643, 621, 577]
+    relaxed = passes(base, ramp, allow_tension=True)
     assert relaxed == [692, 745, 646]
+    assert passes(rotated, ramp, allow_tension=True) == [643, 690, 577]
+    for duration, net in ((0, -23), (.0156, -25), (.08, 74)):
+        a, b, _ = passes(base, [t for t in ramp if ramp[t] == duration])
+        assert a - b == net
     ref_only = [t for t in ramp if not base[t, ref] and base[t, d10]]
     d10_only = [t for t in ramp if not base[t, d10] and base[t, ref]]
     assert (len(ref_only), len(d10_only)) == (78, 52)
@@ -86,6 +124,8 @@ def rail_selection():
     shared = before.keys() & after.keys()
     changes = [t for t in shared if before[t] != after[t]]
     assert (len(shared), len(changes)) == (982, 49)
+    assert passes(rotated, shared)[:2] == [641, 620]
+    assert passes(rotated, shared, allow_tension=True)[:2] == [641, 688]
     lost = Counter(tuple(sorted(rotated[t, before[t]])) for t in changes if after[t] is None)
     assert lost == {("gear_mm",): 41, ("peak_N",): 3, ("gear_mm", "peak_N"): 1}
     assert all(before[t] == ref and after[t] == d10 and base[t, d10] == {"min_R_N"}
@@ -111,6 +151,33 @@ def phase_coverage():
         (True, True): 8, (False, True): 10, (False, False): 6}
     assert sum(float(r["min_R_N"]) < 0 for r in focus if r["ranking"] == "lower") == 3
     print("Regular phases", len(regular), "Complete settings", len(complete))
+
+
+def local_heave():
+    pairs = list(rows("mount_heave/tables/pairs.csv"))
+    reference = next(r for r in pairs if r["pair"] == "target_0645")
+    assert reference["status"] == "complete" and round(float(reference["C_reaction_N"]), 2) == .67
+    distances = ("B_gear_m", "C_gear_m", "C_min_m", "C_max_m")
+    assert [round(1000 * float(reference[k]), 2) for k in distances] == [6.27, 6.45, -9.74, 23.19]
+    grid = [r for r in pairs if r["stage"] == "map"]
+    assert {float(r["phase_deg"]) for r in grid} == {91.5}
+    assert len({r["r"] for r in grid}) == 17 and len({r["zeta"] for r in grid}) == 11
+    counts = Counter(r["whole_label"] for r in grid)
+    assert counts == {"lower": 146, "undecided": 14, "higher": 27}
+    assert [float(r["zeta"]) for r in grid if r["whole_label"] == "higher"
+            and float(r["C_reaction_N"]) < 0] == [.1, .1]
+
+    sweep = {float(r["phase_deg"]): r for r in pairs if r["stage"] == "phase"}
+    assert len(sweep) == 91 and min(sweep, key=lambda p: float(sweep[p]["whole_pct"])) == 91.65
+    early, peak, late = (sweep[p] for p in (91.60, 91.65, 91.70))
+    assert float(early["B_cycle_N"]) < float(early["B_peak_N"])
+    assert peak["B_cycle_N"] == peak["B_peak_N"]
+    assert [float(r["B_peak_s"]) for r in (early, peak)] == [.134, .038125]
+    assert all(.105 < float(r["C_peak_s"]) < .106 for r in (early, peak, late))
+    assert [(round(float(r["B_peak_N"]), 2), round(float(r["C_peak_N"]), 2),
+             round(-float(r["whole_pct"]), 2)) for r in (peak, late)] == [
+        (63.51, 65.41, 2.98), (63.84, 65.63, 2.79)]
+    print("Local map", counts, "Largest relative increase", -float(peak["whole_pct"]), "%")
 
 
 def restarts():
@@ -143,17 +210,33 @@ def restarts():
 
 
 def state_contrasts():
-    starts = {int(r["bits"], 2): r for r in rows("n4/states/runs.csv")
-              if r["phase_deg"] == "91.5" and r["level"] == "3" and r["kind"] == "C"}
     bits = (8, 4, 2, 1)  # Base phase, closing speed, guide stroke, guide rate.
-    increments = {b: [] for b in bits}
-    for order in permutations(bits):
-        start = 0
-        for bit in order:
-            end = start | bit
-            delta = float(starts[end]["peak_N"]) - float(starts[start]["peak_N"])
-            increments[bit].append(delta)
-            start = end
+
+    def paths(level):
+        states = {int(r["bits"], 2): r for r in rows("n4/states/runs.csv")
+                  if r["phase_deg"] == "91.5" and r["level"] == level and r["kind"] == "C"}
+        assert len(states) == 16 and all(r["status"] == "complete" for r in states.values())
+        peaks = {i: float(r["peak_N"]) for i, r in states.items()}
+        changes, retained = {}, {}
+        for order in permutations(bits):
+            # Each one-hot bit is added once. Include both endpoints in the reaction check.
+            path = list(accumulate(order, initial=0))
+            changes[order] = {bit: peaks[b] - peaks[a] for bit, a, b in zip(order, path, path[1:])}
+            if all(float(states[i]["reaction_N"]) > 0 for i in path):
+                retained[order] = changes[order]
+        return states, changes, retained
+
+    _, _, coarse = paths("2")
+    starts, orders, fine = paths("3")
+    assert len(fine) == 8 and fine.keys() == coarse.keys()
+    assert all(max(order.index(2), order.index(1)) < order.index(8) for order in fine)
+    means = [mean(row[b] for row in fine.values()) for b in bits]
+    assert [round(x, 3) for x in means] == [3.464, .383, -1.307, .609]
+    assert max(abs(x - mean(row[b] for row in coarse.values()))
+               for x, b in zip(means, bits)) < .00006
+    print("Positive-reaction orders", len(fine), "Fine-grid means", means)
+
+    increments = {b: [row[b] for row in orders.values()] for b in bits}
     effects = []
     for bit, values in increments.items():
         assert len(values) == 24 and len(set(values)) == 8
@@ -168,17 +251,49 @@ def state_contrasts():
 
 def thrust():
     settings = {r["setting"]: r for r in rows("heave_limits/settings.csv")}
+    assert Counter(r["path"] for r in settings.values()) == {
+        "fixed": 12, "ratio": 14, "equal_A": 2, "equal_U": 2}
+    assert Counter(r["screen"] for r in settings.values()) == {
+        "admit": 27, "approach": 2, "travel+approach": 1}
     pairs = list(rows("heave_limits/tables/pairs.csv"))
     assert Counter(r["stage"] for r in pairs) == {"regular": 648, "local": 41, "target": 27}
     regular = [r for r in pairs if r["stage"] == "regular"]
     higher = [r for r in regular if r["label"] == "higher"]
     assert len(higher) == 19 and all(settings[r["setting"]]["ramp_ms"] == "80" for r in higher)
+    # Match a regular phase across thrust histories at the same two speeds and hardware.
+    def key(row):
+        s = settings[row["setting"]]
+        return tuple(float(s[k]) for k in ("Hz", "V_m_s", "U_m_s", "K_N_m", "c_N_s_m")) + (
+            float(row["phase_deg"]),)
+
+    matched = {(key(r), float(settings[r["setting"]]["ramp_ms"])): r for r in regular}
+    assert len(matched) == len(regular)
+    increases = {}
+    for long in higher:
+        cutoff, short = (matched[key(long), t] for t in (0, 15.6))
+        assert cutoff["label"] == short["label"] == "lower"
+        drop_b = float(cutoff["B_peak_N"]) - float(long["B_peak_N"])
+        drop_c = float(cutoff["C_peak_N"]) - float(long["C_peak_N"])
+        assert drop_b > max(0, drop_c)
+        if drop_c <= 0:
+            increases[long["pair"]] = round(-drop_c, 3)
+    assert increases == {"S13_P90": .727}
+    table = {r["pair"]: tuple(round(float(r[k]), 2) for k in ("B_peak_N", "C_peak_N", "pct"))
+             for r in regular if r["phase_deg"] == "90" and r["pct"]}
+    assert [table[f"S{i}_P90"] for i in (14, 15, 16, 10, 12, 13)] == [
+        (48.66, 43.71, 10.17), (46.42, 43.32, 6.67), (35.10, 38.97, -11.01),
+        (56.41, 47.86, 15.16), (52.88, 47.86, 9.49), (45.61, 48.58, -6.51)]
+    print("Passive increases from immediate cutoff to 80 ms (N)", increases)
     assert all(float(r["C_episode"]) == 1 and not r["C_release_s"] for r in higher)
     assert sum(float(r["C_cycle_N"]) > float(r["B_cycle_N"]) for r in higher) == 6
     assert sum(float(r["C_cycle_N"]) < float(r["B_cycle_N"]) for r in higher) == 13
     assert sum(r["setting"] == "S15" and r["label"] == "lower" for r in regular) == 24
     probes = {r["pair"]: float(r["pct"]) for r in pairs if r["pct"]}
     assert round(probes["S15_P90.75"], 2) == -1.70 and round(probes["S15_P91.5"], 5) == .03522
+    similarity = {r["case"]: (round(float(r["peak_pct"]), 3), r["peak_label"])
+                  for r in rows("n4/similarity/pairs.csv") if r["phase_deg"] == "92.61"}
+    assert similarity["original"] == similarity["scaled"] == (.434, "undecided")
+    assert similarity["heavy"] == (1.405, "lower")
     print("Regular increases", len(higher), "S15 midpoint", probes["S15_P90.75"])
 
 
@@ -188,6 +303,7 @@ if __name__ == "__main__":
     rail_controls()
     rail_selection()
     phase_coverage()
+    local_heave()
     restarts()
     state_contrasts()
     thrust()
