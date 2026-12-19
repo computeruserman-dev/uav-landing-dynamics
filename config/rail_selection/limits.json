@@ -1,0 +1,13 @@
+{
+  "study": "E05",
+  "baseline": "cc82eebed36b48c77d0a1ab01d5a16f48fed8f31",
+  "source": "data/rail_speed",
+  "phase_deg": [0, 45, 90, 135, 180, 225, 270, 315],
+  "descent_m_s": [0.5, 1.0, 1.5],
+  "peak_N": 200.0,
+  "leg_mm": 20.0,
+  "up_mm": 20.0,
+  "down_mm": [15.0, 20.0, 25.0, 30.0],
+  "guide": ["compression", "bilateral"],
+  "comparison": ["C25D25", "C20D10", "C20D50"]
+}

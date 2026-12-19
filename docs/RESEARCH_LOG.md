@@ -425,6 +425,14 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Verification** · The [editable diagram](../pics/research_story/landing_story_sources.zip) reproduced the 300 dpi PNG. Fresh checkout and [portable report](progress_report/landing_progress_sources.zip) builds rendered identically across all 11 pages at the [documented resolution](progress_report/README.md#build). Checked citations, equation numbers, links, bookmarks and figure inputs.
 - **Resume** · [H045](#h045) remains the numerical stopping point. Use the comparisons in the proposed Chapters 4–5 with the original sampling, travel and reaction limits. Hardware tests remain open.
 
+## H050
+
+**19 December 2026 · E05 rail design screen · [Issue #16](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/16) · [D042](DECISIONS.md#d042)**
+
+- **Scope** · [Protocol](research/rail_selection/protocol.md), [results](research/rail_selection/README.md), [tables](../data/rail_selection/) and [F4](../pics/rail_selection/selection.pdf). The H029 compression screen admitted 0, 3, 5 and 6 of 12 mounts with 15, 20, 25 and 30 mm of downward travel. The bilateral counts were 2, 6, 8 and 9. The example limits are hypothetical.
+- **Checks passed** · The [commands](../simulation/rail_selection/README.md) rebuilt H029 pairs and summaries byte for byte. [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) supplied 288 retained-step C replays for the missing reaction maxima. Both standalone smoke records matched. The archive and supplemental screens agreed. The [audit](research/rail_selection/check.py) reconstructed all 96 decisions and eight frontiers and rejected ten altered inputs. The first plot crowded two labels, corrected before archiving.
+- **Limits and next step** · The standalone replay was sampled at both retained steps, with no second 288-case rerun. Maximum reaction has no separate convergence or rating test. Keep the H029 short separation and its failed coarse attempt. Use the three D042 candidates on new inputs with fixed physical coefficients. N4 remains closed within D041.
+
 ## H054
 
 **19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D045](DECISIONS.md#d045)**
