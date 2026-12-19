@@ -2,7 +2,8 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H067](RESEARCH_LOG.md#h067) · 19 December 2026 · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [Chapters 4 and 5](../paper/chapters/landing_response.pdf), [evidence guide](../paper/chapters/README.md) and [archive checks](../paper/chapters/check_comparisons.py). Section 5.2 gives the four joint mass and stiffness outcomes. Section 5.6.3 and Appendix A require strictly positive reaction throughout each of five complete runs per order.
+- **Last saved handoff** · [H068](RESEARCH_LOG.md#h068) · 20 December 2026 · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · Keep the supplied assignment local under [D048](DECISIONS.md#d048). [H060](RESEARCH_LOG.md#h060) records the public repository instructions under [D047](DECISIONS.md#d047).
+- **Chapter draft** · [H067](RESEARCH_LOG.md#h067) · 19 December 2026 · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [Chapters 4 and 5](../paper/chapters/landing_response.pdf), [evidence guide](../paper/chapters/README.md) and [archive checks](../paper/chapters/check_comparisons.py). Section 5.2 gives the four joint mass and stiffness outcomes. Section 5.6.3 and Appendix A require strictly positive reaction throughout each of five complete runs per order.
 - **Progress report** · [H059](RESEARCH_LOG.md#h059) covers results through H058. [Report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence) refreshed at H064. Ten figures are shared with the thesis.
 - **Latest research** · [H058](RESEARCH_LOG.md#h058) · [D046](DECISIONS.md#d046) · [Sensitivity and independent tracks](research/rail_sensitivity/README.md). Use the [thesis evidence index](research/rail_sensitivity/evidence.md) with the linked review revisions. The following N4 summary is the pre-extension baseline.
 - **Rail controls** · [H057](RESEARCH_LOG.md#h057) · 19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison.
@@ -48,7 +49,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 
 ## Workspace inventory
 
-- `docs/` contains the supplied [assignment](assignment.docx), project records, the original [outline](research/research_scope_and_undermind_prompts.md) and [proposal](research/proposal.md). The evidence table is [evidence.csv](literature/evidence.csv).
+- `docs/` contains the [assignment requirements map](REQUIREMENTS.md), project records, the original [outline](research/research_scope_and_undermind_prompts.md) and [proposal](research/proposal.md). The evidence table is [evidence.csv](literature/evidence.csv).
 - `reference_papers/` contains retrieved literature, an [index](../reference_papers/index.csv) and [SHA-256 manifest](../reference_papers/SHA256SUMS). The originals are third-party material.
 - `data/literature/` contains plot readings. [docs/dynamics](dynamics/README.md) contains the working paper, source package and algebra checks. `pics/x500_landing/` contains the [model](../pics/x500_landing/physical_model.png) and [free bodies](../pics/x500_landing/free_bodies.png), their editable TikZ sources and the three-page figure sheet.
 - [Pilot configuration](../config/rail_pilot/benchmark.json), [numerical code](../simulation/rail_pilot/README.md), [results](../data/rail_pilot/), [response figure](../pics/rail_pilot/rail_response.pdf) and [editable plot](../pics/rail_pilot/plot.py) are separate from the literature readings. The formal thesis remains open.
