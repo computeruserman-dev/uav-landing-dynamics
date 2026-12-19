@@ -4,7 +4,7 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Progress report (PDF)](docs/progress_report/landing_progress.pdf) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Progress report through H058 (PDF)](docs/progress_report/landing_progress.pdf) · [LaTeX and page sources](docs/progress_report/README.md) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
 The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 
@@ -52,6 +52,8 @@ The solver sums all four foot forces at each instant and takes the largest total
 Three band-limited spatial records gave [216 paired comparisons](docs/research/rail_random/README.md) at two speeds and three descent rates. All three tested mounts reduced peak force on this sample. C20D10 had the lowest sampled worst force and C20D50 required the least downward travel. The [public measurement check](docs/research/rail_random/external.md) leaves calibration open.
 
 [Reproduction](simulation/rail_random/README.md) · [Input and response figure](pics/rail_random/rail_random.pdf)
+
+The [extended comparison](docs/research/rail_sensitivity/README.md) used 1,000 independent synthetic arrivals with mixed aircraft and approach inputs. C20D10 had the lowest peak on all 998 arrivals with complete comparisons. C25D25 met the illustrative 25 mm requirements most often, on 692 of 1,000 planned arrivals. Changing the [contact geometry](docs/research/rail_sensitivity/geometry.md) changed the lowest-force eligible choice on 49 of 982 shared arrivals. See pages 7–9 of the [report](docs/progress_report/landing_progress.pdf).
 
 ### Vessel comparison
 
