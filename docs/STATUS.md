@@ -2,7 +2,8 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H049](RESEARCH_LOG.md#h049) · 19 December 2026 · [Report and research diagram](progress_report/README.md) · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13). The latest numerical result remains [H045](RESEARCH_LOG.md#h045), checked at [H047](RESEARCH_LOG.md#h047) and [H048](RESEARCH_LOG.md#h048).
+- **Last saved handoff** · [H052](RESEARCH_LOG.md#h052) · 19 December 2026 · [E03 synthetic rail](research/rail_random/README.md) · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043). The 216 primary pairs share three spatial records.
+- **Previous report** · [H049](RESEARCH_LOG.md#h049) · 19 December 2026 · [Report and research diagram](progress_report/README.md) · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13). The N4 result remains [H045](RESEARCH_LOG.md#h045), checked at [H047](RESEARCH_LOG.md#h047) and [H048](RESEARCH_LOG.md#h048).
 - **Current position** · N4 numerical work is complete within the [declared scope](research/n4/protocol.md). The [map](research/n4/map.md) separates 46 complete regular settings, 23 incomplete settings and 15 screened settings. At 91.5° nominal arrival, the [angle change](research/n4/states.md) contributed more than the change in closing speed to the observed peak reversal.
 - **Review records** · [D036](DECISIONS.md#d036) defines the [review workflow](../AGENTS.md#5-issues-and-branches). [H041](RESEARCH_LOG.md#h041) covers the vessel checks and [H042](RESEARCH_LOG.md#h042) the speed sweep. [H040](RESEARCH_LOG.md#h040) and [H043](RESEARCH_LOG.md#h043) verify the mount study.
 - **Next action** · Use the [report](progress_report/landing_progress.pdf) and [diagram](../pics/research_story/README.md) to connect the [cross-study evidence](research/n4/evidence.md) to the [state controls](research/n4/states.md) in the proposed Chapters 4–5. Keep calibration, continuous boundaries and hardware validation open.
@@ -31,6 +32,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 | N2 | done | [H025](RESEARCH_LOG.md#h025) · [Solver](../simulation/rail_pilot/README.md) · [Checks](../data/rail_pilot/refinement.csv) | Verified the selected harmonic cases across time grids and horizons | Nonmonotone approach, broadband events | Recheck for each new input |
 | N3 | done | [H025](RESEARCH_LOG.md#h025) · [Results](research/rail_pilot/README.md) | Tested phase, speed, damping, roll and replay at one frequency | Wider ranges and experimental evidence | Extend the map |
 | N4 | done | [H045](RESEARCH_LOG.md#h045) · [Synthesis](research/n4/README.md) · [Reproduction](../simulation/n4/README.md) | Verified the phase map, travel and tension, 100 touchdown controls and two off-grid similarity cases | Hardware calibration and independent validation remain open | Carry the limits into the thesis |
+| E03 | done | [H052](RESEARCH_LOG.md#h052) · [Results](research/rail_random/README.md) · [Reproduction](../simulation/rail_random/README.md) | Verified spectral inputs, 72 primary arrivals and 132 supplementary pairs | Synchronized local motion and public channel calibration | Check independent records and parameter changes |
 
 ## Workspace inventory
 

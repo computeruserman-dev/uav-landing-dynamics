@@ -424,3 +424,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Diagram** · [Page 11](../pics/research_story/landing_story.pdf) connects the rail, vessel and prescribed-heave comparisons to the 91.5° example and the separate touchdown controls. The [builder](../pics/research_story/build.py) checks the annotations and extracts 721 force samples per curve. Corrected the vertical axis during plotting and checked both peak markers against the fine-grid records.
 - **Verification** · The [editable diagram](../pics/research_story/landing_story_sources.zip) reproduced the 300 dpi PNG. Fresh checkout and [portable report](progress_report/landing_progress_sources.zip) builds rendered identically across all 11 pages at the [documented resolution](progress_report/README.md#build). Checked citations, equation numbers, links, bookmarks and figure inputs.
 - **Resume** · [H045](#h045) remains the numerical stopping point. Use the comparisons in the proposed Chapters 4–5 with the original sampling, travel and reaction limits. Hardware tests remain open.
+
+## H052
+
+**19 December 2026 · E03 synthetic rail · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043)**
+
+- **Result** · Three [track records](../data/rail_random/quality.csv) produced 72 primary arrivals and 216 complete B/C comparisons. Sampled reductions were 16.73–20.96%. [Travel and force requirements](research/rail_random/README.md) occurred at different stations. Keep 132 supplementary comparisons separate.
+- **Checks** · [Commands](../simulation/rail_random/README.md) checked carrier, equations, cross level, 38 deterministic control rows including a guide stop, spectral variance, interpolation, two pilot pairs and 928 matrix integrations. Two fresh full runs matched byte for byte. The [audit](research/rail_random/audit.py) verified 348 pairs. [Figure](../pics/rail_random/rail_random.pdf) rebuilt identically.
+- **Limits** · An exact-zero touchdown assertion failed on a sub-picosecond bisection remainder. Use a 1 ps tolerance. An initial GPS range included the next ZIP header. The [reader](../simulation/rail_random/observed.py) now checks member lengths and CRC. [Observed diagnostics](research/rail_random/external.md) reproduced with cached ranges. Clock and units remain unresolved.
+- **Resume** · Check new independent seeds and perturbations separately. Seek synchronized local motion and calibrated guide, gear and thrust inputs before hardware interpretation.

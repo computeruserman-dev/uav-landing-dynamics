@@ -320,6 +320,14 @@ Use the [Level 2 target](research/research_scope_and_undermind_prompts.md#2-rese
 
 Use actual base angle, closure, guide displacement and guide rate for the [mechanism controls](research/n4/states.md). Preserve initial contact geometry by adjusting aircraft height and velocity. Compare the change over each donor interval, including interactions. A mixed state need not arise from a unique free approach. Preserve the rail-first scope and regard the [two scaling checks](research/n4/similarity.md) as internal tests of the symmetric model. Reopen the relevant comparison if measured inputs, unilateral guide support or other landing dynamics change those assumptions. Hardware suitability and continuous protection remain open.
 
+## D043
+
+**Synthetic input scope · 19 December 2026 · [H052](RESEARCH_LOG.md#h052) · E03**
+
+Extend [D024](#d024) with [synthetic rail records](research/rail_random/README.md). Retain the single-harmonic baseline. Share the spatial phases, nominal arrival and operating parameters across mounts. Limit the rigid-body response to 3 Hz because the retained coordinates omit structural flexure. Report discarded variance, a separate common spatial band and a location check. A shared speed comparison otherwise changes wavelength coverage. The relative stability window replaces a recurrence test only for broadband histories.
+
+Use the three H029 screening candidates without retuning. Record velocity, pitch and acceleration at the mounting point separately from guide motion. The [public pass](research/rail_random/external.md) has unresolved timing and scale. Revisit the band and one-way carrier assumption with flexible modes or synchronized measurements. Keep [D041](#d041) and the N4 sampling limits intact.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
