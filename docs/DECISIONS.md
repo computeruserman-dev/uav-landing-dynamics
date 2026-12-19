@@ -328,6 +328,20 @@ Use [D029](#d029) and [D031](#d031) to screen all 24 H029 tasks per mount under 
 
 The [25 mm screen](research/rail_selection/README.md) leaves five mounts with nonnegative reaction. For a reduced follow-up retain C25D25 as the reference, C20D10 for its lowest worst force and C20D50 for its shortest downward travel. Keep C20D25 and C25D50 in the initial results. This choice samples distinct design considerations, including the historical baseline even though another mount dominates it on the stated objectives. Revisit the selection with actual travel, reaction ratings, input records or revised hardware. No manufacturer or supervisor approval is assumed.
 
+## D043
+
+**Synthetic input scope · 19 December 2026 · [H052](RESEARCH_LOG.md#h052) · E03**
+
+Extend [D024](#d024) with [synthetic rail records](research/rail_random/README.md). Retain the single-harmonic baseline. Share the spatial phases, nominal arrival and operating parameters across mounts. Limit the rigid-body response to 3 Hz because the retained coordinates omit structural flexure. Report discarded variance, a separate common spatial band and a location check. A shared speed comparison otherwise changes wavelength coverage. The relative stability window replaces a recurrence test only for broadband histories.
+
+Use the three H029 screening candidates without retuning. Record velocity, pitch and acceleration at the mounting point separately from guide motion. The [public pass](research/rail_random/external.md) has unresolved timing and scale. Revisit the band and one-way carrier assumption with flexible modes or synchronized measurements. Keep [D041](#d041) and the N4 sampling limits intact.
+
+## D044
+
+**Stationary passive control · H053 · Issue #15**
+
+Extend D027 and D031 with zero-motion D while retaining C hardware and unloaded equilibrium. Use common grids within each difference of differences. H029 combines individually retained steps in one short-flight case, so use the matched 0.125 ms history there. Compare the interaction with the sum of absolute step changes and show the phase span. These are numerical and input diagnostics, not a hardware tolerance. Revisit if control laws or inputs change. See the [protocol](research/rail_controls/protocol.md).
+
 ## D045
 
 **Holdout estimand · H054 · Issue #18**

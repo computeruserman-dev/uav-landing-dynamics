@@ -1,0 +1,17 @@
+{
+  "baseline": "cc82eebed36b48c77d0a1ab01d5a16f48fed8f31",
+  "spatial_breaks_cpm": [0.005, 0.0187, 0.0474, 0.1533, 0.5],
+  "coefficient_mm": [0.000010544, 0.0035588, 0.019784, 0.00039488],
+  "exponent": [3.3891, 1.9271, 1.3643, 3.4516],
+  "spacing_cpm": 0.0005,
+  "max_Hz": 3.0,
+  "common_cap_cpm": 0.054,
+  "interpolation_s": 0.005,
+  "master_seed": 20261219,
+  "positions_m": [50, 193, 421, 684],
+  "speeds_m_s": [10, 55.55555555555556],
+  "descents_m_s": [0.5, 1.0, 1.5],
+  "mounts": ["B", "C25D25", "C20D10", "C20D50"],
+  "steps_s": [0.0005, 0.00025, 0.000125, 0.0000625],
+  "horizon_s": 16
+}

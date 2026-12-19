@@ -47,6 +47,12 @@ The solver sums all four foot forces at each instant and takes the largest total
 
 **Why track force and acceleration separately?** With the passive mount, extending the thrust decay from 15.6 to 80 ms after touchdown lowered the largest gear force across eight phases from 127.44 to 122.30 N. The largest upward acceleration rose from 44.43 to 50.15 m/s² because residual thrust also acts on the airframe. These [prescribed thrust histories](pics/rail_thrust/rail_thrust.pdf) test sensitivity. The [phase summaries](data/rail_thrust/summary.csv) do not establish an optimal motor shutdown time.
 
+### Synthetic rail records
+
+Three band-limited spatial records gave [216 paired comparisons](docs/research/rail_random/README.md) at two speeds and three descent rates. All three tested mounts reduced peak force on this sample. C20D10 had the lowest sampled worst force and C20D50 required the least downward travel. The [public measurement check](docs/research/rail_random/external.md) leaves calibration open.
+
+[Reproduction](simulation/rail_random/README.md) · [Input and response figure](pics/rail_random/rail_random.pdf)
+
 ### Vessel comparison
 
 For an assumed 0.10 m incident wave amplitude and zero forward speed, the passive mount reduced peak total gear force by **18.81–18.93%** over eight arrival phases. Removing pitch changed the passive peak by at most 0.47 N but changed the number of aircraft returns at four phases. Some separation margins were only micrometres. In a separate vertical-only comparison, matching peak base speed still left a wider range of force reductions at 1.25 Hz than at 0.125 Hz.
@@ -64,6 +70,12 @@ At 1.25 Hz and 0.80 m/s peak vertical base speed, a rebound set the rigid peak i
 At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad at damping ratio 0.10 lowered the first compression cycle peak by 22.00%. A second compression raised the force to 64.74 N versus 62.91 N for the rigid pad. Both the peak before first release and the whole-landing peak **increased by 2.90%**. With the same spring and damping ratio 0.25, the whole peak fell by 7.07% relative to rigid. This is a controlled heave simulation with a bilateral guide.
 
 [Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
+
+### Changing speed and thrust at fixed hardware
+
+At the same 91.5° nominal arrival and base-to-descent speed ratio 0.93, halving both speeds changed the 2.90% increase to a 1.99% reduction with immediate thrust cutoff. Prescribing an 80 ms thrust decay at the lower speed yielded a 15.54% increase. The [synthetic heave extension](docs/research/heave_limits/README.md) separates regular phases, targeted probes, guide tension and stopped pairs.
+
+[Phase and thrust figure](pics/heave_limits/limits.pdf) · [Rows S10, S14 and S16 at 91.5°](data/heave_limits/tables/pairs.csv) · [Reproduction](simulation/heave_limits/README.md)
 
 ### Holding touchdown fixed
 

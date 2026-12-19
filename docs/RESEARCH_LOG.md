@@ -433,11 +433,57 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks passed** · The [commands](../simulation/rail_selection/README.md) rebuilt H029 pairs and summaries byte for byte. [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) supplied 288 retained-step C replays for the missing reaction maxima. Both standalone smoke records matched. The archive and supplemental screens agreed. The [audit](research/rail_selection/check.py) reconstructed all 96 decisions and eight frontiers and rejected ten altered inputs. The first plot crowded two labels, corrected before archiving.
 - **Limits and next step** · The standalone replay was sampled at both retained steps, with no second 288-case rerun. Maximum reaction has no separate convergence or rating test. Keep the H029 short separation and its failed coarse attempt. Use the three D042 candidates on new inputs with fixed physical coefficients. N4 remains closed within D041.
 
+## H051
+
+**19 December 2026 · E07 sampled heave limits · [Issue #19](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/19) · [D038–D041](DECISIONS.md#d038)**
+
+- **Scope** · [Protocol](research/heave_limits/protocol.md), [report](research/heave_limits/README.md) and [figure](../pics/heave_limits/limits.pdf). Extended the synthetic comparisons from cc82eeb. H050 belongs to the concurrent [Issue #16](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/16).
+- **Evidence** · Of 648 regular pairs, 538 completed, 19 increased peak force and 110 reached a stop. The [paired data](../data/heave_limits/tables/pairs.csv) separate 27 targeted and 40 midpoint probes. At 91.5° and U/V = 0.93 the C peak changed from 2.90% higher at V = 1 m/s to 1.99% lower at 0.5 m/s after immediate thrust cutoff. An 80 ms decay at 0.5 m/s gave a 15.54% increase.
+- **Checks** · [Reproduction commands](../simulation/heave_limits/README.md) matched H039, H044 and H045 tables. The first audit imported the old replay module, corrected by naming the new module replay_limits. All 1,430 grid checks and 68 four-foot replays passed. Repeated the 2,660 integrations, replays, audit and figure exports with identical bytes. Ten altered copies were rejected.
+- **Resume** · Use the [sampled limits](research/heave_limits/README.md) with the H045 mechanism in Chapters 4–5. Preserve stops, reaction signs and uncalibrated thrust assumptions. These ideal heave probes cannot certify rail performance.
+
+## H052
+
+**19 December 2026 · E03 synthetic rail · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043)**
+
+- **Result** · Three [track records](../data/rail_random/quality.csv) produced 72 primary arrivals and 216 complete B/C comparisons. Sampled reductions were 16.73–20.96%. [Travel and force requirements](research/rail_random/README.md) occurred at different stations. Keep 132 supplementary comparisons separate.
+- **Checks** · [Commands](../simulation/rail_random/README.md) checked carrier, equations, cross level, 38 deterministic control rows including a guide stop, spectral variance, interpolation, two pilot pairs and 928 matrix integrations. Two fresh full runs matched byte for byte. The [audit](research/rail_random/audit.py) verified 348 pairs. [Figure](../pics/rail_random/rail_random.pdf) rebuilt identically.
+- **Limits** · An exact-zero touchdown assertion failed on a sub-picosecond bisection remainder. Use a 1 ps tolerance. An initial GPS range included the next ZIP header. The [reader](../simulation/rail_random/observed.py) now checks member lengths and CRC. [Observed diagnostics](research/rail_random/external.md) reproduced with cached ranges. Clock and units remain unresolved.
+- **Resume** · Check new independent seeds and perturbations separately. Seek synchronized local motion and calibrated guide, gear and thrust inputs before hardware interpretation.
+
+## H053
+
+**19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · [D044](DECISIONS.md#d044)**
+
+[Rail controls](research/rail_controls/README.md) extend H025 and H029 without replacing H045. The [rerun](../simulation/rail_controls/README.md) regenerated H025 and audited H029. The old uniform-grid failure remains separate. All 394 integrations reached recurrence by 16 s. First-period short flights required refinement. The independent reduced model, event gates, H028 stop, paired identities, nine mutation tests, reassembly and figure rebuild passed. An initial manifest incorrectly assumed temporary outputs were inside the repository. Portable result keys fixed this. The 288 interactions range from −0.165 to +0.176 N. Carry F1–F2 into Chapters 3–4 with the sampling and reaction limits. No physical calibration.
+
 ## H054
 
 **19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D045](DECISIONS.md#d045)**
 
 [Anchors and independent tracks](research/rail_sensitivity/README.md) use the separate #17 solver at e0d48ee. The [rerun](../simulation/rail_sensitivity/README.md) completed 17,188 integrations. The initial event export failed while selecting trace fields. The corrected pass reproduced the saved task, pair and event-bearing run files. All 48 H033 checks passed after including crossover rows. The 36 anchored rigid gear stops and four unresolved mixed comparisons remain outside rankings. Finer diagnostic gates passed on both affected tasks. The pad supplement separately excluded 16 guide stops. Stats, F5–F6 and archived inputs checked. See the [cross-study index](research/rail_sensitivity/evidence.md) for Chapter 5. Confirm real leg, thrust and guide properties before extrapolating.
+
+## H055
+
+**19 December 2026 · [Issue #19](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/19) · E07 review correction to [H051](#h051) · [D038–D041](DECISIONS.md#d038)**
+
+- **Correction** · H051 grouped both stopped members under one label and missed the transition between guide compression and extension at 270° and 285° in S13. Compare the type of stop for each member and [audit](research/heave_limits/audit.py) the full circular sampling independently. The new [S13_P277.5](../data/heave_limits/tables/exclusions.csv) ended at the B leg and C compression stops. The updated total is 716 pairs, including 41 midpoints and 127 excluded pairs across all stages. All 715 earlier pair rows and all rankings remain unchanged.
+- **Checks** · Two [complete runs](../simulation/heave_limits/README.md) reproduced 2,664 integrations, 1,432 grid checks and 68 four-foot replays byte for byte. Recomputed the replay peak changes and checked timing, episodes, energy and reaction fields. All 21 altered copies were rejected. F7 regenerated identically since the extra local phase is outside the plotted sets. Updated its input hashes.
+- **Resume** · Use the [revised counts](research/heave_limits/README.md) alongside the unchanged targeted speed and thrust results. No post-stop or hardware conclusions.
+
+## H056
+
+**19 December 2026 · E03 travel-stop review · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043)**
+
+- **Correction** · At ed9c3ca the [solver](../simulation/rail_random/landing.cpp) charged a full crossing step while omitting the terminal node from the trace and extrema. The corrected calculation truncates work and foot events at the first limit and includes the interpolated endpoint. In the 0.25 ms first-step test the normalized residual fell from 5.925 × 10⁻⁶ to 2.032 × 10⁻⁶.
+- **Checks** · The [commands](../simulation/rail_random/README.md) verified equations, carrier, cross level, 38 control rows, two pilot pairs and [eight stop tests](../data/rail_random/stops.csv), including H028 and a half-mass pad. Two fresh 928-integration runs matched byte for byte. All 348 pairs, histories and [F3](../pics/rail_random/rail_random.pdf) matched H052. Only the solver and control-check hashes changed in the existing [manifest](../data/rail_random/inputs.json).
+- **Limits and next step** · Stop diagnostics establish numerical agreement with H025. No post-stop dynamics are modelled. The [H052](#h052) calibration and sample limits remain. Repeat the endpoint checks before comparing additional travel-limited designs.
+
+## H057
+
+**19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](#h053) · [D044](DECISIONS.md#d044)**
+
+Corrected a 15° display offset in the rigid return bars of [F2](../pics/rail_controls/phase.pdf). The bars and passive markers now share the actual nominal phase coordinates. [Assembly](../simulation/rail_controls/README.md) runs the independent A/D tests before hashing the verifier and both comparison rows. The [audit](research/rail_controls/audit.py) checks the two independent peaks, the full table inventory and the secondary contrasts. Reused all 394 raw solves, reran the independent and interface tests and reproduced every CSV and F1 byte for byte. Two F2 exports agreed. Rejected 16 in-memory alterations and three disposable copies with missing, altered or unlisted independent results. No force or screening result changed. Use the corrected F2 for Chapter 4. Physical calibration remains open.
 
 ## H058
 

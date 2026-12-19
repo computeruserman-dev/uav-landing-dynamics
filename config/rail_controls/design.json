@@ -1,0 +1,10 @@
+{
+  "base": "cc82eebed36b48c77d0a1ab01d5a16f48fed8f31",
+  "cases": "data/rail_speed/pairs.csv",
+  "pilot": "config/rail_pilot/benchmark.json",
+  "priority": ["C25D25", "C25D10", "C20D10"],
+  "special": "V150_C25D10_P270",
+  "steps_s": [0.0005, 0.00025, 0.000125],
+  "cycles": [10,20,40],
+  "trace_s": 0.30
+}
