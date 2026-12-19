@@ -336,6 +336,12 @@ Extend [D024](#d024) with [synthetic rail records](research/rail_random/README.m
 
 Use the three H029 screening candidates without retuning. Record velocity, pitch and acceleration at the mounting point separately from guide motion. The [public pass](research/rail_random/external.md) has unresolved timing and scale. Revisit the band and one-way carrier assumption with flexible modes or synchronized measurements. Keep [D041](#d041) and the N4 sampling limits intact.
 
+## D044
+
+**Stationary passive control · H053 · Issue #15**
+
+Extend D027 and D031 with zero-motion D while retaining C hardware and unloaded equilibrium. Use common grids within each difference of differences. H029 combines individually retained steps in one short-flight case, so use the matched 0.125 ms history there. Compare the interaction with the sum of absolute step changes and show the phase span. These are numerical and input diagnostics, not a hardware tolerance. Revisit if control laws or inputs change. See the [protocol](research/rail_controls/protocol.md).
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
