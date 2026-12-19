@@ -10,6 +10,8 @@ work=$(mktemp -d)
 python3 -B docs/dynamics/check_equations.py
 python3 -B docs/dynamics/check_carriers.py
 python3 -B docs/research/rail_cross_level/check_cross_level.py
+python3 -B simulation/rail_random/check_stops.py "$work/stops.csv"
+cmp "$work/stops.csv" data/rail_random/stops.csv
 python3 -B simulation/rail_random/run.py "$work/pilot" --pilot
 python3 -B docs/research/rail_random/audit.py "$work/pilot"
 python3 -B simulation/rail_random/run.py "$work/full"
@@ -20,7 +22,13 @@ python3 -B pics/rail_random/plot.py "$work/figure"
 for f in "$work/figure/"*; do cmp "$f" "pics/rail_random/$(basename "$f")"; done
 ~~~
 
-Both commands build the solver in a temporary directory. [run.py](run.py) checks the deterministic controls and spectral inputs before the matrix. The pilot integrates B and C25D25 over the first two positions at 10 m/s, descent 1 m/s. The main run includes those cases again. The archive audit checks the specific realized two-grid matrix, including no exclusions. Altered designs or outcomes require a separate audit. Compiler, floating-point, compression or plotting environment changes can break byte identity. The figure reads the archive. The measured pass has an [independent command and provenance](../../docs/research/rail_random/external.md).
+The stop checks and the two matrix commands each build the solver in a temporary directory. [run.py](run.py) checks the deterministic controls and spectral inputs before the matrix. The pilot integrates B and C25D25 over the first two positions at 10 m/s, descent 1 m/s. The main run includes those cases again. The archive audit checks the specific realized two-grid matrix, including no exclusions. Altered designs or outcomes require a separate audit. Compiler, floating-point, compression or plotting environment changes can break byte identity. The figure reads the archive. The measured pass has an [independent command and provenance](../../docs/research/rail_random/external.md).
+
+## Terminal events
+
+[check_stops.py](check_stops.py) writes a separate [eight-row table](../../data/rail_random/stops.csv) for H056. Each case uses the 0° harmonic at 0.50 and 0.25 ms. The two guide controls are H028 C40D10 at 1 m/s descent and C25D25 at 1.5 m/s with pad mass, spring and damping each halved. Two rigid controls use 1250 N/m legs at 1.5 m/s and a deliberately short 0.15 mm gear limit at 1 m/s. The last case stops inside the first step on either grid. These diagnostics are outside the 348 paired comparisons.
+
+For a detected travel limit, the solver interpolates the state and rates to the earliest root, truncates work to that time and includes the terminal node in the trace and extrema. Later foot events are discarded. Whole-landing peaks stay blank. The check compares stop time, force, trace length, reached limit and energy residual against the [H025 implementation](../rail_pilot/model.py), along with the signed reaction extrema on the two guide cases. The residual columns divide the largest absolute energy imbalance by initial descent kinetic energy.
 
 ## Data contract
 

@@ -441,3 +441,11 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Checks** · [Commands](../simulation/rail_random/README.md) checked carrier, equations, cross level, 38 deterministic control rows including a guide stop, spectral variance, interpolation, two pilot pairs and 928 matrix integrations. Two fresh full runs matched byte for byte. The [audit](research/rail_random/audit.py) verified 348 pairs. [Figure](../pics/rail_random/rail_random.pdf) rebuilt identically.
 - **Limits** · An exact-zero touchdown assertion failed on a sub-picosecond bisection remainder. Use a 1 ps tolerance. An initial GPS range included the next ZIP header. The [reader](../simulation/rail_random/observed.py) now checks member lengths and CRC. [Observed diagnostics](research/rail_random/external.md) reproduced with cached ranges. Clock and units remain unresolved.
 - **Resume** · Check new independent seeds and perturbations separately. Seek synchronized local motion and calibrated guide, gear and thrust inputs before hardware interpretation.
+
+## H056
+
+**19 December 2026 · E03 travel-stop review · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043)**
+
+- **Correction** · At ed9c3ca the [solver](../simulation/rail_random/landing.cpp) charged a full crossing step while omitting the terminal node from the trace and extrema. The corrected calculation truncates work and foot events at the first limit and includes the interpolated endpoint. In the 0.25 ms first-step test the normalized residual fell from 5.925 × 10⁻⁶ to 2.032 × 10⁻⁶.
+- **Checks** · The [commands](../simulation/rail_random/README.md) verified equations, carrier, cross level, 38 control rows, two pilot pairs and [eight stop tests](../data/rail_random/stops.csv), including H028 and a half-mass pad. Two fresh 928-integration runs matched byte for byte. All 348 pairs, histories and [F3](../pics/rail_random/rail_random.pdf) matched H052. Only the solver and control-check hashes changed in the existing [manifest](../data/rail_random/inputs.json).
+- **Limits and next step** · Stop diagnostics establish numerical agreement with H025. No post-stop dynamics are modelled. The [H052](#h052) calibration and sample limits remain. Repeat the endpoint checks before comparing additional travel-limited designs.
