@@ -3,12 +3,12 @@
 A landing pad can reduce the force transmitted to the aircraft even on a
 stationary base. How much of that reduction survives when the base moves,
 and how much can be attributed to the motion itself? To separate these
-effects, this chapter first compares four landings at the same descent
-speed. It then examines how the timing of contact changes with arrival
-phase, rail wavelength and aircraft attitude relative to the pad. The
-final comparison replaces the periodic input with synthetic track
-profiles. The simulation inputs, histories and figures for both
-chapters are available in the accompanying numerical archive~\cite{Archive}.
+effects, we first compare four landings at the same descent speed. We
+then vary the arrival phase, rail wavelength and angular motion of the
+carrier to examine changes in the sequence of foot contacts. We extend
+the comparison to synthetic track profiles and assess what the available
+measurements can establish about the model. The numerical archive
+contains the simulation inputs and results for both chapters~\cite{Archive}.
 
 \section{Reference conditions and response measures}\label{sec:railreference}
 
@@ -66,12 +66,14 @@ frequency changes.
 % docs/research/rail_pilot/protocol.md, Operational rules. docs/research/rail_controls/protocol.md.
 The aircraft approaches level with its horizontal velocity matched to the
 vehicle. Thrust balances weight during descent and vanishes at the first
-closing contact. The nominal arrival time is the instant when the
-descending feet would reach the mean unloaded plane in free flight. Cases
-B and C share the base history, downward speed $V$ (also denoted $V_d$ in the figures) and nominal arrival
-phase, measured from the maximum of the upward base cosine. The passive
-pad begins in its unloaded steady response. Its displacement and velocity
-can change both the actual contact time and the closing speed.
+closing contact. Nominal arrival occurs when the descending foot tips
+would reach the mean unloaded plane in free flight. Cases B and C share
+the base history, downward speed $V$ (also denoted $V_d$ in the figures)
+and nominal arrival time. For harmonic inputs, we initialize the passive
+pad in its unloaded periodic steady state. The nominal arrival phase
+$\varphi$ is the base phase at nominal arrival, measured from maximum
+upward displacement. Pad motion can change the closing speed and the
+actual base phase $\psi_c$ at touchdown.
 
 For each case $j$, the observation window $\mathcal W_j$ starts at its own
 touchdown. The peak total gear force and its percentage reduction on the
@@ -95,17 +97,18 @@ the center of mass follows from the vertical balance
 \end{equation}
 where $T$ is thrust and $g$ is gravitational acceleration. After immediate
 cutoff, the largest upward acceleration coincides with the largest total
-gear force. It provides a consistency check on the force calculation. If
-thrust persists, the two maxima must be located separately.
+gear force. Both follow from the same balance, so their agreement checks
+internal consistency. If thrust persists, the two maxima must be located
+separately.
 
 The first compression cycle ends at full release or at the first minimum
 of summed compression after its first maximum, whichever occurs first.
 Several cycles may occur in the first contact episode. In the harmonic
 rail benchmark, a subsequent strike counts as an aircraft return only after
 a flight interval longer than $10\unit{ns}$ with all four gaps above
-$10\unit{nm}$ at its midpoint. The synthetic track solver retains the
-duration test and checks for at least one time step in flight with all
-four gaps above $10\unit{nm}$. An individual foot can
+$10\unit{nm}$ at its midpoint. For synthetic tracks, we retain the
+duration criterion and require all four gaps to exceed $10\unit{nm}$ at
+one or more sampled times within the flight interval. An individual foot can
 strike again while other feet still carry load. The calculation stops if
 any leg compresses by $30\unit{mm}$ or if the guide reaches
 $s=-20\unit{mm}$ or $+30\unit{mm}$. A stopped or numerically unresolved
@@ -122,8 +125,9 @@ rigid pad $0.970\unit{ms}$ before nominal arrival and the passive pad
 $1.032\unit{ms}$ before it. The closing speeds were $1.00007$ and
 $1.00014\unit{m/s}$, respectively. Despite the slightly faster encounter,
 the passive peak was lower by $31.294\unit{N}$, or $18.85\%$.
-Table~\ref{tab:railreference} shows that the change in support also
-advanced the force maximum and shortened the time to the first return.
+Switching from the rigid to the passive mount also advanced the force
+maximum and shortened the time to the first return
+(Table~\ref{tab:railreference}).
 
 \begin{table}[htbp]
 \centering
@@ -173,63 +177,76 @@ during the first flight, shaded gray.}
 % docs/dynamics/x500_landing.tex, Eq. (21). data/rail_frequency/inputs.csv, R at 1.25 Hz.
 % data/rail_pilot/replay.csv, nominal_base_deg=0,90,270 and step_s=0.00025.
 % data/rail_controls/factorial_pairs.csv, V100_C25D25_P000, P090 and P270.
-Before touchdown the vertical displacement amplitude of the pad was
-$1.066$ times that of the base. To isolate the effect of motion during
-contact, a separate calculation forced the surface to continue along this
-unloaded trajectory after touchdown. This preserved the four initial gaps
-and gap rates of C, while preventing the landing force from driving the
-pad. At $0\dg$ the replay produced a peak of $165.987\unit{N}$, close to
-the rigid value. At $0\dg$, $90\dg$ and $270\dg$ the replay differed from
-B by less than $0.07\unit{N}$ in each case. Allowing the pad to respond to
-the load reduced the peak by more than $31\unit{N}$ relative to each
-replay. The coupled response after contact thus accounts for most of the
-reduction at these three phases.
+Before touchdown the pad heave amplitude in C was $1.066$ times that of
+the base. To quantify the effect of contact loading on pad motion, we
+prescribed the unloaded pad trajectory beyond touchdown. This replay
+preserved the initial gaps and gap rates of C while suppressing the
+response of the pad to the gear forces. At $0\dg$ its peak of
+$165.987\unit{N}$ exceeded the rigid peak by only $0.001\unit{N}$ and
+the coupled passive peak by $31.295\unit{N}$. The comparison with B also
+includes differences in the prescribed surface motion after contact.
+At all three phases tested ($0\dg$, $90\dg$ and $270\dg$), allowing the
+pad to respond to contact reduced the peak by more than $31\unit{N}$
+relative to the replay, accounting for most of the observed reduction.
 
 \section{Descent speed and arrival phase}\label{sec:railphase}
 
 % data/rail_controls/factorial_pairs.csv, G0_N, Gv_N, I_N, reduction_pct, within_step_scale.
 % data/rail_controls/summary.csv, C25D25 at 1 m/s. docs/research/rail_controls/protocol.md.
-The stationary controls reveal how much of the force reduction depends on
-rail motion. Define the change in absolute benefit as
+The stationary controls reveal how much rail motion changes the absolute
+reduction in peak gear force, measured in newtons. The change is
 \begin{equation}
   I=(P_B-P_C)-(P_A-P_D)=(P_B-P_A)-(P_C-P_D).
   \label{eq:railinteraction}
 \end{equation}
-For the reference landing, the stationary benefit was $31.331\unit{N}$,
+For the reference landing, the stationary reduction was $31.331\unit{N}$,
 giving $I=-0.037\unit{N}$. The rail motion lowered the rigid peak slightly
 more than it lowered the passive peak. The small magnitude of $I$ is
 consistent with the peak base speed of only $7.47\unit{mm/s}$ relative to
 a descent speed of $1000\unit{mm/s}$.
 
-The sign of $I$ changed with phase. At $90\dg$, when the base was moving
-downwards at nominal arrival, the absolute benefit was $31.220\unit{N}$
+The computed sign of $I$ changed with phase. At $90\dg$, when the base was
+moving downwards at nominal arrival, the absolute reduction was $31.220\unit{N}$
 and $G=18.915\%$. At $270\dg$ the rising base gave a larger absolute
-benefit of $31.446\unit{N}$ but a smaller relative reduction of
+reduction of $31.446\unit{N}$ but a smaller relative reduction of
 $18.816\%$. The rigid peak in the denominator rose from $165.05$ to
 $167.12\unit{N}$. Thus an increase in the force removed can coexist with a
 decrease in the percentage removed.
 
 % data/rail_controls/factorial_pairs.csv, all 288 rows, min and max I at V150_C10D10_P090 and P270.
+% max(abs(I_N)/G0_N) at V050_C10D50_P270. All G0_N positive.
 % data/rail_speed/pairs.csv, grouped by speed_m_s. C_leg_mm, max_mm, negative_R, C_peak_episode.
 The wider comparison crossed $r=0.10$, $0.15$, $0.20$ and $0.25$ with
 $\zeta=0.10$, $0.25$ and $0.50$ at fixed pad mass. Each combination used
 eight nominal phases spaced by $45\dg$ at each of three descent speeds.
+
 All 288 moving pairs completed with lower passive peaks. Across this set,
 $I$ ranged from $-0.165$ to $+0.176\unit{N}$ (Figure~\ref{fig:railphase}).
-In ten cases its magnitude fell within the sum of the absolute changes in
-the four peaks under step refinement. The sign of the interaction in those
-cases remains uncertain. At $1\unit{m/s}$ and $0\dg$, the sole such
-case was C20D25 ($I=-0.0345\unit{N}$). The reference C25D25
-gave a resolved $I=-0.0370\unit{N}$.
+The stationary reduction $P_A-P_D$ was positive in every comparison.
+The largest value of $|I|/(P_A-P_D)$ was $0.93\%$, for C10D50 at
+$0.5\unit{m/s}$ and $270\dg$.
+
+% data/rail_controls/independent.csv, continuous_N minus node_N.
+% factorial_pairs.csv, V100_C20D25_P000 and V100_C25D25_P000, peak_change_sum_N.
+To assess sensitivity to the time step, we summed the absolute shifts in
+the four sampled peaks when the step was halved. In ten cases $|I|$ fell
+within this scale, leaving its sign uncertain. At $1\unit{m/s}$ and
+$0\dg$, only C20D25 met this criterion ($I=-0.0345\unit{N}$).
+For C25D25, the magnitude of $I=-0.0370\unit{N}$ exceeded the observed
+refinement scale of $0.0000022\unit{N}$. Yet independent continuous peak
+estimates for A and D exceeded the sampled values by $0.00355$ and $0.00171\unit{N}$,
+respectively. Step refinement alone gives no error bound. Interpreting
+small signed differences would require consistent peak refinement in
+all four histories.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{rail_controls/phase.pdf}
-\caption{Rail motion at three descent speeds. Top, change in benefit $I$
-for 12 mounts. For C25D25 the labels give stationary and moving benefits
-and the error bars show the sum of absolute changes in the four peaks
-under step refinement. Above each phase, $n$ counts uncertain signs
-of $I$ among the other eleven mounts.
+\caption{Rail motion at three descent speeds. The top row shows $I$
+for 12 mounts. For C25D25 the labels give stationary and moving force
+reductions and the bars show the sum of absolute peak shifts under step
+refinement. Above each phase, $n$ counts the other mounts with $|I|$
+within their respective refinement scales.
 The lower rows show changes in peak single-foot force and return count
 for the reference controls.}
 \label{fig:railphase}
@@ -267,11 +284,10 @@ $V$ (m/s) & $P_C$ (N) & $G$ (\%) & Leg (mm) & Stroke (mm) & $\min R<0$ \\
 % data/rail_speed/{refinement,short_flight}.csv, V150_C25D10_P270. data/rail_controls/factorial_pairs.csv, step_s.
 Peak agreement alone proved insufficient for the return counts. At
 $1.5\unit{m/s}$, $270\dg$ and C25D10, the $0.50\unit{ms}$ grid missed a
-flight lasting $0.241\unit{ms}$. Three successive halvings resolved it.
+flight lasting $0.241\unit{ms}$. The solver detected the flight at
+steps of $0.25$, $0.125$ and $0.0625\unit{ms}$.
 The four-way comparison used a common $0.125\unit{ms}$ step for this
-arrival and $0.25\unit{ms}$ elsewhere. Independent symmetric solutions for
-the stationary reference cases placed both continuous peaks within
-$0.004\unit{N}$ of the sampled values. Of the 394 integrations used for
+arrival and $0.25\unit{ms}$ elsewhere. Of the 394 integrations used for
 the four-way controls, 22 failed the recurrence test at $8\unit{s}$. All
 passed by $16\unit{s}$, with continuous compression and agreement between
 corresponding points of the final three periods. These checks address
@@ -296,39 +312,49 @@ points, respectively.
 
 In the rail comparison, varying the wavelength from $20$ to $4\unit{m}$ at
 fixed vehicle speed and $1\unit{mm}$ rail amplitude changed the phase
-delays between axles and the suspension response. With pitch retained, the
-widest range of $G$ over the eight phases occurred at $1.125\unit{Hz}$,
-where the peak center speed reached $20.885\unit{mm/s}$ and $G$ spanned
+delays between axles and the suspension response. With pitch retained,
+$1.125\unit{Hz}$ gave the widest phase range of $G$ among the eight
+frequencies tested. The peak center speed reached $20.885\unit{mm/s}$
+and $G$ spanned
 $0.225$ percentage points. At $2\unit{Hz}$ the corresponding values were
 only $0.234\unit{mm/s}$ and $0.007$ percentage points. The effect of
 changing wavelength therefore depended on the motion transmitted to the
 mounting point.
 
 % data/rail_frequency/pitch.csv, 64 paired R-H contrasts, C_strike_span_us and delta_C_peak4_N.
+% data/rail_frequency/onset_check.csv, all 128 rows. docs/research/rail_frequency/check_events.py, onset().
 % data/rail_roll/summary.csv, main 0.50 mrad, 0.65 Hz. data/rail_roll/local/runs.csv, C_P315_A0460_F065_R000 and A0470.
+% data/rail_roll/local/transient.csv, min_gap_max_um at step_s=0.00003125 for those two runs.
 % docs/research/rail_roll/README.md, Why one return disappears. data/rail_roll/events.csv, C_P315_A0500_F065_R000.
 Pitch produces opposite height changes at the front and rear feet even
 when the mount lies at the carbody center. Across 64 comparisons with the
 same rail heave and pitch either retained or suppressed, pitch split the
-first and last foot strikes in C by up to $45.20\unit{\mu s}$. The largest
-absolute change in its interpolated total peak on the finest grid was only
+first and last foot strikes in C by up to $45.20\unit{\mu s}$. A separate
+check over the first $60\unit{\mu s}$ with a $1\unit{\mu s}$ step and
+further subdivision at contact events preserved the strike order in all
+128 rigid and passive histories. On the finest grid, the largest absolute
+change in the interpolated total peak in C was only
 $0.026\unit{N}$. Neither the return count nor the ranking changed in these
 pitch comparisons.
 
-Roll had a stronger effect on the sequence of contacts. A separate test
-superposed $0.50\unit{mrad}$ roll at $0.65\unit{Hz}$ on the
-$1.25\unit{Hz}$ reference motion. The two inputs share a $20\unit{s}$
+Adding $0.50\unit{mrad}$ of carrier roll at $0.65\unit{Hz}$ to the
+reference heave and pitch changed the contact sequence at selected
+phases. The roll and $1.25\unit{Hz}$ rail input share a $20\unit{s}$
 period, so the calculation covered $80\unit{s}$. With four roll phases and
 eight base phases, 28 of 32 passive landings began on one foot under a
-$10\unit{ns}$ grouping tolerance. At $315\dg$ base phase and maximum
-positive roll at nominal arrival, one foot remained compressed while the
-other three lifted, reducing the aircraft return count from three to two.
-In a local amplitude sweep we evaluated $\max_t\min_i g_i(t)$ between
-$230$ and $270\unit{ms}$ after touchdown. This measure of clearance
+$10\unit{ns}$ grouping tolerance. At a nominal base phase of $315\dg$
+and maximum positive roll at nominal arrival, feet 2, 1 and 3 lifted
+in succession while foot 4 remained compressed. The aircraft returned
+twice, compared with three returns in the absence of roll.
+
+To locate this change, we varied the roll amplitude at the same base and
+roll phases and evaluated $\max_t\min_i g_i(t)$ between
+$230$ and $270\unit{ms}$ after touchdown. This maximum sampled clearance
 changed from $+0.255\unit{\mu m}$ at $0.46\unit{mrad}$ to $-0.448\unit{\mu
-m}$ at $0.47\unit{mrad}$. Such small clearances make the return count
-sensitive to foot geometry. The prescribed roll amplitudes do not define a
-physical tolerance.
+m}$ at $0.47\unit{mrad}$. Full separation occurred in this interval only
+at the smaller of these two amplitudes. The small margins suggest that
+foot-height tolerances could affect the contact sequence, a possibility
+that remains untested.
 
 \section{Landings on synthetic rail profiles}\label{sec:railprofiles}
 
@@ -354,18 +380,17 @@ at $0.5$ cycles/m. The high-speed input represents a mechanical excitation
 under assumed horizontal speed matching. It provides no evidence of flight
 capability at that speed.
 
-% data/rail_random/{summary,pairs}.csv, slow and fast. Common-band controls common_0_2_50, common_1_0_50.
+% data/rail_random/pairs.csv. Match slow and fast to common by seed, position_m, descent_m_s, mount.
+% Max absolute reduction_pct changes at common_0_2_50 and common_1_0_50, both C25D25.
 % data/rail_random/quality.csv, expected_acceleration_m_s2. Figure inputs in pics/rail_random/figure.json.
-Figure~\ref{fig:railprofiles} shows why the band matters. Restricting the
-slower case to the common spatial band lowered the predicted
-root-mean-square center acceleration from $13.63$ to $1.34\unit{mm/s^2}$.
-Removing short wavelengths thus had a large effect on acceleration even
-though they contributed little elevation variance. The largest
-corresponding shift in $G$ was $0.062$ percentage points. Comparing the
-two vehicle speeds over the common band gave a maximum difference of
-$0.104$ percentage points. The sensitivity of the input acceleration
-translated into only a small change in relative load reduction for these
-arrivals.
+Restricting the $10\unit{m/s}$ profiles to the common spatial band
+lowered the predicted root-mean-square vertical acceleration at the
+carbody center from $13.63$ to $1.34\unit{mm/s^2}$
+(Figure~\ref{fig:railprofiles}). The largest paired change in $G$ was
+$0.0612$ percentage points. The band change also altered displacement
+and velocity, so this comparison cannot isolate the contribution of
+acceleration. Over the common band, changing vehicle speed gave a
+maximum difference in $G$ of $0.104$ percentage points.
 
 \begin{figure}[tbp]
 \centering
@@ -381,15 +406,16 @@ $0.054$ cycles per meter.}
 
 % data/rail_random/runs.csv, variants slow and fast, step_s=0.00025, stable_s, peak_N, gear_mm, max_mm.
 % data/rail_random/pairs.csv, front_fast_0_0_100 vs fast_0_0_100, C25D25.
-Four stations per profile, two vehicle speeds and three descent speeds
-gave 72 primary arrivals. Each rigid history served three passive
-comparisons. All 216 pairs completed the $16\unit{s}$ window, with
-reductions of $16.73$--$20.96\%$. For these nonperiodic histories the
-stability check required all feet to remain engaged for $0.5\unit{s}$
-after the last return with normal speed magnitudes below $0.02\unit{m/s}$.
-All 288 primary histories met this criterion. The supplementary
-comparisons of bandwidth, mounting location and observation time were
-excluded from the primary counts.
+We reused each of three profiles at four stations, two vehicle speeds
+and three descent speeds. These 72 arrivals gave 72 rigid histories and
+216 passive histories. All 216 pairs completed the $16\unit{s}$ window,
+with reductions of $16.73$--$20.96\%$. All 288 histories met the
+post-return settling criterion. After the last return, all four feet
+remained engaged for at least $0.5\unit{s}$ with normal speed magnitudes
+below $0.02\unit{m/s}$. We excluded supplementary comparisons of bandwidth,
+mounting location and observation time from the primary counts.
+Section~\ref{sec:railholdout} considers independent track samples for
+each arrival.
 
 \begin{table}[htbp]
 \centering
@@ -422,16 +448,21 @@ $134.05\unit{N}$ at the higher vehicle speed.
 \section{Comparison with available measurements}\label{sec:measured}
 
 % docs/research/rail_random/external.md. data/rail_random/observed.csv, both clock_Hz rows.
+% simulation/rail_random/observed.py, diagnostics(). Vehicle 4313, 2016-04-21, group 1, pass 2, region 6.
 An independent cabin record illustrates the limits of comparison with
 measurements. The vertical acceleration channel in the front cabin of
 vehicle 4313 in the DR-Train dataset \cite{DRTrain} contains 143,361
 samples for the selected pass. The published $1600\unit{Hz}$ clock implies
 $89.6\unit{s}$, whereas the associated GPS record spans about
-$70\unit{s}$. An assumed $2048\unit{Hz}$ clock matches that duration but
-shifts the dominant spectral bin from $1.125$ to $1.250\unit{Hz}$. The
-clock and acceleration scale remain unresolved. Agreement with either
-simulated frequency cannot validate the vehicle input. A direct comparison
-would require calibrated, synchronized motion at the mounting point.
+$70\unit{s}$. An assumed $2048\unit{Hz}$ clock matches the GPS duration.
+We recomputed the spectrum at each assumed rate. We removed the mean,
+applied a $0.5$--$3\unit{Hz}$ Butterworth bandpass filter forward and
+backward, and discarded $10\unit{s}$ at each end. Welch spectra with
+$8\unit{s}$ Hann windows and $50\%$ overlap peaked at $1.125\unit{Hz}$
+for $1600\unit{Hz}$ sampling and at $1.250\unit{Hz}$ for $2048\unit{Hz}$.
+The clock and acceleration scale remain unresolved. Validating the
+vehicle input would require calibrated, synchronized motion measurements
+at the mounting point.
 
 % Zha18e.pdf pp. 23--27 and p. 36, Fig. 17a--b. data/literature/Zha18e_fig17_peak_readings.csv.
 % data/rail_controls/stationary_runs.csv, kind A, 0.25 ms, 1.0 and 1.5 m/s.
@@ -456,6 +487,8 @@ require the test mass, sensor position and gravity convention, the
 individual approach histories and a common sampling procedure. The
 plotted acceleration cannot independently establish the gear force
 or reproduce the unrestrained rebounds of the simulated aircraft.
+Likewise, computing acceleration from simulated forces in
+Eq.~\eqref{eq:railaccel} provides no independent experimental validation.
 
 The rail results support two distinct conclusions. In the reference case
 the mount reduced the peak mainly through its response to contact, with a

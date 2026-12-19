@@ -1,14 +1,33 @@
 \subsection{Separating base phase from closing speed}\label{sec:states}
 
 % data/n4/states/runs.csv and tables/edges.csv. docs/research/n4/states.md, How the phase enters.
-To separate the changes in the initial state, we took four quantities
-from the two free approaches. They were the actual base angle $\psi_c$
-at touchdown, the closing speed $q$, the stroke $s$ and the guide rate
-$u=\dot{s}$. Each quantity could take its value from either approach.
-At each of five nominal phases this gave 16 passive starts and four
-compatible rigid starts with $s=u=0$. We integrated these 100 initial
-conditions on two time grids. A mixed state need not occur
-in a free approach.
+We described touchdown by the actual base phase $\psi_c$, closing
+speed $q$, guide stroke $s$ and guide rate $u=\dot{s}$. Each coordinate
+took its value from the free approach of B or C10. At each of five
+nominal phases this gave $2^4=16$ passive starts and four compatible
+rigid starts with $s=u=0$. We integrated all 100 starts on two time
+grids. A mixed state need not occur in a free approach.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{n4/states/states.pdf}
+\caption{At $\varphi=91.5\dg$, changing $\psi_c$ from $107.70\dg$ to
+$118.10\dg$ gives (a) a $3.464\unit{N}$ difference between sampled peaks
+and (b) a maximum difference of $4.040\unit{N}$ at equal elapsed time
+after touchdown on the $0.25\unit{ms}$ traces. (c) Mean peak changes
+over 24 orders and ranges of eight contrasts. (d) Diamonds sum guide and state effects at five
+nominal phases shown as categories. Positive changes raise the peak.}
+\label{fig:states}
+\end{figure}
+
+Starting with all four B values, we substituted the C10 values one at a
+time while keeping the post-contact mount fixed at C10. Each change in
+whole-landing peak depends on which coordinates have already changed.
+We averaged the change for each coordinate over all $4!=24$ orders.
+Each coordinate has eight contrasts, one for each combination of the
+other three coordinates. With $k$ values already replaced, a contrast
+occurs in $k!(3-k)!$ orders. The ranges in Figure~\ref{fig:states}c
+span those $2^3$ combinations. They are not confidence intervals.
 
 For a level aircraft in vertical descent, let $z$ be the height of the aircraft center of mass
 and $h$ the vertical distance to the unloaded tips. Set
@@ -34,52 +53,64 @@ acceleration for both phases. The initial slope of the force is also
 identical, $4k_g q(1+\alpha_g q)$. The difference develops as the
 base acceleration drives the guide in Eq.~\eqref{eq:guiderate}.
 
-\begin{figure}[tbp]
+% data/n4/states/tables/effects.csv and edges.csv. Level 3, 91.5 degrees.
+% C0011 to C1011 and C0111 to C1111 have positive reactions at both endpoints.
+\begin{table}[htbp]
 \centering
-\includegraphics[width=\linewidth]{n4/states/states.pdf}
-\caption{At $\varphi=91.5\dg$, changing $\psi_c$ from $107.70\dg$ to
-$118.10\dg$ gives (a) a $3.464\unit{N}$ difference between sampled peaks
-and (b) a maximum difference of $4.040\unit{N}$ at equal time on the
-$0.25\unit{ms}$ traces. (c) Mean peak changes over 24 orders and ranges
-of eight contrasts. (d) Diamonds sum guide and state effects at five
-nominal phases shown as categories. Positive changes raise the peak.}
-\label{fig:states}
-\end{figure}
+\caption{Changes in whole-landing peak force at $\varphi=91.5\dg$
+with C10 hardware. The last column counts contrasts with positive
+guide reaction throughout both histories.}
+\label{tab:stateeffects}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrc@{}}
+\toprule
+Coordinate changed & Mean over orders (N) & Minimum (N) & Maximum (N) & Positive reaction \\
+\midrule
+Base phase $\psi_c$ & $+3.478$ & $+3.433$ & $+3.521$ & 2/8 \\
+Closing speed $q$   & $+0.391$ & $+0.359$ & $+0.424$ & 5/8 \\
+Guide stroke $s$    & $-1.343$ & $-1.451$ & $-1.233$ & 4/8 \\
+Guide rate $u$      & $+0.624$ & $+0.556$ & $+0.691$ & 4/8 \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-% data/n4/states/tables/effects.csv, 91.5 angle and closure. data/n4/states/trace.csv, 0.10575 s.
-% The two positive-reaction angle changes are C0011 to C1011 and C0111 to C1111.
-Changing the base angle from $107.70\dg$ to $118.10\dg$ raised the
-peak by 3.43--$3.52\unit{N}$ over the eight combinations of the other
-coordinates (Figure~\ref{fig:states}). Changing the closing speed from
-0.1140 to $0.1235\unit{m/s}$ at fixed values of the remaining
-coordinates raised it by only 0.36--$0.42\unit{N}$. Two of the eight
-angle comparisons maintained positive reaction at both endpoints.
-One of these used the natural passive values of $q$, $s$ and $u$.
-The sampled peaks occurred at different times and their difference
-agreed with the fine-grid peak difference to $0.001\unit{N}$.
-The simultaneous difference was largest at $84\unit{ms}$. At the
-second trace's sampled peak ($105.75\unit{ms}$), the gap between
-forces was $3.47\unit{N}$. The extra $0.348\unit{mm}$ compression per
-leg accounts for about $3.48\unit{N}$ through the elastic term alone.
+Every order connects the same endpoints. Before rounding, the four
+means in Table~\ref{tab:stateeffects} sum to the state change of
+$+3.14946\unit{N}$ at $91.5\dg$. Including the $-1.32\unit{N}$ change
+from releasing the guide at B's state gives the net $+1.83\unit{N}$
+in Section~\ref{sec:restart}. Individual contributions can vary
+with the replacement order.
 
-These differences depend on the intervals covered by the two
-approaches. For instance, at $90\dg$ nominal phase the change to
-the passive touchdown angle occurred in the opposite direction and
-lowered the peak for all eight combinations. The comparison at
-$91.5\dg$ establishes a local sensitivity to the timing of base
-acceleration. It gives no universal ordering of phase and closing
-speed effects.
+% data/n4/states/{runs,trace}.csv, 91.5_C0111_3 and 91.5_C1111_3.
+One of the two phase contrasts with positive reactions used the
+natural C10 values of $q$, $s$ and $u$. Holding these fixed while
+changing $\psi_c$ reduced the inertial descent speed from 1.066 to
+$1.000\unit{m/s}$. The two sampled maxima occurred at different times
+and differed by $3.464\unit{N}$ (Figure~\ref{fig:states}a). Subtracting
+the forces at equal elapsed times after their respective touchdowns
+gave a maximum difference of $4.040\unit{N}$ at $84\unit{ms}$
+(Figure~\ref{fig:states}b). At the second trace's peak at
+$105.75\unit{ms}$, the extra $0.348\unit{mm}$ compression per leg
+accounted for about $3.48\unit{N}$ through the elastic term alone.
+The total force difference at that instant was $3.47\unit{N}$.
 
+The $+3.478\unit{N}$ mean for phase exceeded the $+0.391\unit{N}$
+mean for closing speed over the intervals sampled at $91.5\dg$.
+At $90\dg$ the change to the passive touchdown phase went in the
+opposite direction and lowered the peak in all eight contrasts.
+The ordering depends on the coordinates and approach states chosen.
+
+\FloatBarrier
 \section{Speed, thrust and the limits of transfer}\label{sec:transfer}
 
 % data/heave_limits/settings.csv and tables/pairs.csv. Target rows S10, S12--S16, S25.
-Keeping $U/V$ constant preserves the relative speed scale of the
-unloaded harmonic approach at fixed frequency and hardware. It does
-not preserve the response after touchdown. Table~\ref{tab:ramps}
-compares two descent speeds at $U/V=0.93$ for the $5\unit{Hz}$ pad
-with $\zeta=0.10$. Thrust either vanished at contact or fell linearly
-from the aircraft weight to zero over the stated interval. Each
-attachment used its own contact time.
+At fixed hardware and frequency, the speed ratio $U/V=1/\lambda$
+sets the relative speed scale of the unloaded approach. Does matching
+it also preserve the load ranking? Table~\ref{tab:ramps} compares two
+descent speeds at $U/V=0.93$ for the $5\unit{Hz}$ pad with
+$\zeta=0.10$. Thrust either vanished at touchdown or fell linearly
+from $mg$ to zero over a time $t_d$ measured from each system's own
+touchdown.
 
 \begin{table}[htbp]
 \centering
@@ -103,24 +134,15 @@ $V$ (m/s) & $U$ (m/s) & 0 ms & 15.6 ms & 80 ms\\
 Halving both speeds under immediate cutoff changed the increase of
 2.90\% to a reduction of 1.99\%. At the lower speed an
 $80\unit{ms}$ decay restored amplification, now by 15.54\%.
-The timing of the governing peak also varied. At $V=0.05\unit{m/s}$
-and $U=0.0465\unit{m/s}$ with the same $80\unit{ms}$ decay,
-the rigid and passive peaks were 27.31 and $30.56\unit{N}$.
-Both occurred in the first compression cycle. In this case the
-passive peak was already higher in the initial pulse.
 
-% data/heave_limits/tables/{summary,pairs,exclusions,checks}.csv. Includes S13_P277.5.
-Three settings failed the approach screen. Of the remaining 27,
-25 used $1.25\unit{Hz}$ and two used $0.625\unit{Hz}$. Each admitted
-setting covered 24 regular phases. Of 648 regular pairs, 110 reached a travel limit. Among the
-remaining 538, the passive peak was lower in 517, higher in 19 and
-undecided in two. The 27 targeted comparisons at $91.5\dg$ and 41
-additional midpoints were kept separate. These added 17 stopped
-pairs, bringing the total to 127 exclusions in 716 comparisons.
-Fifty pairs reused earlier histories, so combining this sweep with
-Figure~\ref{fig:map} would count some inputs twice. The largest
-relative force change between accepted grids in the sweep was below
-0.0073\%. This agreement concerns time resolution within the model.
+% data/heave_limits/tables/{summary,pairs,exclusions,checks}.csv. Keep stage=regular separate.
+Three of 30 settings failed the approach check. Of the 27 admitted
+settings, 25 used $1.25\unit{Hz}$ and two used $0.625\unit{Hz}$.
+Each covered 24 regular phases. Travel limits excluded 110 of the 648
+pairs. Of the 538 complete pairs, 517 showed reduction, 19 showed
+amplification and two were undecided. Panels (a) and (c) of
+Figure~\ref{fig:limits} cover $360+264-24=600$ distinct pairs. The
+remaining 48 belong to the two lower-frequency settings.
 
 \begin{figure}[tbp]
 \centering
@@ -136,54 +158,93 @@ Stopped pairs have no ranking.}
 \label{fig:limits}
 \end{figure}
 
-% S15 at 90.75 degrees and 91.5 degrees. data/n4/similarity/{settings,pairs,runs}.csv, 92.61.
-The sample spacing matters even for a setting with full coverage.
-At $V=0.5\unit{m/s}$ and $15.6\unit{ms}$ decay, the passive peak was
-lower at all 24 regular phases (Figure~\ref{fig:limits}). At $91.5\dg$
-the reduction was only $+0.03522\%$, inside the $\pm0.5\%$ guard.
-At $90.75\dg$, midway between $90\dg$ and $91.5\dg$, the passive peak
-was higher.
-A favorable result at every regular phase consequently provides
-limited evidence about nearby arrivals.
+\Needspace{6\baselineskip}
+All 19 regular increases occurred with $80\unit{ms}$ decay. The passive
+system remained in contact from touchdown to the end of each record. In six pairs the
+passive peak was already higher in the first cycle. In the other 13
+the first-cycle peak was lower, but the force later exceeded the rigid
+whole-landing peak during uninterrupted contact. A separate $91.5\dg$ probe
+at $V=0.05\unit{m/s}$ and $U=0.0465\unit{m/s}$ with $80\unit{ms}$
+decay illustrates the first pattern. Both systems peaked in the first
+cycle, at $27.31\unit{N}$ for B and $30.56\unit{N}$ for C.
 
-The dependence on absolute speed can be seen by measuring length
-in units of $U/\Omega$ and time in units of $1/\Omega$. Gravity
-then enters Eq.~\eqref{eq:compression} through $g/(U\Omega)$, and
-the rate term in the leg force through $\alpha_g U$. Halving $U$
-doubles the former and halves the latter. The normalized travel
-available before a stop also doubles. Equal $V/U$, $r$ and $\zeta$
-therefore leave several independent properties of the landing
-unspecified.
+% simulation/heave_limits/limits.py, midpoints(). Include the last-to-first interval.
+After adding a $91.5\dg$ probe to each setting, we checked adjacent
+phases around the full circle, including the interval across $0\dg$.
+We bisected an interval once if the guarded class, raw sign of $G$ or
+either stop type changed, or if either endpoint was undecided. The 27
+probes and 41 midpoints added 17 stopped pairs, bringing the total to
+127 exclusions in 716 comparisons. Fifty pairs reused earlier histories
+and must not be counted twice across studies.
 
-Two further calculations at nominal phases of $90.73\dg$ and
-$92.61\dg$ tested this distinction under immediate cutoff. Let $T_s=1.2$ and $M_s=1.3$ be the time and mass scale factors.
-Multiplying lengths and travel limits by $T_s^2$, velocities by $T_s$,
-stiffnesses by $M_s/T_s^2$ and $C_p$ by $M_s/T_s$, while dividing
-both $\Omega$ and $\alpha_g$ by $T_s$, preserved the normalized response
-with the scaled masses and time. Doubling only $m_p$, $K_p$ and $C_p$ preserved the unloaded motion
-while halving $m/m_p$. At $92.61\dg$ the reduction changed from
-0.434\%, inside the guard, to 1.405\%. Minimum guide reaction
-changed from $-1.78$ to $+18.95\unit{N}$. The same approach can
-therefore lead to different demands on the restraint.
+% data/heave_limits/tables/pairs.csv, S15 regular, S15_P90.75 and S15_P91.5.
+The largest relative change in peak force between accepted time grids
+was below 0.0073\%. Refining the time step tests the integration at a
+given arrival phase. It leaves gaps between sampled phases. At
+$V=0.50\unit{m/s}$, $U=0.465\unit{m/s}$ and $t_d=15.6\unit{ms}$,
+all 24 regular phases showed reduction. At $91.5\dg$,
+$G=+0.03522\%$ fell inside the guard. At the intervening $90.75\dg$
+midpoint, $G=-1.70\%$ showed amplification.
+
+% simulation/heave_limits/thrust.patch, thrust() and rhs().
+\Needspace{9\baselineskip}
+During thrust decay the right-hand side of Eq.~\eqref{eq:compression}
+includes the additional term $-T(t)/m$. With length and time scales
+$U/\Omega$ and $1/\Omega$, respectively, the combined gravity and
+thrust term becomes
+\[
+ \frac{g}{U\Omega}\left[1-\frac{T(t)}{mg}\right],
+ \qquad T(t)=mg\max(0,1-t/t_d)\quad(t_d>0,\ t\geq 0).
+\]
+At $1.25\unit{Hz}$, decay times of 15.6 and $80\unit{ms}$ give
+$\Omega t_d=0.123$ and 0.628, respectively. Halving both speeds at
+fixed frequency and decay time leaves $\Omega t_d$ unchanged. It
+doubles $g/(U\Omega)$ and the normalized travel available before a
+stop, and halves the leg rate parameter $\alpha_g U$.
+
+% data/n4/similarity/{settings,pairs,runs}.csv, original, scaled and heavy at both phases.
+We checked similarity under immediate cutoff at $90.73\dg$ and
+$92.61\dg$. For time and mass factors $T_s=1.2$ and $M_s=1.3$, we
+multiplied masses by $M_s$, lengths and travel limits by $T_s^2$,
+velocities and the observation time by $T_s$, stiffnesses by
+$M_s/T_s^2$ and $C_p$ by $M_s/T_s$. We divided $\Omega$ and
+$\alpha_g$ by $T_s$. The original and fully scaled systems gave
+the same $G$ at the two phases tested, $-1.707\%$ and $+0.434\%$,
+respectively. Doubling only $m_p$, $K_p$ and $C_p$ preserved the
+unloaded motion but halved $m/m_p$. The corresponding values became
+$-1.642\%$ and $+1.405\%$. At $92.61\dg$ the minimum guide reaction
+changed from $-1.78$ to $+18.95\unit{N}$.
 
 \FloatBarrier
 \section{Implications for pad design}\label{sec:implications}
 
-The rail comparison suggests a sequence for evaluating a proposed
-mount. Establish the usable stroke about the installed equilibrium
-and the permissible directions of support force. Check the entire
-landing against those constraints, then compare the peak loads of the
-remaining candidates. For example, the preference for C20D10 over
-C25D25 on peak force alone did not survive the requirement to qualify
-as often as possible across the mixed arrivals. The measured
-distribution of thrust decay and approach conditions would matter
-to that choice.
+The preferred rail mount depended on the objective
+(Section~\ref{sec:railholdout}). C20D10 gave the lowest peak gear
+force on all 998 mixed rail arrivals
+with complete results for all three mounts. For a fixed installation
+with $25\unit{mm}$ of downward travel and a nonnegative guide reaction
+required throughout, C25D25 met all limits on 692 of the 1,000 planned
+arrivals, compared with 666 for C20D10. Allowing tension in the same
+histories reversed the ranking, with 745 qualifying arrivals for C20D10
+and 692 for C25D25. Selecting a mount requires a guide specification
+and representative approach and thrust records.
 
-The controlled heave results show why a test must capture the full
-force history. A second compression can govern before any foot
-separates, even within the travel limits. Testing this mechanism
-requires synchronized measurements of local base motion, guide
-displacement and reaction, individual foot loads, attitude and thrust.
-An accelerometer record also needs a known sensor location and gravity
-convention. The sampled numerical rankings alone cannot establish a
-flight envelope or a guide load rating.
+A test that ends after one compression can miss an increase in force.
+At $91.5\dg$ with $V=1\unit{m/s}$, $U=0.93\unit{m/s}$ and immediate
+cutoff, the mount with $r=0.25$ and $\zeta=0.10$ reduced the first-cycle
+peak by 22.00\%. A second compression before full release raised the
+whole-landing peak by 2.90\% relative to the rigid pad
+(Figure~\ref{fig:local}a).
+
+A test that covers the full landing can still miss an adverse phase.
+With both speeds halved and $15.6\unit{ms}$ thrust decay, the same
+mount reduced the peak at all 24 regular phases, yet increased it by
+1.70\% at $90.75\dg$ (Section~\ref{sec:transfer}). Tests should resolve
+successive compressions and sample arrival phase more densely at low
+closing speeds.
+
+A direct test would synchronize measurements of local base motion,
+guide travel and reaction, individual foot loads, aircraft attitude
+and thrust. Interpreting an accelerometer signal also requires its
+location and gravity convention. Establishing an operating envelope
+or a guide load rating requires measurements on the intended hardware.
