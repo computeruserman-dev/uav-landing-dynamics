@@ -1,119 +1,189 @@
-"""Render from archived nodes and paired contrasts only."""
+"""Reference landings and phase contrasts from the archived rail study."""
 import csv
-import hashlib
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+
 import matplotlib as mpl
 mpl.use('Agg')
-import matplotlib.pyplot as plt
+from matplotlib import pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'pics/landing_figures'))
-import style as st
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'pics/landing_figures'))
+import plates as st
 
-source,out=map(Path,sys.argv[1:])
-out.mkdir()
-mpl.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
-                     'axes.edgecolor':'#bac3cc','axes.titlelocation':'left','pdf.fonttype':42})
-st.typography()
-colors=['#667281','#007099','#bb501d','#058476']
-used={}
+RUNS = {'A': 'V100_A', 'D': 'V100_D_C25D25',
+        'B': 'V100_B_P000', 'C': 'V100_C25D25_P000'}
 
 
-def read(name):
-    path=source/(name+'.csv')
-    used[name]=hashlib.sha256(path.read_bytes()).hexdigest()
-    with path.open() as f:
-        return list(csv.DictReader(f))
+def column(rows, key):
+    return np.array([float(r[key]) for r in rows])
 
 
-def save(fig,name):
-    fig.savefig(out/(name+'.pdf'),metadata={'CreationDate':None})
-    fig.savefig(out/(name+'.png'),dpi=240)
-    plt.close(fig)
+def reference(traces, runs):
+    fig, axes = plt.subplots(2, 2, figsize=st.SIZE(110), sharex=True)
+    fig.subplots_adjust(left=.097, right=.977, top=.863, bottom=.112, hspace=.59, wspace=.28)
+    for j, group in enumerate(('AD', 'BC')):
+        force, stroke = axes[:, j]
+        motion = ('Stationary base', 'Moving base')[j]
+        st.heading(force, 'ab'[j], motion, ('1 m/s', '1 m/s, 0° nominal')[j], pad=21)
+        st.heading(stroke, 'cd'[j], 'Pad stroke in ' + group[1], 'C25D25', pad=21)
+        handles = []
+        # Narrow triangles separate the two release events only 5 ms apart.
+        triangle = [(-.58, .8), (.58, .8), (0, -.8), (-.58, .8)]
+        for case in group:
+            passive = case in 'DC'
+            row, = [r for r in runs if r['run'] == RUNS[case] and float(r['step_s']) == .00025]
+            assert row['status'] == 'resolved' and not row['stop'] and row['kind'] == case
+            assert np.isclose(float(row['duration_s']), 16) and float(row['speed_m_s']) == 1
+            samples = [r for r in traces if r['kind'] == case]
+            time = column(samples, 'elapsed_s') * 1000
+            load = column(samples, 'force_N')
+            np.testing.assert_allclose(time, np.arange(1201) * .25, rtol=0, atol=1e-8)
+            color, ls = {'D': (st.TEAL, '-'), 'C': st.DAMPERS['C25']}.get(case, st.RIGID)
+            label = ('Passive ' if passive else 'Rigid ') + case
+            handles.append(force.plot(time, load, color=color, ls=ls, lw=1.2, label=label)[0])
+            peak = float(row['peak_N'])
+            peak_t = float(row['peak_s']) * 1000
+            release = float(row['release_s']) * 1000
+            np.testing.assert_allclose((time[load.argmax()], load.max()), (peak_t, peak))
+            force.plot(peak_t, peak, 'o', color=color, mec='white', mew=.5, ms=4.5, zorder=5)
+            xy = (63, 126) if passive else (63, 174)
+            st.leader(force, f'{peak:.2f} N', (peak_t, peak), xy, color)
+            force.plot(release, 0, marker=triangle, color=color, mec='white', mew=.43, ms=4.3, zorder=5)
+            if not passive:
+                continue
+            # Flight intervals are taken from located events, independent of the trace grid.
+            recontact = float(row['first_recontact_s']) * 1000
+            travel = column(samples, 'stroke_mm')
+            peak_s = float(row['stroke_max_m']) * 1000
+            at_s = float(row['stroke_peak_s']) * 1000
+            np.testing.assert_allclose((time[travel.argmax()], travel.max()), (at_s, peak_s))
+            assert peak_t < release < at_s < recontact
+            stroke.axvspan(release, recontact, fc=st.GRAY, lw=0, zorder=-1)
+            stroke.plot(time, travel, color=color, ls=ls, lw=1.25)
+            stroke.plot(at_s, peak_s, 'o', color=color, mec='white', mew=.5, ms=4.5, zorder=5)
+            st.leader(stroke, f'{peak_s:.2f} mm at {at_s:.0f} ms', (at_s, peak_s), (110, 18.4), color)
+            at_force = travel[load.argmax()]
+            stroke.plot(peak_t, at_force, 's', color=st.INK, mec='white', mew=.45, ms=3.9, zorder=5)
+            st.leader(stroke, f'{at_force:.2f} mm', (peak_t, at_force), (92, 4.3), st.INK)
+        handles.append(Line2D([], [], marker=triangle, color=st.INK, ls='none', ms=4.3, label='Full release'))
+        st.key(force, handles)
+        st.key(stroke, [Line2D([], [], marker='s', color=st.INK, ls='none', ms=3.8,
+                               label='At peak force'),
+                        Patch(fc=st.GRAY, label='First flight')])
+        for ax in force, stroke:
+            ax.axvline(0, color=st.ZERO, lw=.6, ls=':', zorder=0)
+            ax.set(xlim=(-6, 300), xticks=range(0, 301, 50))
+        force.set(ylim=(-11, 191), yticks=range(0, 181, 40), ylabel='Total gear force (N)')
+        st.zero(stroke)
+        stroke.set(ylim=(-4, 21), yticks=range(0, 21, 5), ylabel='Downward stroke (mm)',
+                   xlabel='Time since touchdown (ms)')
+    return fig
 
 
-tr=read('reference')
-runs=read('stationary_runs')+read('moving_runs')
-fig,axes=plt.subplots(2,2,figsize=(9,5.5),sharex=True,sharey='row')
-fig.subplots_adjust(top=.80,bottom=.19,hspace=.24,wspace=.11,left=.10,right=.97)
-fig.text(.04,.94,'F1    Contact force and pad travel',fontsize=15,weight='bold')
-fig.text(.04,.89,'One matched arrival   /   1 m/s descent   /   C25D25   /   first 300 ms of 16 s',color='#455767')
-for j,group in enumerate(('AD','BC')):
-    ax,lower=axes[:,j]
-    ax.set_title(['Stationary','Rail motion at 0° nominal phase'][j],weight='bold')
-    for k in group:
-        row=next(r for r in runs if r['kind']==k and float(r['step_s'])==.00025 and
-                 r['run'] in ('V100_A','V100_D_C25D25','V100_B_P000','V100_C25D25_P000'))
-        samples=[r for r in tr if r['kind']==k]
-        x=[float(r['elapsed_s'])*1000 for r in samples]
-        color=colors['ABCD'.index(k)]
-        ax.plot(x,[float(r['force_N']) for r in samples],color=color,
-                label=f"{k}   {float(row['peak_N']):.2f} N")
-        ax.scatter(1000*float(row['peak_s']),float(row['peak_N']),s=20,c=color)
-        ax.scatter(1000*float(row['release_s']),0,marker='v',color=color,zorder=3)
-        if k in 'CD':
-            lower.plot(x,[float(r['stroke_mm']) for r in samples],color=color,
-                       label=f"{k}   {1000*float(row['stroke_max_m']):.2f} mm")
-            lower.scatter(1000*float(row['stroke_peak_s']),1000*float(row['stroke_max_m']),c=color,s=20)
-    for a in ax,lower:
-        a.set_xlim(-4,300)
-        a.grid(axis='y',alpha=.2)
-        a.legend(frameon=False,loc='upper center',fontsize=8)
-        a.axvline(0,lw=.8,color='#263443',ls=':')
-    lower.set_xlabel('Time from own first contact (ms)')
-axes[0,0].set_ylabel('Total gear force (N)')
-axes[1,0].set_ylabel('Downward stroke (mm)')
-fig.text(.06,.045,'Dotted line   first contact       •   peak       ▼   first full release       A and B have no stroke coordinate.')
-save(fig,'reference')
-
-pairs=read('factorial_pairs')
-fig,axes=plt.subplots(3,3,figsize=(10,7),sharex=True,sharey='row')
-fig.subplots_adjust(top=.82,bottom=.16,hspace=.26,wspace=.12,left=.10,right=.98)
-fig.text(.04,.94,'F2    How phase changes the benefit of isolation',fontsize=15,weight='bold')
-fig.text(.04,.89,'C25D25 in colour   /   other mounts in grey in the top row   /   8 phases per speed   /   16 s from contact')
-for col,speed in enumerate((.5,1.,1.5)):
-    rows=[p for p in pairs if p['mount']=='C25D25' and float(p['speed_m_s'])==speed]
-    def values(k):
-        return np.array([float(r[k]) for r in rows])
-    x=values('phase_deg')
-    top,mid,bot=axes[:,col]
-    top.set_title(f'{speed:.1f} m/s descent',weight='bold')
-    baseline=values('G0_N')[0]
-    gv=values('Gv_N')
-    top.text(.02,.87,f'Static {baseline:.2f}   /   moving {gv.min():.2f}–{gv.max():.2f} N',
-             fontsize=8,transform=top.transAxes)
+def phase(pairs):
+    assert len(pairs) == 288 and all(p['direction'] == 'lower' for p in pairs)
     for p in pairs:
-        if float(p['speed_m_s'])==speed and p['mount']!='C25D25':
-            top.scatter(float(p['phase_deg']),float(p['I_N']),s=13,
-                        facecolors='none' if p['within_step_scale']=='True' else '#cad2d8',
-                        edgecolors='#a1aab4',lw=.6,zorder=1)
-    top.set_ylim(-.24,.33)
-    top.axhline(0,color=colors[0],ls='--')
-    top.errorbar(x,values('I_N'),yerr=values('peak_change_sum_N'),fmt='o-',color=colors[1],
-                 capsize=3,markersize=4)
-    for r in rows:
-        if r['within_step_scale']=='True':
-            top.scatter(float(r['phase_deg']),float(r['I_N']),facecolor='white',edgecolor=colors[1],zorder=5)
-    mid.plot(x,values('C_minus_D_leg_N'),'o-',color=colors[2],ms=4)
-    # Draw both series at the true phase, including the zero return differences.
-    bars=bot.bar(x,values('B_minus_A_returns'),width=13,color=colors[0])
-    np.testing.assert_allclose([b.get_x()+b.get_width()/2 for b in bars],x)
-    bot.scatter(x,values('C_minus_D_returns'),s=17,color=colors[3],zorder=3)
-    bot.set_yticks([-1,0,1])
-    bot.set_xticks(x)
-    bot.set_xlabel('Nominal phase (°)')
-    for a in (top,mid,bot):
-        a.grid(axis='y',alpha=.2)
-        a.axhline(0,color='#8a929a',lw=.6,zorder=0)
-axes[0,0].set_ylabel('Moving − static gain (N)')
-axes[1,0].set_ylabel('Peak foot load, C − D (N)')
-axes[2,0].set_ylabel('Change in returns')
-fig.text(.06,.065,'Moving gain = static gain + plotted difference. Bars on points sum absolute grid shifts. Open points fall within that scale.')
-fig.text(.06,.031,'Returns after full separation   /   green dots  C − D      grey bars  B − A. All 288 comparisons completed.')
-save(fig,'phase')
-(out/'inputs.json').write_text(json.dumps(dict(matplotlib=mpl.__version__,source=used,
-    font=st.FONT,dpi=240,style_sha256=hashlib.sha256(Path(st.__file__).read_bytes()).hexdigest(),
-    script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-    outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())}),indent=2)+'\n')
+        assert np.isclose(float(p['I_N']), float(p['Gv_N']) - float(p['G0_N']))
+        guarded = abs(float(p['I_N'])) <= float(p['peak_change_sum_N'])
+        assert (p['within_step_scale'] == 'True') == guarded
+        assert not guarded or p['mount'] != 'C25D25'
+    fig, axes = plt.subplots(3, 3, figsize=st.SIZE(116), sharex=True, sharey='row',
+                             gridspec_kw={'height_ratios': [1.1, 1, .61]})
+    fig.subplots_adjust(left=.113, right=.978, top=.803, bottom=.104, hspace=.23, wspace=.14)
+    for col, speed in enumerate((.5, 1., 1.5)):
+        subset = [p for p in pairs if float(p['speed_m_s']) == speed]
+        rows = [p for p in subset if p['mount'] == 'C25D25']
+        other = [p for p in subset if p['mount'] != 'C25D25']
+        x = column(rows, 'phase_deg')
+        np.testing.assert_array_equal(x, np.arange(0, 360, 45))
+        assert len(other) == 88 and len(set(p['mount'] for p in other)) == 11
+        top, mid, bot = axes[:, col]
+        base = column(rows, 'G0_N')
+        assert np.allclose(base, base[0])
+        gain = column(rows, 'Gv_N')
+        st.heading(top, 'abc'[col], f'{speed:.1f} m/s', f'Static {base[0]:.2f} N', pad=21)
+        top.text(.5, 1.062, f'Moving {gain.min():.2f}–{gain.max():.2f} N', ha='center',
+                 transform=top.transAxes, fontsize=8, color=st.TEAL)
+        for ax in top, mid, bot:
+            st.zero(ax)
+            ax.set_xlim(-20, 335)
+        top.scatter(column(other, 'phase_deg'), column(other, 'I_N'), s=9,
+                    c='#A4AFB8', edgecolors='none', zorder=1)
+        top.errorbar(x, column(rows, 'I_N'), yerr=column(rows, 'peak_change_sum_N'),
+                     fmt='o-', color=st.TEAL, lw=.98, elinewidth=.82,
+                     capsize=2, capthick=.75, ms=3.5, zorder=3)
+        # Guard rings keep the actual phase and signed difference even when points overlap.
+        rings = [p for p in subset if p['within_step_scale'] == 'True']
+        top.scatter(column(rings, 'phase_deg'), column(rings, 'I_N'), s=28,
+                    facecolors='none', edgecolors=st.INK, lw=.65, zorder=5)
+        top.set(ylim=(-.21, .21), yticks=[-.2, -.1, 0, .1, .2])
+        leg = column(rows, 'C_minus_D_leg_N')
+        mid.plot(x, leg, 'o-', color=st.TEAL, ms=3.55, lw=1.05)
+        mid.set(ylim=(-.31, .31), yticks=[-.2, 0, .2])
+        for k, pos in [(leg.argmin(), (162, -.221)), (leg.argmax(), (179, .226))]:
+            st.leader(mid, f'{leg[k]:+.3f}'.replace('-', '−'), (x[k], leg[k]), pos,
+                      st.TEAL, ha='left' if leg[k] < 0 else 'right', size=7.55)
+        bars = bot.bar(x, column(rows, 'B_minus_A_returns'), width=13, color=st.INK)
+        np.testing.assert_allclose([b.get_x()+b.get_width()/2 for b in bars], x)
+        bot.scatter(x, column(rows, 'C_minus_D_returns'), s=13, color=st.TEAL, zorder=3)
+        bot.set(ylim=(-1.17, 1.17), yticks=[-1, 0, 1], xticks=x, xlabel='Nominal phase (°)')
+        bot.tick_params(axis='x', labelsize=7.8)
+    axes[0, 0].set_ylabel(r'Change in benefit $I$ (N)')
+    axes[1, 0].set_ylabel('Foot peak, C − D (N)')
+    axes[2, 0].set_ylabel('Δ returns')
+    handles = [
+        Line2D([], [], color=st.TEAL, marker='o', ms=3.5, lw=1, label='C25D25'),
+        Line2D([], [], color='#A4AFB8', marker='o', ms=3.2, ls='none', label='Other mounts'),
+        Line2D([], [], color=st.INK, marker='o', mfc='none', mew=.67, ms=5, ls='none',
+               label='Uncertain sign (other mounts)'),
+        Patch(fc=st.INK, label='Returns B − A'),
+        Line2D([], [], color=st.TEAL, marker='o', ls='none', ms=3.5, label='Returns C − D')]
+    fig.legend(handles=handles, ncol=len(handles), loc='upper center', frameon=False,
+               bbox_to_anchor=(.53, .96), borderaxespad=0, columnspacing=1.2, handlelength=1.3)
+    return fig
+
+
+def main():
+    source, out = map(Path, sys.argv[1:])
+    out.mkdir()
+    st.configure()
+    used = {}
+
+    def read(name):
+        path = source / (name + '.csv')
+        used[name] = sha256(path.read_bytes()).hexdigest()
+        with path.open() as f:
+            return list(csv.DictReader(f))
+
+    traces = read('reference')
+    runs = read('stationary_runs') + read('moving_runs')
+    fig = reference(traces, runs)
+    st.save(fig, out, 'reference')
+    plt.close(fig)
+    fig = phase(read('factorial_pairs'))
+    st.save(fig, out, 'phase')
+    plt.close(fig)
+    scripts = [Path(__file__).resolve(), *st.SOURCES]
+    hashes = {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in scripts}
+    for name, digest in used.items():
+        # The CLI can also read a fresh reproduction outside the project.
+        # Only attribute those inputs to the archive if they match it.
+        archived = ROOT / 'data/rail_controls' / (name + '.csv')
+        if archived.is_file() and sha256(archived.read_bytes()).hexdigest() == digest:
+            hashes[str(archived.relative_to(ROOT))] = digest
+    info = dict(matplotlib=mpl.__version__, numpy=np.__version__, source=used,
+                font=st.FONT, dpi=st.DPI, sha256=hashes,
+                style_sha256=hashes['pics/landing_figures/style.py'],
+                script_sha256=hashes['pics/rail_controls/plot.py'],
+                outputs={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())})
+    (out/'inputs.json').write_text(json.dumps(info, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()

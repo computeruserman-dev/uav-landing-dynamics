@@ -3,9 +3,18 @@
   "numpy": "2.5.5",
   "dpi": 600,
   "font": "Times New Roman",
+  "width_mm": 168,
+  "height_mm": 131,
+  "regular": {
+    "lower": 288,
+    "higher": 19,
+    "undecided": 2,
+    "stop": 51
+  },
   "sha256": {
-    "pics/heave_limits/plot.py": "c276e410b8d2f33abbd187bf59b884d24b4e512ca584c94357257e6655c71dc7",
+    "pics/heave_limits/plot.py": "7f136899e3050e47c3b5d42ffa8d22dbb6adccdd05616b8e9c3a2868786a7ad0",
     "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
     "data/heave_limits/tables/summary.csv": "aa863ffee9bad5bdce981ec82748cdf635bbf19139f71cb09f51ff479a234dde",
     "data/heave_limits/tables/pairs.csv": "82cff54c5d0defd42d22314b1b5f7615315038d82789b4c0c1b2f273afc4c1ce"
   }

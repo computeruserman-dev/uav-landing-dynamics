@@ -10,11 +10,11 @@ The passive pad reduced total peak force at every regular phase in **46 of 84 se
 
 ## Reading the map
 
-Panels (a) and (b) give the smallest reduction over all eight rail phases or all 24 heave phases, respectively. Panel (c) shows only the 91.5° probe. A fraction counts completed regular pairs. A dash marks screening before contact. A corner flags a negative guide reaction in the comparisons behind a displayed percentage. A stopped pair has no percentage.
+Panels (a) and (b) give the smallest reduction over all eight rail phases or all 24 heave phases, respectively. Panel (c) shows only the 91.5° probe. A fraction counts completed regular pairs. A dash marks screening before contact. A corner flags a negative guide reaction in the comparisons behind a displayed percentage. A stopped pair has no percentage. The two outlines identify the same setting ($U=0.93$ m/s, $r=0.25$, $\zeta=0.10$). Six of 24 regular pairs completed in (b). In (c), the separate probe gave a 2.90% increase.
 
 Use the [working equations](../../dynamics/x500_landing.tex), particularly Eqs. (21) and (28)–(31). All calculations use the same [2.35 kg aircraft and 4.70 kg moving pad](../rail_pilot/protocol.md), a 1.25 Hz vertical input, matched mean height and thrust cutoff at each first touch. In each pair the rigid pad B and passive pad C share the prescribed base history, descent speed and nominal arrival phase. The columns vary the input-to-unloaded frequency ratio $r=\Omega/\omega_p$. For each damping ratio $\zeta$ the spring and damper are $K=m_p(\Omega/r)^2$ and $c=2\zeta m_p\Omega/r$.
 
-The speed ratio $\lambda=v/U$ uses downward aircraft speed $v$ and peak vertical speed $U$ **at the base of the guide**. In [H029](../rail_speed/README.md) a 1 mm track profile produces 0.95054 mm heave at the mount and thus $U=0.0074655$ m/s, with prescribed pitch. In [H039](../mount_heave/README.md) the base follows a vertical cosine without pitch. These families change different dimensional quantities and cannot isolate a speed-ratio effect between them.
+The speed ratio $\lambda=V_d/U$ uses downward aircraft speed $V_d$ and peak vertical speed $U$ **at the base of the guide**. In [H029](../rail_speed/README.md) a 1 mm track profile produces 0.95054 mm heave at the mount and thus $U=0.0074655$ m/s, with prescribed pitch. In [H039](../mount_heave/README.md) the base follows a vertical cosine without pitch. These families change different dimensional quantities and cannot isolate a speed-ratio effect between them.
 
 | Input | Descent (m/s) | λ | Complete settings / candidates | Regular pairs completed / attempted | Pairs with negative reaction¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |

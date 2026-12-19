@@ -1,4 +1,4 @@
-"""Check embedded fonts for the research figures and the six print exports."""
+"""Check embedded fonts in every illustration and verify all thesis plates."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,7 +7,9 @@ from PIL import Image
 from pypdf import PdfReader
 
 PICS = Path(__file__).resolve().parents[1]
-PRINT = {'n4/map/map', 'n4/states/states', 'touchdown_restart/touchdown_restart',
+PRINT = {'rail_controls/reference', 'rail_controls/phase', 'rail_random/rail_random',
+         'rail_selection/selection', 'rail_sensitivity/holdout',
+         'n4/map/map', 'n4/states/states', 'touchdown_restart/touchdown_restart',
          'ship_landing/ship_landing', 'heave_limits/limits', 'mount_heave/mount_heave'}
 SHEET = ('physical_model', 'free_bodies', 'rail_vehicle')
 
@@ -31,6 +33,33 @@ def fonts(resources):
                 yield from fonts(obj['/Resources'])
 
 
+def check_sources(path):
+    """Use the existing study inventories, including the holdout checksum list."""
+    study = path.parent.name
+    if study == 'rail_sensitivity':
+        inventory = PICS.parent / 'docs/research/rail_sensitivity/SHA256SUMS'
+        hashes = {name: h for h, name in
+                  (line.split('  ', 1) for line in inventory.read_text().splitlines())}
+        required = ['data/rail_sensitivity/pairs.csv.gz', 'data/rail_sensitivity/stats/summary.csv',
+                    'pics/rail_sensitivity/holdout.pdf', 'pics/rail_sensitivity/holdout.png',
+                    'pics/rail_sensitivity/plot.py', 'pics/landing_figures/style.py',
+                    'pics/landing_figures/plates.py']
+        sources = {name: hashes[name] for name in required}
+    else:
+        manifest = 'inputs.json' if study == 'rail_controls' else 'figure.json'
+        meta = json.loads(path.with_name(manifest).read_text())
+        assert meta['dpi'] == 600 and meta['font'] == 'Times New Roman', path
+        sources = meta['sources'] if study == 'rail_selection' else meta['sha256']
+        for name, digest in meta.get('outputs', {}).items():
+            assert sha256(path.with_name(name).read_bytes()).hexdigest() == digest, name
+    assert path.with_name('plot.py').relative_to(PICS.parent).as_posix() in sources
+    assert 'pics/landing_figures/style.py' in sources
+    if study != 'mount_heave':
+        assert 'pics/landing_figures/plates.py' in sources
+    for source, digest in sources.items():
+        assert sha256((PICS.parent / source).read_bytes()).hexdigest() == digest, source
+
+
 def check(path):
     pages = PdfReader(path).pages
     key = path.relative_to(PICS).with_suffix('').as_posix()
@@ -47,10 +76,7 @@ def check(path):
                 for px, pt in zip(png.size, (page.mediabox.width, page.mediabox.height)):
                     assert abs(px - float(pt) * 600 / 72) < 1.01, key
                 assert not page.images, key
-                meta = json.loads(path.with_name('figure.json').read_text())
-                assert meta['dpi'] == 600 and meta['font'] == 'Times New Roman', key
-                for source, digest in meta['sha256'].items():
-                    assert sha256((PICS.parent / source).read_bytes()).hexdigest() == digest, source
+                check_sources(path)
             png.verify()
     return len(pages)
 

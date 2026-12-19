@@ -12,10 +12,10 @@ import numpy as np
 
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / 'pics/landing_figures'))
-import style as st
+import plates as st
 
 data = root/'data/ship_landing'
-sources = [Path(__file__), Path(st.__file__)]
+sources = [Path(__file__), *st.SOURCES]
 
 
 def read(name):
@@ -36,16 +36,22 @@ def series(f, field):
     return [points[d] for d in phase]
 
 
-def lines(ax, first, second, names, dashed_first=False):
-    assert len(first) == len(second) == len(phase) == 8
-    solid = dict(marker='o', ls='-', color=st.BLUE, lw=1.3, ms=3.5,
-                 mec='white', mew=.4, zorder=3)
-    dashed = dict(marker='s', color=st.RIGID[0], ls=st.RIGID[1], lw=1.15,
-                  ms=3.8, mfc='white', mew=.8)
-    styles = (dashed, solid) if dashed_first else (solid, dashed)
-    for values, name, style in zip((first, second), names, styles):
-        ax.plot(phase, values, label=name, **style)
-    ax.legend(loc='lower center', bbox_to_anchor=(.5, 1.04), ncol=2)
+def lines(ax, series_pair, labels, colors, dashed_first=False):
+    assert all(len(values) == len(phase) == 8 for values in series_pair)
+    for i, (values, label, color) in enumerate(zip(series_pair, labels, colors)):
+        dashed = (i == 0) == dashed_first
+        ax.plot(phase, values, label=label, color=color, ls=st.RIGID[1] if dashed else '-',
+                marker='s' if dashed else 'o', mfc='white' if dashed else color,
+                mec=color if dashed else 'white', mew=.75 if dashed else .42,
+                ms=3.6 if dashed else 4, lw=1.2 if dashed else 1.35)
+    st.key(ax, columnspacing=1.55)
+
+
+def maxima(ax, values, colors, heights, unit):
+    for samples, color, h in zip(values, colors, heights):
+        index = np.argmax(samples)
+        peak = samples[index]
+        st.leader(ax, f'{peak:.2f} {unit}', (phase[index], peak), (213, h), color, ha='right')
 
 
 out = Path(sys.argv[1])
@@ -53,35 +59,42 @@ out.mkdir()
 st.configure()
 height = 112
 fig = plt.figure(figsize=st.SIZE(height))
-grid = fig.add_gridspec(2, 2, left=.095, right=.975, bottom=.105, top=.865,
-                        wspace=.33, hspace=.81)
+grid = fig.add_gridspec(2, 2, left=.096, right=.978, bottom=.108, top=.864,
+                        wspace=.32, hspace=.80)
 a, b, c, d = [fig.add_subplot(slot) for slot in grid]
-lines(a, series('S', 'B_peak_N'), series('S', 'C_peak_N'), ('Rigid B', 'Passive C'),
-      dashed_first=True)
-lines(b, series('S', 'max_mm'), series('S', 'C_gear_mm'), ('Guide travel', 'Leg compression'))
-lines(c, [gaps[f'S_C_{p:03d}'] for p in phase], [gaps[f'H_C_{p:03d}'] for p in phase],
-      ('Heave and pitch', 'Heave only'))
+force = series('S', 'B_peak_N'), series('S', 'C_peak_N')
+travel = series('S', 'max_mm'), series('S', 'C_gear_mm')
+lines(a, force, ('Rigid B', 'Passive C'), (st.INK, st.TEAL), dashed_first=True)
+lines(b, travel, ('Guide travel', 'Leg compression'), (st.TEAL, st.GOLD))
+maxima(a, force, (st.INK, st.TEAL), (177.7, 147.8), 'N')
+maxima(b, travel, (st.TEAL, st.GOLD), (18.72, 14.54), 'mm')
+
+clearance = [[gaps[f'{kind}_C_{p:03d}'] for p in phase] for kind in ('S', 'H')]
+lines(c, clearance, ('Heave and pitch', 'Heave only'), (st.TEAL, st.INK))
 st.zero(c)
-# Identify the closest sampled approaches to zero without shifting the markers.
-for family, angle, dy in [('S', 135, -13), ('H', 270, 11)]:
+# The signed gaps closest to zero and the corresponding pitched case at 270°.
+for family, angle, anchor, color in [('S', 135, (88, -49), st.TEAL),
+                                     ('H', 270, (274, 54), st.INK),
+                                     ('S', 270, (186, -117), st.TEAL)]:
     gap = gaps[f'{family}_C_{angle:03d}']
-    c.annotate(f'{gap:+.2f}', (angle, gap), xytext=(0, dy), textcoords='offset points',
-               color=st.BLUE if family == 'S' else st.INK, fontsize=7.6,
-               va='center', ha='center')
-lines(d, series('M', 'reduction_pct'), series('V', 'reduction_pct'),
-      ('0.125 Hz', '1.25 Hz'))
-a.set(ylim=(125, 176), yticks=range(130, 171, 10))
-b.set(ylim=(12, 18.5), yticks=range(12, 19))
+    st.leader(c, f'{gap:+.2f}'.replace('-', '−'), (angle, gap), anchor, color, ha='center')
+
+matched = series('M', 'reduction_pct'), series('V', 'reduction_pct')
+spans = [f'{freq} Hz · {np.ptp(v):.3f} pp' for freq, v in zip(('0.125', '1.25'), matched)]
+lines(d, matched, spans, (st.VIOLET, st.TEAL))
+a.set(ylim=(125, 181.8), yticks=range(130, 181, 10))
+b.set(ylim=(12, 19.35), yticks=range(12, 20))
 c.set(ylim=(-160, 135), yticks=range(-150, 101, 50))
 d.set(ylim=(18.812, 18.922), yticks=[18.82, 18.84, 18.86, 18.88, 18.90, 18.92])
 d.yaxis.set_major_formatter(mpl.ticker.FormatStrFormatter('%.2f'))
-d.text(.99, .97, 'Expanded scale', transform=d.transAxes, ha='right', va='top',
+d.text(.99, .96, 'Expanded scale', transform=d.transAxes, ha='right', va='top',
        fontsize=7.5, color=st.MUTED)
 titles = ['Peak gear force', 'Guide and leg travel', 'Rebound clearance', 'Matched base speed']
+conditions = ['Heave and pitch', 'Passive C', '0.23–0.27 s', r'$U=7.466$ mm/s']
 labels = ['Peak total gear force (N)', 'Maximum displacement (mm)',
           'Peak minimum gap (µm)', 'Peak force reduction (%)']
-for ax, letter, title, label in zip((a,b,c,d), 'abcd', titles, labels):
-    st.title(ax, letter, title, pad=22)
+for ax, letter, name, label, condition in zip((a,b,c,d), 'abcd', titles, labels, conditions):
+    st.heading(ax, letter, name, condition, pad=22)
     ax.set(ylabel=label, xticks=phase, xlim=(-12, 327), xlabel='Nominal arrival phase (°)')
 st.save(fig, out, 'ship_landing')
 plt.close(fig)

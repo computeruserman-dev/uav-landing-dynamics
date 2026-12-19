@@ -1,7 +1,8 @@
 {
   "sha256": {
-    "pics/ship_landing/plot.py": "14867a56380ed892608d70aadd7fd5fc86665606033d13806513acaea47e0e79",
+    "pics/ship_landing/plot.py": "a0530ed06aff80c91225f95453528c1cc9d8067326ab0e2424d77a255640d37f",
     "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
     "data/ship_landing/pairs.csv": "ea4f1963fcf14042df6a6b4656ff924fbf8300070975bef84370c561094e156e",
     "data/ship_landing/rebound.csv": "1e895aef323ab0ee0d0666fe1e25f6e1c5ac6a0f729203cfdca50c7bc1489e55"
   },

@@ -14,7 +14,7 @@ Across 12 mounts, three descent speeds and eight phases, all 288 moving comparis
 
 Changes in passive peak foot force spanned −0.234 to +0.244 N (V150_C25D50_P090 and P270), and changes in downward travel spanned −0.117 to +0.125 mm (V100_C25D10_P045 and V050_C25D10_P225). Passive returns changed by −1 at V050_C20D10_P090 and +1 at V100_C20D10_P225. Both magnitudes and contact sequence matter. Tension flags in the [moving runs](../../../data/rail_controls/moving_runs.csv) limit what a compression-only support can reproduce.
 
-At 1.5 m/s, the rigid moving pad recorded one additional return relative to the stationary rigid pad at 0°, 45° and 315°. The grey bars mark the nominal phases in V150_C25D25_P000, P045 and P315. The green dots show the passive comparison at every sampled phase.
+At 1.5 m/s, the rigid moving pad recorded one additional return relative to the stationary rigid pad at 0°, 45° and 315°. In the bottom row, dark bars show the difference in return counts B − A for V150_C25D25_P000, P045 and P315. Teal dots give C − D at every sampled phase.
 
 ![Phase effects](../../../pics/rail_controls/phase.png)
 

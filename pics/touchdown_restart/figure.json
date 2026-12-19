@@ -4,10 +4,11 @@
   "dpi": 600,
   "font": "Times New Roman",
   "sha256": {
-    "pics/touchdown_restart/plot.py": "52684ca40097b9bf1ed1c8cd728490e50b7a30d1e13f1426d92a83360ab2ae12",
+    "pics/touchdown_restart/plot.py": "83248d78685b4b57a64142d67ebc2a9e7db136d44060c2cc2feee71cff408c6e",
     "data/touchdown_restart/trace.csv": "b11c52d900fc44f47e9a72341aa20b14c3ee2c5afff09d65b16cee9f47bc4af9",
     "data/touchdown_restart/tables/comparisons.csv": "d6f8a4f9324dd06fc28ebd2e7aed64b23648444db0638eef1c55906d4ad7605e",
-    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab"
   },
   "sampled_peaks": {
     "B_B": {
@@ -31,5 +32,5 @@
       "force_N": 53.87948929700236
     }
   },
-  "processing": "(a) and (b) mark maxima of 0.25 ms samples. (c) compares the two C10 starts with B at five discrete phases and shows the \u00b10.5% guard. (d) compares 0.25 with 0.10 post-touch damping within each fixed state. Negative reduction indicates a higher peak."
+  "processing": "(a) and (b) mark maxima of 0.25 ms samples at 91.5\u00b0 nominal phase. (c) compares the two C10 starts with B at five discrete phases and shows the \u00b10.5% guard. (d) compares 0.25 with 0.10 post-touch damping within each fixed state. Negative reduction indicates a higher peak."
 }
