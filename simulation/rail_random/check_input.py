@@ -34,6 +34,8 @@ def regression(exe):
                 old = next(r for r in travel if r['run'] == name and float(r['step_s']) == dt)
                 assert row['status'] == 'down' and row['peak_N'] is None
                 assert abs(row['stop_s']-float(old['duration_s'])) < 1e-8
+                assert abs(row['max_mm']-1000*float(old['stroke_max_m'])) < 1e-7
+                assert abs(row['energy_error']-float(old['energy_error'])) < 1e-9
             elif name == 'D':
                 assert abs(row['contact_s']) < 1e-12 and row['max_mm'] > 0
             else:
