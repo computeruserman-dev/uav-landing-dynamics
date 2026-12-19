@@ -16,7 +16,7 @@ python3 -B docs/research/heave_limits/audit.py "$work/full" "$work/full/tables"
 diff -qr data/heave_limits "$work/full"
 ```
 
-The pilot tests two settings at 90° and 91.5°. On the development machine, the first pilot took 2.25 s, the main simulation 48 s with two workers and the half-step checks 16 s. The pilot occupied 24 KiB and the full archive 2.2 MiB. The full run uses 2,660 new vertical integrations plus 68 short [four-foot replays](replay_limits.py). The full-run audit deliberately requires the complete design. Compiler metadata and last digits can vary across machines. Review all differences.
+The pilot tests two settings at 90° and 91.5°. On the development machine, the first pilot took 2.25 s. The H055 repeat with `--workers 3` took 38.5 s for integrations and 14.1 s for replays on its first pass. The pilot occupied 24 KiB and the full archive 2.2 MiB. The full run uses 2,664 new vertical integrations plus 68 short [four-foot replays](replay_limits.py). The full-run audit deliberately requires the complete design. Compiler metadata and last digits can vary across machines. Review all differences.
 
 ## Audit only
 
@@ -29,7 +29,7 @@ diff -qr data/heave_limits/tables "$work/tables"
 python3 -B docs/research/heave_limits/test_audit.py
 ```
 
-The [audit](../../docs/research/heave_limits/audit.py) reconstructs the archived two-step design and rejects additional attempts. A changed input that requires more grids or a longer horizon must be reviewed before extending the archived design checks. The [negative tests](../../docs/research/heave_limits/test_audit.py) use temporary copies with updated output hashes. Before this extension we also ran these archive checks.
+The [audit](../../docs/research/heave_limits/audit.py) reconstructs the archived two-step design and rejects additional attempts. A changed input that requires more grids or a longer horizon must be reviewed before extending the archived design checks. A separate circular adjacency check reconstructs required midpoints from signed percentages, guarded classes and both stop types. The replay audit bounds the time window, requires the recorded episode and grid time to agree with the peak, recomputes relative force change, checks energy bounds and keeps rigid reactions blank. The [negative tests](../../docs/research/heave_limits/test_audit.py) use temporary copies with updated output hashes. All 21 altered copies must be rejected, including omission of S13_P277.5, invalid replay times and a fictitious rigid reaction. Before this extension we also ran these archive checks.
 
 ```sh
 set -e

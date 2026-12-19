@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import json
-from math import cos, sin, radians, pi, isfinite, isclose
+from math import ceil, cos, sin, radians, pi, isfinite, isclose
 from pathlib import Path
 import sys
 
@@ -168,6 +168,21 @@ def anchors(pairs):
               sum(number(r['min_reaction_N']) > 0 for r in subset))
 
 
+def required_probes(rows):
+    """Determine circular adjacency independently of the runner's midpoint filter."""
+    anchors = {number(r['phase_deg']): r for r in rows}
+    angles = sorted(anchors)
+    expected = []
+    for i, right in enumerate(angles):
+        left = angles[i-1]
+        a, b = anchors[left], anchors[right]
+        changed = any(a[k] != b[k] for k in ('B_stop', 'C_stop', 'label'))
+        crossing = (a['pct'] and b['pct'] and number(a['pct'])*number(b['pct']) <= 0)
+        if changed or crossing or 'undecided' in (a['label'], b['label']):
+            expected.append(((left + right + (360 if i == 0 else 0))/2) % 360)
+    return expected
+
+
 def group(s, rows):
     phases = [r for r in rows if r['stage'] == 'regular']
     extras = [r for r in rows if r['stage'] != 'regular']
@@ -180,7 +195,7 @@ def group(s, rows):
         assert sorted(number(r['phase_deg']) for r in phases) == experiment.regular
         targets = [r for r in rows if r['stage'] == 'target']
         assert [number(r['phase_deg']) for r in targets] == [experiment.target]
-        mid = experiment.midpoints(phases+targets)
+        mid = required_probes(phases+targets)
         assert sorted(mid) == sorted(number(r['phase_deg']) for r in rows if r['stage'] == 'local')
         status = ('incomplete' if complete != len(phases) else 'has_increase' if count['higher']
                   else 'has_undecided' if count['undecided'] else 'all_lower')
@@ -191,6 +206,34 @@ def group(s, rows):
                 tension_prefix=sum(r['tension'] and not r['pct'] for r in phases),
                 extra=len(extras), extra_complete=sum(bool(r['pct']) for r in extras),
                 extra_higher=sum(r['label'] == 'higher' for r in extras))
+
+
+def check_replay(result, original, s):
+    """Check time and event consistency over the shorter four-foot window."""
+    dt = number(result['step_s'])
+    near(dt, number(original['step_s'])/2)
+    end, t = number(result['end_s']), number(result['peak_s'])
+    primary = number(original['peak_s'])
+    near(end, max(1, ceil(s['Hz']*(primary+dt))) / s['Hz'])
+    assert 0 <= t <= end <= number(original['elapsed_s']) and primary <= end
+    near(t, round(t/dt)*dt)
+    assert abs(t-primary) <= num['event_s']
+    events = [number(v) for v in original['switches_s'].split('|') if v]
+    episode = number(result['episode'])
+    assert episode == number(original['episode']) == 1+sum(v <= t for v in events[1::2])
+    assert sum(v <= t for v in events) % 2 == 0
+    change = abs(number(result['peak_N'])/number(original['peak_N'])-1)
+    near(result['peak_change'], change, 1e-12)
+    assert 0 <= number(result['peak_change']) <= num['peak_relative']
+    near(result['az_max_m_s2'], original['az_max_m_s2'], .01)
+    assert 0 <= number(result['energy_relative']) <= num['balance_relative']
+    if original['kind'] == 'C':
+        reaction = number(result['min_R_N'])
+        initial = (m.mp*m.g + s['K_N_m']*number(original['initial_s_m']) +
+                   s['c_N_s_m']*number(original['initial_u_m_s']))
+        assert reaction*number(original['reaction_N']) > 0 and reaction <= initial+1e-9
+    else:
+        assert not result['min_R_N']
 
 
 def rebuild(folder, output):
@@ -244,12 +287,7 @@ def rebuild(folder, output):
     assert set(replay) == {r['run_id'] for _, r in selected(folder)}
     for key, result in replay.items():
         original = records[key]
-        near(result['step_s'], number(original['step_s'])/2)
-        near(result['peak_N'], original['peak_N'], num['peak_relative']*number(original['peak_N']))
-        near(result['az_max_m_s2'], original['az_max_m_s2'], .01)
-        assert number(result['energy_relative']) <= num['balance_relative']
-        if original['kind'] == 'C':
-            assert number(result['min_R_N'])*number(original['reaction_N']) > 0
+        check_replay(result, original, settings[original['setting']])
     output.mkdir()
     write(output/'pairs.csv', list(pairs.values()))
     write(output/'summary.csv', summary)

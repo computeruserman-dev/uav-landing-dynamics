@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H051](RESEARCH_LOG.md#h051) · 19 December 2026 · [Synthetic heave extension](research/heave_limits/README.md) · [Issue #19](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/19). Absolute speed and the thrust schedule changed the ranking at a fixed base-to-descent speed ratio. Keep these inputs separate from carrier records.
+- **Last saved handoff** · [H055](RESEARCH_LOG.md#h055) · revision of [H051](RESEARCH_LOG.md#h051) · 19 December 2026 · [Synthetic heave extension](research/heave_limits/README.md) · [Issue #19](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/19). Absolute speed and the thrust schedule changed the ranking at a fixed base-to-descent speed ratio. Keep these inputs separate from carrier records.
 - **Previous report** · [H049](RESEARCH_LOG.md#h049) · 19 December 2026 · [Report and research diagram](progress_report/README.md) · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13). The N4 result remains [H045](RESEARCH_LOG.md#h045), checked at [H047](RESEARCH_LOG.md#h047) and [H048](RESEARCH_LOG.md#h048).
 - **Current position** · N4 numerical work is complete within the [declared scope](research/n4/protocol.md). The [map](research/n4/map.md) separates 46 complete regular settings, 23 incomplete settings and 15 screened settings. At 91.5° nominal arrival, the [angle change](research/n4/states.md) contributed more than the change in closing speed to the observed peak reversal.
 - **Review records** · [D036](DECISIONS.md#d036) defines the [review workflow](../AGENTS.md#5-issues-and-branches). [H041](RESEARCH_LOG.md#h041) covers the vessel checks and [H042](RESEARCH_LOG.md#h042) the speed sweep. [H040](RESEARCH_LOG.md#h040) and [H043](RESEARCH_LOG.md#h043) verify the mount study.
@@ -32,7 +32,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 | N2 | done | [H025](RESEARCH_LOG.md#h025) · [Solver](../simulation/rail_pilot/README.md) · [Checks](../data/rail_pilot/refinement.csv) | Verified the selected harmonic cases across time grids and horizons | Nonmonotone approach, broadband events | Recheck for each new input |
 | N3 | done | [H025](RESEARCH_LOG.md#h025) · [Results](research/rail_pilot/README.md) | Tested phase, speed, damping, roll and replay at one frequency | Wider ranges and experimental evidence | Extend the map |
 | N4 | done | [H045](RESEARCH_LOG.md#h045) · [Synthesis](research/n4/README.md) · [Reproduction](../simulation/n4/README.md) | Verified the phase map, travel and tension, 100 touchdown controls and two off-grid similarity cases | Hardware calibration and independent validation remain open | Carry the limits into the thesis |
-| E07 | done | [H051](RESEARCH_LOG.md#h051) · [Study](research/heave_limits/README.md) · [Runner](../simulation/heave_limits/README.md) | Reproduced 715 pairs including 50 archive references, 1,430 grid checks and 68 four-foot replays | Measured thrust and guide response | Retain the speed and thrust conditions in Chapters 4–5 |
+| E07 | done | [H055](RESEARCH_LOG.md#h055) · [Study](research/heave_limits/README.md) · [Runner](../simulation/heave_limits/README.md) | Reproduced 716 pairs including 50 archive references, 1,432 grid checks and 68 four-foot replays | Measured thrust and guide response | Retain the speed and thrust conditions in Chapters 4–5 |
 
 ## Workspace inventory
 

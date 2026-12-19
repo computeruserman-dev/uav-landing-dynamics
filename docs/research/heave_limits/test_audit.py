@@ -15,18 +15,23 @@ def reject(case, name, row_id, key, replacement):
         for p in source.iterdir():
             if p.is_file():
                 shutil.copyfile(p, folder/p.name)
-        table = folder/name
-        rows = a.read(table)
-        row = next(r for r in rows if r.get('run_id', r['pair'] if 'pair' in r else '') == row_id)
-        assert row[key] != replacement
-        row[key] = replacement
-        table.unlink()
-        a.write(table, rows)
         manifest = folder/'inputs.json'
         values = json.loads(manifest.read_text())
-        if name in values['outputs']:
-            values['outputs'][name] = a.digest(table)
-            manifest.write_text(json.dumps(values))
+        for file in ([name] if name else ['samples.csv', 'runs.csv']):
+            table = folder/file
+            rows = a.read(table)
+            if name:
+                row = next(r for r in rows if (r.get('run_id') or r.get('pair')) == row_id)
+                assert row[key] != replacement
+                row[key] = replacement
+            else:
+                assert any(r['pair'] == row_id for r in rows)
+                rows = [r for r in rows if r['pair'] != row_id]
+            table.unlink()
+            a.write(table, rows)
+            if file in values['outputs']:
+                values['outputs'][file] = a.digest(table)
+        manifest.write_text(json.dumps(values))
         try:
             a.rebuild(folder, folder/'tables')
         except (AssertionError, ValueError):
@@ -55,3 +60,11 @@ if __name__ == '__main__':
     stopped = next(r for r in rows if r['stop'])
     reject('stop ranked complete', 'runs.csv', stopped['run_id'], 'status', 'complete')
     reject('false reduction', 'samples.csv', 'S10_P91.5', 'label', 'lower')
+
+    reject('omitted stop transition', None, 'S13_P277.5', None, None)
+    for key, value in [('end_s', 'nan'), ('end_s', '0.1'), ('peak_s', 'inf'),
+                       ('peak_s', '1.1'), ('peak_s', '0.102'), ('episode', '2'),
+                       ('peak_change', 'nan'), ('peak_change', '0.0003'),
+                       ('energy_relative', '-0.01')]:
+        reject('replay '+key+' '+value, 'replay.csv', sample, key, value)
+    reject('rigid guide', 'replay.csv', 'S10_P91.5_B_1', 'min_R_N', '10')

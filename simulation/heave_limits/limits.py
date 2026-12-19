@@ -158,11 +158,11 @@ def saved():
     return records
 
 
-def midpoints(rows):
+def midpoints(rows, stops):
     points = sorted(rows, key=lambda row: float(row['phase_deg']))
     result = []
     for a, b in zip(points, points[1:]+points[:1]):
-        if a['label'] == b['label'] != 'undecided':
+        if a['label'] == b['label'] != 'undecided' and stops[a['pair']] == stops[b['pair']]:
             if a['pct'] in (None, '') or float(a['pct'])*float(b['pct']) > 0:
                 continue
         left, right = float(a['phase_deg']), float(b['phase_deg'])
@@ -178,7 +178,7 @@ def simulate(out, workers, pilot):
                    and s['ramp_ms'] == 15.6) or anchor(s, target)]
     write(out/'settings.csv', choices)
     lookup = saved()
-    samples, rows = [], []
+    samples, rows, stop_types = [], [], {}
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(workers) as pool:
         exe = build(Path(tmp))
         for iteration in range(1 if pilot else 1+cfg['local_rounds']):
@@ -188,13 +188,15 @@ def simulate(out, workers, pilot):
                     continue
                 angles = [90, target] if pilot else regular+[target]
                 if iteration:
-                    angles = midpoints([r for r in samples if r['setting'] == s['setting']])
+                    angles = midpoints([r for r in samples if r['setting'] == s['setting']],
+                                       stop_types)
                 for d in angles:
                     label = f"{s['setting']}_P{d:g}"
                     record = lookup.get((s['U_m_s'], d)) if s['path'] == 'fixed' else None
                     stage = 'local' if iteration else ('target' if d == target else 'regular')
                     pair = dict(pair=label, setting=s['setting'], phase_deg=d, stage=stage)
                     if record and not anchor(s, d):
+                        stop_types[label] = (record['B_stop'], record['C_stop'])
                         samples.append(dict(**pair, source='H039', record=record['pair'],
                                             label=record['whole_label'] or record['status'],
                                             pct=record['whole_pct']))
@@ -205,6 +207,7 @@ def simulate(out, workers, pilot):
                     key = f"{pair['pair']}_{a['kind']}_{i//2}"
                     rows.append(dict(run_id=key, **pair, **a))
                 low, high = attempts[-4:-2], attempts[-2:]
+                stop_types[pair['pair']] = tuple(a['stop'] for a in high)
                 label, pct = 'unresolved', None
                 if all(check(a, b)['passed'] for a, b in zip(low, high)):
                     stops = ''.join(a['kind'] for a in high if a['stop'])
