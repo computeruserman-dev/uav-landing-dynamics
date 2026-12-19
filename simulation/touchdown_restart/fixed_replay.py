@@ -70,7 +70,9 @@ def check(row):
                    high-value('max_m')) <= m.num['travel_m'], run
         cycles = min(2*cycles, horizon)
         del hist
-    margin = min(m.limit-gear, low+case.extension, case.compression-high)
+    margin = m.limit-gear
+    if case.isolated:
+        margin = min(margin, low+case.extension, case.compression-high)
     assert margin > travel, (run, margin, travel)
     p0 = hist[0]
     end = hist[-1].t-p0.t

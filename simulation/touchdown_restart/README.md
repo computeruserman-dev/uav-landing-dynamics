@@ -1,6 +1,6 @@
 # Reproduce the fixed touchdown experiment
 
-Use the repository root, a fresh temporary directory, Python 3.9+ with assertions and clang++ with C++17 support. The [design](../../config/touchdown_restart/design.json) pins the prior code, parameters and reference files by SHA-256. The [inputs manifest](../../data/touchdown_restart/inputs.json) records the runner hashes and toolchain. Python 3.9.6 and Apple Clang 21 produced the archive. Other environments can differ in floating-point output and metadata.
+Use the repository root, a fresh temporary directory, Python 3.9+ with assertions and clang++ with C++17 support. The [design](../../config/touchdown_restart/design.json) pins the prior code, parameters and reference files by SHA-256. The [inputs manifest](../../data/touchdown_restart/inputs.json) records the runner hashes and toolchain. Python 3.9.6 and Apple Clang 21 produced the archive. The H047 rebuild used compiler build 2100.5.3.3. Other environments can differ in floating-point output and metadata.
 
 ## Recompute
 
@@ -22,6 +22,14 @@ diff -qr data/touchdown_restart/tables "$work/tables"
 ```
 
 The [audit](../../docs/research/touchdown_restart/audit.py) expects this exact complete design. It rejects incomplete or duplicated histories, checks initial conditions, force and work identities, grid and replay agreement, and reconstructs comparisons. The replay stores event errors as summaries. Recompute to check individual replay crossings or the maximum residuals at every time step. Review any failures before interpreting the results.
+
+### Review checks at H047
+
+The replay field `margin_m` is the smallest remaining clearance among applicable limits. For rigid B it equals 30 mm minus maximum leg compression. For C also include the extension and compression margins from its guide. At 91.5° the rigid margin is 23.73 mm. The earlier 20 mm value came from including an absent guide. This reporting correction changes five B margins and leaves all force comparisons unchanged.
+
+The offline audit checks finite values before computing extrema, bounds peak times by each observation and excludes guide fields for rigid runs. It compares the sign and magnitude of the minimum total reaction. The two full grids must agree within 0.001 N. A shorter replay may miss a late minimum, so its minimum minus the fine minimum may range from −0.001 to +0.05 N. These post-run archive checks bracket the observed maximum full-grid difference of 0.000027 N and the largest replay excess of 0.03549 N. They do not define acceptable hardware loads or require identical peak times for repeated stroke maxima.
+
+Run `python3 -B docs/research/touchdown_restart/test_audit.py` to verify the rigid margins, rebuild all tables and [test altered copies](../../docs/research/touchdown_restart/test_audit.py) in temporary directories.
 
 ## Plot
 
