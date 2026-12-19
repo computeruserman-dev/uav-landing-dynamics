@@ -372,3 +372,20 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Inputs** · The H038 review in [PR #6](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/6) added window identifiers and matched-cycle comparisons to both reference tables. Checked every original column and the vertical solver against the earlier version. Updated the [pinned hashes](../config/mount_heave/grid.json) and [input manifest](../data/mount_heave/primary/inputs.json).
 - **Checks** · A [fresh run](../simulation/mount_heave/README.md) reproduced all numerical outputs byte for byte, including 3,936 grid records, 185 replay histories, 2,884 trace samples and 52 comparisons across 51 H038 inputs. Only the configuration hash changed in the run manifest.
 - **Resume** · [D039](DECISIONS.md#d039) still applies. N4 remains at the [joint mount study](research/mount_heave/README.md). Holding the touchdown state fixed would help separate approach changes from post-contact response. The guide and gear remain uncalibrated.
+
+## H044
+
+**19 December 2026 · Fixed touchdown states · [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9)**
+
+- **Method** · [D040](DECISIONS.md#d040), [protocol](research/touchdown_restart/protocol.md), [runner](../simulation/touchdown_restart/README.md). Crossed four approach states with three passive dampers and retained the compatible rigid control at five phases. H039 remains the nominal comparison.
+- **Evidence** · [Report](research/touchdown_restart/README.md), [pairs](../data/touchdown_restart/tables/comparisons.csv), [work](../data/touchdown_restart/work.csv), [figure](../pics/touchdown_restart/touchdown_restart.pdf). At 91.5° the C10 peak changed from 64.74 N to 61.59 N from the rigid state, against 62.91 N rigid. Raising damping from 0.10 to 0.25 at fixed state raised the first cycle and lowered the whole peak in all 20 comparisons. Eight passive histories required tension. No stops.
+- **Checks** · The first worker pool imported the older replay module and failed the travel check. Renamed the restart module. Two fresh runs reproduced 130 integrations, 65 pilot replays, the 180 ms balances and all tables byte for byte. Four H039 controls matched. The [audit](research/touchdown_restart/audit.py) rejected 11 altered archives. The equation, carrier and cross-level checks passed. Repeated figure exports matched. The sampled time of a repeated stroke maximum was grid sensitive.
+- **Resume** · N4 remains active. The restarts assume ideal switching and uncalibrated bilateral support. A proposed follow-up would vary approach velocity at fixed guide state and base clock, checking closure, energy and travel before comparing peaks.
+
+## H047
+
+**19 December 2026 · [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9) · [H044](#h044) review correction · [D040](DECISIONS.md#d040)**
+
+- **Correction** · Compute [rigid replay clearance](../simulation/touchdown_restart/fixed_replay.py) from leg travel alone. The five B values in [replay.csv](../data/touchdown_restart/replay.csv) now range from 22.858 to 24.373 mm. No guide exists on B. No force, event, work or ranking changed.
+- **Checks** · The [audit](research/touchdown_restart/audit.py) now checks finite fields, observation times and reaction magnitudes with [separate bounds](../simulation/touchdown_restart/README.md#review-checks-at-h047) for shorter replays. The [regression test](research/touchdown_restart/test_audit.py) checks all five B records and rejects 12 altered copies. Recomputed 130 integrations, 65 replays, four H039 controls and 50 comparisons. Updated the runner hash and compiler build in the input manifest. Equations, carriers and cross level passed.
+- **Resume** · Preserve the H044 results. Recheck the dependent N4 work and report against this correction. H045 and H046 are reserved for their existing drafts.
