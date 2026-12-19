@@ -100,21 +100,25 @@ st.key(c, [*c.collections, mpl.patches.Patch(fc=st.GRAY, label='Within ±0.5%')]
 samples = [p for p in pairs if p['comparison'] == 'damping' and float(p['phase_deg']) == 91.5]
 donors = [p['reference'].split('_')[1] for p in samples]
 assert donors == ['B', 'C10', 'C25', 'C50']
+for donor, p in zip(donors, samples):
+    assert p['reference'] == f'91.5_{donor}_C10_3'
+    assert p['test'] == f'91.5_{donor}_C25_3'
 x = np.arange(len(samples))
 st.zero(d)
-for j, (key, color, label) in enumerate([('cycle_pct', st.RED, 'First cycle'),
-                                         ('whole_pct', st.BLUE, 'Whole landing')]):
+for j, (key, color, label) in enumerate([
+        ('cycle_pct', st.RED, r'First cycle $1-Q_{\mathrm{C25}}/Q_{\mathrm{C10}}$'),
+        ('whole_pct', st.BLUE, r'Whole landing $1-P_{\mathrm{C25}}/P_{\mathrm{C10}}$')]):
     bars = d.bar(x+(j-.5)*.33, [float(p[key]) for p in samples], color=color,
                  width=.25, label=label, hatch='///' if j == 0 else None, ec='white', lw=0)
     labels = [f'{bar.get_height():+.2f}'.replace('-', '−') for bar in bars]
     d.bar_label(bars, labels=labels, padding=2, fontsize=7.6, color=st.INK)
-d.set(xlabel='Fixed touchdown state', ylabel='Reduction vs. C10 (%)',
+d.set(xlabel='Matched touchdown state', ylabel='Reduction from C10 (%)',
       xticks=x, xticklabels=donors, ylim=(-10, 11.6), yticks=[-8, -4, 0, 4, 8])
-st.key(d, columnspacing=2, handlelength=1.25)
+st.key(d, handlelength=1, handletextpad=.3, columnspacing=.8, fontsize=7.5)
 st.heading(a, 'a', 'Touchdown state', r'$r=0.25,\ \varphi=91.5°$', pad=21)
 st.heading(b, 'b', 'Post-contact damping', r'C10 start, $\varphi=91.5°$', pad=21)
 st.heading(c, 'c', 'Phase sensitivity', r'$r=0.25,\ \zeta=0.10$', pad=21)
-st.heading(d, 'd', 'Damping increase', r'C10 to C25, $\varphi=91.5°$', pad=21)
+st.heading(d, 'd', 'C25 versus C10', r'Nominal $\varphi=91.5°$', pad=21)
 st.save(fig, out, 'touchdown_restart')
 plt.close(fig)
 meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=st.DPI, font=st.FONT,
@@ -123,6 +127,7 @@ meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=st.DPI, font=s
             processing='(a) and (b) mark maxima of 0.25 ms samples at 91.5° nominal phase. '
                        '(c) compares the two C10 starts with B at five discrete phases and '
                        'shows the ±0.5% guard. '
-                       '(d) compares 0.25 with 0.10 post-touch damping within each fixed state. '
+                       '(d) compares C25 with C10 at each matched touchdown state. The cycle '
+                       'and whole-landing reductions use their respective C10 peaks as denominators. '
                        'Negative reduction indicates a higher peak.')
 (out/'figure.json').write_text(json.dumps(meta, indent=2)+'\n')

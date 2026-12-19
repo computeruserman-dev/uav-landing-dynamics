@@ -8,7 +8,7 @@ At a nominal arrival phase of 91.5°, halving the descent speed and base velocit
 
 [Figure source](../../../pics/heave_limits/plot.py) · [Figure inputs](../../../pics/heave_limits/figure.json) · [Settings](../../../data/heave_limits/settings.csv) · [Summary](../../../data/heave_limits/tables/summary.csv)
 
-Panels (a) and (b) hold U/V at 0.93. The regular grid contains 360 pairs, with 43 negative guide reactions including 24 before a stop. The separate 91.5° probe contains 15 pairs. Panel (c) holds descent at 1 m/s with immediate cutoff and counts 264 regular pairs, including the 24 S10 pairs also in (a). The 0.95 m/s input failed approach screening. Stopped trajectories have no ranking.
+Panels (a) and (b) hold U/V at 0.93. The regular grid contains 360 pairs, with 43 negative guide reactions including 24 before a stop. The separate 91.5° probe contains 15 pairs. The solid point in (b) marks the true bar endpoint for S15_P91.5 at 0.50 m/s and 15.6 ms decay. The reduction of +0.03522% rounds to +0.04% and lies inside the ±0.5% guard. Panel (c) holds descent at 1 m/s with immediate cutoff and counts 264 regular pairs, including the 24 S10 pairs also in (a). The 0.95 m/s input failed approach screening. Stopped trajectories have no ranking.
 
 ## Replication and interpretation
 

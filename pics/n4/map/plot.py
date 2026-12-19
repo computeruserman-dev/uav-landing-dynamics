@@ -115,9 +115,9 @@ def legend(fig, grid):
 def key(ax):
     ax.set(xlim=(0, 156), ylim=(0, 6))
     ax.set_axis_off()
-    for start, sym, desc in [(0, 'n/24', 'Completed'), (31, 'stop', 'Travel stop'),
-                             (62, '–', 'Screened out'), (94, '', 'Guide tension'),
-                             (127, 'ref', 'Reference')]:
+    for start, sym, desc in [(0, 'n/24', 'Completed pairs'), (35, 'stop', 'Travel stop'),
+                             (65, '–', 'Screened out'), (96, '', 'Guide tension'),
+                             (128, 'ref', 'Reference')]:
         sand = sym in ('n/24', 'stop')
         ax.add_patch(Rectangle((start, .45), 10, 5.1, fc=st.SAND if sand else 'white',
                                ec='#C6B18F' if sand else '#CFD7DE', lw=.4,
@@ -146,7 +146,7 @@ def main(folder, out):
     def complete(sample):
         group = [r for r in cells if r['input'] == sample]
         count = sum(r['screen'] == 'admit' and r['complete'] == r['regular'] for r in group)
-        return f'{count} of {len(group)} settings complete'
+        return f'All phases complete for {count} of {len(group)} settings'
 
     lower, higher, stops = [sum(r['ranking'] == k for r in probe.values())
                             for k in ('lower', 'higher', 'stopped')]

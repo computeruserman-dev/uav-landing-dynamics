@@ -7,7 +7,7 @@
   "font": "Times New Roman",
   "processing": "(a) and (b) use complete regular samples only for extrema. (c) uses a separate phase. Blue shading spans 0 to 30 percent reduction. Corners flag tension in at least one pair in a displayed percentage. Frames identify V93_r25_z10 on both heave rows.",
   "sha256": {
-    "pics/n4/map/plot.py": "2ef444e1abcac4b101c21782c3e27d5a09f400fb4c588fe7b893e7bab55373e4",
+    "pics/n4/map/plot.py": "7b102615e6dad279e8db71b4de73c85066e5c0a83cc18425c16e63fc59be2be4",
     "data/n4/map/cells.csv": "136f85d1ebf5c975324900d71c14ed5b4fb6c29622249e769f1405d131b0bd2e",
     "data/n4/map/phases.csv": "eb454e1169a6e89edc12da632382f0b16d4f9ce3f2457df4e72d23a8f46787a0",
     "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",

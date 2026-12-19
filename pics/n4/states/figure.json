@@ -4,7 +4,7 @@
   "dpi": 600,
   "font": "Times New Roman",
   "sha256": {
-    "pics/n4/states/plot.py": "be48a9ed12405fbd1b80f473afd517fcd1933074557c6192082598a7fc81227c",
+    "pics/n4/states/plot.py": "1c00a02e5ffccb5d26246f74a0c49ea48d668b21201c3274a9e776eacaa13146",
     "data/n4/states/runs.csv": "904c8a3daae1ea2faa2336c8546d3e4baf327d3a9d166b552218e58b105e0ea9",
     "data/n4/states/trace.csv": "1e5d33156024911658bb61b39ee7d00a630cafdb32bebebbc7615c316b242848",
     "data/n4/states/tables/effects.csv": "43eaac0042c54c44fc31dff21696c9c99aa7335467511f0f2f3e010887e5f979",
@@ -27,5 +27,5 @@
   "difference_of_sampled_peaks_N": 3.464345603114573,
   "maximum_sampled_difference_N": 4.040162326507286,
   "maximum_difference_ms": 84.0,
-  "processing": "(a) subtracts separate sampled peaks. (b) marks the maximum pointwise difference. Both subtract C0111 from C1111 on the 0.25 ms traces. (c) shows 24-order means and eight-contrast ranges. (d) uses B0000, C0000 and C1111 fine-grid peaks at five categorical phases."
+  "processing": "(a) subtracts unrounded sampled peaks at their own times. (b) marks the maximum pointwise difference. Both subtract C0111 from C1111 on the 0.25 ms traces. (c) shows 24-order means and eight-contrast ranges. (d) uses B0000, C0000 and C1111 fine-grid peaks at five categorical phases."
 }

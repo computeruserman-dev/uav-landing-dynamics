@@ -90,8 +90,14 @@ def draw(out):
         values = [float(r['pct']) for r in bars]
         x = np.arange(5)+.25*(j-1)
         b.bar(x, values, width=.23, color=color, label=part[0]['ramp_ms']+' ms')
-        for setting, at, value in zip(part, x, values):
-            if setting['setting'] == 'S10':
+        for setting, pair, at, value in zip(part, bars, x, values):
+            if setting['setting'] == 'S15':
+                # Keep the true bar height. The endpoint is subpixel at 600 dpi.
+                assert pair['label'] == 'undecided' and abs(value) <= .5
+                b.plot(at, value, 'o', ms=4.9, mfc=color, mec='white', mew=.6, zorder=6)
+                st.leader(b, f'{value:+.2f}% (within guard)', (at, value),
+                          (at+.39, 11.1), color, ha='center', size=7.8, gap=3.2)
+            elif setting['setting'] == 'S10':
                 st.leader(b, f'{value:+.2f}'.replace('-', '−'), (at, value),
                           (at+.05, value-7.6), color, ha='center', size=7.5, gap=1.3)
             elif setting['setting'] in ('S14', 'S16', 'S19', 'S23'):

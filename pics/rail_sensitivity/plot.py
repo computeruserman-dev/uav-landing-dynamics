@@ -33,18 +33,29 @@ def estimates(pairs, summary, stream, mount):
     return reduction, force, (eligible, len(complete), len(selected))
 
 
-def intervals(ax, y, x, color, quartiles=False):
-    """Preserve narrow intervals even when the point symbol covers them at print scale."""
+def intervals(ax, y, x, color, fixed, quartiles=False):
+    """Give numeric limits for ranges narrower than the point symbol on the common axes."""
     lo, mid, hi = x[0], x[len(x)//2], x[-1]
-    ax.plot([lo, hi], [y, y], lw=1.1, color=color, solid_capstyle='butt')
-    ax.plot([lo, hi], [y, y], ls='none', marker='|', ms=4.5, mew=.8, color=color)
-    if quartiles:
-        ax.plot(x[[1, 3]], [y, y], color=color, lw=4.7, solid_capstyle='butt')
     ax.plot(mid, y, 'o', mfc=st.INK if quartiles else color, ms=4.7, mec='white', mew=.5)
-    # Keep the label on the same side of the 200 N line as its point.
-    dx = -7.5 if not quartiles and 196 < mid < 200 else 0
-    ax.annotate(f'{mid:.2f}', (mid, y), xytext=(dx, 4.5), textcoords='offset points',
-                ha='center', va='bottom', fontsize=8.1, color=st.INK)
+    if fixed:
+        if quartiles:
+            label = f'{lo:.3f}–{hi:.3f}   [{x[1]:.3f}–{x[3]:.3f}]'
+            ax.text(.50, y+.24, label, transform=ax.get_yaxis_transform(),
+                    ha='center', va='bottom', fontsize=7.8, color=st.MUTED)
+            dx, align = 5, 'left'
+        else:
+            ax.text(211, y, f'{lo:.3f}–{hi:.3f}', ha='center', va='center',
+                    fontsize=7.95, color=st.MUTED)
+            dx, align = -5, 'right'
+        ax.annotate(f'{mid:.3f}', (mid, y), xytext=(dx, 0), textcoords='offset points',
+                    ha=align, va='center', fontsize=8.1)
+        return
+    ax.plot([lo, hi], [y, y], lw=1.1, color=color, solid_capstyle='butt', zorder=1)
+    ax.plot([lo, hi], [y, y], ls='none', marker='|', ms=4.5, mew=.8, color=color, zorder=1)
+    if quartiles:
+        ax.plot(x[[1, 3]], [y, y], color=color, lw=4.7, solid_capstyle='butt', zorder=1)
+    ax.annotate(f'{mid:.2f}', (mid, y), xytext=(0, 4.5), textcoords='offset points',
+                ha='center', va='bottom', fontsize=8.1)
 
 
 def counts(ax, y, totals, color):
@@ -70,8 +81,8 @@ def draw(pairs, summary, out):
         st.heading(header, 'ab'[i], title, condition, pad=22)
         for j, (name, color) in enumerate(MOUNTS):
             reduction, force, numbers = estimates(pairs, summary, stream, name)
-            intervals(a, 2-j, reduction, color, quartiles=True)
-            intervals(b, 2-j, force, color)
+            intervals(a, 2-j, reduction, color, stream == 'fixed', quartiles=True)
+            intervals(b, 2-j, force, color, stream == 'fixed')
             counts(c, 2-j, numbers, color)
 
         a.set(xlim=(13, 24), xticks=range(14, 25, 2), xlabel='Peak force reduction (%)')
@@ -88,15 +99,25 @@ def draw(pairs, summary, out):
             if ax is not a:
                 ax.set_yticks([])
 
-        st.key(a, [
-            Line2D([], [], color=st.MUTED, lw=1, label='5th–95th'),
-            Line2D([], [], color=st.MUTED, lw=4.5, solid_capstyle='butt', label='25th–75th'),
-            Line2D([], [], marker='o', ms=4, color=st.INK, ls='none', label='Median')
-        ], handlelength=1, columnspacing=.7, handletextpad=.35)
-        st.key(b, [
-            Line2D([], [], color=st.MUTED, marker='o', ms=3.7, lw=1, label='95% bootstrap CI'),
-            Line2D([], [], color=st.MUTED, ls=(0, (4, 2.6)), lw=.8, label='200 N limit')
-        ], handlelength=1.35, columnspacing=.8)
+        median = Line2D([], [], marker='o', ms=4, color=st.INK, ls='none', label='Median')
+        limit = Line2D([], [], color=st.MUTED, ls=(0, (4, 2.6)), lw=.8, label='200 N limit')
+        if stream == 'fixed':
+            a.text(.35, 1.045, '5th–95th   [25th–75th]', transform=a.transAxes,
+                   fontsize=8, ha='center', va='bottom')
+            st.key(a, [median], handlelength=.7, bbox_to_anchor=(.84, 1.04))
+            st.key(b, [limit], handlelength=1.3, bbox_to_anchor=(.135, 1.04))
+            b.text(211, 1.045, '95% bootstrap CI', transform=b.get_xaxis_transform(),
+                   fontsize=8, ha='center', va='bottom')
+        else:
+            st.key(a, [
+                Line2D([], [], color=st.MUTED, lw=1, label='5th–95th'),
+                Line2D([], [], color=st.MUTED, lw=4.5, solid_capstyle='butt', label='25th–75th'),
+                median
+            ], handlelength=1, columnspacing=.7, handletextpad=.35)
+            st.key(b, [
+                Line2D([], [], color=st.MUTED, marker='o', ms=3.7, lw=1, label='95% bootstrap CI'),
+                limit
+            ], handlelength=1.35, columnspacing=.8)
         c.text(.5, 1.045, 'Eligible  /  Complete  /  Planned', transform=c.transAxes,
                ha='center', va='bottom', fontsize=8)
     st.save(fig, out, 'holdout')

@@ -33,8 +33,6 @@ def reference(traces, runs):
         st.heading(force, 'ab'[j], motion, ('1 m/s', '1 m/s, 0° nominal')[j], pad=21)
         st.heading(stroke, 'cd'[j], 'Pad stroke in ' + group[1], 'C25D25', pad=21)
         handles = []
-        # Narrow triangles separate the two release events only 5 ms apart.
-        triangle = [(-.58, .8), (.58, .8), (0, -.8), (-.58, .8)]
         for case in group:
             passive = case in 'DC'
             row, = [r for r in runs if r['run'] == RUNS[case] and float(r['step_s']) == .00025]
@@ -54,7 +52,10 @@ def reference(traces, runs):
             force.plot(peak_t, peak, 'o', color=color, mec='white', mew=.5, ms=4.5, zorder=5)
             xy = (63, 126) if passive else (63, 174)
             st.leader(force, f'{peak:.2f} N', (peak_t, peak), xy, color)
-            force.plot(release, 0, marker=triangle, color=color, mec='white', mew=.43, ms=4.3, zorder=5)
+            # These events are only 5 ms apart. Keep both ticks on the force baseline.
+            force.plot(release, 0, marker='|', color=color, mew=.92, ms=5.1, zorder=5)
+            st.leader(force, f'{case}  {release:.2f} ms', (release, 0),
+                      (39 if passive else 113, -32), color, ha='center', size=7.7, gap=1.2)
             if not passive:
                 continue
             # Flight intervals are taken from located events, independent of the trace grid.
@@ -71,7 +72,8 @@ def reference(traces, runs):
             at_force = travel[load.argmax()]
             stroke.plot(peak_t, at_force, 's', color=st.INK, mec='white', mew=.45, ms=3.9, zorder=5)
             st.leader(stroke, f'{at_force:.2f} mm', (peak_t, at_force), (92, 4.3), st.INK)
-        handles.append(Line2D([], [], marker=triangle, color=st.INK, ls='none', ms=4.3, label='Full release'))
+        handles.append(Line2D([], [], marker='|', color=st.INK, ls='none', ms=5.1,
+                              label='First full release'))
         st.key(force, handles)
         st.key(stroke, [Line2D([], [], marker='s', color=st.INK, ls='none', ms=3.8,
                                label='At peak force'),
@@ -79,7 +81,7 @@ def reference(traces, runs):
         for ax in force, stroke:
             ax.axvline(0, color=st.ZERO, lw=.6, ls=':', zorder=0)
             ax.set(xlim=(-6, 300), xticks=range(0, 301, 50))
-        force.set(ylim=(-11, 191), yticks=range(0, 181, 40), ylabel='Total gear force (N)')
+        force.set(ylim=(-49, 191), yticks=range(0, 181, 40), ylabel='Total gear force (N)')
         st.zero(stroke)
         stroke.set(ylim=(-4, 21), yticks=range(0, 21, 5), ylabel='Downward stroke (mm)',
                    xlabel='Time since touchdown (ms)')
@@ -95,7 +97,7 @@ def phase(pairs):
         assert not guarded or p['mount'] != 'C25D25'
     fig, axes = plt.subplots(3, 3, figsize=st.SIZE(116), sharex=True, sharey='row',
                              gridspec_kw={'height_ratios': [1.1, 1, .61]})
-    fig.subplots_adjust(left=.113, right=.978, top=.803, bottom=.104, hspace=.23, wspace=.14)
+    fig.subplots_adjust(left=.113, right=.978, top=.776, bottom=.104, hspace=.23, wspace=.14)
     for col, speed in enumerate((.5, 1., 1.5)):
         subset = [p for p in pairs if float(p['speed_m_s']) == speed]
         rows = [p for p in subset if p['mount'] == 'C25D25']
@@ -107,8 +109,8 @@ def phase(pairs):
         base = column(rows, 'G0_N')
         assert np.allclose(base, base[0])
         gain = column(rows, 'Gv_N')
-        st.heading(top, 'abc'[col], f'{speed:.1f} m/s', f'Static {base[0]:.2f} N', pad=21)
-        top.text(.5, 1.062, f'Moving {gain.min():.2f}–{gain.max():.2f} N', ha='center',
+        st.heading(top, 'abc'[col], f'{speed:.1f} m/s', f'Static {base[0]:.2f} N', pad=31)
+        top.text(.5, 1.185, f'Moving {gain.min():.2f}–{gain.max():.2f} N', ha='center',
                  transform=top.transAxes, fontsize=8, color=st.TEAL)
         for ax in top, mid, bot:
             st.zero(ax)
@@ -118,10 +120,16 @@ def phase(pairs):
         top.errorbar(x, column(rows, 'I_N'), yerr=column(rows, 'peak_change_sum_N'),
                      fmt='o-', color=st.TEAL, lw=.98, elinewidth=.82,
                      capsize=2, capthick=.75, ms=3.5, zorder=3)
-        # Guard rings keep the actual phase and signed difference even when points overlap.
-        rings = [p for p in subset if p['within_step_scale'] == 'True']
-        top.scatter(column(rings, 'phase_deg'), column(rings, 'I_N'), s=28,
-                    facecolors='none', edgecolors=st.INK, lw=.65, zorder=5)
+        # Report the numerical guard separately from the force differences.
+        top.text(-.055, 1.062, r'$n$', transform=top.transAxes, ha='right',
+                 va='center', fontsize=8.1)
+        for phase_deg in x:
+            at_phase = [p for p in other if float(p['phase_deg']) == phase_deg]
+            assert len(at_phase) == len({p['mount'] for p in at_phase}) == 11
+            count = sum(p['within_step_scale'] == 'True' for p in at_phase)
+            top.text(phase_deg, 1.062, str(count), transform=top.get_xaxis_transform(),
+                     ha='center', va='center', fontsize=8.1, color=st.INK if count else st.MUTED,
+                     weight='bold' if count else 'normal')
         top.set(ylim=(-.21, .21), yticks=[-.2, -.1, 0, .1, .2])
         leg = column(rows, 'C_minus_D_leg_N')
         mid.plot(x, leg, 'o-', color=st.TEAL, ms=3.55, lw=1.05)
@@ -140,12 +148,12 @@ def phase(pairs):
     handles = [
         Line2D([], [], color=st.TEAL, marker='o', ms=3.5, lw=1, label='C25D25'),
         Line2D([], [], color='#A4AFB8', marker='o', ms=3.2, ls='none', label='Other mounts'),
-        Line2D([], [], color=st.INK, marker='o', mfc='none', mew=.67, ms=5, ls='none',
-               label='Uncertain sign (other mounts)'),
+        Line2D([], [], marker=r'$n$', color=st.INK, ms=5.2, ls='none', mew=.2,
+               label='Uncertain signs among 11 other mounts'),
         Patch(fc=st.INK, label='Returns B − A'),
         Line2D([], [], color=st.TEAL, marker='o', ls='none', ms=3.5, label='Returns C − D')]
     fig.legend(handles=handles, ncol=len(handles), loc='upper center', frameon=False,
-               bbox_to_anchor=(.53, .96), borderaxespad=0, columnspacing=1.2, handlelength=1.3)
+               bbox_to_anchor=(.523, .966), borderaxespad=0, columnspacing=1.2, handlelength=1.3)
     return fig
 
 

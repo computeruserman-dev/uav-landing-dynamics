@@ -39,7 +39,7 @@ def profile(ax, config, bands):
                    label=LABELS[j] + ' cutoff')
         ax.text(cap * .88, 125, f'{cap:.3f}', ha='right', color=COLORS[j], fontsize=8.1)
     ax.set(xlim=(.0042, .58), ylim=(.002, 1350),
-           xlabel='Spatial frequency (cycles/m)', ylabel='PSD (mm² per cycle/m)')
+           xlabel='Spatial frequency (cycles/m)', ylabel='PSD (mm²·m/cycle)')
     st.key(ax)
 
 

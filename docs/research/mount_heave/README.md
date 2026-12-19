@@ -8,7 +8,7 @@ At the same base input, changing only the guide damping reversed the comparison.
 
 [![Initial force cycles, stiffness and damping map, nominal phase and damping cuts](../../../pics/mount_heave/mount_heave.png)](../../../pics/mount_heave/mount_heave.pdf)
 
-All four panels use 0.93 m/s peak vertical base speed. Panel (a) aligns each history at its own first touch. The purple curve is C at ζ = 0.10. Dots show the fine-grid whole-landing peaks of 64.74 N for C10 and 62.91 N for rigid B over the 0.25 ms traces. Open rings in (b)–(d) identify the 91.5° case at r = 0.25 and ζ = 0.10. In (b) each color follows the discrete cells. The vertical dashed line marks the range sampled in (d). At fixed r, (c) varies phase at ζ = 0.10 and (d) varies damping at 91.5°. A negative reduction means a higher C peak. The gray band marks ±0.5 percentage points. [Plot source](../../../pics/mount_heave/plot.py)
+All four panels use 0.93 m/s peak vertical base speed. Panel (a) aligns each history at its own first touch. The purple curve is C at ζ = 0.10. Dots show the fine-grid whole-landing peaks of 64.74 N for C10 and 62.91 N for rigid B over the 0.25 ms traces. Open rings in (b)–(d) identify the 91.5° case at r = 0.25 and ζ = 0.10. In (b) each color follows the discrete cells. The vertical dashed line marks the range sampled in (d). At fixed r, (c) varies phase at ζ = 0.10 and (d) varies damping at 91.5°. A negative reduction means a higher C peak. The gray band marks ±0.5 percentage points. The table in (d) lists the first and last sampled damping ratio in each regime. [Plot source](../../../pics/mount_heave/plot.py)
 
 ## What reversed at 91.5°
 

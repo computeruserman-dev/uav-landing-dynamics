@@ -185,22 +185,21 @@ def scan(ax, data, field, phase):
         ax.set(xlim=(.098,.162),ylim=(-3.4,1.82),xticks=np.arange(.10,.161,.01),
                yticks=[-3,-2,-1,0,1], xlabel=r"Damping ratio $\zeta$")
         ring(ax,.10,at(.10))
-        # Only the sampled endpoints of the guard are bracketed.
-        g = x[lab == "undecided"]
-        assert len(g) and np.allclose(np.diff(x), .001)
-        for gx in (g[0], g[-1]):
-            ax.plot([gx, gx], [at(gx)-.11, -1.02], color="#758492",
-                    lw=.52, ls=(0, (2.8, 2.5)), zorder=0)
-        ax.plot([g[0], g[0], g[-1], g[-1]], [-.99, -1.15, -1.15, -.99], lw=.64, color=MID)
+        # Report sample ranges independently of the horizontal guard on G.
+        np.testing.assert_allclose(np.diff(x), .001)
+        ax.text(.1296, -1.25, "Regime", fontsize=7.55, weight="bold", va="center")
+        ax.text(.1605, -1.25, r"Sampled $\zeta$", fontsize=7.55, weight="bold",
+                va="center", ha="right")
+        ax.plot([.1274, .1605], [-1.54, -1.54], lw=.43, color="#A4B0B9")
         for i, (code, label, color, mark) in enumerate([
                 ("higher", "Amplification", RED, "s"),
                 ("undecided", "Within ±0.5%", MID, "D"),
                 ("lower", "Reduction", BLUE, "o")]):
             values = x[lab == code]
             assert len(values) and np.allclose(np.diff(values), .001)
-            row = -1.57 - .665*i
-            ax.plot(.1242, row, marker=mark, ms=2.9, color=color, ls="none")
-            ax.text(.1258, row, label, va="center", color=color, fontsize=7.55)
+            row = -1.86 - .58*i
+            ax.plot(.1280, row, marker=mark, ms=2.9, color=color, ls="none")
+            ax.text(.1296, row, label, va="center", color=color, fontsize=7.55)
             ax.text(.1605, row, f"{values[0]:.3f}–{values[-1]:.3f}",
                     ha="right", va="center", fontsize=7.55, color=INK)
 
@@ -231,7 +230,8 @@ def main():
                 processing="1.25 Hz heave with U = 0.93 m/s. (a) Fine-grid peak markers on "
                            "0.25 ms traces. (b) Stepped fills preserve the discrete grid. "
                            "The dashed segment spans the (d) sweep at fixed r. (c) and (d) "
-                           "show whole-landing reductions. Gray marks the ±0.5% guard.",
+                           "show whole-landing reductions. Gray marks the ±0.5% guard. "
+                           "Ranges in (d) span sampled damping values only.",
                 reference=reference["pair"], phase_minimum=worst["pair"],
                 phase_minimum_deg=float(worst["phase_deg"]),
                 phase_minimum_pct=float(worst["whole_pct"]))
