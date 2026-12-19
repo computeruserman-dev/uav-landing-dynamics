@@ -53,13 +53,39 @@ def rail_controls():
     print("Rail motion and bandwidth", max(ratios.values()), "% and", max(changes), "pp")
 
 
-def rail_selection():
+def rail_factors(limits):
     factors = list(rows("rail_sensitivity/factors/matrix.csv"))
+    assert len(factors) == 378 and sum(r["status"] == "complete" for r in factors) == 342
     for factor, counts in (("mass", (36, 36, 18)), ("kg", (36, 18, 18)), ("alpha", (36, 36, 15))):
         cases = [r for r in factors if r["factor"] == factor]
         assert (len(cases), sum(r["status"] == "complete" for r in cases),
                 sum(r["eligible"] == "False" for r in cases)) == counts
+
+    # The joint level records stiffness per leg first and aircraft mass second.
+    joint = [r for r in factors if r["factor"] == "kg+mass"]
+    ranges = {"1250/1.88": (129.41, 133.59), "1250/2.82": None,
+              "5000/1.88": (244.70, 249.28), "5000/2.82": (283.11, 290.54)}
+    assert Counter(r["level"] for r in joint) == {k: 18 for k in ranges}
+    for level, expected in ranges.items():
+        block = [r for r in joint if r["level"] == level]
+        if expected is None:
+            assert all(r["status"] == "gear" and r["exclusions"] == "B_gear_stop" for r in block)
+            continue
+        assert all(r["status"] == "complete" and r["eligible"] == "False" for r in block)
+        peaks = [float(r["peak_N"]) for r in block]
+        assert (round(min(peaks), 2), round(max(peaks), 2)) == expected
+        if level == "1250/1.88":
+            compression = [float(r["gear_mm"]) for r in block]
+            assert (round(min(compression), 2), round(max(compression), 2)) == (23.80, 24.64)
+            assert min(compression) > limits["gear_mm"]
+        else:
+            assert min(peaks) > limits["peak_N"]
+    print("Mass and stiffness pairs", Counter(r["status"] for r in joint))
+
+
+def rail_selection():
     design = json.loads((ROOT / "config/rail_sensitivity/design.json").read_text())
+    rail_factors(design["limits"])
     ref, d10, _ = mounts = design["mounts"][1:]
     assert mounts == ["C25D25", "C20D10", "C20D50"]
     ramp = {r["task"]: float(r["ramp"]) for r in rows("rail_sensitivity/tasks.csv.gz")
@@ -101,6 +127,10 @@ def rail_selection():
     base, before = screen("rail_sensitivity")
     rotated, after = screen("rail_sensitivity/geometry")
     assert Counter(before.values()) == {d10: 666, ref: 78, None: 254}
+    angles = next(r for r in rows("rail_sensitivity/attitude/angles.csv")
+                  if r["model"] == "linear" and r["mount"] == d10)
+    assert [int(angles[k]) for k in ("complete", "whole_over_10", "whole_eligible_over_10")] == [
+        998, 40, 21]
     # Remove only the reaction test. Incomplete comparisons remain ineligible.
     def passes(failures, tasks, allow_tension=False):
         ignore = {"min_R_N"} if allow_tension else set()
@@ -169,6 +199,22 @@ def local_heave():
 
     sweep = {float(r["phase_deg"]): r for r in pairs if r["stage"] == "phase"}
     assert len(sweep) == 91 and min(sweep, key=lambda p: float(sweep[p]["whole_pct"])) == 91.65
+    runs = {r["run"]: r for r in rows("mount_heave/local/runs.csv")}
+    assert all(r["batch"] == "local" and r["status"] == "complete" for r in sweep.values())
+    # Compare unrounded peaks on both grids before applying the numerical guard.
+    def ratio(pair, prefix):
+        b, c = (runs[pair[prefix + key]] for key in ("B", "C"))
+        assert b["step_s"] == c["step_s"] and b["status"] == c["status"] == "complete"
+        return float(c["peak_N"]) / float(b["peak_N"])
+
+    ratios = {p: (ratio(row, "low_"), ratio(row, "")) for p, row in sweep.items()}
+    assert sum(lo > 1 for lo, hi in ratios.values()) == sum(hi > 1 for lo, hi in ratios.values()) == 41
+    amplified = {p for p, values in ratios.items() if min(values) > 1.005}
+    assert amplified == {p / 100 for p in range(9050, 9231, 5)}
+    assert amplified == {p for p, r in sweep.items() if r["whole_label"] == "higher"}
+    assert all(round(100 * (1 - x), 3) == -.245 for x in ratios[90.45])
+    assert sweep[90.45]["whole_label"] == "undecided"
+    assert all((float(sweep[p]["C_reaction_N"]) > 0) == (p <= 91.75) for p in amplified)
     early, peak, late = (sweep[p] for p in (91.60, 91.65, 91.70))
     assert float(early["B_cycle_N"]) < float(early["B_peak_N"])
     assert peak["B_cycle_N"] == peak["B_peak_N"]
@@ -215,14 +261,20 @@ def state_contrasts():
     def paths(level):
         states = {int(r["bits"], 2): r for r in rows("n4/states/runs.csv")
                   if r["phase_deg"] == "91.5" and r["level"] == level and r["kind"] == "C"}
-        assert len(states) == 16 and all(r["status"] == "complete" for r in states.values())
+        assert len(states) == 16
+        assert all(r["status"] == "complete" and float(r["elapsed_s"]) == 40 for r in states.values())
+        initial = [float(r["initial_R_N"]) for r in states.values()]
+        assert (round(min(initial), 2), round(max(initial), 2)) == (46.11, 63.24)
+        # reaction_N is the minimum over the entire run, including the initial state.
+        positive = {i for i, r in states.items() if float(r["reaction_N"]) > 0}
+        assert len(positive) == 10
         peaks = {i: float(r["peak_N"]) for i, r in states.items()}
         changes, retained = {}, {}
         for order in permutations(bits):
             # Each one-hot bit is added once. Include both endpoints in the reaction check.
             path = list(accumulate(order, initial=0))
             changes[order] = {bit: peaks[b] - peaks[a] for bit, a, b in zip(order, path, path[1:])}
-            if all(float(states[i]["reaction_N"]) > 0 for i in path):
+            if positive.issuperset(path):
                 retained[order] = changes[order]
         return states, changes, retained
 
