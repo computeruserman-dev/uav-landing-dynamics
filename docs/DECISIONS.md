@@ -320,6 +320,12 @@ Use the [Level 2 target](research/research_scope_and_undermind_prompts.md#2-rese
 
 Use actual base angle, closure, guide displacement and guide rate for the [mechanism controls](research/n4/states.md). Preserve initial contact geometry by adjusting aircraft height and velocity. Compare the change over each donor interval, including interactions. A mixed state need not arise from a unique free approach. Preserve the rail-first scope and regard the [two scaling checks](research/n4/similarity.md) as internal tests of the symmetric model. Reopen the relevant comparison if measured inputs, unilateral guide support or other landing dynamics change those assumptions. Hardware suitability and continuous protection remain open.
 
+## D045
+
+**Holdout estimand · H054 · Issue #18**
+
+Use three H029 candidates chosen before generating independent fields. Prefer lower whole-landing force among eligible systems for each task. For a single fixed design also report confirmed eligibility over all planned tracks. A support may rank first in force yet qualify less often due to reaction or travel. Preserve unresolved tasks in the denominator and keep finer diagnostic runs separate. Maintain D035 for prescribed thrust and D041 for sampled evidence. Revisit the [design](research/rail_sensitivity/protocol.md) if measured distributions or guide constraints become available.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

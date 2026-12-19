@@ -1,0 +1,20 @@
+# Thesis evidence and reproduction index • E08
+
+The baseline is [H049](../../RESEARCH_LOG.md#h049) at cc82eeb. H045 remains the N4 endpoint. The following extensions were developed in parallel from that baseline. Use each pinned tree for its own commands and paths. Do not count shared B histories, repeat phases, refinements or diagnostic replays as new observations.
+
+| Chapter | Evidence and reproducible entry | Scope |
+|---|---|---|
+| 1–2 | [Requirements](../../REQUIREMENTS.md), [equations](../../dynamics/x500_landing.pdf) and [H025 protocol](../rail_pilot/protocol.md) | Assigned mechanics and parameter analysis. Contact, preload, thrust and stops remain trial assumptions |
+| 3–4 | [E00–E02 results, F1–F2](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/898438c1cd2fa85c44d97fc2a97ac385da09f23e/docs/research/rail_controls) and [rerun](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/898438c1cd2fa85c44d97fc2a97ac385da09f23e/simulation/rail_controls) | H053. Compare the four natural histories at V100_C25D25_P000 and the phase span before interpreting a sign |
+| 4 | [E03 input and paired trials, F3](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/ed9c3ca578d08f31c52a4f59993ee018b5e0af56/docs/research/rail_random) and [rerun](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/ed9c3ca578d08f31c52a4f59993ee018b5e0af56/simulation/rail_random) | H052. Separate synthetic track, the cabin measurement with uncertain units and the [ship comparison](../ship_landing/README.md) |
+| 5 | [E05 H029 screen, F4](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/a733bbeca2d3106f9857e1ac0396e839182a569c/docs/research/rail_selection) and [rerun](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/a733bbeca2d3106f9857e1ac0396e839182a569c/simulation/rail_selection) | H050. Compare 12 designs before selecting three. The 20 mm H029 leader C20D25 was outside the three-candidate extension. No claim that the subset covers all feasible alternatives |
+| 5 | [E04 perturbations, F5](factors.md), [pad mass](pad.md), [E06 holdout, F6](README.md) and [rerun](../../../simulation/rail_sensitivity/README.md) | H054. Separate stationary design choice, individual-task ranking and the aggregate fraction meeting all constraints. No hardware selection without allowable reactions and measured contact data |
+| 5 and appendix | [E07 synthesis, F7](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/452adb6202add8b5dd462465b2298455153c62f1/docs/research/heave_limits) and [rerun](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/452adb6202add8b5dd462465b2298455153c62f1/simulation/heave_limits) | H051. Compare the prescribed 91.5° cases by speed and ramp. Keep [state exchanges](../n4/states.md) separate from free approaches |
+
+## Suggested conclusion
+
+In the rail benchmark, the stationary support comparison accounted for most of the absolute peak reduction. Arrival phase modified the size of that benefit and could change the number of returns. Under independent synthetic excitation, reducing the peak load did not ensure compliance with travel and reaction requirements. Selection depended on the available stroke, the ability to transmit tension and the assumed aircraft and thrust parameters. The separate prescribed-heave reversal illustrates why the first compression peak alone cannot determine the whole-landing ranking.
+
+## Limits for review
+
+The proposed limits are illustrative and the support can transmit tension in the model. Report unknown mechanical length, moving mass and allowable loads. Four independent legs, small angles, a rigid carrier model with limited bandwidth and assumed thrust histories need calibration. No measured landing histories, physical experiments, post-stop dynamics, structural certification or continuous safe region are supplied. Preserve the original English progress report and manuscript directory while reviewing these extensions.
