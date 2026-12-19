@@ -135,12 +135,22 @@ Varying the contact rate coefficient caused 15 losses in 36 comparisons.
 Changing thrust decay, roll or pitch alone caused none.
 
 % data/rail_sensitivity/runs.csv.gz, B at retained dt_s for the twelve gear stops.
-Across 21 parameter sets, six inputs and three mounts, 342 of 378
-pairs completed. At half the reference leg stiffness, the rigid control
-reached the assumed $30\unit{mm}$ compression stop on all six inputs
-at both 2.35 and $2.82\unit{kg}$. Each of these 12 stops excluded
-three pairs despite complete passive histories. The actual leg stroke
-remains to be measured.
+Across 21 parameter sets, 342 of 378 pairs completed. With
+$1{,}250\unit{N/m}$ per leg, the rigid control reached the assumed
+$30\unit{mm}$ compression stop on all six inputs at both 2.35 and
+$2.82\unit{kg}$. Each stop excluded three pairs despite complete
+passive histories. The actual leg stroke remains to be measured.
+
+% data/rail_sensitivity/factors/matrix.csv, kg+mass. The level gives stiffness/mass.
+The four joint settings accounted for 72 pairs, including the 18
+excluded at $2.82\unit{kg}$ with softer legs. None of the other 54
+met all design limits. At $1.88\unit{kg}$ and $1{,}250\unit{N/m}$ per
+leg, passive peaks ranged from 129.41 to $133.59\unit{N}$, but maximum
+leg compression reached 23.80--$24.64\unit{mm}$ against a $20\unit{mm}$
+limit. At $5{,}000\unit{N/m}$ per leg, all 36 passive peaks exceeded
+$200\unit{N}$. They ranged from 244.70 to $249.28\unit{N}$ at
+$1.88\unit{kg}$ and from 283.11 to $290.54\unit{N}$ at $2.82\unit{kg}$.
+Some pairs also violated the travel or reaction limits.
 
 % simulation/rail_sensitivity/pad.py and data/rail_sensitivity/pad/{pairs,summary}.csv.
 % C20D50_{fixed,retuned}_2.35_{225,270}, C25D25 and C20D10 retuned at 2.35 kg.
@@ -294,9 +304,10 @@ Neither predicts the motion after a unilateral support loses contact.
 % data/rail_sensitivity/attitude/angles.csv. Compare peak_max_deg, whole_over_10
 % and whole_eligible_over_10. Geometry implementation in simulation/rail_sensitivity/geometry.py.
 With linearized foot kinematics, roll and pitch stayed within
-$\pm1.06\dg$ at peak force in all resolved mixed cases. Over the
-full record, 40 of 998 complete C20D10 pairs exceeded $10\dg$ in
-roll or pitch, including 21 that met all limits. We rotated the feet
+$\pm1.06\dg$ at peak force in all resolved mixed cases. In 40 of
+the 998 complete comparisons, the aircraft on C20D10 reached an
+absolute roll or pitch angle above $10\dg$ during the full record.
+C20D10 met all design limits in 21 of these cases. We rotated the feet
 with the aircraft and updated moment arms and gap rates, retaining
 diagonal angular inertias, vertical foot forces and small carrier slope.
 

@@ -77,13 +77,14 @@ Guide rate $u$      & $+0.624$ & $+0.556$ & $+0.691$ & 4/8 \\
 \end{tabular*}
 \end{table}
 
-Every order connects the same endpoints. Before rounding, the four
-means in Table~\ref{tab:stateeffects} sum to the state change of
-$+3.14946\unit{N}$ at $91.5\dg$. Including the $-1.32\unit{N}$ change
-from releasing the guide at B's state gives the net $+1.83\unit{N}$
-in Section~\ref{sec:restart}. Restricting the average to the eight
-orders with positive guide reactions at every start preserved the
-signs and the ordering by magnitude (Appendix~\ref{app:orders}).
+All orders share the same endpoints. At $91.5\dg$ the four unrounded
+means in Table~\ref{tab:stateeffects} sum to $+3.14946\unit{N}$.
+Releasing the guide at B's state contributes $-1.32\unit{N}$, giving
+$+1.83\unit{N}$ overall (Section~\ref{sec:restart}). In eight of the
+24 replacement orders, the guide reaction remained strictly positive
+($R>0$) throughout each of the five runs. Restricting the average
+to these eight orders preserved the signs of all four means and
+their ranking by absolute magnitude (Appendix~\ref{app:orders}).
 
 % data/n4/states/{runs,trace}.csv, 91.5_C0111_3 and 91.5_C1111_3.
 One of the two phase contrasts with positive reactions used the
@@ -108,13 +109,11 @@ The ordering depends on the coordinates and approach states chosen.
 \section{Speed, thrust and the limits of transfer}\label{sec:transfer}
 
 % data/heave_limits/settings.csv and tables/pairs.csv. Target rows S10, S12--S16, S25.
-At fixed hardware and frequency, the speed ratio $U/V=1/\lambda$
-sets the relative speed scale of the unloaded approach. Does matching
-it also preserve the load ranking? Table~\ref{tab:ramps} compares two
-descent speeds at $U/V=0.93$ for the $5\unit{Hz}$ pad with
-$\zeta=0.10$. Thrust either vanished at touchdown or fell linearly
-from $mg$ to zero over a time $t_d$ measured from each system's own
-touchdown.
+Does matching $U/V=1/\lambda$ preserve the load ranking at fixed
+hardware and frequency? Table~\ref{tab:ramps} compares two descent
+speeds at $U/V=0.93$ for the $5\unit{Hz}$ pad with $\zeta=0.10$.
+At each system's own touchdown, thrust vanished or fell linearly
+from $mg$ to zero over a time $t_d$.
 
 \begin{table}[htbp]
 \centering
@@ -181,9 +180,10 @@ peak. The ranking therefore reversed even as both loads decreased.
 
 Table~\ref{tab:absolute} illustrates both patterns at the regular
 $90\dg$ phase. At $V=0.50\unit{m/s}$, both peaks fell. At
-$V=1\unit{m/s}$ the passive peak rose by $0.727\unit{N}$ before
-rounding, the only such case among the 19. Table~\ref{tab:ramps} uses the separate
-$91.5\dg$ probe.
+$V=1\unit{m/s}$, the passive peak increased by $0.727\unit{N}$,
+as calculated from the unrounded peak forces. This was the only
+increase in the passive peak among the 19 cases.
+Table~\ref{tab:ramps} uses the separate $91.5\dg$ probe.
 
 \begin{table}[!htbp]
 \centering

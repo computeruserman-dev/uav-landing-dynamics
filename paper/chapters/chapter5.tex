@@ -81,13 +81,14 @@ loaded. Counting that strike as a full return would erase the difference
 between two and three returns. Foot-height tolerances could affect
 this sequence given the small clearances.
 
-The vessel's peak vertical speed was five times the rail value.
-In pure heave at the rail speed $U=A_b\Omega$, a tenfold frequency
-increase raised acceleration amplitude $\Omega U$ tenfold and cut
-displacement to one tenth. The phase span of $G$ rose from 0.024 to
-0.095 percentage points, yet $P_C$ changed by less than $0.10\unit{N}$
-at each phase. A different wave spectrum or forward speed would
-require a new input at the mount.
+% data/ship_landing/summary.csv, matched pure-heave rows M and V.
+The vessel's peak vertical base speed was five times the rail value.
+In pure heave at a fixed peak vertical base speed $U=7.466\unit{mm/s}$,
+raising the frequency from 0.125 to $1.25\unit{Hz}$ increased acceleration
+amplitude tenfold and cut displacement amplitude to one tenth.
+The span of $G$ rose from 0.024 to 0.095 percentage points, yet $P_C$
+changed by less than $0.10\unit{N}$ at each phase. Other wave spectra
+or forward speeds require new base inputs.
 
 \FloatBarrier
 \section{Phase coverage and the onset of amplification}\label{sec:map}
@@ -221,10 +222,14 @@ ranged from $-9.74$ to $+23.19\unit{mm}$ and the minimum guide
 reaction was $+0.67\unit{N}$.
 
 % data/mount_heave/tables/pairs.csv, phase_0042--0044. Compare B_cycle_N and B_peak_N.
-For $r=0.25$ and $\zeta=0.10$, C peaked higher at every $0.05\dg$
-sample from $90.50\dg$ to $92.30\dg$ (Figure~\ref{fig:local}c).
-The minimum reaction stayed positive only through $91.75\dg$ in
-this interval. We retained $91.5\dg$ as the reference for the restarts.
+% data/mount_heave/local/runs.csv, low_B/low_C and B/C for stage=phase.
+At $r=0.25$ and $\zeta=0.10$, $P_C$ exceeded $P_B$ at 41 of the
+91 sampled phases. Only the 37 samples from $90.50\dg$ to $92.30\dg$
+at $0.05\dg$ intervals met the two-grid criterion for amplification
+(Figure~\ref{fig:local}c). At $90.45\dg$, for example, $G=-0.245\%$
+lay inside the guard. Within the amplification interval, the minimum
+guide reaction remained positive only through $91.75\dg$.
+We retained $91.5\dg$ as the reference for the restarts.
 
 \Needspace{6\baselineskip}
 On this phase sweep, the largest relative increase was 2.98\% at $91.65\dg$.
