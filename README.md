@@ -4,7 +4,7 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Progress report (PDF)](docs/progress_report/landing_progress.pdf) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
 The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 
@@ -82,7 +82,7 @@ The [N4 map](docs/research/n4/map.md) covers 84 settings at five speed ratios. F
 | --- | --- |
 | [`config/`](config/) | Study settings in JSON, starting with the [rail benchmark](config/rail_pilot/benchmark.json) |
 | [`data/`](data/) | Simulation outputs, event records and convergence checks, separate from [literature readings](data/literature/) |
-| [`docs/`](docs/) | [Thesis requirements](docs/REQUIREMENTS.md), [derivations](docs/dynamics/README.md), [study reports](docs/research/) and [research log](docs/RESEARCH_LOG.md) |
+| [`docs/`](docs/) | [Thesis requirements](docs/REQUIREMENTS.md), [derivations](docs/dynamics/README.md), [study reports](docs/research/), [progress report and LaTeX sources](docs/progress_report/README.md) and [research log](docs/RESEARCH_LOG.md) |
 | [`paper/`](paper/) | Reserved for the English thesis manuscript and bibliography |
 | [`pics/`](pics/) | Figures, [editable diagrams](pics/x500_landing/) and plotting scripts |
 | [`reference_papers/`](reference_papers/) | Third-party papers and [source index](reference_papers/index.csv) |
