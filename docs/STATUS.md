@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H044](RESEARCH_LOG.md#h044) · 19 December 2026 · [Fixed touchdown states](research/touchdown_restart/README.md), [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9).
+- **Last saved handoff** · [H047](RESEARCH_LOG.md#h047) · 19 December 2026 · [H044](RESEARCH_LOG.md#h044) [restart audit correction](../simulation/touchdown_restart/README.md#review-checks-at-h047), [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9).
 - **Current position** · At 1.25 Hz, 0.93 m/s and 91.5°, the 5 Hz guide at damping ratio 0.10 amplified the whole peak by 2.90% after its [own approach](research/mount_heave/README.md). Starting it from the rigid touchdown state reduced the peak by 2.10% relative to rigid. The [restart study](research/touchdown_restart/README.md) checks both against the same 62.91 N baseline.
 - **Review records** · [D036](DECISIONS.md#d036) defines the [review workflow](../AGENTS.md#5-issues-and-branches). [H041](RESEARCH_LOG.md#h041) covers the vessel checks and [H042](RESEARCH_LOG.md#h042) the speed sweep. [H040](RESEARCH_LOG.md#h040) and [H043](RESEARCH_LOG.md#h043) verify the mount study.
 - **Next action** · Proposed N4 control under [D040](DECISIONS.md#d040). Vary aircraft velocity at a fixed actual base phase, guide displacement and guide rate. Preserve closing contact and check work and travel.
