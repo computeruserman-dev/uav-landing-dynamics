@@ -65,6 +65,12 @@ At 1.25 Hz, 0.93 m/s peak base speed and 91.5° nominal arrival, the passive pad
 
 [Evidence and limits](docs/research/mount_heave/README.md) · [Force and damping figure](pics/mount_heave/mount_heave.pdf) · [Pairs](data/mount_heave/tables/pairs.csv) · [Reproduction](simulation/mount_heave/README.md)
 
+### Changing speed and thrust at fixed hardware
+
+At the same 91.5° nominal arrival and base-to-descent speed ratio 0.93, halving both speeds changed the 2.90% increase to a 1.99% reduction with immediate thrust cutoff. Prescribing an 80 ms thrust decay at the lower speed yielded a 15.54% increase. The [synthetic heave extension](docs/research/heave_limits/README.md) separates regular phases, targeted probes, guide tension and stopped pairs.
+
+[Phase and thrust figure](pics/heave_limits/limits.pdf) · [Rows S10, S14 and S16 at 91.5°](data/heave_limits/tables/pairs.csv) · [Reproduction](simulation/heave_limits/README.md)
+
 ### Holding touchdown fixed
 
 Starting the same low-damping pad from the rigid touchdown state changed its peak from 64.74 to **61.59 N**, below the 62.91 N rigid peak. At the low-damping pad’s own touchdown state, raising the damping ratio from 0.10 to 0.25 increased the first compression peak but lowered the whole peak by 8.32%. The same trade-off appeared in all 20 fixed-state damping comparisons across five selected phases. These are numerical restarts with prescribed heave.
