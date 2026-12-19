@@ -320,6 +320,12 @@ Use the [Level 2 target](research/research_scope_and_undermind_prompts.md#2-rese
 
 Use actual base angle, closure, guide displacement and guide rate for the [mechanism controls](research/n4/states.md). Preserve initial contact geometry by adjusting aircraft height and velocity. Compare the change over each donor interval, including interactions. A mixed state need not arise from a unique free approach. Preserve the rail-first scope and regard the [two scaling checks](research/n4/similarity.md) as internal tests of the symmetric model. Reopen the relevant comparison if measured inputs, unilateral guide support or other landing dynamics change those assumptions. Hardware suitability and continuous protection remain open.
 
+## D044
+
+**Stationary passive control · H053 · Issue #15**
+
+Extend D027 and D031 with zero-motion D while retaining C hardware and unloaded equilibrium. Use common grids within each difference of differences. H029 combines individually retained steps in one short-flight case, so use the matched 0.125 ms history there. Compare the interaction with the sum of absolute step changes and show the phase span. These are numerical and input diagnostics, not a hardware tolerance. Revisit if control laws or inputs change. See the [protocol](research/rail_controls/protocol.md).
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

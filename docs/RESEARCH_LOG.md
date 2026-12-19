@@ -424,3 +424,9 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Diagram** · [Page 11](../pics/research_story/landing_story.pdf) connects the rail, vessel and prescribed-heave comparisons to the 91.5° example and the separate touchdown controls. The [builder](../pics/research_story/build.py) checks the annotations and extracts 721 force samples per curve. Corrected the vertical axis during plotting and checked both peak markers against the fine-grid records.
 - **Verification** · The [editable diagram](../pics/research_story/landing_story_sources.zip) reproduced the 300 dpi PNG. Fresh checkout and [portable report](progress_report/landing_progress_sources.zip) builds rendered identically across all 11 pages at the [documented resolution](progress_report/README.md#build). Checked citations, equation numbers, links, bookmarks and figure inputs.
 - **Resume** · [H045](#h045) remains the numerical stopping point. Use the comparisons in the proposed Chapters 4–5 with the original sampling, travel and reaction limits. Hardware tests remain open.
+
+## H053
+
+**19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · [D044](DECISIONS.md#d044)**
+
+[Rail controls](research/rail_controls/README.md) extend H025 and H029 without replacing H045. The [rerun](../simulation/rail_controls/README.md) regenerated H025 and audited H029. The old uniform-grid failure remains separate. All 394 integrations reached recurrence by 16 s. First-period short flights required refinement. The independent reduced model, event gates, H028 stop, paired identities, nine mutation tests, reassembly and figure rebuild passed. An initial manifest incorrectly assumed temporary outputs were inside the repository. Portable result keys fixed this. The 288 interactions range from −0.165 to +0.176 N. Carry F1–F2 into Chapters 3–4 with the sampling and reaction limits. No physical calibration.
