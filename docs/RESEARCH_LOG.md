@@ -415,3 +415,12 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Correction** · [Check each numeric input](research/n4/audit_states.py) before calculating maxima. Bound event and peak times and compare minimum reaction magnitudes as well as signs. Use the [documented tolerances](../simulation/n4/README.md#review-checks-at-h048) for the observed windows.
 - **Verification** · The [regression test](research/n4/test_audit_states.py) reproduced five tables and rejected 17 altered copies, including a nonfinite guide maximum. After [H047](#h047), reran both study audits, the six cross-study checks, 1,146 map comparisons, 200 state integrations, 100 replays and 24 similarity runs with 12 relative checks. All numerical CSVs matched byte for byte. The state and similarity manifests differed only in the compiler build string. Preserved the original archives.
 - **Resume** · The scientific result remains H045. Carry the checked evidence into the progress report. H046 is reserved for that draft.
+
+## H049
+
+**19 December 2026 · Report and research diagram · [Issue #13](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/13) · [D041](DECISIONS.md#d041)**
+
+- **Evidence** · Updated the [report](progress_report/landing_progress.pdf) after [H047](#h047) and [H048](#h048). The pending reviews and rigid travel error recorded in [H046](#h046) are resolved at `5e0ae85` and `b383aee`. The peak comparisons are unchanged.
+- **Diagram** · [Page 11](../pics/research_story/landing_story.pdf) connects the rail, vessel and prescribed-heave comparisons to the 91.5° example and the separate touchdown controls. The [builder](../pics/research_story/build.py) checks the annotations and extracts 721 force samples per curve. Corrected the vertical axis during plotting and checked both peak markers against the fine-grid records.
+- **Verification** · The [editable diagram](../pics/research_story/landing_story_sources.zip) reproduced the 300 dpi PNG. Fresh checkout and [portable report](progress_report/landing_progress_sources.zip) builds rendered identically across all 11 pages at the [documented resolution](progress_report/README.md#build). Checked citations, equation numbers, links, bookmarks and figure inputs.
+- **Resume** · [H045](#h045) remains the numerical stopping point. Use the comparisons in the proposed Chapters 4–5 with the original sampling, travel and reaction limits. Hardware tests remain open.

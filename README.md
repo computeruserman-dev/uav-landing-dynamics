@@ -4,7 +4,7 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Progress report (PDF)](docs/progress_report/landing_progress.pdf) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Progress report (PDF)](docs/progress_report/landing_progress.pdf) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
 The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 

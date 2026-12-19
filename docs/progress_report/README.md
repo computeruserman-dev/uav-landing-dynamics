@@ -2,7 +2,9 @@
 
 [Read the progress report](landing_progress.pdf) · [LaTeX master](landing_progress.tex) · [Portable sources](landing_progress_sources.zip)
 
-The English report summarizes the [assignment](../REQUIREMENTS.md), [mechanics](../dynamics/README.md) and numerical work through [H045](../RESEARCH_LOG.md#h045). It uses the [H044](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/83c7cd797c3cfb2dfd61a73185d56c03ce3604fd) and [H045](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/012a69090e92edeb836ff7a7426092d6ade47b7c) snapshots under review. The report makes no change to the simulations or their status. See the [N4 evidence](../research/n4/evidence.md) for the numerical claims and the [reproduction guide](../../simulation/n4/README.md) for independent checks.
+The English report summarizes the [assignment](../REQUIREMENTS.md), [mechanics](../dynamics/README.md) and numerical work through [H045](../RESEARCH_LOG.md#h045). It uses the [H044](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/5e0ae850453b2b678675bd355d2e81ece07c5745) and [H045](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/b383aee8eaff20e2509c128a05a16ad36fc46dbe) results with the H047 and H048 corrections. The report makes no change to the simulations or their status. See the [N4 evidence](../research/n4/evidence.md) for the numerical claims and the [reproduction guide](../../simulation/n4/README.md) for independent checks.
+
+Page 11 is a [one-page diagram](../../pics/research_story/landing_story.pdf) connecting the research question to the controlled comparison. The [diagram sources](../../pics/research_story/README.md) include the original force samples for independent editing.
 
 ## Build
 
@@ -25,7 +27,7 @@ do
 done
 ```
 
-The [packaging script](package.py) needs Python 3.9 or later. It creates a new ZIP with the master and the seven original PDF assets under `pics/`. For an online editor, upload the ZIP and select `landing_progress.tex` with pdfLaTeX. Plotting tools, third-party papers and simulation archives are unnecessary for typesetting. Build metadata can differ. Compare rendered pages with the same TeX and Poppler versions.
+The [packaging script](package.py) needs Python 3.9 or later. It creates a new ZIP with the master and eight PDF assets under `pics/`. For an online editor, upload the ZIP and select `landing_progress.tex` with pdfLaTeX. Plotting tools, third-party papers and simulation archives are unnecessary for typesetting. Build metadata can differ. Compare rendered pages with the same TeX and Poppler versions.
 
 ## Check the evidence
 
@@ -39,5 +41,6 @@ The [packaging script](package.py) needs Python 3.9 or later. It creates a new Z
 | 7 | [Restart peaks](../../data/touchdown_restart/runs.csv), phase 91.5, level 3. [Fixed-state comparisons](../../data/touchdown_restart/tables/comparisons.csv) use cycle and whole peaks | [Restarts](../../pics/touchdown_restart/plot.py) |
 | 8 | [State rows](../../data/n4/states/runs.csv), [conditional differences](../../data/n4/states/tables/edges.csv) and [force samples](../../data/n4/states/trace.csv) | [State controls](../../pics/n4/states/plot.py) |
 | 9–10 | [Restart refinement](../../data/touchdown_restart/tables/refinement.csv), [state checks](../../data/n4/states/tables/checks.csv) and [similarity pairs](../../data/n4/similarity/pairs.csv) | [Verification protocol](../research/n4/protocol.md) |
+| 11 | [Two force histories](../../data/touchdown_restart/trace.csv) and [checked inputs](../../pics/research_story/build.py) | [Research diagram](../../pics/research_story/landing_story.tex) |
 
 On page 9 take maxima across the full grids. Multiply relative force differences by 100, travel differences by one million and switch-time differences by one billion. The energy percentage uses the maximum of 100 times each run's absolute residual divided by its own initial aircraft kinetic energy. The report uses leg compression directly for rigid runs. Only the passive mount has a guide travel allowance.

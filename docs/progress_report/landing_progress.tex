@@ -241,7 +241,7 @@ H044 & \file{data/touchdown_restart/runs.csv}, phase $91.5\dg$, level 3. Compare
 H045 & \file{data/n4/} with \file{map/cells.csv} and \file{map/phases.csv}, \file{states/tables/edges.csv} for C0111 to C1111, and \file{similarity/pairs.csv}.\\
 \bottomrule
 \end{tabularx}\par}
-\smalltext{H numbers identify project research records. The baseline is revision \file{4662f65}. H044 (\file{83c7cd7}) and H045 (\file{012a690}) are research drafts under review at the reporting date. \\Reproduction guides\quad \file{simulation/touchdown_restart/} and \file{simulation/n4/}.}
+\smalltext{H numbers identify project research records. The H044 restarts and H045 state comparisons include the H047 and H048 checks at revisions \file{5e0ae85} and \file{b383aee}. \\Reproduction guides\quad \file{simulation/touchdown_restart/} and \file{simulation/n4/}.}
 
 \subt{References}
 \begingroup
@@ -257,5 +257,8 @@ H045 & \file{data/n4/} with \file{map/cells.csv} and \file{map/phases.csv}, \fil
 \bibitem{zhang} K. Zhang et al. Bioinspired design of a landing system with soft shock absorbers for autonomous aerial robots. \emph{Journal of Field Robotics} 36, 230--251, 2019. Accepted manuscript, p.~36. \doi{10.1002/rob.21840}.
 \end{thebibliography}
 \endgroup
+\clearpage
+\pdfbookmark[0]{Research overview diagram}{overview}
+\chart{research_story/landing_story.pdf}{The three branches represent different inputs. The force histories start at each actual touchdown. The arrows between peak values compare separate runs. The final rail trade-off changes $r$ from 0.25 to 0.20 at $\zeta=0.10$.}
 \label{last}
 \end{document}
