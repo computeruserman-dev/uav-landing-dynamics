@@ -1,6 +1,6 @@
 # Reproduce the N4 synthesis
 
-Run from the repository root. Use Python 3.9 or later with assertions enabled and clang++ with C++17 support. The archived calculations used Python 3.9.6 and Apple Clang 21. The plotting environment used Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Other environments may change metadata and rounding.
+Run from the repository root. Use Python 3.9 or later with assertions enabled and clang++ with C++17 support. The archived calculations used Python 3.9.6 and Apple Clang 21. The plotting environment used Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. Other environments may change metadata and rounding. The original Apple Clang build was 2100.4.1.1. With build 2100.5.3.3 the two compiler strings in the state and similarity manifests changed. Check all CSVs and each remaining manifest entry before attributing a difference to a compiler update.
 
 ## Numerical reproduction
 
@@ -32,6 +32,12 @@ work=$(mktemp -d)
 python3 -B docs/research/n4/audit_states.py data/n4/states "$work/tables"
 diff -qr data/n4/states/tables "$work/tables"
 ```
+
+### Review checks at H048
+
+Run `python3 -B docs/research/n4/test_audit_states.py` from the root. The [regression checks](../../docs/research/n4/test_audit_states.py) rebuild all five tables from a temporary copy and then test 17 one-field changes. The [audit](../../docs/research/n4/audit_states.py) checks finite numerical fields before taking extrema, including each switch time. It checks event order and bounds peak times by each observation. In these 100 cases both grids agree on the first peak and the time of maximum guide compression within 0.2 ms. This time check is specific to the selected states and does not extend to repeated maxima in H044.
+
+Minimum reactions must agree in sign. The [H047 archive checks](../touchdown_restart/README.md#review-checks-at-h047) also bound the full-grid difference to 0.001 N and the shorter replay minus the fine result to −0.001 through +0.05 N. These checks allow missed late minima in a shorter replay. The maximum absolute differences here are below 0.000033 N across full grids and 0.000008 N for replays. These are numerical consistency checks.
 
 ## Trace a state
 

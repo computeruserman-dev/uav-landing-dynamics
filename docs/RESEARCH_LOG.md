@@ -399,3 +399,19 @@ Use the identifier alone as a level-two heading. Include the following informati
 - **Provenance** · [H044](#h044) at `83c7cd7` and [H045](#h045) at `012a690` remain under review. Their numerical CSVs and four figures reproduced. Only the compiler build identifier changed in three input manifests. The report uses leg compression directly for rigid runs and excludes the erroneous guide allowance in the H044 replay margin. Separate checks found finite numerical fields and in-range peak times in both original state archives. Altered copies exposed gaps in the offline checks for nonfinite data, timing and reaction magnitude.
 - **Checks** · Rebuilt the mechanics note in a temporary directory to verify numbering. Corrected the report bookmark identifiers and page breaks during typesetting. Both fresh TeX Live 2026 builds finished without warnings. Checked all ten pages, citations, links and figure inputs. The checkout and extracted archive produced identical rendered pages at the documented resolution.
 - **Resume** · [H045](#h045) remains the numerical stopping point. Recheck the cited inputs and rebuild after any changes to the two study drafts. This handoff adds no physical validation or thesis approval.
+
+## H047
+
+**19 December 2026 · [Issue #9](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/9) · [H044](#h044) review correction · [D040](DECISIONS.md#d040)**
+
+- **Correction** · Compute [rigid replay clearance](../simulation/touchdown_restart/fixed_replay.py) from leg travel alone. The five B values in [replay.csv](../data/touchdown_restart/replay.csv) now range from 22.858 to 24.373 mm. No guide exists on B. No force, event, work or ranking changed.
+- **Checks** · The [audit](research/touchdown_restart/audit.py) now checks finite fields, observation times and reaction magnitudes with [separate bounds](../simulation/touchdown_restart/README.md#review-checks-at-h047) for shorter replays. The [regression test](research/touchdown_restart/test_audit.py) checks all five B records and rejects 12 altered copies. Recomputed 130 integrations, 65 replays, four H039 controls and 50 comparisons. Updated the runner hash and compiler build in the input manifest. Equations, carriers and cross level passed.
+- **Resume** · Preserve the H044 results. Recheck the dependent N4 work and report against this correction. H045 and H046 are reserved for their existing drafts.
+
+## H048
+
+**19 December 2026 · [Issue #11](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/11) · [H045](#h045) state audit · [D041](DECISIONS.md#d041)**
+
+- **Correction** · [Check each numeric input](research/n4/audit_states.py) before calculating maxima. Bound event and peak times and compare minimum reaction magnitudes as well as signs. Use the [documented tolerances](../simulation/n4/README.md#review-checks-at-h048) for the observed windows.
+- **Verification** · The [regression test](research/n4/test_audit_states.py) reproduced five tables and rejected 17 altered copies, including a nonfinite guide maximum. After [H047](#h047), reran both study audits, the six cross-study checks, 1,146 map comparisons, 200 state integrations, 100 replays and 24 similarity runs with 12 relative checks. All numerical CSVs matched byte for byte. The state and similarity manifests differed only in the compiler build string. Preserved the original archives.
+- **Resume** · The scientific result remains H045. Carry the checked evidence into the progress report. H046 is reserved for that draft.

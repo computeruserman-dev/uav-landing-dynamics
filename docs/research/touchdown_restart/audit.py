@@ -3,7 +3,7 @@ import argparse
 import cmath
 from collections import defaultdict
 import json
-from math import isclose, radians
+from math import isclose, isfinite, radians
 from pathlib import Path
 import sys
 
@@ -16,10 +16,24 @@ from run import cfg, digest, m, num, parent, read, write
 LIMIT = num['balance_relative']*m.m*parent.v**2/2
 LOADS = ('cycle_N', 'first_N', 'peak_N')
 TRAVEL = ('gear_m', 'min_m', 'max_m')
+GRID_REACTION_N = 0.001
+REPLAY_REACTION_N = 0.05
+
+
+def checked_rows(path):
+    """Reject nonfinite samples before max/min can silently skip them."""
+    rows = read(path)
+    for row in rows:
+        for key, value in row.items():
+            if key in ('run', 'donor', 'recipient', 'kind', 'status', 'stop') or value == '':
+                continue
+            values = value.split('|') if key == 'switches_s' else [value]
+            assert all(isfinite(float(v)) for v in values), (path, row['run'], key)
+    return rows
 
 
 def indexed(path, expected):
-    rows = read(path)
+    rows = checked_rows(path)
     table = {r['run']: r for r in rows}
     assert len(table) == len(rows) and set(table) == set(expected), path
     return table
@@ -58,13 +72,14 @@ def validate(r, job):
     assert 0 < float(r['gear_m']) < m.limit
     assert -m.pad['extension_m'] < float(r['min_m']) <= float(r['max_m']) < m.pad['compression_m']
     if r['kind'] == 'C':
+        assert 0 <= float(r['stroke_peak_s']) <= float(r['elapsed_s'])
         cp = 2*float(r['zeta'])*m.mp*m.wp
         close(r['K_N_m'], m.kp)
         close(r['c_N_s_m'], cp)
         close(r['initial_R_N'], m.mp*m.g+m.kp*stroke.real-cp*m.w*stroke.imag)
         assert float(r['reaction_N']) <= float(r['initial_R_N'])
     else:
-        assert not any(r[k] for k in ('reaction_N', 'initial_R_N', 'K_N_m', 'c_N_s_m'))
+        assert not any(r[k] for k in ('reaction_N', 'initial_R_N', 'K_N_m', 'c_N_s_m', 'stroke_peak_s'))
         assert float(r['min_m']) == float(r['max_m']) == 0
     times = switches(r)
     assert len(times) == 2*int(r['returns'])
@@ -113,14 +128,25 @@ def check_history(a, b, p, work):
     assert all(b[k] == p[k] for k in ('donor', 'recipient', 'kind', 'returns'))
     close(float(p['step_s'])*2, b['step_s'])
     assert float(p['end_s']) <= float(b['elapsed_s'])+1e-8
-    close(p['margin_m'], min(m.limit-float(p['gear_m']), m.pad['extension_m']+float(p['min_m']),
-                             m.pad['compression_m']-float(p['max_m'])))
+    assert 0 < float(p['peak_s']) <= float(p['end_s'])
+    passive = b['kind'] == 'C'
+    margins = [m.limit-float(p['gear_m'])]
+    if passive:
+        margins.extend([m.pad['extension_m']+float(p['min_m']),
+                        m.pad['compression_m']-float(p['max_m'])])
+    else:
+        assert not p['reaction_N'] and float(p['min_m']) == float(p['max_m']) == 0
+    close(p['margin_m'], min(margins))
     assert float(p['end_s']) >= max([float(b['peak_s']), float(b['first_s']),
                                      float(b['stroke_peak_s'] or 0)]+later)
     assert 0 <= float(p['energy_error']) <= num['balance_relative']
     assert 0 <= float(p['max_event_change_s']) <= num['event_s']
-    if b['kind'] == 'C':
+    if passive:
         assert all(float(x['reaction_N'])*float(b['reaction_N']) > 0 for x in (a, p))
+        close(a['reaction_N'], b['reaction_N'], GRID_REACTION_N)
+        # The shorter replay can omit a later minimum, but cannot add one.
+        delta = float(p['reaction_N'])-float(b['reaction_N'])
+        assert -GRID_REACTION_N <= delta <= REPLAY_REACTION_N, (b['run'], delta)
     event = max([0]+[abs(x-y) for x, y in zip(earlier, later)])
     assert event <= num['event_s']
     for x in (a, p):
@@ -139,7 +165,6 @@ def check_history(a, b, p, work):
     change = max(abs(float(w[k])-float(v[k])) for k in w
                  if k.endswith('_J') and not k.startswith('max_'))
     assert change < cfg['work_tolerance_J']
-    passive = b['kind'] == 'C'
     return dict(coarse=a['run'], fine=b['run'], load_relative=grid_load,
                 travel_m=grid_travel, event_s=event, work_J=change,
                 leg_margin_m=m.limit-float(b['gear_m']),
@@ -272,7 +297,7 @@ def main(folder, out):
             fine[key], pilot[key] = r, replays[name]
             checks.append(check_history(coarse[key], r, pilot[key], work))
     anchors(fine)
-    check_trace(read(folder/'trace.csv'), fine)
+    check_trace(checked_rows(folder/'trace.csv'), fine)
     pairs = list(comparisons([coarse, fine, pilot]))
     out.mkdir()
     write(out/'refinement.csv', checks)
