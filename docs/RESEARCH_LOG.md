@@ -17,7 +17,7 @@ Use the identifier alone as a level-two heading. Include the following informati
 **2026-12-15 · Workspace setup · No research task completed**
 
 - **Outcome** · The seven-directory starter workspace includes English project guidance and 14 preparation tasks. The student requested continuity across sessions.
-- **Evidence** · [Project overview](../README.md), [agent instructions](../AGENTS.md), [preparation plan](EARLY_STAGE_PLAN.md) and [original assignment](assignment.docx). [D001](DECISIONS.md#d001), [D002](DECISIONS.md#d002) and [D003](DECISIONS.md#d003) capture the current project boundaries.
+- **Evidence** · [Project overview](../README.md), [agent instructions](../AGENTS.md), [preparation plan](EARLY_STAGE_PLAN.md) and original assignment (see the [requirements map](REQUIREMENTS.md)). [D001](DECISIONS.md#d001), [D002](DECISIONS.md#d002) and [D003](DECISIONS.md#d003) capture the current project boundaries.
 - **Limits** · No research findings, model choices or academic approvals are recorded. No previous research attempts are known.
 - **Resume** · Start P0.1 by comparing the assignment with the actual workspace. Write the requirements map and document the inventory. Preserve all existing project records.
 
@@ -25,7 +25,7 @@ Use the identifier alone as a level-two heading. Include the following informati
 
 **2026-12-15 · Exploratory discussion before P0.1**
 
-- **Outcome** · Recorded the student's vehicle-mounted platform interest and isolation question in [D004](DECISIONS.md#d004). Checked [assignment](assignment.docx) Sections 1 and 2(2–4). No model, effect ranking or benefit of isolation established.
+- **Outcome** · Recorded the student's vehicle-mounted platform interest and isolation question in [D004](DECISIONS.md#d004). Checked [assignment](REQUIREMENTS.md) Sections 1 and 2(2–4). No model, effect ranking or benefit of isolation established.
 - **Resume** · Clarify relative motion at touchdown, the intended isolation interface and the criterion for improvement. All preparation tasks remain pending.
 
 ## H002
@@ -39,7 +39,7 @@ Use the identifier alone as a level-two heading. Include the following informati
 
 **2026-12-15 · Exploratory discussion before P0.1**
 
-- **Outcome** · The student distinguished uniform horizontal co-motion from vertical approach and identified mass ratio as a possible influence on feedback. Checked [D006](DECISIONS.md#d006) against [assignment](assignment.docx) Section 2(2–4). The illustrative loads and travel limits are not project data.
+- **Outcome** · The student distinguished uniform horizontal co-motion from vertical approach and identified mass ratio as a possible influence on feedback. Checked [D006](DECISIONS.md#d006) against [assignment](REQUIREMENTS.md) Section 2(2–4). The illustrative loads and travel limits are not project data.
 - **Resume** · Distinguish approach from separation, identify the load observation point and clarify what evidence would establish a need for isolation.
 
 ## H004
@@ -76,7 +76,7 @@ Use the identifier alone as a level-two heading. Include the following informati
 **2026-12-15 · Research outline and literature search preparation**
 
 - **Outcome** · Consolidated [D004–D011](DECISIONS.md#d004) in the [research scope and study outline](research/research_scope_and_undermind_prompts.md). Prepared [eleven Undermind search prompts](research/research_scope_and_undermind_prompts.md#7-undermind-search-prompts) and a separate reading prompt for later screening and extraction.
-- **Evidence and limits** · Checked [assignment](assignment.docx) Sections 1, 2 and 4 against [D011](DECISIONS.md#d011). The proposed criteria remain unvalidated. No search ran, no papers were screened and no technical decision changed.
+- **Evidence and limits** · Checked [assignment](REQUIREMENTS.md) Sections 1, 2 and 4 against [D011](DECISIONS.md#d011). The proposed criteria remain unvalidated. No search ran, no papers were screened and no technical decision changed.
 - **Resume** · P0.1 remains the first planned task. Resolve scope questions in P0.2. For P1.2, start with U01 and U02 and record the searches actually run.
 
 ## H009
@@ -500,3 +500,16 @@ Corrected a 15° display offset in the rigid return bars of [F2](../pics/rail_co
 - **Report** · Extended [H049](#h049) to cover the reviewed studies through [H058](#h058) at 8f57180. The [18-page PDF](progress_report/landing_progress.pdf) distinguishes the stationary and moving comparisons, travel and reaction screens, independent profiles, contact geometry and prescribed heave. The [page guide](progress_report/README.md#check-the-evidence) links the archived data and original edition.
 - **Checks** · Traced the 288 harmonic comparisons, 216 primary synthetic pairs, 998 mixed and 982 shared geometry choices, and 716 heave pairs to saved rows. The first portable build looked for a replaced plot. Using the included aircraft schematic fixed path detection. Fresh [local and ZIP builds](progress_report/README.md#build) matched on all 18 pages at 920 pixels along the long edge. Inspected the pages, links, bookmarks, citations, equations and figure files.
 - **Resume** · No simulation, calibration or research decision changed. H058 remains the scientific stopping point. Use the [evidence index](research/rail_sensitivity/evidence.md) for Chapters 4–5. Keep unresolved pairs outside rankings and obtain physical measurements before selecting hardware.
+
+## H060
+
+**19 December 2026 · Public repository instructions · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · [D047](DECISIONS.md#d047)**
+
+Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the student made the repository public. GitHub and the CLI confirmed public visibility. The connector returned 403 on Issue creation, so the CLI opened the Issue. Checked links, handoff IDs and the documentation diff. No settings or research changes. Resume Chapters 4–5 from the [H059 report](#h059) and [H058 evidence](#h058).
+
+## H068
+
+**20 December 2026 · Assignment handling · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · [D048](DECISIONS.md#d048)**
+
+- **Outcome** · Following [H060](#h060), removed the assignment from the Git index and added a [single-path exclusion](../.gitignore). The [requirements map](REQUIREMENTS.md) retains the original section numbers. Prior commits still contain the file.
+- **Checks and next step** · Checked the local file digest, ignore rule, tracked paths and documentation links. Literature and research outputs are unchanged. H061–H067 belong to the [chapter draft](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/30). Reconcile both handoffs before integration. [H058](#h058) remains the scientific endpoint.

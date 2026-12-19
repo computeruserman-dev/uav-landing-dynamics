@@ -2,7 +2,9 @@
 
 16 December 2026 · H009 · P0.1 and P0.2 · Updated 19 December 2026 at [H045](RESEARCH_LOG.md#h045)
 
-The original [assignment](assignment.docx) controls the academic work. The plan follows dependencies under [D002](DECISIONS.md#d002). Its calendar has not been used to infer progress. Each row below is an English paraphrase. Preparation products and eventual thesis evidence are tracked separately.
+The original assignment controls the academic work. It is kept locally at `docs/assignment.docx` and excluded from version control under [D048](DECISIONS.md#d048). The section numbers below refer to that original document.
+
+The plan follows dependencies under [D002](DECISIONS.md#d002). Its calendar has not been used to infer progress. Each row below is an English paraphrase. Preparation products and eventual thesis evidence are tracked separately.
 
 | Assignment locator | Work required | Evidence to prepare | Eventual deliverable |
 | --- | --- | --- | --- |

@@ -2,7 +2,8 @@
 
 ## Resume here
 
-- **Last saved handoff** · [H059](RESEARCH_LOG.md#h059) · 19 December 2026 · [Issue #25](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/25) · [Updated progress report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence). Documentation only.
+- **Last saved handoff** · [H068](RESEARCH_LOG.md#h068) · 20 December 2026 · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · Keep the supplied assignment local under [D048](DECISIONS.md#d048). [H060](RESEARCH_LOG.md#h060) records the public repository instructions under [D047](DECISIONS.md#d047).
+- **Latest report** · [H059](RESEARCH_LOG.md#h059) · 19 December 2026 · [Issue #25](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/25) · [Updated progress report](progress_report/landing_progress.pdf) and [page evidence](progress_report/README.md#check-the-evidence). Documentation only.
 - **Latest research** · [H058](RESEARCH_LOG.md#h058) · [D046](DECISIONS.md#d046) · [Sensitivity and independent tracks](research/rail_sensitivity/README.md). Use the [thesis evidence index](research/rail_sensitivity/evidence.md) with the linked review revisions. The following N4 summary is the pre-extension baseline.
 - **Rail controls** · [H057](RESEARCH_LOG.md#h057) · 19 December 2026 · [Issue #15](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/15) · Review of [H053](RESEARCH_LOG.md#h053) · [D044](DECISIONS.md#d044) · [Rail controls](research/rail_controls/README.md). Use F1–F2 for the stationary comparison.
 - **Random rail** · [H056](RESEARCH_LOG.md#h056) · 19 December 2026 · [E03 synthetic rail](research/rail_random/README.md) · [Issue #17](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/17) · [D043](DECISIONS.md#d043). Eight [stop checks](../data/rail_random/stops.csv) passed. All 216 primary and 132 supplementary pairs remain unchanged.
@@ -46,7 +47,7 @@ Keep the summary above current. Update only affected rows. Record the handoff ID
 
 ## Workspace inventory
 
-- `docs/` contains the supplied [assignment](assignment.docx), project records, the original [outline](research/research_scope_and_undermind_prompts.md) and [proposal](research/proposal.md). The evidence table is [evidence.csv](literature/evidence.csv).
+- `docs/` contains the [assignment requirements map](REQUIREMENTS.md), project records, the original [outline](research/research_scope_and_undermind_prompts.md) and [proposal](research/proposal.md). The evidence table is [evidence.csv](literature/evidence.csv).
 - `reference_papers/` contains retrieved literature, an [index](../reference_papers/index.csv) and [SHA-256 manifest](../reference_papers/SHA256SUMS). The originals are third-party material.
 - `data/literature/` contains plot readings. [docs/dynamics](dynamics/README.md) contains the working paper, source package and algebra checks. `pics/x500_landing/` contains the [model](../pics/x500_landing/physical_model.png) and [free bodies](../pics/x500_landing/free_bodies.png), their editable TikZ sources and the three-page figure sheet.
 - [Pilot configuration](../config/rail_pilot/benchmark.json), [numerical code](../simulation/rail_pilot/README.md), [results](../data/rail_pilot/), [response figure](../pics/rail_pilot/rail_response.pdf) and [editable plot](../pics/rail_pilot/plot.py) are separate from the literature readings. The formal thesis remains open.
