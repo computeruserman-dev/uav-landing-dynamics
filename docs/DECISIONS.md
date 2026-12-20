@@ -366,6 +366,14 @@ The student made the repository public and retired the [requirement to keep it p
 
 Keep the supplied assignment local to the student’s workspace in the [public repository](#d047). Ignore only the original file at `docs/assignment.docx`. Retain the [requirements map](REQUIREMENTS.md) and section locators so that readers can trace the academic scope. The literature collection stays unchanged. Earlier Git revisions still contain the original.
 
+## D050
+
+**Adopted for this revision · 20 December 2026 · [H073](RESEARCH_LOG.md#h073) · [Issue #33](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/33)**
+
+Preserve the [D045](#d045) mixed-arrival screen and [D046](#d046) geometry comparison. The [diagnostics](research/screen_audit/README.md) resolve some excluded cases only at finer steps, so report them separately and retain the planned denominator. Compare the vertical tensile demand of the same bilateral histories against trial capacities. No claim follows for motion after a real support loses contact. [Matched ramps](research/guide_capacity/README.md) hold all inputs except thrust duration fixed for each arrival. The original stratum weights describe a separate question. A measured distribution or a physical release law would warrant a new study.
+
+For [heave controls](research/leg_reversal/README.md), distinguish changes in leg stiffness at fixed rate coefficient from changes at fixed stiffness times rate coefficient. A second compression is an event within contact. The force ratio in [D039](#d039) describes a completed trajectory. The local frozen-coefficient calculation requires a known first maximum and misses 11 recompressions in 60 held-out tests. Use full integrations for ranking. Revisit this choice if measured leg behavior or a validated predictive rule becomes available.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

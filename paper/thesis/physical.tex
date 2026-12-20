@@ -1,0 +1,105 @@
+\section{Physical System and Assumptions}\label{sec:physical}
+
+\subsection{Aircraft and landing gear}
+% docs/dynamics/x500_landing.tex, topics 01, 02 and 06.
+% config/rail_pilot/benchmark.json, aircraft and trial_mount.
+The model begins after horizontal alignment. The aircraft matches
+the horizontal velocity of the carrier and descends over the center
+of the pad (Fig.~\ref{fig:geometry}). Its center of mass $G$ is free
+to move vertically. The airframe can roll and pitch. We neglect yaw,
+sliding, aerodynamic moments and feedback from the landing to the
+carrier. These restrictions allow a comparison of vertical loads
+without assuming a controller that could recover a lateral offset.
+
+We use a nonrotating right-handed frame with axes pointing forward,
+right and down. Scalar heights are positive upward from the mean
+unloaded surface. Positive roll $\phi$ lowers the right side of the
+aircraft, and positive pitch $\theta$ raises the nose. Uppercase
+$\Phi$ and $\Theta$ denote the corresponding carrier angles. To
+first order in these angles, the height change of a point at
+longitudinal and lateral offsets $(x_i,y_i)$ on the aircraft is
+$x_i\theta-y_i\phi$. For instance, a positive roll brings feet 1
+and 2 closer to a level pad.
+
+\begin{table}[!t]
+\centering
+\caption{Published aircraft inputs above the rule and trial leg and pad values below it}
+\label{tab:inputs}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Quantity & Symbol & Value \\
+\midrule
+Aircraft mass & $m$ & $2.35\unit{kg}$ \\
+Roll inertia & $I_x$ & $0.0308\unit{kg\,m^2}$ \\
+Pitch inertia & $I_y$ & $0.0354\unit{kg\,m^2}$ \\
+Longitudinal half-span & $a$ & $119.1\unit{mm}$ \\
+Lateral half-span & $b_f$ & $120.8\unit{mm}$ \\
+Height of $G$ above free tips & $h$ & $228.6\unit{mm}$ \\
+\midrule
+Stiffness per leg & $k_g$ & $2500\unit{N/m}$ \\
+Rate coefficient per leg & $\alpha_g$ & $(1/3)\unit{s/m}$ \\
+Moving mass of pad & $m_p$ & $4.70\unit{kg}$ \\
+Unloaded natural frequency & $f_p$ & $5.00\unit{Hz}$ \\
+Mount damping ratio & $\zeta$ & $0.25$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:inputs} separates the published X500~v2 mass properties
+and geometry~\cite[Tables~1 and~3]{Gar24} from the trial leg and
+mount inputs below the dividing rule. We represent the gear by four
+independent vertical supports~\cite[Sec.~2.1]{Dur26} and include
+its mass in $m$. Each support can compress and recover but cannot
+pull on the aircraft. A static curve for a different absorber
+provides a stiffness scale~\cite[Fig.~14(b)]{Zha18e}. Neither the
+rate coefficient nor the available travel has been measured on
+the modeled aircraft. We take $g=9.81\unit{m/s^2}$ throughout.
+
+\CarrierDiagram
+\subsection{Receiving pad and comparison cases}
+% docs/research/rail_pilot/protocol.md, Mount sizing.
+% docs/research/rail_controls/protocol.md, A/B/C/D comparison.
+The receiving surface is rigid in all four cases. In cases A and B
+the surface is fixed to a stationary and a moving base, respectively.
+In C a guided spring and damper connect the surface to the moving
+base. Case D places the same passive assembly on the stationary
+base. Comparing B with C measures the benefit of the passive pad
+on the vehicle. Comparing A with D measures the benefit under the
+same approach without vehicle motion.
+
+Let $b$ and $z_p$ be the upward displacements of the local base and
+pad center, respectively. The relative stroke $s=b-z_p$ is positive
+downward from equilibrium under the pad's own weight. The reference
+mass ratio is $\mu=m/m_p=0.50$. Preload shortens the spring by
+$9.94\unit{mm}$ before landing. We adjust the installation height to
+align the mean unloaded surfaces. The guide permits vertical travel
+and constrains pad attitude to follow the carrier. It can transmit
+force in either direction in the equations. We screen the sampled
+vertical resultant for negative values. The screen does not test
+individual bearing loads or predict motion after loss of support.
+
+\subsection{Motion at the mounting point}
+% docs/dynamics/rail_input.tex, topics 10--11. docs/dynamics/carrier_comparison.tex, topic 12.
+Rail elevation reaches the landing pad through two suspension stages
+(Fig.~\ref{fig:vehicle}). A common profile excites four axles in
+sequence. Each bogie and the carbody can heave and pitch, giving
+six rigid coordinates from model~A in
+\cite[Secs.~2.1--2.2.1, Tables~1 and~2]{Dum23}. The model omits
+carbody bending and assumes that the wheels follow the track.
+The primary suspension acts between wheelsets and bogies. The
+secondary suspension connects the bogies to the carbody. The
+separation between bogie centers is $19\unit{m}$ and the axle
+spacing within each bogie is $2.56\unit{m}$.
+
+The vessel comparison uses wave-induced motion at the vessel
+origin. A third set of inputs prescribes pure heave to isolate
+the effects of frequency and vertical speed. All three calculations
+pass local motion to the same landing equations. In a harmonic
+test with base amplitude $A_b$ and angular frequency $\Omega$, the
+peak vertical base speed is $U=A_b\Omega$. We reserve
+$U_{\mathrm{rail}}$ for horizontal train speed and $V$ for aircraft
+descent speed, denoted by $V_d$ in the figures. The distinction
+matters because the guide responds to the acceleration of the
+base while a foot first meets the moving surface at a relative
+velocity.
