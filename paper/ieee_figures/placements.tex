@@ -44,8 +44,9 @@ in peak gear force relative to rigid attachment. Markers give medians.}{railprof
 \newcommand{\LandingRailspace}{%
   \LandingColumn{ieee_landing/selection}{%
 Each point combines separate force and travel maxima over 24 rail
-landings per mount. At 30\,mm of allowable downward travel, filled symbols qualify
-under (a) a nonnegative reaction requirement or (b) a bilateral guide.
+landings per mount. Both panels use the same bilateral guide histories.
+Filled symbols pass at 30\,mm of downward travel with (a) nonnegative
+sampled guide reaction or (b) either sign allowed.
 Rings mark the Pareto frontier among eligible mounts for gear force,
 upward acceleration and downward travel.}{railspace}}
 
@@ -57,8 +58,11 @@ with (a) fixed or (b) variable aircraft and approach inputs. Force
 statistics use complete pairs. In (a), brackets give quartiles within
 the 5th--95th percentile range. The 95\% confidence intervals for the
 95th percentile of peak force use 1,000 unstratified bootstrap resamples
-of arrivals per set, keeping mounts together. At right, colored bars show
-passes with 25\,mm of downward travel available and gray segments show other complete pairs.}{railholdout}}
+of arrivals per set, keeping mounts together. Colored bars count complete
+pairs with peak total gear force at most 200\,N, compression
+of each leg at most 20\,mm, pad stroke from $-20$ to $+25$\,mm (positive
+downward) and sampled guide reaction $R\geq0$. Gray segments show other
+complete pairs.}{railholdout}}
 
 % 5.3
 \newcommand{\LandingVessel}{%
@@ -91,14 +95,15 @@ touchdown. (b) On the 187-setting map, amplification occupies the lower
 right and the dashed segment marks the damping sweep.
 (c) The largest increase among 91 phases occurs at
 $91.65^\circ$. Open circles mark the $91.5^\circ$ reference
-at $r=0.25$ and $\zeta=0.10$.
+for C25D10 ($r=0.25$, $\zeta=0.10$).
 (d) Ranges give sampled endpoints among 61 damping ratios. Gray denotes
 the $\pm0.5\%$ guard. Lines join samples.}{local}}
 
 % 5.6
 \newcommand{\LandingRestart}{%
   \LandingColumn{ieee_landing/restart}{%
-At $r=0.25$, suffixes in C10, C25 and C50 give $100\zeta$.
+At $r=0.25$, C10, C25 and C50 denote C25D10, C25D25 and
+C25D50, respectively. The suffix gives $100\zeta$.
 (a) C10 starts naturally or from rigid state B. (b) Damping varies
 at the C10 start. Markers show peaks sampled every 0.25\,ms.
 (c) Reductions relative to B at five phases with a $\pm0.5\%$ guard.
