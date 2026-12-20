@@ -13,12 +13,12 @@ of the four coordinates.
 Each order visits five states. The first uses all four rigid touchdown
 coordinates with C10 hardware. Each substitution replaces one coordinate
 by its natural C10 value, so the fifth state is the natural C10 start.
-We retained an order only if the minimum guide reaction was strictly
-positive over the complete history from each of its five states.
+We retained an order only if $R>0$ at touchdown and at every subsequent
+time step over $40\unit{s}$ for each of its five states on both grids.
 All 16 passive runs completed on both time grids. The initial
 reactions ranged from 46.11 to $63.24\unit{N}$, so testing only
 the initial values would retain all 24 orders. On each grid,
-only ten of the 16 runs maintained $R>0$ throughout.
+only ten of the 16 runs had a strictly positive sampled minimum.
 
 The same eight orders passed at time steps of 125 and
 $62.5\unit{\mu s}$. In every retained order, guide stroke $s$ and
@@ -65,6 +65,6 @@ $0.00006\unit{N}$.
 
 The restricted average changes the weight of the intermediate
 contrasts. The endpoints remain fixed, so each order still gives
-the same net state effect of $+3.15\unit{N}$. A positive guide
-reaction throughout the computed response does not establish that
-the mixed starting state can arise in free descent.
+the same net state effect of $+3.15\unit{N}$. Agreement between the grids
+does not prove positivity between samples or establish that a mixed
+starting state can arise in free descent.

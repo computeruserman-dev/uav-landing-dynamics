@@ -62,7 +62,7 @@ base acceleration drives the guide in Eq.~\eqref{eq:guiderate}.
 \centering
 \caption{Changes in whole-landing peak force at $\varphi=91.5\dg$
 with C10 hardware. The last column counts contrasts with positive
-guide reaction throughout both histories.}
+guide reaction at every sample in both histories.}
 \label{tab:stateeffects}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrc@{}}
@@ -81,8 +81,8 @@ All orders share the same endpoints. At $91.5\dg$ the four unrounded
 means in Table~\ref{tab:stateeffects} sum to $+3.14946\unit{N}$.
 Releasing the guide at B's state contributes $-1.32\unit{N}$, giving
 $+1.83\unit{N}$ overall (Section~\ref{sec:restart}). In eight of the
-24 replacement orders, the guide reaction remained strictly positive
-($R>0$) throughout each of the five runs. Restricting the average
+24 replacement orders, the guide reaction was strictly positive
+($R>0$) at every sample in all five runs. Restricting the average
 to these eight orders preserved the signs of all four means and
 their ranking by absolute magnitude (Appendix~\ref{app:orders}).
 
@@ -109,6 +109,7 @@ The ordering depends on the coordinates and approach states chosen.
 \section{Speed, thrust and the limits of transfer}\label{sec:transfer}
 
 % data/heave_limits/settings.csv and tables/pairs.csv. Target rows S10, S12--S16, S25.
+% S16_P91.5_C_1 in data/heave_limits/runs.csv. Compare cycle_N and peak_N with no release.
 Does matching $U/V=1/\lambda$ preserve the load ranking at fixed
 hardware and frequency? Table~\ref{tab:ramps} compares two descent
 speeds at $U/V=0.93$ for the $5\unit{Hz}$ pad with $\zeta=0.10$.
@@ -137,6 +138,9 @@ $V$ (m/s) & $U$ (m/s) & 0 ms & 15.6 ms & 80 ms\\
 Halving both speeds under immediate cutoff changed the increase of
 2.90\% to a reduction of 1.99\%. At the lower speed an
 $80\unit{ms}$ decay restored amplification, now by 15.54\%.
+Neither system separated in this last case. The passive peak was
+$15.92\unit{N}$ in the first cycle and $42.08\unit{N}$ over the
+uninterrupted $40\unit{s}$ contact episode.
 
 % data/heave_limits/tables/{summary,pairs,exclusions,checks}.csv. Keep stage=regular separate.
 \Needspace{8\baselineskip}
@@ -216,19 +220,29 @@ at $V=0.05\unit{m/s}$ and $U=0.0465\unit{m/s}$ with $80\unit{ms}$
 decay illustrates the first pattern. Both systems peaked in the first
 cycle, at $27.31\unit{N}$ for B and $30.56\unit{N}$ for C.
 
-% simulation/heave_limits/limits.py, midpoints(). Include the last-to-first interval.
+% simulation/heave_limits/limits.py, midpoints() and anchor(). Include the last-to-first interval.
+% H039 main_0626 and target_0645 were repeated as S10_P90 and S10_P91.5.
 After adding a $91.5\dg$ probe to each setting, we checked adjacent
 phases around the full circle, including the interval across $0\dg$.
 We bisected an interval once if the guarded class, raw sign of $G$ or
 either stop type changed, or if either endpoint was undecided. The 27
 probes and 41 midpoints added 17 stopped pairs, bringing the total to
-127 exclusions in 716 comparisons. Fifty pairs reused earlier histories
-and must not be counted twice across studies.
+127 exclusions in 716 comparisons. The earlier heave study covered
+52 of these inputs. We reused 50 pairs and recomputed the $90\dg$ and
+$91.5\dg$ cases at $U=0.93\unit{m/s}$ with immediate cutoff.
+Each input counts once.
+
+% data/heave_limits/tables/pairs.csv, S19_P105 is the only negative G inside the guard.
+Of the 589 complete pairs, 35 had $P_C>P_B$. At $V=0.20\unit{m/s}$,
+$U=0.186\unit{m/s}$, $t_d=80\unit{ms}$ and $\varphi=105\dg$, the
+$0.045\%$ increase fell inside the guard. In all 34 cases meeting the
+amplification criterion, C peaked in the first contact episode.
+In nine of them C already had the higher first-cycle peak.
 
 % data/heave_limits/tables/{checks,pairs}.csv. S08_P45 and S10_P210, both C.
-Across the 589 complete pairs, the largest relative change in peak
-force between accepted time grids was 0.00414\%. Including histories
-up to a stop raised this maximum to 0.00727\%, in a passive run that
+The largest relative change in peak force between accepted time grids
+was 0.00414\% for the 589 complete pairs. For the 127 excluded pairs,
+the maximum was 0.00727\%, in a passive run that
 reached the guide limit after $47.74\unit{ms}$.
 
 % data/heave_limits/tables/pairs.csv, S15 regular, S15_P90.75 and S15_P91.5.

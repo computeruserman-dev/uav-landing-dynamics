@@ -227,7 +227,7 @@ C20D50 & 985 & 1.578 N & 106 & 0 / 60\\
 
 Requiring all three pairs in both models leaves 982 arrivals. C20D10 has the smallest peak throughout. With the limits applied, 45 arrivals lose every eligible option and four switch from C25D25 to C20D10. C25D25 still qualifies most often in both calculations.
 
-\note{Unresolved histories}{Of 3,000 pairs with rotated feet, 12 lose the rigid control at a leg stop and 32 fail the numerical checks. Further refinement resolves 26 of the 32 for diagnosis. All 32 remain outside the primary ranking. Coupled rotational dynamics and synchronized attitude and contact measurements remain open.}
+\note{Excluded pairs}{With rotated feet, four rigid landings reach the leg stop, excluding 12 of 3,000 pairs. Another 32 fail numerical checks. Further refinement resolves 26 of these, but all 32 remain outside the primary ranking. Coupled rotational dynamics and synchronized attitude and contact measurements remain open.}
 
 \topic{09 \quad / \quad CARRIER COMPARISON}{Pitch changes the pattern of rebound}{Removing pitch changes the return count at four of eight arrival phases.}
 \label{ship}For a 0.10 m wave amplitude at zero forward speed, the vessel response \cite{mss} gives 47.601 mm heave and 4.202 mrad pitch near 0.125 Hz. The simulation preserves their relative phase at the vessel origin and uses the rail reference mount and 1 m/s descent.
@@ -246,16 +246,16 @@ In the rail case with 0.50 mrad roll at 0.65 Hz, a single foot struck first in 2
 \[
  r=\Omega/\sqrt{K_p/m_p},\qquad \zeta=C_p/(2\sqrt{K_p m_p}),\qquad \lambda=V_d/U .
 \]
-Each setting combines an input family, a speed ratio and a mount. The 1.25 Hz inputs span 16 s for rail with pitch and 40 s for purely vertical motion.
+At 1.25 Hz we tracked rail motion with pitch for 16 s and pure heave for 40 s.
 
-\chart{n4/map/map.pdf}{Minimum reduction over (a) eight rail or (b) 24 heave phases. Headings count settings with full coverage. The outlined setting completes 6 of 24 regular pairs and amplifies force in (c), the separate $91.5\dg$ test. Dashes mark exclusions, stops preclude ranking and corners flag tension in displayed percentages. \hsrc{H029, H039, H045}}
+\chart{n4/map/map.pdf}{Minimum reduction over (a) eight rail or (b) 24 heave phases. A dark corner on a percentage marks tension at one or more regular phases, possibly away from the minimum. In (c) it refers only to the $91.5\dg$ probe. Dashes mark screened settings. The outlined setting completes six regular pairs. \hsrc{H029, H039, H045}}
 
 \subt{Read the denominator before the percentage}
-Of 84 candidate settings, 15 failed the unloaded travel or approach screen. Another 23 lacked a complete set of regular phases because at least one run reached a limit. All 46 complete settings reduced force at each regular phase. Nineteen required tension at least once, including all ten complete heave settings.
+Of 84 settings, 15 failed the approach or unloaded travel check and 23 had stops. The other 46 reduced force at every regular phase. Nineteen required tension at least once, including all ten complete heave settings.
 
-Of 1,080 regular pairs, 760 completed and reduced force. The other 320 stopped. Among 66 additional pairs at $85\dg$ and $91.5\dg$, 53 reduced force, one increased it and 12 stopped. No setting at $U=0.93\unit{m/s}$ completed all 24 regular phases. The map gives no continuous protection boundary.
+Of 1,080 regular pairs, 760 reduced force and 320 stopped. At $U=0.93\unit{m/s}$, nine of 12 passive mounts completed all 24 phases, but none had 24 complete pairs because B stopped at eight phases. The 66 probes at $85\dg$ and $91.5\dg$ gave 53 reductions, one increase and 12 stops. These samples cannot establish a continuous boundary.
 
-\note{Why targeted tests matter}{At $r=0.25$, $\zeta=0.10$ and $U=0.93\unit{m/s}$, C lowered the peak by 15.16\% at $90\dg$ and raised it by 2.90\% at $91.5\dg$. Both have an unloaded gain of 1.0665. The $91.5\dg$ reference is distinct from the largest increase on the fine phase sweep, 2.98\% at $91.65\dg$.}
+\note{Why targeted tests matter}{At $r=0.25$, $\zeta=0.10$ and $U=0.93\unit{m/s}$, the unloaded gain was 1.0665. C lowered the peak by 15.16\% at $90\dg$ and raised it by 2.90\% at $91.5\dg$. The largest sampled increase was 2.98\% at $91.65\dg$ on the fine phase sweep.}
 
 \topic{11 \quad / \quad CONTROLLED HEAVE}{A second compression reverses the ranking}{The passive pad lowers the first peak but transmits a larger force before release.}
 At 1.25 Hz, $V_d=1\unit{m/s}$, $U=0.93\unit{m/s}$ and $91.5\dg$, contact occurs 36.01 ms after nominal arrival on B and 59.11 ms after it on C10. C10, C25 and C50 share a 5 Hz tuning with damping ratios 0.10, 0.25 and 0.50.
@@ -288,14 +288,14 @@ Each of five phase tests combines the B and C10 values of actual base phase $\ps
 \subt{A comparison that keeps both guide reactions positive}
 At $91.5\dg$, hold $q=0.123512\unit{m/s}$, $s=3.337\unit{mm}$ and $\dot s=0.056091\unit{m/s}$. Changing the actual phase from $107.704\dg$ to $118.098\dg$ raises the sampled peak from 61.2733 N at 106.00 ms to 64.7377 N at 105.75 ms. Both starts have the same initial force slope. Their subsequent base accelerations differ, driving different guide motion. Near 106 ms, an extra 0.35 mm of compression per leg accounts for almost the entire force difference.
 
-Across eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$ from 0.114043 to 0.123512 m/s adds 0.36--0.42 N. In two phase contrasts the guide reaction stays positive throughout both runs. Each gives a 3.46 N increase.
+Across eight contrasts the phase change adds 3.43--3.52 N. Changing only $q$ from 0.114043 to 0.123512 m/s adds 0.36--0.42 N. In two phase contrasts the guide reaction is positive at every sample in both runs. Each gives a 3.46 N increase.
 
 \note{Interpretation}{Mixed starts need not occur in free descent. The split depends on intervals and order. At $90\dg$ the base phase at touchdown shifts earlier and the phase effect changes sign.}
 
 \topic{13 \quad / \quad SPEED AND THRUST}{The speed ratio alone cannot predict the peak}{At $91.5\dg$, halving both speeds reverses the ranking. An 80~ms thrust decay reverses it again.}
-Keep the 4.70 kg pad at 5 Hz and $\zeta=0.10$. For a 1.25 Hz sinusoid, scale peak base speed $U$ with descent speed $V_d$ so $U/V_d=0.93$. This preserves the approach phase while gravity and the leg properties stay fixed. Thrust falls linearly from aircraft weight at each actual touchdown.
+Keep the 4.70 kg pad at 5 Hz and $\zeta=0.10$. For a 1.25 Hz sinusoid, scale peak base speed $U$ with descent speed $V_d$ so $U/V_d=0.93$. This preserves the approach phase while gravity and the leg properties stay fixed. At each actual touchdown, thrust cuts off or falls linearly from aircraft weight to zero.
 
-\chart{heave_limits/limits.pdf}{(a) Of 360 regular pairs, dashes mark increases and dots flag tension even before stops. (b) Of 15 pairs at $91.5\dg$, the dot marks $+0.03522\%$, inside the $\pm0.5\%$ guard. (c) Labels count complete pairs out of 24 per bar. Of 264 pairs, 24 also appear in (a). The 0.95 m/s input failed screening. Stops preclude ranking. \esrc{H055}}
+\chart{heave_limits/limits.pdf}{(a) Among 360 regular pairs, dashes mark amplification and dots flag tension even before stops. (b) Of 15 pairs at $91.5\dg$, the dot marks $+0.03522\%$, inside the $\pm0.5\%$ guard. (c) Labels count complete pairs out of 24 per bar. Of 264 pairs, 24 also appear in (a). The 0.95 m/s input failed screening. Stops preclude ranking. \esrc{H055}}
 
 {\small
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
@@ -306,11 +306,13 @@ $V_d=1.00$ m/s & 0.930 & $-2.90\%$ & $-5.00\%$ & $-7.14\%$\\
 $V_d=0.50$ m/s & 0.465 & $+1.99\%$ & $+0.04\%$ (undecided) & $-15.54\%$\\
 \bottomrule
 \end{tabularx}\par}
-Of 35 pairs with $P_C>P_B$ on page~\pageref{implications}, 34 exceed the amplification guard. In all 34, C peaks during the first contact episode. In nine cases with 80 ms decay, C already has the higher first-cycle peak. At 0.05 m/s and $91.5\dg$, B and C reach 27.31 and 30.56 N in that cycle.
+Across all three phase sets on page~\pageref{implications}, 35 of 589 complete pairs have $P_C>P_B$. Of these, 34 meet the amplification criterion. In all 34, C peaks during the first contact episode. In nine cases with 80 ms decay, C already has the higher first-cycle peak. At 0.05 m/s and $91.5\dg$, B and C reach 27.31 and 30.56 N in that cycle.
+
+At 0.50 m/s and $91.5\dg$ with the same 80 ms decay, neither system separates in 40 s. C reaches only 15.92 N in the first cycle but later peaks at 42.08 N, exceeding the rigid peak of 36.42 N.
 
 \topic{14 \quad / \quad VERIFICATION}{What the numerical evidence supports}{The calculations resolve a local reversal and a travel trade-off. The range of useful hardware remains an experimental question.}
 \subt{Distinguishing rebound from sustained contact}
-\label{checks}A first compression cycle ends at the first minimum of summed compression after its initial maximum, or at release if it comes first. The initial contact episode lasts to full separation. If no release occurs, the study substitutes the first cycle for its initial window and flags comparisons with unlike endpoints. An aircraft return requires all four gaps to exceed 10 nm together for a positive interval before renewed contact.
+\label{checks}The first cycle ends at the first minimum of summed compression after the initial maximum or at full release, whichever comes first. Without release, \hsrc{H038--H039} used the first cycle as the initial window. The speed and thrust study (\esrc{H055}) reports the cycle separately and measures the first episode until release or the end of the record. A return requires all four gaps to exceed 10 nm together for a positive interval before renewed contact.
 
 In the speed sweep, 881 distinct pairs completed with a lower passive peak and 172 stopped. At $U=0.80\unit{m/s}$ and 1.25 Hz a rebound set the rigid peak at 12 of 24 phases. At $0\dg$ B rose from 223.28 N in the first episode to 309.21 N later. The passive peak was 189.84 N, with a minimum guide reaction of $-23.64$ N. \hsrc{H038}
 
@@ -357,9 +359,13 @@ Phase set & Pairs & Reduction & Undecided & Amplification & Stopped\\
 Every $15\dg$ & 648 & 517 & 2 & 19 & 110\\
 Target at $91.5\dg$ & 27 & 19 & 1 & 7 & 0\\
 Additional midpoints & 41 & 14 & 2 & 8 & 17\\
+\midrule
+All phase sets & 716 & 550 & 5 & 34 & 127\\
 \bottomrule
 \end{tabularx}\par}
-Reduction requires $P_C/P_B<0.995$ on both grids and amplification requires $P_C/P_B>1.005$ on both. The 716 pairs include 50 from the earlier study. Of 127 stopped pairs, one midpoint at $277.5\dg$ reached both the rigid leg and passive guide limits. Targeted phases cannot establish the probability of amplification.
+Reduction requires $P_C/P_B<0.995$ on both grids and amplification requires $P_C/P_B>1.005$ on both. Of the 589 complete pairs, 35 had $P_C>P_B$ and 34 met the amplification criterion. The remaining pair, S19 at $105\dg$, showed a $0.045\%$ increase within the guard and counts as undecided in the first row.
+
+Of 52 inputs shared with \hsrc{H039}, we reused 50 pairs and recomputed the $90\dg$ and $91.5\dg$ cases at $U=0.93\unit{m/s}$ with immediate cutoff. Each counts once. At $277.5\dg$ in S13, both the rigid leg and passive guide reached their limits. Targeted phases cannot establish the probability of amplification.
 
 \subt{Evidence for the extended comparisons}
 {\small
@@ -374,7 +380,7 @@ H055 & \file{heave_limits/tables/pairs.csv}, S10 and S12--S16 at $91.5\dg$. See 
 H058 & \file{rail_sensitivity/} with \file{factors/matrix.csv}, \file{pad/summary.csv}, \file{stats/decisions.csv} and \file{attitude/choices.csv}. Refining five near-limit tasks preserved all 15 decisions.\\
 \bottomrule
 \end{tabularx}\par}
-\smalltext{The F numbers inside plots identify the original study figures. Study protocols and reproduction guides are indexed in \file{docs/research/rail_sensitivity/evidence.md}.}
+\smalltext{Study protocols and reproduction guides are indexed in \file{docs/research/rail_sensitivity/evidence.md}.}
 
 \topic{16 \quad / \quad RESEARCH RECORD}{Sources and reproducibility}{The report draws on the project mechanics note, published model inputs and archived simulations.}
 \hypertarget{records}{}
