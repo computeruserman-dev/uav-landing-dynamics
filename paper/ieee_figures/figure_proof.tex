@@ -1,0 +1,154 @@
+% Print at actual size. Chapter numbering is local to this proof.
+\documentclass[letterpaper,journal]{IEEEtran}
+\usepackage{graphicx,xcolor}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={UAV landing dynamics on moving platforms},
+  pdfsubject={Figure proofs for Chapters 4 and 5}}
+\IfFileExists{pics/ieee_landing/profiles.pdf}{}{\newcommand{\LandingRoot}{../../pics/}}
+\input{placements}
+\definecolor{Ink}{HTML}{192E43}
+\definecolor{Blue}{HTML}{166486}
+\definecolor{Rule}{HTML}{B6C9D1}
+\definecolor{Slate}{HTML}{465C6B}
+\pagestyle{empty}
+\raggedbottom
+
+% Keep the journal's physical dimensions and caption style. Pin each proof to a
+% predictable page. The manuscript uses the ordinary floats in placements.tex.
+\makeatletter
+\newcommand{\ProofArt}[3]{%
+  \noindent\begin{minipage}{\linewidth}
+    \def\@captype{figure}\LandingArtwork{#1}{#2}{#3}%
+  \end{minipage}\par}
+\makeatother
+\renewcommand{\LandingWide}{\ProofArt}
+\renewcommand{\LandingColumn}{\ProofArt}
+\renewcommand{\theHfigure}{\thefigure}
+\newcommand{\NumberFrom}[2]{%
+  \renewcommand{\thefigure}{#1.\arabic{figure}}\setcounter{figure}{#2}}
+\newcommand{\ProofHead}[3]{%
+  \pdfbookmark[1]{#1. #2}{pageproof.\thepage}%
+  \noindent{\sffamily\footnotesize\bfseries\color{Blue}UAV LANDING DYNAMICS%
+    \hspace{1em}{\color{Slate}\mdseries #1}\hfill
+    {\mdseries\color{Slate}#3\hspace{1.2em}}\thepage}\par
+  \vspace{2mm}{\color{Rule}\hrule height .5pt}\vspace{3.3mm}%
+  {\raggedright\fontsize{16}{20}\selectfont\bfseries\color{Ink}#2\par}\vspace{3.5mm}}
+\newcommand{\Spread}[3]{%
+  \twocolumn[{\begin{minipage}{\textwidth}
+    \ProofHead{FIG. #1}{#2}{FULL WIDTH\quad 181.35 mm}%
+    \vspace{4mm}#3\vspace{5mm}\end{minipage}}]}
+\newcommand{\Pair}[2]{%
+  \twocolumn[{\begin{minipage}{\textwidth}
+    \ProofHead{FIGS. #1}{#2}{SINGLE COLUMN\quad 88.57 mm}%
+  \end{minipage}}]}
+\newcommand{\Note}[2]{%
+  \noindent\begin{minipage}[t]{\columnwidth}
+    \color{Rule}\hrule height .5pt\vspace{2.8mm}
+    {\sffamily\small\bfseries\color{Blue}#1\par}\vspace{1.4mm}%
+    \raggedright\color{Ink}#2
+  \end{minipage}\par}
+\begin{document}
+\typeout{Journal dimensions: \the\columnwidth, \the\columnsep, \the\textwidth, \the\textheight.}
+\NumberFrom{4}{0}
+\Spread{4.1}{Peak force precedes maximum pad travel}{\LandingRailpulse}
+\Note{Stationary and moving controls}{%
+A and B use rigid pads. D and C use the same passive mount on the
+stationary and moving bases, respectively. At the reference phase,
+the mount reduces peak force by 31.331\,N on the stationary base
+and by 31.294\,N on the moving base.}
+\newpage
+\Note{Travel during flight}{%
+In C the pad has moved down just 1.66\,mm at peak force.
+All four feet leave the pad by 48.77\,ms. The pad continues
+downward, reaching 17.37\,mm at 65\,ms. Sizing the guide from the
+first force peak alone would miss most of the stroke.}
+
+\Spread{4.2}{Rail motion changes the force reduction with arrival phase}{\LandingRailphase}
+\Note{A small interaction}{%
+All 288 moving pairs have lower passive peaks. The change in the
+force reduction relative to the stationary case ranges from
+$-0.165$ to $+0.176$\,N. In ten comparisons, $|I|$ lies within
+the time-step refinement scale, leaving the sign of $I$ uncertain.}
+\newpage
+\Note{Absolute and relative reductions}{%
+At 1\,m/s, the reference mount removes 31.220\,N at $90^\circ$ and
+31.446\,N at $270^\circ$. The rigid peak also rises, from 165.05 to
+167.12\,N. The reduction as a fraction of the rigid peak therefore
+falls from 18.915\% to 18.816\%.}
+
+\Pair{4.3 / 5.1}{Track bandwidth and mount selection}
+\LandingRailprofiles
+\newpage
+\NumberFrom{5}{0}
+\LandingRailspace
+
+\Spread{5.2}{Peak force and pass rate favor different mounts}{\LandingRailholdout}
+\Note{Peak force on matched arrivals}{%
+C20D10 gives the lowest peak on all 998 mixed arrivals with
+three complete pairs. Its median advantage over C25D25 is 0.91\,N.
+Four comparisons fail the prescribed numerical checks and remain
+outside the ranking.}
+\newpage
+\Note{A fixed installation}{%
+Across 1,000 planned mixed arrivals, C25D25 meets the limits
+692 times, C20D10 meets them 666 times and C20D50 meets them
+646 times. Allowing tension in the same histories raises the
+C20D10 count to 745 and leaves C25D25 at 692.}
+
+\Spread{5.3}{Vessel pitch changes the timing of separation}{\LandingVessel}
+\Note{Foot clearance}{%
+At $270^\circ$ the clearance in panel (c) reaches
+$-118.45\,\mu\mathrm{m}$ with pitch and $+6.50\,\mu\mathrm{m}$
+without it. One loaded foot can prevent full separation. Removing
+pitch changes the return count at four of eight phases.}
+\newpage
+\Note{Matching the vertical speed}{%
+At a peak base speed of 7.466\,mm/s, the range of force reduction
+across phases is 0.024 percentage points at 0.125\,Hz and 0.095
+at 1.25\,Hz. Matching speed leaves different displacement
+amplitudes and acceleration histories.}
+
+\Spread{5.4}{A phase minimum requires a complete set of pairs}{\LandingMap}
+\Note{Coverage of the regular grid}{%
+Of 84 settings, 15 fail the initial screen and 23 encounter
+travel limits. All 46 complete settings reduce force at every
+regular phase. Nineteen of those settings require a tensile
+guide reaction at least once.}
+\newpage
+\Note{The shared rigid control}{%
+At $U=0.93$\,m/s, nine of 12 passive mounts complete all 24
+phases. The rigid control reaches its leg limit at eight phases,
+so none of those mounts has 24 complete comparisons.
+The extra probes are counted separately.}
+
+\Spread{5.5}{A second compression reverses the peak force ranking}{\LandingLocal}
+\Note{Two force windows}{%
+At $91.5^\circ$, C25D10 reduces the first-cycle peak from
+62.51 to 48.76\,N. Before full separation the passive force rises
+again to 64.74\,N. The rigid peak over the whole landing is
+62.91\,N, giving a 2.90\% increase.}
+\newpage
+\Note{Discrete phase and damping scans}{%
+The largest sampled increase is 2.98\% at $91.65^\circ$.
+At the reference phase, the first sampled damping ratio with a
+reduction beyond the numerical guard is 0.148. The interval
+endpoints in panel (d) are sampled values.}
+
+\Pair{5.6 / 5.7}{Touchdown state and post-contact damping}
+\LandingRestart
+\newpage
+\LandingStates
+
+\Spread{5.8}{Thrust decay changes the ranking at a fixed speed ratio}{\LandingLimits}
+\Note{Interpreting the phase grid}{%
+Panels (a) and (c) cover $360+264-24=600$ distinct comparisons.
+In (a), 288 show reduction, 19 show amplification, two remain
+undecided and 51 stop. All 19 amplifications occur with an
+80\,ms decay.}
+\newpage
+\Note{Sustained contact at $91.5^\circ$}{%
+At $V_d=0.50$\,m/s with 80\,ms decay, neither system separates
+in 40\,s. The passive force peaks at 15.92\,N in the first
+cycle and later reaches 42.08\,N. The rigid peak is 36.42\,N.
+The increase over the whole landing is 15.54\%.}
+\end{document}

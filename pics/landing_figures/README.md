@@ -1,6 +1,6 @@
 # Landing figures
 
-The 33 research illustrations in `pics/` use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of the 33 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
+The 33 research illustrations and four [single-column versions](../ieee_landing/README.md) use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of the 37 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
 
 ## Eleven plates for Chapters 4 and 5
 
