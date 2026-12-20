@@ -1,0 +1,23 @@
+{
+  "python": "3.9.6",
+  "command": [
+    "clang++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "sha256": {
+    "config/leg_reversal/design.json": "99136d25f27e0d41bdbd5dadf388377eeb7f5238da29c942a76e865d2da42576",
+    "config/touchdown_restart/design.json": "8cd98fe2c620564fdb7d5e944c208ddf9f7d43e181f2cbb180c931d008553f83",
+    "simulation/leg_reversal/run.py": "31851013fc6074c5707b169b58d463a68c54bb48bdf40809e50318f6195d2078",
+    "simulation/heave_speed/vertical.cpp": "ac9cd34fd2c206194465bbc8a5744c6b1c7c80fe059f6bb69ec8168c73a13529",
+    "config/mount_heave/grid.json": "2db7937b04e5337e23a2b14442c50256ba40aec2dcf0239e52f5645108eaca15",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "simulation/mount_heave/grid.py": "594cd6efcc2eaec595c6eb69fc7ce17a1f7e47fde72343b9c0e992b4f22478d1",
+    "simulation/rail_pilot/model.py": "3432413a7b58436811e351758071db1586431f8b952c5cd5261cb21f07b8471f",
+    "docs/dynamics/check_carriers.py": "604e965ba031b4ea458b749d61fe9d26e4665ee521ef1de844a1997758bbe47e"
+  }
+}
