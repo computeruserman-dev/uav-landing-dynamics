@@ -602,6 +602,14 @@ Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the stu
 - **Interpretation** · Four rigid stops excluded 12 [rotated-foot comparisons](../data/rail_sensitivity/geometry/exclusions.csv). Clarified which phases trigger the Figure 5.4 tension marker. [Appendix A](../paper/chapters/reaction_orders.tex) requires positive reaction at every sample of all five histories on both grids. Eight of 24 orders qualify. This check leaves the sign between samples unresolved.
 - **Checks and next step** · Ran the [comparison checks](../paper/chapters/check_comparisons.py) and verified 249 inventory entries. Shortened page 11 after the first build displaced its note. Fresh local and portable builds matched on all 23 chapter and 18 report pages. Checked internal links and package contents. Await student review before integration. [H058](#h058) remains the scientific endpoint. No solver rerun or hardware validation.
 
+## H072
+
+**20 December 2026 · IEEE two-column figures · [Issue #31](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/31) · [D049](DECISIONS.md#d049) · [D023](DECISIONS.md#d023)**
+
+- **Layout** · After [PR #30](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/30) merged at c6fc196, reflowed Figures 4.3, 5.1, 5.6 and 5.7 at [column width](../pics/ieee_landing/README.md). Seven figures span the page. The [chapter proof](../paper/ieee_figures/figure_proof.pdf) and [journal floats](../paper/ieee_figures/journal_floats.pdf) share captions, artwork and labels.
+- **Checks** · Removed a 10 pt indent that shifted single-column figures and adjusted the proof heading to match both class versions. All nine pages of each PDF matched across repository, portable and TeX Live builds at 180 dpi. Checked grayscale renders, [final type sizes](../paper/ieee_figures/check.py), the 14-file bundle and 249 inventory entries. Ordinary plot text measures at least 8.10 pt to two decimal places. The four PDF and PNG pairs reproduced byte for byte.
+- **Limits and next step** · Review pages 3 and 8 at actual size. Check float order after integrating the manuscript. The original chapters, report and numerical archive remain unchanged. [H058](#h058) remains the scientific endpoint. No simulation rerun or physical validation.
+
 ## H073
 
 **20 December 2026 · Full manuscript revision and controlled numerical comparisons · [Issue #33](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/33) · [D050](DECISIONS.md#d050)**
@@ -621,3 +629,11 @@ Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the stu
 - **Reading order** · Compare 31.294 N of relief on the moving base with 31.331 N on the stationary base. Separate the 998 complete comparisons from the 1,000 planned arrivals. Trace the 22.00% first-cycle reduction and 2.90% whole-landing increase to a second compression before separation. The supplement retains the substitution orders, grid diagnostics, matched controls and proposed measurement criteria.
 - **Checks** · Replayed [Table V](research/screen_audit/offline.md) from the original `table_vi.zip` with intervals. Confirmed 666, 692 and 646 passes and 79 additional C20D10 passes with tension allowed. Ran the [mechanics and archive checks](../paper/thesis/README.md#check-the-claims). Verified 83 thesis and 80 study manifest entries. Rebuilt the six [figure files](../pics/thesis/README.md) byte for byte. Rebalanced the conclusion and appendix after a trial layout split the closing text. Fresh checkout, extracted [source package](../paper/thesis/uav_landing_sources.zip) and supplied-class builds agreed in text, links and 180 dpi renders across both documents.
 - **Next step** · Review the figures, test proposal and provisional title. Keep the byline and submission details open. Reconcile common documentation with [PR #32](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/32) if the base moves. No physical validation or unilateral release model.
+
+## H075
+
+**21 December 2026 · Figure caption review · [Issue #31](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/31) · [PR #32](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/32) · [D049](DECISIONS.md#d049)**
+
+- **Revision** · The [standalone captions](../paper/ieee_figures/placements.tex) specify the bilateral histories, all four eligibility limits and the full mount codes. The [proof](../paper/ieee_figures/figure_proof.pdf) explains why allowing tension changes 666 to 745 for C20D10 while C25D25 stays at 692. See the [original comparison](../paper/chapters/rail_design.tex).
+- **Checks** · Reviewed the [journal floats](../paper/ieee_figures/journal_floats.pdf) and chapter proof. Both nine-page documents matched across the checkout, extracted [14-file bundle](../paper/ieee_figures/figure_sources.zip) and supplied IEEEtran class at 180 dpi. Checked figure labels, print dimensions and embedded text. The smallest ordinary label rounds to 8.10 pt. No physical print test or solver rerun.
+- **Handoff** · [H072](#h072) records the figure layouts. H073 and H074 belong to [PR #34](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34). Preserve both histories during integration. This caption review leaves [H058](#h058) as the latest numerical result on the figure branch.

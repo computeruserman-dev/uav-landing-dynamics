@@ -2,7 +2,7 @@
 
 [Read Chapters 4 and 5](landing_response.pdf) · [Portable LaTeX sources](landing_response_sources.zip) · [Master](landing_response.tex) · [Figures and checks](../../pics/landing_figures/README.md)
 
-This review draft follows the [proposed chapter questions](../../docs/research/proposal.md#6-proposed-thesis-chapters). It uses the numerical results through [H058](../../docs/RESEARCH_LOG.md#h058). The independent reading copy sets Chapter 4 as the first numbered chapter. Use the chapter inputs and [references](references.tex) when integrating the full thesis. The institutional layout, final chapter numbering and whole-thesis bibliography remain open.
+This review draft follows the [proposed chapter questions](../../docs/research/proposal.md#6-proposed-thesis-chapters). It uses the numerical results through [H058](../../docs/RESEARCH_LOG.md#h058). The independent reading copy sets Chapter 4 as the first numbered chapter. Use the chapter inputs, [references](references.tex) and [IEEE two-column placements](../ieee_figures/README.md) when integrating the full thesis. Final numbering and the whole-thesis bibliography remain open.
 
 [Chapter 4](chapter4.tex), pp. 1–7, separates the benefit of a compliant mount on a stationary base from the additional effect of rail motion. It compares arrival phases, angular motion and broadband track inputs, then examines which quantities an independent measurement could test. [Chapter 5](chapter5.tex), pp. 8–21, considers [rail mount selection](rail_design.tex), a vessel input, controlled heave and [changes to the state at contact](contact_state.tex). [Appendix A](reaction_orders.tex), p. 22, checks the sensitivity of the state contributions to the reaction requirement. References follow on p. 23.
 

@@ -104,8 +104,8 @@ The [leg stiffness study](docs/research/leg_reversal/README.md) shows that both 
 | [`config/`](config/) | Study settings in JSON, starting with the [rail benchmark](config/rail_pilot/benchmark.json) |
 | [`data/`](data/) | Simulation outputs, event records and convergence checks, separate from [literature readings](data/literature/) |
 | [`docs/`](docs/) | [Thesis requirements](docs/REQUIREMENTS.md), [derivations](docs/dynamics/README.md), [study reports](docs/research/), [progress report and LaTeX sources](docs/progress_report/README.md) and [research log](docs/RESEARCH_LOG.md) |
-| [`paper/`](paper/) | [Full thesis](paper/thesis/README.md), [portable sources](paper/thesis/uav_landing_sources.zip) and [earlier results chapters](paper/chapters/README.md) |
-| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [editable diagrams](pics/x500_landing/) and plotting scripts |
+| [`paper/`](paper/) | [Full thesis](paper/thesis/README.md), [portable sources](paper/thesis/uav_landing_sources.zip), [earlier results chapters](paper/chapters/README.md) and [IEEE two-column proof](paper/ieee_figures/README.md) |
+| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [single-column plots](pics/ieee_landing/README.md), [thesis figures](pics/thesis/README.md) and [editable diagrams](pics/x500_landing/) |
 | [`reference_papers/`](reference_papers/) | Third-party papers and [source index](reference_papers/index.csv) |
 | [`simulation/`](simulation/) | [Landing solver](simulation/rail_pilot/model.py), study runners and reproduction guides |
 
