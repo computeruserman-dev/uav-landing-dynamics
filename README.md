@@ -98,8 +98,8 @@ The [N4 map](docs/research/n4/map.md) covers 84 settings at five speed ratios. F
 | [`config/`](config/) | Study settings in JSON, starting with the [rail benchmark](config/rail_pilot/benchmark.json) |
 | [`data/`](data/) | Simulation outputs, event records and convergence checks, separate from [literature readings](data/literature/) |
 | [`docs/`](docs/) | [Thesis requirements](docs/REQUIREMENTS.md), [derivations](docs/dynamics/README.md), [study reports](docs/research/), [progress report and LaTeX sources](docs/progress_report/README.md) and [research log](docs/RESEARCH_LOG.md) |
-| [`paper/`](paper/) | [English thesis draft](paper/chapters/README.md), references and [portable sources](paper/chapters/landing_response_sources.zip) |
-| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [editable diagrams](pics/x500_landing/) and plotting scripts |
+| [`paper/`](paper/) | [English thesis draft](paper/chapters/README.md), [portable sources](paper/chapters/landing_response_sources.zip) and [IEEE two-column figure proof](paper/ieee_figures/README.md) |
+| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [single-column plots](pics/ieee_landing/README.md) and [editable diagrams](pics/x500_landing/) |
 | [`reference_papers/`](reference_papers/) | Third-party papers and [source index](reference_papers/index.csv) |
 | [`simulation/`](simulation/) | [Landing solver](simulation/rail_pilot/model.py), study runners and reproduction guides |
 

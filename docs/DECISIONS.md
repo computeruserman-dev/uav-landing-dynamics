@@ -366,6 +366,14 @@ The student made the repository public and retired the [requirement to keep it p
 
 Keep the supplied assignment local to the student’s workspace in the [public repository](#d047). Ignore only the original file at `docs/assignment.docx`. Retain the [requirements map](REQUIREMENTS.md) and section locators so that readers can trace the academic scope. The literature collection stays unchanged. Earlier Git revisions still contain the original.
 
+## D049
+
+**Student template choice and proposed figure layouts · 20 December 2026 · [H072](RESEARCH_LOG.md#h072) · [Issue #31](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/31)**
+
+The student designated the IEEE Transactions LaTeX template for the formal manuscript and requested legible figures in two columns. The supplied `bare_jrnl_new_sample4.tex` selects journal mode on line 1. The [print proof](../paper/ieee_figures/figure_proof.pdf) uses the accompanying IEEEtran class with its Letter paper setting. It measures 252 TeX points per column and 516 across both.
+
+Scaling a 168 mm plate to one column would reduce a 7.5 pt label to 3.95 pt. The [proposed placements](../paper/ieee_figures/README.md) use four plots drawn at column width and seven spanning both columns. The 8 pt target for ordinary plot text is a project choice. Preserve the [chapter edition](../paper/chapters/README.md) and [progress report](progress_report/README.md). Recheck float order, captions and numbering with the full text.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
