@@ -148,7 +148,41 @@ def printed_table(part, label):
                 yield cells
 
 
+def printed_rail_tables():
+    reference = {r["kind"]: r for name in ("stationary", "moving")
+                 for r in rows("rail_controls/"+name+"_runs.csv")
+                 if r["run"] in ("V100_A", "V100_D_C25D25", "V100_B_P000", "V100_C25D25_P000")
+                 and float(r["step_s"]) == .00025}
+    table = list(printed_table("chapter4", "railreference"))
+    assert len(table) == 4 and len(reference) == 4
+    for row, field, scale, digits in zip(table, ("peak_N", "az_max_m_s2", "gear_max_m", "stroke_max_m"),
+                                         (1, 1, 1000, 1000), (3, 2, 2, 2)):
+        values = [reference[case][field] for case in "ADBC"]
+        assert row[1:] == [f"{float(v)*scale:.{digits}f}" if v else "---" for v in values], row
+
+    table = list(printed_table("chapter4", "railspeed"))
+    assert len(table) == 3
+    for row in table:
+        tasks = [p for p in rows("rail_speed/pairs.csv") if float(p["speed_m_s"]) == float(row[0])]
+        assert len(tasks) == 96
+        for key, printed in zip(("C_peak_N", "reduction_pct"), row[1:3]):
+            values = [float(p[key]) for p in tasks]
+            assert printed == f"{min(values):.2f}--{max(values):.2f}"
+        assert row[3:5] == [f"{max(float(p[k]) for p in tasks):.2f}" for k in ("C_leg_mm", "max_mm")]
+        assert int(row[5]) == sum(float(p["min_R_N"]) < 0 for p in tasks)
+
+    table = list(printed_table("rail_design", "railspace"))
+    spec = {r["mount"]: r for r in rows("rail_selection/mount_requirements.csv")}
+    choice = next(r for r in rows("rail_selection/summary.csv")
+                  if r["guide"] == "compression" and float(r["space_mm"]) == 25)
+    assert [row[0] for row in table] == choice["mounts"].split("|")
+    for row in table:
+        assert row[1:] == [f"{float(spec[row[0]][k]):.2f}"
+                           for k in ("C_peak_N", "C_leg_mm", "down_mm", "min_R_N", "max_R_N")]
+
+
 def printed_values():
+    printed_rail_tables()
     found = list(printed_table("rail_design", "thrustchoice"))
     assert len(found) == 4
     for printed, row in zip(found, rows("screen_audit/table_vi.csv")):
@@ -172,7 +206,7 @@ def printed_values():
         t = float(row[0])
         assert row[1:4] == [source[t, m]["eligible"] for m in MOUNTS]
         assert row[4] == source[t, MOUNTS[0]]["no_reaction_test"]
-    print("Tables VI, XII and XIII match the numerical records")
+    print("Main Tables II–V and supplement Tables II–III match the numerical records")
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled.")

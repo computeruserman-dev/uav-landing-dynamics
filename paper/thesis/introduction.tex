@@ -1,104 +1,65 @@
 \section{Introduction}\label{sec:intro}
 
-% docs/research/proposal.md, Secs. 1--3, primary question and paired comparisons.
-% paper/chapters/chapter4.tex, sec:railreference, first cycle and return rules.
-\IEEEPARstart{W}{hen} a multirotor touches down on a moving vehicle, a spring beneath
-the landing pad can let the pad descend with the aircraft. Even while both descend,
-the aircraft can regain speed relative to the pad. The legs can
-then compress a second time before any foot leaves the surface.
-For a designer choosing
-between a rigid attachment and a passive mount, the question is
-whether the mount reduces the largest force transmitted to the
-airframe over the landing. A test that ends at the first force peak
-could favor the wrong attachment.
+% docs/research/proposal.md, Sections 1--3. data/leg_reversal/replay.csv, C0019.
+\IEEEPARstart{W}{hen} a multirotor touches down on a moving vehicle,
+a spring beneath the landing pad lets the pad descend with the
+aircraft. As the spring slows the pad, the aircraft can catch up
+with it. The legs then compress again while the feet still carry
+load. Even the direction of pad motion can be misleading. The
+second compression can begin while both bodies are descending.
+A test that ends at the first force peak could therefore favor
+the wrong mount.
 
-% reference_papers/Gar24.pdf, pp. 8--9, Eqs. (30)--(41), Table 3, and pp. 14--16, Table 7.
-% reference_papers/Zha18e.pdf, pp. 23, 25--26 and 30, Secs. 5.1--5.3, Figs. 22--23 and 30.
-The distinction between reaching a pad and remaining on it appears
-in simulations by Garlow and Rogers~\cite{Gar24}. In some approaches
-to a turning vehicle, all four feet reached the dock but the aircraft
-bounced or slid off. Their collision model resolves the change in
-velocity through an impulse. Recovering a peak force from that
-impulse would also require the time history of the contact force.
-Zhang \emph{et al.}~\cite{Zha18e} measured frame acceleration and
-found lower vertical peaks with soft shock absorbers than with rigid
-legs on a stationary flat surface. For a moving target, they estimated
-impact forces from onboard acceleration in selected trials without
-bounce. Those trials leave open how the largest load changes when
-a designer adds a compliant mount beneath the receiving platform
-and leaves the aircraft gear unchanged.
+% Gar24, pp. 8--9, Eqs. (30)--(41), Table 3, and pp. 14--16, Table 7.
+% Zha18e, pp. 23, 25--26 and 30, Secs. 5.1--5.3, Figs. 22--23 and 30.
+How much of a landing a measurement captures depends on the
+quantity recorded. In simulations by Garlow and Rogers~\cite{Gar24},
+all four feet could reach the dock on a turning vehicle and the
+aircraft could still bounce or slide off. Their collision model
+gives the impulse at each impact. Recovering the peak force would
+also require its time history. Zhang \emph{et al.}~\cite{Zha18e}
+measured lower peak frame accelerations with soft shock absorbers
+than with rigid legs in drops onto a stationary surface. For moving
+targets they estimated impact forces from onboard acceleration
+in selected trials without bounce. A spring beneath the receiving
+pad leaves the aircraft gear unchanged and can affect the loads
+even after the initial compression.
 
-% docs/literature/evidence.csv, Si24 and Qiu24 rows for force location and relative speed.
-% reference_papers/Si24.pdf, p. 12, Eqs. (15)--(17), and pp. 16--19, Figs. 18(d) and 20(d).
-% reference_papers/Qiu24.pdf, pp. 12--13, Figs. 26--27 and final paragraph of Sec. 4.
-The location of the force measurement matters in experiments with
-active platforms. Si \emph{et al.}~\cite{Si24} used vertical impedance
-control on a vehicle-mounted Stewart platform. On a slope with speed
-bumps, the peak vertical force deviation at the platform fell from
-$10.5$ to $8.0~\mathrm{N}$ with control. The signal began to rise
-before touchdown, an effect the authors attributed to rotor lift.
-In a simulation of an active helideck, Qiu \emph{et al.}~\cite[Figs.~26 and~27]{Qiu24}
-synchronized contact and matched the relative speed by changing
-the descent velocities of the helicopter and deck. At each matched
-speed they found similar peak forces in the deck actuators, followed
-by different force histories. Here the aircraft gear stays fixed within each pair.
-The receiving pad has no actuator. We track the summed load at
-the legs through the first compression, the entire first contact
-episode and any returns within a fixed observation window. A common
-approach lets the two mounts establish their own touchdown states.
-Controlled restarts then hold those states fixed to isolate the
-effect of the mount after contact.
+% Si24, p. 12, Eqs. (15)--(17), pp. 16--19, Figs. 18(d) and 20(d).
+% Qiu24, pp. 12--13, Figs. 26--27 and end of Sec. 4.
+The point of measurement also matters. Si \emph{et al.}~\cite{Si24}
+used vertical impedance control on a vehicle-mounted Stewart
+platform. On a slope with speed bumps, control reduced the peak
+vertical force deviation at the platform from 10.5 to
+$8.0\unit{N}$. The signal began rising before touchdown, which the
+authors attributed to rotor lift. In active helideck simulations,
+Qiu \emph{et al.}~\cite[Figs.~26 and~27]{Qiu24} matched the time
+and relative speed at contact by changing the descent velocities
+of both the helicopter and the deck. Similar actuator peaks at a
+given relative speed preceded different force histories. Neither
+the platform reaction nor the actuator force directly gives the
+peak load transmitted through the landing gear.
 
-% docs/literature/review.md, Sec. 2, platform compliance and the load path.
-% reference_papers/Lop98.pdf, p. 892, abstract, and p. 895, Eqs. (16)--(24).
-% reference_papers/Dur26.pdf, Sec. 2.1, pp. 5--6, Eqs. (2)--(8).
-A passive pad introduces another source of variation. Its motion at
-contact depends on the preceding vehicle motion, and the contact
-forces then change the pad trajectory. Even in the conservative
-model of Lopac and Danani\'{c}~\cite{Lop98}, a particle bouncing on a
-spring-supported plate changes the amplitude of the plate motion
-between impacts. To follow this interaction through a landing, we
-couple a pad of finite mass to four compliant legs. The aircraft
-can heave, roll and pitch, as in the landing gear model of
-Durmu\c{s}o\u{g}lu~\cite[Sec.~2.1]{Dur26}. We use that
-arrangement of body motions but replace the time-varying
-leg damping in that model with a fixed rate parameter. The passive
-element under study sits below the entire receiving surface. Each foot can unload and strike
-again while the others remain in contact. We sum the four forces
-at each instant before locating the maximum.
+% Lop98, pp. 892 and 895, Eqs. (16)--(24). Dur26, Sec. 2.1, pp. 5--6.
+A passive support couples the pad motion to the load. Even in
+the conservative model of Lopac and Danani\'{c}~\cite{Lop98}, a
+particle bouncing on a spring-supported plate changes the amplitude
+of plate motion between impacts. We couple a pad of finite mass
+to four legs that can unload independently. As in the model of
+Durmu\c{s}o\u{g}lu~\cite[Sec.~2.1]{Dur26}, the aircraft can heave,
+roll and pitch. Here the legs have a fixed rate parameter. We
+follow their combined force through successive compressions,
+separation and return.
 
-% reference_papers/Dum23.pdf, Sec. 5.2, pp. 523--524, Figs. 3--4.
-% paper/chapters/chapter4.tex, sec:railreference, sec:railpulse and sec:railprofiles.
-% data/rail_controls/factorial_pairs.csv, V100_C25D25_P000.
-The principal application is a rail vehicle. Dumitriu
-\emph{et al.}~\cite{Dum23} showed how the vertical response of a
-car body differs between its center and the positions above the
-bogies. We prescribe the vehicle motion at the mounting point and
-give both attachments the same descent program and nominal arrival
-time. The first foot touches down when its path meets the moving pad,
-so the actual contact time and closing speed can differ within a pair. Repeating the comparison on a stationary base separates the
-benefit of allowing the pad to yield under load from the change
-in that benefit due to vehicle vibration.
-
-% paper/chapters/rail_design.tex, sec:screen and sec:railholdout, mixed arrivals.
-% paper/chapters/chapter5.tex, sec:vessel and sec:reversal.
-% paper/chapters/contact_state.tex, sec:states and sec:implications.
-% data/heave_limits/tables/pairs.csv, S10_P91.5. data/n4/states/tables/edges.csv.
-We use the paired simulations to examine two decisions. First,
-we compare mounts on independent synthetic track profiles under
-limits on total force, leg compression and pad travel. We count how
-many arrivals meet these limits for each mount. We then repeat
-the count on the same histories, excluding cases in which the
-guide must pull the pad downward during rebound. With
-$25~\mathrm{mm}$ of downward travel and variations in both approach
-and aircraft properties, this restriction changes which mount
-qualifies most often.
-
-Second, we ask when the first compression gives a reliable
-ranking. A regular wave supplies a low-frequency vessel comparison.
-In a separate test with prescribed vertical motion, a second
-compression reverses the ranking before the first full separation.
-We restart the simulation at touchdown to distinguish the effects
-of base phase, closing speed, guide displacement and guide velocity
-on that reversal. Applying these results to a particular installation requires
-measured gear and guide characteristics.
+% Dum23, Sec. 5.2, pp. 523--524, Figs. 3--4.
+Our primary application is a rail vehicle. Dumitriu \emph{et al.}~\cite{Dum23}
+showed that carbody vibration differs between the center and
+positions above the bogies. We prescribe the motion at the mounting
+point and compare the same aircraft landing on two rigid pads,
+one fixed to the carrier and one supported by a spring and damper.
+The approaches share a nominal arrival time, but pad motion can
+change when and how fast the feet make contact. A stationary
+control isolates how much rail motion changes the reduction in
+peak force. We examine how travel and guide reaction constrain
+mount selection and whether a lower first compression peak persists
+over the full landing.

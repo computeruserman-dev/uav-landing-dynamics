@@ -1,23 +1,11 @@
 % Full revision. Build with pdfLaTeX and IEEEtran in journal mode.
 \documentclass[letterpaper,journal]{IEEEtran}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx}
-\usepackage{microtype,cite,xurl,needspace}
-\usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\linespread{1.17}
+\input{layout}
+\setcounter{dbltopnumber}{1}
 \hypersetup{pdftitle={How a Second Compression Can Reverse the Benefit of Passive Pad Isolation in UAV Landings},
 pdfsubject={Bachelor's thesis, revised draft},pdfauthor={},
 pdfkeywords={UAV landing, gear force, moving platform, passive isolation}}
-\newcommand{\dg}{^{\circ}}
-\newcommand{\unit}[1]{\,\mathrm{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\urlstyle{same}
-\setlength{\tabcolsep}{2.6pt}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\emergencystretch}{1em}
-\interdisplaylinepenalty=2500
-\raggedbottom
-\input{placements}
 \input{schematics}
 \begin{document}
 % Preserve the supplied draft's title size with the standard IEEEtran class.
@@ -28,28 +16,22 @@ pdfkeywords={UAV landing, gear force, moving platform, passive isolation}}
 \maketitle
 
 \begin{abstract}
-A passive mount beneath a landing pad can reduce the first compression
-peak while increasing the largest force on the aircraft. We simulated
-four compliant legs landing on a rigidly attached or vertically guided
-pad under the same prescribed base motion and approach. Peak total gear
-force fell in all 288 harmonic rail comparisons. Of 12 mounts, five
-met the illustrative limits with 25~mm of downward travel and
-nonnegative vertical guide reaction. We carried three into a study of
-1,000 mixed synthetic rail arrivals. C20D10 gave the lowest peak of the
-three on all 998 arrivals with complete comparisons. Over all 1,000
-planned arrivals, C25D25 qualified 692 times and C20D10 qualified 666
-times. Removing only the reaction constraint on the same bilateral
-histories raised the latter count to 745. The preferred mount also
-depended on thrust decay. In both the rail and vessel benchmarks,
-peak vertical base speed was below 4\% of a 1~m/s descent speed.
-A separate pure-heave test at 1.25~Hz used $V=1$~m/s, peak
-base speed $U=0.93$~m/s, speed ratio
-$U/V=0.93$, nominal phase $91.5^\circ$ and immediate thrust cutoff.
-With a frequency ratio of 0.25 and damping ratio of 0.10, the passive
-pad reduced the first-cycle peak by 22.00\%. A second compression
-before all feet cleared the pad raised the whole-landing peak
-2.90\% above the rigid value. Changing leg stiffness could reverse
-this result.
+A spring-mounted landing pad can reduce the first force peak yet
+increase the maximum load on an aircraft before its feet leave the
+pad. We modeled a multirotor with four compressible legs landing
+on identical rigid pads, one fixed to the carrier and the other
+supported by a spring and damper. Under sinusoidal rail excitation,
+the spring-mounted pad reduced peak total gear force in all 288
+paired simulations. Nearly the same reduction occurred on a stationary
+base. We then simulated 1,000 rail arrivals with variable aircraft and
+approach conditions. With 25~mm of downward travel and a nonnegative
+guide reaction requirement, the reference mount met all limits on
+26 more arrivals than the lowest-force mount. Allowing tension in
+the same histories gave the latter a lead of 53 arrivals. In a
+separate test with prescribed heave, the base descended nearly as
+fast as the aircraft. The first compression peak fell by 22.00\%,
+but a second compression raised the maximum gear force 2.90\%
+above the peak with the rigid mount before the feet separated.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,10 +46,21 @@ unilateral contact, unmanned aerial vehicles.
 \input{chapter4}
 \input{chapter5}
 \input{conclusions}
-\appendices
-\input{reaction_orders}
-\input{supplement}
-% Revisit this column break after editing the final appendix.
-\IEEEtriggeratref{4}
+
+\input{derivation}
+\section*{Code and Data Availability}
+The study index in~\cite{Archive} links the rail, vessel and
+prescribed-heave comparisons to their inputs, results and rerun
+instructions. Use the revision listed there for each study.
+The accompanying \href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/ed2a0855ba7c154a9c8e94cacd2094801a5f95f3/data/screen_audit/table_vi.zip}{\texttt{table\_vi.zip}}
+reconstructs Table~\ref{tab:thrustchoice} from individual arrivals.
+The filename retains the earlier table number. The
+\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research}{additional studies at revision \texttt{5dbee59}}
+document the numerical exclusions, matched thrust histories and
+leg stiffness comparisons. The accompanying technical supplement
+gives the diagnostic results and full substitution orders.
+
+\clearpage
+\IEEEtriggeratref{8}
 \input{references}
 \end{document}

@@ -1,5 +1,5 @@
 % Use shared figures in the checkout and a local copy in the source bundle.
-\IfFileExists{pics/x500_landing/landing_schematics.pdf}
+\IfFileExists{pics/thesis/landing_schematics.pdf}
   {\newcommand{\LandingRoot}{pics/}}
   {\newcommand{\LandingRoot}{../../pics/}}
 \newcommand{\LandingArtwork}[3]{%
@@ -9,125 +9,77 @@
 \newcommand{\LandingWide}[3]{%
   \begin{figure*}[!t]\LandingArtwork{#1}{#2}{#3}\end{figure*}}
 
-% 4.1
 \newcommand{\LandingRailpulse}{%
   \LandingWide{rail_controls/reference}{%
-Landing at $1\,\mathrm{m/s}$ on (a) a stationary base and (b) a moving rail
-base at $0^\circ$ nominal phase. Time starts at each touchdown. Dots mark
-peak total gear force and ticks mark the first release of all four feet.
-Squares show passive pad stroke at peak force in (c) case D and (d) case C.
-Both pads reach maximum stroke during the first flight (gray).}{railpulse}}
+Landing at $1\unit{m/s}$ on (a) a stationary base and (b) a moving rail
+base at zero nominal phase. Time starts at each touchdown. Dots mark
+peak gear force and ticks mark the first release of all four feet.
+Squares show stroke at peak force on the spring-mounted pad in
+(c) case D and (d) case C. Both pads reach maximum stroke during
+the first flight (gray).}{railpulse}}
 
-% 4.2
 \newcommand{\LandingRailphase}{%
-  \LandingWide{rail_controls/phase}{%
-Rail landings at descent speeds of (a) 0.5, (b) 1.0 and
-(c) $1.5\,\mathrm{m/s}$. Across 12 mounts and eight phases, the top row
-compares reductions in peak force on moving and stationary bases,
-$I=(P_B-P_C)-(P_A-P_D)$. Labels give both reductions for C25D25.
-Bars sum absolute peak shifts on halving the time step. At each phase,
-$n$ counts other mounts with $|I|$ within their respective refinement
-scales. Lower rows show changes in peak single-foot force and aircraft
-return count for the reference cases.}{railphase}}
+  \LandingWide{thesis/phase}{%
+Change in force reduction due to rail motion at descent speeds of
+(a) 0.5, (b) 1.0 and (c) $1.5\unit{m/s}$. For C25D25 the labels give
+the reductions on the two bases and the bars show the sum of absolute
+peak shifts on halving the time step. At each phase $n$ counts the
+other mounts for which these shifts equal or exceed $|I|$.}{railphase}}
 
-% 4.3
-\newcommand{\LandingRailprofiles}{%
-  \LandingWide{rail_random/rail_random}{%
-Synthetic rail profiles. (a) Track elevation spectrum and (b) carbody
-heave gain. The common band limits the $10\,\mathrm{m/s}$ profiles to
-0.054 cycles/m. (c) Predicted RMS acceleration (bars) and results for
-three profiles (points). (d) Each line spans 36 paired reductions $G$
-in peak gear force relative to rigid attachment. Markers give medians.}{railprofiles}}
-
-% 5.1
 \newcommand{\LandingRailspace}{%
-  \LandingWide{rail_selection/selection}{%
-Each point combines separate force and travel maxima over 24 rail
-landings per mount. At 30\,mm of allowable downward travel, filled symbols qualify
-with (a) sampled $R\ge0$ or (b) either sign of $R$. Both panels use bilateral guide histories.
-Rings mark the Pareto frontier among eligible mounts for gear force,
-upward acceleration and downward travel.}{railspace}}
+  \LandingWide{thesis/selection}{%
+Force and travel maxima over 24 harmonic landings per mount.
+The maxima can occur on different arrivals. Symbols distinguish
+mounts that require tension. Lines join the nondominated choices
+for peak force, peak upward acceleration and downward travel with
+a 30\,mm allowance. Both sets share the segment from C20D10 to
+C25D10. Counts use the indicated allowances and the
+same bilateral trajectories.}{railspace}}
 
-% 5.2
 \newcommand{\LandingRailholdout}{%
   \LandingWide{rail_sensitivity/holdout}{%
-Each mount faces 1,000 independent rail arrivals at $10\,\mathrm{m/s}$
-with (a) fixed or (b) variable aircraft and approach inputs. Force
-statistics use complete pairs. In (a), brackets give quartiles within
-the 5th--95th percentile range. The 95\% confidence intervals for the
-95th percentile of peak force use 1,000 unstratified bootstrap resamples
-of arrivals per set, keeping mounts together. At right, colored bars show
-passes under Section~\ref{sec:screen} ($P_C\le200$\,N, each leg
-$\le20$\,mm, $-20\le s\le25$\,mm and sampled $R\ge0$). Gray segments
-show other complete pairs. Removing only the reaction test in (b) raises
-C20D10 from 666 to 745 passes. C25D25 and C20D50 stay at 692 and 646.}{railholdout}}
+Each mount faces 1,000 independent rail arrivals at $10\unit{m/s}$
+with (a) fixed or (b) variable aircraft and approach inputs.
+Each mount contributes its complete pairs to the force distribution.
+The 95\% intervals for the 95th percentile of force use 1,000
+unstratified bootstrap resamples of arrivals, keeping mounts together.
+Colored bars count passes under the limits in Section~\ref{sec:screen}
+($P_C\le200$\,N, each leg $\le20$\,mm, $-20\le s\le25$\,mm and
+sampled $R\ge0$). Gray segments show other
+complete pairs. All three mounts passed on every fixed-input arrival.}{railholdout}}
 
-% 5.3
-\newcommand{\LandingVessel}{%
-  \LandingWide{ship_landing/ship_landing}{%
-Vessel landings at eight nominal phases. Lines join samples.
-(a) Peak total gear force and (b) passive guide travel and leg
-compression with heave and pitch. (c) Maximum of the smallest foot
-gap on the passive pad from 0.23 to 0.27\,s after touchdown. Positive
-values indicate full separation. (d) Pure heave at matched peak
-vertical base speed. The legend gives the range of peak force
-reduction $G$ in percentage points (pp).}{vessel}}
-
-% 5.4
-\newcommand{\LandingMap}{%
-  \LandingWide{n4/map/map}{%
-Minimum peak force reduction relative to rigid attachment over (a) eight
-rail or (b) 24 heave phases. Dark corners on percentages flag guide
-tension at one or more regular phases, possibly away from the minimum. In (c)
-each corner refers only to the $91.5^\circ$ probe. Fractions count
-complete pairs and dashes mark screened settings. The outlined setting
-completed six regular pairs and raised the peak by 2.90\% at the probe.}{map}}
-
-% 5.5
 \newcommand{\LandingLocal}{%
-  \LandingWide{mount_heave/mount_heave}{%
-Heave at 1.25\,Hz with peak base speed $0.93\,\mathrm{m/s}$, descent
-speed $1\,\mathrm{m/s}$ and immediate thrust cutoff. (a) Dots mark
-fine-grid whole-landing peaks on traces sampled every 0.25\,ms from
-touchdown. (b) On the 187-setting map, amplification occupies the lower
-right and the dashed segment marks the damping sweep.
-(c) The largest increase among 91 phases occurs at
-$91.65^\circ$. Open circles mark the $91.5^\circ$ reference
-at $r=0.25$ and $\zeta=0.10$.
-(d) Ranges give sampled endpoints among 61 damping ratios. Gray denotes
-the $\pm0.5\%$ guard. Lines join samples. In (a), both the pad and
-the aircraft still descend at the second peak for C25D10
-(Fig.~\ref{fig:reversal}).}{local}}
+  \LandingWide{thesis/local}{%
+Prescribed heave at 1.25\,Hz, $U=0.93\unit{m/s}$, $V=1\unit{m/s}$
+and immediate thrust cutoff. (a) Time starts at each touchdown.
+Open circles mark first-cycle peaks on 0.25\,ms traces and filled
+circles show whole-landing peaks on the 62.5\,$\mu$s grid.
+For the rigidly mounted pad and C25D10 at $91.5\dg$, both
+whole-landing peaks precede full separation, which occurs after
+460\,ms in each case. (b) The dashed segment marks the damping
+sweep on the 187-setting map. (c) At $r=0.25$, $\zeta=0.10$ the
+largest increase among 91 sampled phases occurs at $91.65\dg$.
+(d) Sampled ranges over 61 damping ratios. Gray denotes the
+$\pm0.5\%$ band.}{local}}
 
-% 5.6
-\newcommand{\LandingRestart}{%
-  \LandingWide{thesis/restart}{%
-At $r=0.25$, D10, D25 and D50 indicate $\zeta=0.10$, 0.25 and 0.50.
-(a) C25D10 starts naturally or from rigid state B. (b) Damping varies
-at the C25D10 start. Markers show peaks sampled every 0.25\,ms.
-(c) Reductions relative to B at five phases with a $\pm0.5\%$ guard.
-(d) At $91.5^\circ$, matched starts give
-first-cycle reduction $100(1-Q_{\mathrm{C25D25}}/Q_{\mathrm{C25D10}})$ and
-whole-landing reduction $100(1-P_{\mathrm{C25D25}}/P_{\mathrm{C25D10}})$ in percent.}{restart}}
-
-% 5.7
 \newcommand{\LandingStates}{%
-  \LandingWide{n4/states/states}{%
-At $91.5^\circ$ nominal phase, changing touchdown phase from $107.70^\circ$
-to $118.10^\circ$ gives (a) a 3.464\,N difference between sampled peaks and (b) a maximum
-difference of 4.040\,N at equal elapsed time on 0.25\,ms traces.
-(c) Means over 24 substitution orders and ranges of eight contrasts.
-(d) Diamonds sum guide and state effects at five nominal phases shown as categories.}{states}}
+  \LandingWide{thesis/states}{%
+(a) Force histories at $91.5\dg$ for the rigidly mounted pad,
+C25D10 from the rigid touchdown state and C25D10 after its own
+approach. Markers show peaks on 0.25\,ms traces. (b) Mean changes over 24 substitution orders and ranges
+over eight distinct contrasts per coordinate. Fractions count
+contrasts with strictly positive sampled reaction in both states
+on the $62.5\unit{\mu s}$ grid.
+(c) The change from permitting guide motion at the rigid start plus
+the change from restoring the C25D10 start gives the net difference
+in peak force at each of five nominal phases.}{states}}
 
-% 5.8
 \newcommand{\LandingLimits}{%
-  \LandingWide{heave_limits/limits}{%
-Prescribed heave at 1.25\,Hz. (a) At a peak base speed $U$ of
-$0.93$ times the descent speed $V_d$, dashes mark amplification
-and dots flag guide tension among 360 regular pairs, even before stops.
-(b) At $91.5^\circ$, five groups of three bars show 0, 15.6 and 80\,ms
-decays from left to right. The dot marks $+0.04\%$ within the $\pm0.5\%$ guard.
-(c) At $V_d=1\,\mathrm{m/s}$ with immediate cutoff, labels count
-complete pairs out of 24. Of 264 pairs, 24 also appear in (a).
-The $0.95\,\mathrm{m/s}$ input failed screening. Stopped pairs have
-no ranking.}{limits}}
+  \LandingWide{thesis/limits}{%
+Speed and thrust sensitivity of C25D10 at $1.25\unit{Hz}$ and
+$U/V=0.93$. (a) The 360 pairs shown form a subset of the 648
+regular comparisons. Dots flag guide tension, including before
+stops. Stopped pairs have no ranking. (b) At the additional
+$91.5\dg$ phase, each group shows immediate cutoff and decay over
+15.6 and 80\,ms. The dot marks $+0.04\%$ within the
+$\pm0.5\%$ band.}{limits}}

@@ -10,13 +10,14 @@ ROOT = HERE.parents[1]
 
 
 def sources():
-    parts = {"uav_landing"}
+    parts = {"uav_landing", "technical_supplement"}
     assets = set()
     files = {}
     while parts:
         part = parts.pop()
         name = part+".tex"
-        assert name not in files, name
+        if name in files:
+            continue  # The two masters share the layout and figure definitions.
         src = (HERE / name).read_bytes()
         files[name] = src
         parts.update(re.findall(r"\\input\{([a-z0-9_]+)\}", src.decode()))
@@ -24,7 +25,7 @@ def sources():
             assets.add("pics/"+path+".pdf")
         for path in re.findall(r"\{\\LandingRoot ([a-z0-9_/]+\.pdf)\}", src.decode()):
             assets.add("pics/"+path)
-    assert len(files) == 14 and len(assets) == 15
+    assert len(files) == 17 and len(assets) == 11
     files.update({p: (ROOT / p).read_bytes() for p in assets})
     files["README.md"] = (HERE / "portable.md").read_bytes()
     files["SHA256SUMS"] = "".join(f"{sha256(files[n]).hexdigest()}  {n}\n"
@@ -36,7 +37,7 @@ def package(output):
     files = sources()
     with ZipFile(output, "x") as archive:
         for name in sorted(files):
-            meta = ZipInfo(name, (2026, 12, 20, 0, 0, 0))
+            meta = ZipInfo(name, (2026, 12, 21, 0, 0, 0))
             meta.external_attr = 0o100644 << 16
             archive.writestr(meta, files[name], compress_type=ZIP_DEFLATED, compresslevel=9)
     with ZipFile(output) as archive:

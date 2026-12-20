@@ -1,41 +1,28 @@
-\Needspace{8\baselineskip}
 \section{Conclusions}\label{sec:conclusions}
 
-% data/rail_controls/factorial_pairs.csv and paper/chapters/chapter4.tex, sec:railphase.
-In the harmonic rail benchmark, the passive pad reduced peak
-force by $31.294\unit{N}$ on the moving vehicle and $31.331\unit{N}$
-on the stationary base at $1\unit{m/s}$ descent and zero nominal
-phase. Across all 288 pairs, vehicle motion changed the benefit
-by at most 0.93\% of the stationary reduction. In this benchmark
-the vertical base speed was small relative to descent speed.
+In the harmonic rail benchmark, most of the reduction in peak
+gear force came from the pad yielding under the foot loads. At
+$1\unit{m/s}$ descent and zero nominal phase, the reduction was
+$31.29\unit{N}$ on the moving base and $31.33\unit{N}$ on the
+stationary base. At peak force the pad had used less than a
+tenth of its eventual stroke. Travel peaked after all four feet lifted.
 
-% data/rail_sensitivity/stats/decisions.csv and paper/chapters/rail_design.tex.
-Both rail screens used the same bilateral guide histories. With
-$25\unit{mm}$ of downward travel, requiring the sampled vertical
-resultant to remain nonnegative gave C25D25 26 more passes than
-C20D10 in 1,000 planned mixed arrivals. Removing just that condition
-gave C20D10 53 more passes. The ranking depends on the thrust mix.
-Replaying every arrival at each decay time favored C20D10 at 0 and
-$15.6\unit{ms}$ and C25D25 at $80\unit{ms}$ under the nonnegative
-screen. These counts describe the assumed inputs. They leave guide
-couple capacity, motion after support loss and route reliability open.
+C20D10 gave the lowest peak in all 998 complete comparisons.
+With $25\unit{mm}$ of travel and $R\ge0$, C25D25 passed on 692
+of 1,000 mixed arrivals and C20D10 on 666. Allowing tension
+raised the C20D10 count to 745 and left C25D25 at 692. The
+choice depends on the assumed thrust mix.
 
-% data/heave_limits/tables/pairs.csv, S10_P91.5. data/n4/states/tables/effects.csv.
-When the surface descends nearly as fast as the aircraft, a
-small shift in nominal arrival can move touchdown to a different
-part of the acceleration cycle. Of the four controlled changes
-to the touchdown state at $91.5\dg$, changing the base phase
-had the largest mean effect. It altered the subsequent guide
-motion even at the same initial closing speed. The mean effects retained
-their ranking when the calculation
-used only the eight orders with strictly positive sampled
-reaction (Appendix~\ref{app:orders}).
+In prescribed heave at $1.25\unit{Hz}$, $V=1\unit{m/s}$,
+$U/V=0.93$ and $91.5\dg$ nominal phase with immediate cutoff,
+C25D10 reduced the first-cycle peak by 22.00\%. A second
+compression before the feet lifted raised the full peak 2.90\%
+above the peak with the rigid mount. Raising leg stiffness
+from 2,500 to $4{,}000\unit{N/m}$ per leg restored a reduction under the same
+approach.
 
-At $1.25\unit{Hz}$, $V=1\unit{m/s}$, $U/V=0.93$ and $91.5\dg$
-nominal phase with immediate cutoff, C25D10 reduced the
-first-cycle peak by 22.00\% yet raised the full peak by 2.90\%
-before separation. Increasing stiffness
-from 2,500 to $4{,}000\unit{N/m}$ per leg restored a reduction
-under the same approach. A physical test should track the
-four gaps, forces and guide motion through successive compressions.
-The present results describe simulated landings.
+A direct test should replay the same base motion on both
+mounts and record individual foot loads and gaps, attitude,
+thrust, pad travel and guide reaction on a common clock through
+successive compressions. At low closing speeds, small shifts in
+arrival phase can reverse the ranking.
