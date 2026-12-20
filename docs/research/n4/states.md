@@ -6,7 +6,7 @@ At nominal arrival 91.5°, the low-damping guide reduced the peak by **1.32 N** 
 
 [![Two matched-closure force histories, force difference by component, conditional changes and comparison at five phases](../../../pics/n4/states/states.png)](../../../pics/n4/states/states.pdf)
 
-Panels A and B compare C0111 and C1111 at equal closing speed, stroke and rate, with positive minimum reactions in both. C shows the mean marginal change over all orders and the range across other coordinates. D adds the change from B0000 to C0000 to the change from C0000 to C1111. Positive changes increase force. [Figure source](../../../pics/n4/states/plot.py) · [Trace samples](../../../data/n4/states/trace.csv)
+Panels (a) and (b) compare C0111 with C1111 at equal closing speed, stroke and rate. Both minimum reactions remain positive. Subtracting the force at 107.70° from that at 118.10° gives a maximum sampled difference of 4.040 N at 84 ms. The 0.25 ms samples peak at 61.2733 N at 106.00 ms and 64.7377 N at 105.75 ms. Their difference, calculated before rounding, is 3.464 N to three decimals. The finer whole-landing records give the same difference to that precision. In (c) each mean uses 24 orders and each interval spans eight conditional contrasts. Panel (d) shows the changes from B0000 to C0000 and from C0000 to C1111 at five categorical phases. Diamonds show their sum. Positive changes increase force. [Figure source](../../../pics/n4/states/plot.py) · [Trace samples](../../../data/n4/states/trace.csv)
 
 ## Which comparison answers which question?
 

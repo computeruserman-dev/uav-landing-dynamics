@@ -2,8 +2,10 @@
   "matplotlib": "3.10.8",
   "numpy": "2.5.5",
   "dpi": 600,
+  "font": "Times New Roman",
   "sha256": {
-    "pics/heave_speed/plot.py": "334c7818d7e4261c9b02a86f01b1af55e285f811ae8d9be00833ec2e941b8d68",
+    "pics/heave_speed/plot.py": "83591d3d3b4d56f25274eea99d82d4640c22f1678aded9fbd6ceaf206e1979f7",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
     "data/heave_speed/pairs.csv": "bfea56afc52e6728dfa6646b3be29ed4c294d3927780868d954205634aa76a99",
     "data/heave_speed/additional.csv": "59b15ff75f1cd8e4b267a61ff8c077dc1010969a610b288ce3103544b1940121",
     "data/heave_speed/focus/approach.csv": "c6219539217c5dada785f6d08dde8836aa2714465de7cb33c6bd93845e2b9cc1"

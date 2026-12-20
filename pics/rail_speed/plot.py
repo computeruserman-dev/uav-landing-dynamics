@@ -5,13 +5,14 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import pypdfium2
-import reportlab
+import sys
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here=Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 root=here.parents[1]
 data=root/'data/rail_speed'
 with (data/'summary.csv').open() as f:
@@ -20,13 +21,12 @@ with (data/'pairs.csv').open() as f:
     pairs=list(csv.DictReader(f))
 assert len(grid)==36 and len(pairs)==288 and all(r['complete']=='8' for r in grid.values())
 speeds=[.5,1.,1.5]
-for name,file in [('Body','Vera.ttf'),('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,slate,teal,red,blue,rule,ice,sand,white=map(HexColor,
     ('#142E43','#425F71','#006B69','#A43E17','#265B91','#C4D2DA','#DEF1EF','#FBE8DC','#FFFFFF'))
 out=here/'rail_speed.pdf'
 size=(568,473)
-c=Canvas(str(out),pagesize=size,invariant=1)
+c=Canvas(str(out),pagesize=size,invariant=1,initialFontName='Body')
 c.setTitle('Descent speed, airframe load and guide demand | H029')
 c.setAuthor('UAV landing dynamics project')
 c.setLineJoin(1)
@@ -139,9 +139,9 @@ c.save()
 doc=pypdfium2.PdfDocument(str(out))
 img=doc[0].render(scale=600/72).to_pil()
 img.save(out.with_suffix('.png'),dpi=(600,600))
-src=[Path(__file__),data/'pairs.csv',data/'summary.csv']
+src=[Path(__file__),Path(fonts.__file__),data/'pairs.csv',data/'summary.csv']
 metadata=dict(sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in src},
-              pdf_points=size,png_pixels=img.size,dpi=600,
+              font=fonts.FONT,pdf_points=size,png_pixels=img.size,dpi=600,
               packages={k:version(k) for k in ('reportlab','pypdfium2','Pillow')},
               processing='A independent maxima. B extrema of matched ratios. C and D use phase extrema. Stroke bins every 6 mm.')
 (here/'figure.json').write_text(json.dumps(metadata,indent=2)+'\n')

@@ -39,8 +39,10 @@
 \newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{Teal}#1\par}\nopagebreak}
 \newcommand{\note}[2]{\par\smallskip\begingroup\setlength\fboxsep{8pt}%
  \noindent\colorbox{Fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\small\color{Ink}\textbf{\textcolor{Teal}{#1}}\quad #2}}\par\endgroup}
-\newcommand{\figblock}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering%
- \resizebox{\linewidth}{!}{\input{\figdir/#1.tikz}\unskip}\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par}
+% Reuse the XeLaTeX sheet, removing its 4 mm standalone border.
+\newcommand{\figblock}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering%
+ \includegraphics[page=#2,trim=4mm 4mm 4mm 4mm,clip,width=\linewidth]{\figdir/landing_schematics.pdf}%
+ \captionof{figure}{#3}\label{fig:#1}\end{minipage}\par}
 \newcommand{\trans}{^{\mathsf T}}
 \newcommand{\ldie}{\mathrm i}
 \newcommand{\ldvq}{\boldsymbol q}
@@ -69,7 +71,7 @@
 {\sffamily\fontsize{12}{15}\selectfont\color{Slate}A common contact model for rail vehicles and ships\par}
 \medskip
 When does a passive mount reduce the largest airframe load through settling? We study rail vibration first, then wave-driven motion. Small, fast strokes and larger, slower strokes can give the same peak speed but different accelerations. We ask whether this changes the ranking of rigid and isolated pads.
-\figblock{physical_model}{Physical model before contact. Each pair overlaps in the side view. Circles 1--4 mark contact points in the plan view. The base denotes the local carrier structure. The gear is an equivalent design using the footprint in \cite[Table~3]{gar}.}
+\figblock{physical_model}{1}{Physical model before contact. Each pair overlaps in the side view. Circles 1--4 mark contact points in the plan view. The base denotes the local carrier structure. The gear is an equivalent design using the footprint in \cite[Table~3]{gar}.}
 \subt{One aircraft, three boundary conditions}
 {\small
 \begin{tabularx}{\linewidth}{@{}L{29mm}L{56mm}Y@{}}
@@ -185,7 +187,7 @@ Here $S_g$ is the declared stroke boundary. The multiplier is dimensionless beca
 
 
 \topic{03}{Forces and aircraft moments}{Separate the aircraft, the pad and one support. Every foot reaction appears with opposite signs on the two bodies.}
-\figblock{free_bodies}{Free-body diagrams at a generic loaded instant. The two upper panels show the same aircraft in different projections. Orange arrows denote applied forces or couples. Green arrows indicate coordinate directions. $R$ is the total upward mount force including preload. $M_\theta^G$ is a guide couple.}
+\figblock{free_bodies}{2}{Free-body diagrams at a generic loaded instant. The two upper panels show the same aircraft in different projections. Orange arrows denote applied forces or couples. Green arrows indicate coordinate directions. $R$ is the total upward mount force including preload. $M_\theta^G$ is a guide couple.}
 \subt{Translation and the two moment balances}
 Let $T$ denote net upward thrust through $G$, $m$ the aircraft mass and $g$ gravitational acceleration. Assume no imposed aerodynamic moment or drag. A massless support with collinear end forces transmits $N_i$ to the airframe. Let $\ldfn=\norms N_i$ denote the simultaneous sum. The vertical balance is
 \begin{equation}

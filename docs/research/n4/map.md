@@ -10,9 +10,11 @@ The passive pad reduced total peak force at every regular phase in **46 of 84 se
 
 ## Reading the map
 
+Panels (a) and (b) give the smallest reduction over all eight rail phases or all 24 heave phases, respectively. Panel (c) shows only the 91.5° probe. A fraction counts completed regular pairs. A dash marks screening before contact. A corner flags a negative guide reaction in the comparisons behind a displayed percentage. A stopped pair has no percentage. The two outlines identify the same setting ($U=0.93$ m/s, $r=0.25$, $\zeta=0.10$). Six of 24 regular pairs completed in (b). In (c), the separate probe gave a 2.90% increase.
+
 Use the [working equations](../../dynamics/x500_landing.tex), particularly Eqs. (21) and (28)–(31). All calculations use the same [2.35 kg aircraft and 4.70 kg moving pad](../rail_pilot/protocol.md), a 1.25 Hz vertical input, matched mean height and thrust cutoff at each first touch. In each pair the rigid pad B and passive pad C share the prescribed base history, descent speed and nominal arrival phase. The columns vary the input-to-unloaded frequency ratio $r=\Omega/\omega_p$. For each damping ratio $\zeta$ the spring and damper are $K=m_p(\Omega/r)^2$ and $c=2\zeta m_p\Omega/r$.
 
-The speed ratio $\lambda=v/U$ uses downward aircraft speed $v$ and peak vertical speed $U$ **at the base of the guide**. In [H029](../rail_speed/README.md) a 1 mm track profile produces 0.95054 mm heave at the mount and thus $U=0.0074655$ m/s, with prescribed pitch. In [H039](../mount_heave/README.md) the base follows a vertical cosine without pitch. These families change different dimensional quantities and cannot isolate a speed-ratio effect between them.
+The speed ratio $\lambda=V_d/U$ uses downward aircraft speed $V_d$ and peak vertical speed $U$ **at the base of the guide**. In [H029](../rail_speed/README.md) a 1 mm track profile produces 0.95054 mm heave at the mount and thus $U=0.0074655$ m/s, with prescribed pitch. In [H039](../mount_heave/README.md) the base follows a vertical cosine without pitch. These families change different dimensional quantities and cannot isolate a speed-ratio effect between them.
 
 | Input | Descent (m/s) | λ | Complete settings / candidates | Regular pairs completed / attempted | Pairs with negative reaction¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -24,7 +26,7 @@ The speed ratio $\lambda=v/U$ uses downward aircraft speed $v$ and peak vertical
 
 ¹ Counts refer to complete regular pairs. Negative total guide reaction includes preload and requires bilateral restraint. All 760 complete regular pairs showed reduction. The rail grid samples every 45° and heave every 15°, starting at 0°. The **66 additional heave pairs** at 85° and 91.5° yielded 53 lower peaks, one higher peak and 12 stops. The [H039 local cuts and variable-input probes](../mount_heave/README.md#scope-of-the-counts) stay separate.
 
-For each complete pair let $P$ be the largest instantaneous sum of four leg forces over the full observation (16 s rail, 40 s heave). Compute $\eta=P_C/P_B$ and reduction $100(1-\eta)$ percent before aggregating. The source audits check direction on two grids with a ±0.5% guard around unity. Panels A and B give the **smallest** reduction only for complete regular sets. Their equal-weight mean of individual ratios and fraction classified lower appear as `mean_eta` and `lower_share` in the cell table. These are descriptive grid statistics. No probability of improvement is inferred. Supplemental phases have zero weight in these summaries.
+For each complete pair let $P$ be the largest instantaneous sum of four leg forces over the full observation (16 s rail, 40 s heave). Compute $\eta=P_C/P_B$ and reduction $100(1-\eta)$ percent before aggregating. The source audits check direction on two grids with a ±0.5% guard around unity. Panels (a) and (b) give the **smallest** reduction only for complete regular sets. Their equal-weight mean of individual ratios and fraction classified lower appear as `mean_eta` and `lower_share` in the cell table. These are descriptive grid statistics. No probability of improvement is inferred. Supplemental phases have zero weight in these summaries.
 
 ## Absolute responses and travel
 

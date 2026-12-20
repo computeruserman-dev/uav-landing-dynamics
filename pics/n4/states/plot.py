@@ -30,75 +30,128 @@ for p in read('trace.csv'):
 effects = read('tables/effects.csv')
 primary = [r for r in effects if float(r['phase_deg']) == 91.5]
 assert [r['factor'] for r in primary] == ['angle', 'closure', 'stroke', 'rate']
-ink, red, blue, green = '#142C40', '#BD471D', '#176787', '#527933'
-mpl.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'pdf.fonttype': 42,
-                     'axes.spines.right': False, 'axes.spines.top': False, 'axes.axisbelow': True,
-                     'axes.edgecolor': '#85959D', 'axes.labelcolor': ink, 'text.color': ink,
-                     'xtick.color': ink, 'ytick.color': ink})
-fig, axes = plt.subplots(2, 2, figsize=(10.8, 7.6))
-fig.subplots_adjust(left=.087, right=.976, top=.89, bottom=.088, wspace=.29, hspace=.68)
-a, b, c, d = axes.flat
-curves = []
-for bits, color, style in [('0111', blue, '--'), ('1111', red, '-')]:
+sys.path.insert(0, str(root / 'pics/landing_figures'))
+import plates as st
+
+st.configure()
+sources.extend(st.SOURCES)
+fig = plt.figure(figsize=st.SIZE(115))
+grid = fig.add_gridspec(2, 2, left=.125, right=.979, bottom=.110, top=.865,
+                        hspace=.66, wspace=.305)
+a, b, c, d = [fig.add_subplot(slot) for slot in grid]
+
+# Two matched passive restarts. Only the actual touchdown phase differs.
+sources.append(root/'config/rail_pilot/benchmark.json')
+aircraft = json.loads(sources[-1].read_text())['aircraft']
+k = 4*aircraft['k_per_foot_N_m']
+alpha = aircraft['alpha_s_m']
+curves, angles, peaks = [], [], []
+for bits, color, line, marker, anchor, align in [
+        ('0111', st.BLUE, (0, (4, 2.6)), 's', (110, 37), 'center'),
+        ('1111', st.VIOLET, '-', 'o', (125, 68), 'left')]:
     name = '91.5_C'+bits+'_3'
     points = trace[name]
+    assert float(runs[name]['r']) == .25 and float(runs[name]['zeta']) == .10
     time = np.array([float(p['elapsed_s'])*1000 for p in points])
     force = np.array([float(p['force_N']) for p in points])
-    curves.append((force, np.array([float(p['gear_m']) for p in points])))
+    np.testing.assert_allclose(time, np.arange(721)*.25, rtol=0, atol=1e-8)
+    # During this interval x is nonnegative and the force multiplier stays
+    # positive, so the two force terms are 4 k_g x and 4 k_g alpha_g x dx/dt.
+    compression = np.array([float(p['gear_m']) for p in points])
+    speed = -np.array([float(p['gap_rate_m_s']) for p in points])
+    assert compression.min() >= 0 and (1+alpha*speed).min() > 0
+    np.testing.assert_allclose(force, k*compression*(1+alpha*speed), rtol=0, atol=1e-10)
+    curves.append((force, compression))
     angle = float(runs[name]['base_deg'])
-    a.plot(time, force, style, color=color, lw=2, label=f'{angle:.2f}°')
+    angles.append(angle)
+    a.plot(time, force, ls=line, color=color, lw=1.4, label=rf'Actual $\psi_c={angle:.2f}°$',
+           zorder=3 if bits == '0111' else 2)
     i = force.argmax()
-    a.plot(time[i], force[i], marker='o', color=color, ms=5)
-a.set(ylabel='Total gear force (N)', ylim=(0, 70))
-sources.append(root/'config/rail_pilot/benchmark.json')
-k = 4*json.loads(sources[-1].read_text())['aircraft']['k_per_foot_N_m']
+    a.plot(time[i], force[i], marker=marker, color=color, ms=3.7,
+           mec='white', mew=.5, zorder=8)
+    st.leader(a, f'{force[i]:.4f} N\n{time[i]:.2f} ms', (time[i], force[i]), anchor,
+              color, ha=align)
+    peaks.append(dict(run=name, elapsed_ms=float(time[i]), force_N=float(force[i])))
+a.set(ylabel='Total gear force (N)', ylim=(0, 76), yticks=range(0, 71, 10))
+# Subtract the unrounded sample maxima, which occur at different times.
+# A guard digit on each peak keeps the displayed difference reproducible.
+peak_change = peaks[1]['force_N'] - peaks[0]['force_N']
+assert round(peak_change, 3) == round(round(peaks[1]['force_N'], 4) - round(peaks[0]['force_N'], 4), 3)
+a.text(101, 9, f'Sampled peak change  {peak_change:+.3f} N', color=st.INK, ha='center')
 total = curves[1][0]-curves[0][0]
 elastic = k*(curves[1][1]-curves[0][1])
-for y, style, color, key in [(total, '-', ink, 'Total'), (elastic, '--', red, 'Elastic'),
-                             (total-elastic, '-.', blue, 'Rate')]:
-    b.plot(time, y, style, lw=1.7, color=color, label=key)
-b.set_ylabel('Force difference (N)')
+st.zero(b)
+# Draw the elastic term over the total. Leave the solid curve visible in the gaps.
+for y, line, color, lw, key in [(total, '-', st.INK, 1.4, 'Total'),
+                                (elastic, (0, (5, 3.4)), st.GOLD, 1.1, r'Elastic $4k_g\Delta x$'),
+                                (total-elastic, (0, (6, 2, 1, 2)), st.TEAL, 1.1,
+                                 r'Rate $4k_g\alpha_g\Delta(x\dot{x})$')]:
+    b.plot(time, y, ls=line, lw=lw, color=color, label=key)
+i = total.argmax()
+b.plot(time[i], total[i], 'o', color=st.INK, ms=4, mec='white', mew=.5, zorder=8)
+st.leader(b, f'{total[i]:.3f} N at {time[i]:g} ms',
+          (time[i], total[i]), (99, 4.55), st.INK)
+b.set(ylabel=r'Force difference $\Delta F_\Sigma$ (N)', ylim=(-1.45, 5.1), yticks=range(-1, 6))
 for ax in (a, b):
-    ax.set(xlim=(0, 180), xticks=range(0, 181, 30), xlabel='Time from touchdown (ms)')
+    ax.set(xlim=(0, 180), xticks=range(0, 181, 30), xlabel=r'Time since touchdown $t$ (ms)')
+    st.key(ax, mode='expand', loc='lower left', bbox_to_anchor=(.002, 1.04, .996, .1),
+           handletextpad=.3, columnspacing=.45, handlelength=1.35)
+
+# Whiskers are observed conditional ranges. The center is the order average.
+c.axvline(0, color=st.ZERO, lw=.7, zorder=.8)
 for i, row in enumerate(primary):
-    color = blue if float(row['mean_N']) < 0 else red
     mean = float(row['mean_N'])
-    c.plot([i, i], [float(row['min_N']), float(row['max_N'])], lw=1.6,
-           marker='_', ms=11, color=ink, zorder=2)
-    c.scatter(i, mean, s=32, color=color, zorder=3)
-    c.text(i, float(row['max_N'])+.25, f'{mean:+.2f}', ha='center', fontsize=10)
-c.set(xticks=range(4), xticklabels=['Angle', 'Closure', 'Stroke', 'Rate'],
-      ylabel='Change in whole peak (N)', ylim=(-2, 4.5), xlim=(-.52, 3.52),
-      xlabel='Coordinate changed from rigid to passive value')
-c.text(0, 1.06, 'Dots show order means. Bars span eight contrasts.',
-       fontsize=9.5, transform=c.transAxes)
+    lo, hi = float(row['min_N']), float(row['max_N'])
+    assert lo <= mean <= hi
+    c.plot([lo, hi], [i, i], lw=1, marker='|', ms=6.5, mew=.75, color=st.INK)
+    c.plot(mean, i, 'o', ms=3.3, color=st.BLUE if mean < 0 else st.RED, zorder=3)
+    side = -1 if mean > 2 else 1
+    c.annotate(f'{mean:+.2f}'.replace('-', '−'), (lo if side < 0 else hi, i),
+               ha='right' if side < 0 else 'left', va='center',
+               xytext=(5*side, 0), textcoords='offset points', fontsize=7.8)
+c.set(yticks=range(4), yticklabels=[r'Base phase $\psi_c$', r'Closing speed $q$',
+                                   r'Guide stroke $s$', r'Guide rate $u$'],
+      xlabel='Change in whole peak (N)', xlim=(-2, 4), ylim=(3.5, -.5), xticks=range(-2, 5))
+
 phases = [float(r['phase_deg']) for r in effects if r['factor'] == 'angle']
 base = np.array([float(runs[f'{p:g}_B0000_3']['peak_N']) for p in phases])
 release = np.array([float(runs[f'{p:g}_C0000_3']['peak_N']) for p in phases])
 natural = np.array([float(runs[f'{p:g}_C1111_3']['peak_N']) for p in phases])
 x = np.arange(len(phases))
-for j, (y, color, label) in enumerate([(release-base, blue, 'Guide release'),
-                                       (natural-release, red, 'State change'),
-                                       (natural-base, ink, 'Sum')]):
-    d.bar(x+(j-1)*.25, y, width=.23, color=color, label=label)
-d.set(xticks=x, xticklabels=[f'{p:g}' for p in phases], xlabel='Nominal arrival phase (°)',
-      ylabel='Change in whole peak (N)', ylim=(-10, 5))
-for ax, title in zip(axes.flat, ['A   Two actual base angles at 91.5° nominal',
-                                 'B   Later angle minus earlier angle',
-                                 'C   Changes at 91.5° nominal',
-                                 'D   From rigid to passive landing']):
-    ax.grid(axis='y', color='#DCE4EA', lw=.7)
-    if ax is not a:
-        ax.axhline(0, color=ink, lw=.8)
-    ax.set_title(title, loc='left', pad=32, fontsize=11.3, fontweight='bold')
-    if ax is not c:
-        ax.legend(ncol=3, loc='lower left', bbox_to_anchor=(-.01, 1.02), frameon=False,
-                  columnspacing=1.25, handlelength=1.8, borderaxespad=0, fontsize=9.5)
-fig.savefig(out/'states.pdf', metadata={'CreationDate': None})
-fig.savefig(out/'states.png', dpi=600)
+np.testing.assert_allclose(natural-release, [float(r['total_N']) for r in effects
+                                             if r['factor'] == 'angle'])
+st.zero(d)
+guide = d.bar(x-.21, release-base, width=.21, color=st.BLUE, label='Guide release')
+state = d.bar(x+.21, natural-release, width=.21, fc=st.GOLD, ec='white',
+              lw=0, hatch='///', label='State change')
+net, = d.plot(x, natural-base, 'D', ms=3.7, color='black', mew=.35, mec='white',
+              label='Sum', zorder=5)
+for phase, anchor in [(90, (.36, -8.5)), (91.5, (2, 4.35))]:
+    index = phases.index(phase)
+    value = natural[index] - base[index]
+    st.leader(d, f'{value:+.2f}'.replace('-', '−'), (index, value), anchor,
+              st.INK, ha='left' if phase == 90 else 'center')
+d.set(xticks=x, xticklabels=[f'{p:g}' for p in phases], xlabel=r'Nominal arrival phase $\varphi$ (°)',
+      ylabel='Change in whole peak (N)', ylim=(-9.8, 5.3), yticks=range(-8, 5, 2))
+st.key(c, [c.scatter([], [], marker='o', s=10, color=st.INK, label='Mean over 24 orders'),
+           mpl.lines.Line2D([], [], lw=1, marker='|', ms=6.5, color=st.INK,
+                            label='Range of 8 contrasts')], numpoints=2)
+st.key(d, [guide, state, net], mode='expand', loc='lower left',
+       bbox_to_anchor=(.002, 1.05, .996, .1), handlelength=1, handletextpad=.35)
+st.heading(a, 'a', 'Touchdown phase', r'Nominal $\varphi=91.5°$', pad=21)
+st.heading(b, 'b', 'Force difference', f'{angles[1]:.2f}° − {angles[0]:.2f}°', pad=21)
+st.heading(c, 'c', 'State contributions', r'Nominal $\varphi=91.5°$', pad=21)
+st.heading(d, 'd', 'Peak force change', r'$r=0.25,\ \zeta=0.10$', pad=21)
+st.save(fig, out, 'states')
 plt.close(fig)
-meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=600,
+meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=st.DPI, font=st.FONT,
             sha256={str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest() for p in sources},
-            processing='A and B use 0.25 ms samples from C0111 and C1111. C averages marginal '
-                       'changes over all 24 orders. D uses B0000, C0000 and C1111 fine-grid peaks.')
+            sampled_peaks=peaks, difference_of_sampled_peaks_N=peak_change,
+            maximum_sampled_difference_N=float(total.max()),
+            maximum_difference_ms=float(time[total.argmax()]),
+            processing='(a) subtracts unrounded sampled peaks at their own times. '
+                       '(b) marks the maximum pointwise '
+                       'difference. Both subtract C0111 from C1111 on the 0.25 ms traces. '
+                       '(c) shows 24-order means and eight-contrast ranges. (d) uses B0000, '
+                       'C0000 and C1111 fine-grid peaks at five categorical phases.')
 (out/'figure.json').write_text(json.dumps(meta, indent=2)+'\n')

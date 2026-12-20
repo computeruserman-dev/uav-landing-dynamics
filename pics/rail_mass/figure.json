@@ -1,10 +1,12 @@
 {
   "sha256": {
-    "pics/rail_mass/plot.py": "f72bc0562bfeb0f25a96e1fd9c43f3889431cb04f42491e51b2b152abff3ff55",
+    "pics/rail_mass/plot.py": "90648ba11dfa99facee90d9ea42289660d1422b3ed12b8b221f93dcbe612ffb6",
+    "pics/landing_figures/reportlab_fonts.py": "f5ff28da5195e0fab3345e688e6973eadb0dba16c52886f87b86884be1722a09",
     "data/rail_mass/summary.csv": "9c7dacc964295883737110b544e187ca7a7fdba19e5f2a58b1e090ac2e9102dc",
     "data/rail_mass/fixed/summary.csv": "2aefa6b0b77144ae4730811c35fe3a9c6d71187ed72fa03aee678e057bebecf6",
     "data/rail_mass/mass_checks.csv": "1dd7f7870ecd16426856edc60e5496950f1b6fc86442dd541643768daac89f72"
   },
+  "font": "Times New Roman",
   "pdf_points": [
     576,
     475

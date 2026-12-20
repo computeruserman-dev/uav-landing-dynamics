@@ -1,74 +1,139 @@
-"""F3. Plot the broadband input chain and distinguish it from measured evidence."""
+"""Band-limited synthetic vertical rail inputs and paired landing responses."""
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
-import hashlib
 import sys
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+
+import matplotlib as mpl
+mpl.use('Agg')
+from matplotlib import pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 
-root = Path(__file__).resolve().parents[2]
-data = root/'data/rail_random'
-out = Path(sys.argv[1])
-out.mkdir()
-files = [data/name for name in ('modes.csv','quality.csv','summary.csv')]
-files.extend([root/'config/rail_random/design.json', Path(__file__).resolve()])
-with files[0].open() as f:
-    modes = list(csv.DictReader(f))
-with files[1].open() as f:
-    quality = list(csv.DictReader(f))
-with files[2].open() as f:
-    summary = list(csv.DictReader(f))
-config = json.loads(files[3].read_text())
-colors = ['#18568D','#C15A17','#158574']
-labels = ['10 m/s','200 km/h','10 m/s, common band']
-plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
-                     'axes.labelcolor':'#203445','axes.titlecolor':'#112F49','pdf.fonttype':42})
-fig,axs = plt.subplots(2,2,figsize=(9.5,6.7))
-a,b,c,d = axs.flat
-for ax,title in zip(axs.flat, ['A   Vertical rail profile','B   Rail to body centre',
-                               'C   Centre acceleration','D   Whole-landing peak reduction']):
-    ax.set_title(title,loc='left',fontweight='bold',fontsize=11,pad=10)
-    ax.grid(axis='y',alpha=.2)
-    ax.set_axisbelow(True)
-edges = config['spatial_breaks_cpm']
-for i, (lo,hi) in enumerate(zip(edges,edges[1:])):
-    x = np.geomspace(lo,hi,100)
-    a.loglog(x,config['coefficient_mm'][i]*x**-config['exponent'][i],color='#263D50',lw=1.6)
-for cap,color,label in zip([.3,.054],colors,labels):
-    a.axvline(cap,color=color,ls='--',label=label+' cutoff')
-a.legend(frameon=False,fontsize=8)
-a.set(xlabel='Spatial frequency (cycles/m)',ylabel='Mean PSD (mm² per cycle/m)')
-for speed,cap,color,label in zip(config['speeds_m_s'],[.3,.054],colors,labels):
-    part = [u for u in modes if float(u['speed_m_s'])==speed and float(u['cap_cpm'])==cap]
-    b.plot([float(z['spatial_cpm'])*speed for z in part],[float(z['gain']) for z in part],
-           color=color,label=label,lw=1.7)
-b.legend(frameon=False,fontsize=8)
-b.set(xlabel='Frequency (Hz)',ylabel='Heave gain (m/m)',xlim=(0,3))
-for j, (speed,cap) in enumerate([(10,.3),(config['speeds_m_s'][1],.054),(10,.054)]):
-    part = [u for u in quality if float(u['speed_m_s'])==speed and float(u['cap_cpm'])==cap]
-    obs = [float(z['sample_acceleration_m_s2'])*1000 for z in part]
-    ref = float(part[0]['expected_acceleration_m_s2'])*1000
-    c.barh(2-j,ref,color=colors[j],alpha=.35,height=.48)
-    c.scatter(obs,np.linspace(1.9-j,2.1-j,3),color=colors[j],s=17)
-    c.text(.35 if j!=2 else 2.0,2-j,labels[j],va='center',fontsize=8)
-c.set(xlabel='RMS (mm/s²)     •     bars from PSD, dots from 3 profiles',yticks=[],xlim=(0,26))
-for i,mount in enumerate(('C20D10','C25D25','C20D50')):
-    for j,variant in enumerate(('slow','fast','common')):
-        row = next(u for u in summary if u['mount']==mount and u['variant']==variant)
-        assert int(row['complete'])==int(row['planned'])==36
-        y = 2-i+.19*(1-j)
-        d.plot([float(row['min_pct']),float(row['max_pct'])],[y,y],color=colors[j],lw=1.6)
-        d.scatter(float(row['median_pct']),y,s=19,color=colors[j])
-d.set(yticks=[0,1,2],yticklabels=['C20D50','C25D25','C20D10'],
-      xlabel='Range and median (%)    •    36 pairs per line',ylim=(-.5,2.5))
-fig.subplots_adjust(left=.095,right=.975,top=.91,bottom=.16,wspace=.31,hspace=.57)
-fig.text(.095,.043,'B rigid vs C passive   /   16 s from first contact   /   3 profiles × 4 stations × 3 descent speeds   /   no exclusions',color='#3A5060',fontsize=9)
-fig.text(.095,.015,'Synthetic inputs only. The DR-Train channel clock and physical scaling remain unresolved.',fontsize=8,color='#576978')
-fig.savefig(out/'rail_random.pdf', metadata={'CreationDate':None})
-fig.savefig(out/'rail_random.png',dpi=200)
-manifest = dict(matplotlib=matplotlib.__version__,numpy=np.__version__,
-                inputs={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
-(out/'figure.json').write_text(json.dumps(manifest,indent=2)+'\n')
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'pics/landing_figures'))
+import plates as st
+
+COLORS = (st.VIOLET, st.TEAL, st.GOLD)
+LABELS = ('10 m/s', '200 km/h', 'Common band')
+STYLES = ('-', st.DAMPERS['C25'][1], st.DAMPERS['C50'][1])
+MARKERS = ('o', 's', '^')
+
+
+def read(path):
+    with path.open() as f:
+        return list(csv.DictReader(f))
+
+
+def profile(ax, config, bands):
+    st.heading(ax, 'a', 'Track spectrum', 'Vertical profile', pad=21)
+    edges = config['spatial_breaks_cpm']
+    for i, (lo, hi) in enumerate(zip(edges, edges[1:])):
+        x = np.geomspace(lo, hi, 100)
+        ax.loglog(x, config['coefficient_mm'][i] * x**-config['exponent'][i],
+                  color=st.INK, lw=1.28)
+    for j, (_, cap) in enumerate(bands[:2]):
+        ax.axvline(cap, color=COLORS[j], ls=STYLES[j], lw=1.06,
+                   label=LABELS[j] + ' cutoff')
+        ax.text(cap * .88, 125, f'{cap:.3f}', ha='right', color=COLORS[j], fontsize=8.1)
+    ax.set(xlim=(.0042, .58), ylim=(.002, 1350),
+           xlabel='Spatial frequency (cycles/m)', ylabel='PSD (mm²·m/cycle)')
+    st.key(ax)
+
+
+def heave(ax, modes, bands):
+    st.heading(ax, 'b', 'Heave transfer', 'Carbody center', pad=21)
+    for j, (speed, cap) in enumerate(bands[:2]):
+        rows = select(modes, speed, cap)
+        x = np.array([float(p['spatial_cpm']) * speed for p in rows])
+        y = np.array([float(p['gain']) for p in rows])
+        assert np.all(np.diff(x) > 0) and 0 < x[0] < x[-1] <= 3
+        ax.plot(x, y, lw=1.24, color=COLORS[j], ls=STYLES[j], label=LABELS[j])
+        k = y.argmax()
+        ax.plot(x[k], y[k], marker=MARKERS[j], ms=4, color=COLORS[j],
+                mec='white', mew=.5, zorder=4)
+        st.leader(ax, f'{y[k]:.2f} at {x[k]:.2f} Hz', (x[k], y[k]), (1.65, [2.9, 2.05][j]),
+                  COLORS[j])
+    ax.set(xlabel='Frequency (Hz)', ylabel='Heave gain (m/m)',
+           xlim=(0, 3), xticks=np.arange(0, 3.1, .5), ylim=(0, 3.28), yticks=np.arange(0, 3.1, .5))
+    st.key(ax)
+
+
+def select(rows, speed, cap):
+    return [p for p in rows if float(p['speed_m_s']) == speed and float(p['cap_cpm']) == cap]
+
+
+def acceleration(ax, quality, bands):
+    st.heading(ax, 'c', 'Center acceleration', 'Three profiles', pad=21)
+    for j, (speed, cap) in enumerate(bands):
+        rows = select(quality, speed, cap)
+        assert len(rows) == len({r['seed'] for r in rows}) == 3
+        samples = [float(p['sample_acceleration_m_s2']) * 1000 for p in rows]
+        reference = [float(p['expected_acceleration_m_s2']) * 1000 for p in rows]
+        assert np.allclose(reference, reference[0])
+        y = 2 - j
+        ax.barh(y, reference[0], color=COLORS[j], alpha=.29, height=.48, lw=0)
+        ax.scatter(samples, np.linspace(1.9-j, 2.1-j, 3), c=COLORS[j], s=7.5,
+                   edgecolors='white', lw=.25, zorder=4)
+        ax.text(reference[0] + 1.06, y, f'{reference[0]:.2f}', va='center',
+                color=COLORS[j], fontsize=8.2)
+    ax.set(yticks=[2, 1, 0], yticklabels=LABELS, ylim=(-.55, 2.55),
+           xlim=(0, 29), xticks=range(0, 26, 5), xlabel='RMS acceleration (mm/s²)')
+    st.key(ax, [Patch(fc=st.INK, alpha=.29, label='Spectral prediction'),
+                Line2D([], [], marker='o', ls='none', color=st.INK, ms=3, label='Profile RMS')])
+
+
+def reductions(ax, summary):
+    st.heading(ax, 'd', 'Peak force reduction', '36 pairs per line', pad=21)
+    mounts = ('C20D10', 'C25D25', 'C20D50')
+    handles = []
+    for i, mount in enumerate(mounts):
+        for j, variant in enumerate(('slow', 'fast', 'common')):
+            row, = [p for p in summary if p['mount'] == mount and p['variant'] == variant]
+            assert int(row['complete']) == int(row['planned']) == 36
+            low, mid, high = (float(row[k + '_pct']) for k in ('min', 'median', 'max'))
+            assert low <= mid <= high
+            y = 2 - i + .19 * (1 - j)
+            ax.plot([low, high], [y, y], color=COLORS[j], lw=1.15)
+            ax.plot(mid, y, marker=MARKERS[j], color=COLORS[j], ms=3.45, zorder=4)
+            if i == 0:
+                handles.append(Line2D([], [], color=COLORS[j], marker=MARKERS[j],
+                                      ms=3.45, lw=1.15, label=LABELS[j]))
+    ax.set(yticks=[2, 1, 0], yticklabels=mounts, ylim=(-.55, 2.55), xlim=(16.5, 21.2),
+           xticks=range(17, 22), xlabel=r'Range and median of $G$ (%)')
+    st.key(ax, handles)
+
+
+def main():
+    data = ROOT / 'data/rail_random'
+    files = [data / name for name in ('modes.csv', 'quality.csv', 'summary.csv')]
+    design = ROOT / 'config/rail_random/design.json'
+    config = json.loads(design.read_text())
+    slow, fast = config['speeds_m_s']
+    cap = config['common_cap_cpm']
+    assert np.isclose(fast * cap, config['max_Hz'])
+    bands = [(slow, config['max_Hz'] / slow), (fast, cap), (slow, cap)]
+    st.configure()
+    fig, axes = plt.subplots(2, 2, figsize=st.SIZE(112))
+    fig.subplots_adjust(left=.119, right=.973, top=.864, bottom=.113, wspace=.35, hspace=.78)
+    a, b, c, d = axes.flat
+    profile(a, config, bands)
+    heave(b, read(files[0]), bands)
+    acceleration(c, read(files[1]), bands)
+    reductions(d, read(files[2]))
+    out = Path(sys.argv[1])
+    out.mkdir()
+    st.save(fig, out, 'rail_random')
+    plt.close(fig)
+    files.extend([design, Path(__file__).resolve(), *st.SOURCES])
+    hashes = {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in files}
+    manifest = dict(font=st.FONT, dpi=st.DPI, matplotlib=mpl.__version__, numpy=np.__version__,
+                    inputs=hashes, sha256=hashes,
+                    outputs={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())})
+    (out/'figure.json').write_text(json.dumps(manifest, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()

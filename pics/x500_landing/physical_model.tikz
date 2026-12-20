@@ -23,7 +23,7 @@
 \draw[dim] (5.78,5.15)--(5.78,4.47) node[midway,right] {$g_i$};
 % Receiving pad, linear mount, guides, shared carrier interface.
 \draw[flat] (.78,4.09) rectangle (7.94,4.44);
-\node[inner sep=0pt,font=\sffamily\bfseries\fontsize{8.4}{9}\selectfont] at (4.36,4.29) {Rigid landing pad \ $m_p$};
+\node[inner sep=0pt,font=\sffamily\bfseries\fontsize{8.4}{9}\selectfont] at (4.36,4.265) {Rigid landing pad \ $m_p$};
 \draw[coord] (8.42,4.44)--(8.42,3.50) node[ttxt,right,midway] {$s$};
 \draw[ref] (7.97,4.44)--(8.60,4.44);
 \draw[coord] (.42,4.04)--(.42,4.88) node[above,ttxt] {$z_p$};

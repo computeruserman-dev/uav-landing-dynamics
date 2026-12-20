@@ -6,16 +6,17 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import pypdfium2
-import reportlab
+import sys
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here=Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 root=here.parents[1]
 data=root/'data/rail_roll'
-sources=[Path(__file__)]
+sources=[Path(__file__),Path(fonts.__file__)]
 
 
 def records(relative):
@@ -32,13 +33,12 @@ with gzip.open(traces,'rt') as f:
     samples=[r for r in csv.DictReader(f) if r['run'] in ('C_P315_A0000_F000_R000','C_P315_A0500_F065_R000')
              and .245<=float(r['elapsed_s'])<=.251]
 assert len(pairs)==216 and len(samples)==98
-for font,file in [('Body','Vera.ttf'),('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(font,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,muted,green,rust,blue,rule,mint,sand,white=map(HexColor,
     ('#142E43','#425F71','#006B69','#A43E17','#265B91','#BDCFD8','#DEF1EF','#FBE8DC','#FFFFFF'))
 size=(604,500)
 out=here/'rail_roll.pdf'
-c=Canvas(str(out),pagesize=size,invariant=1)
+c=Canvas(str(out),pagesize=size,invariant=1,initialFontName='Body')
 c.setTitle('Prescribed roll and passive landing pad contact | H032')
 c.setAuthor('UAV landing dynamics project')
 
@@ -183,7 +183,7 @@ doc=pypdfium2.PdfDocument(str(out))
 image=doc[0].render(scale=600/72).to_pil()
 image.save(out.with_suffix('.png'),dpi=(600,600))
 meta=dict(sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
-          pdf_points=size,png_pixels=image.size,dpi=600,
+          font=fonts.FONT,pdf_points=size,png_pixels=image.size,dpi=600,
           packages={k:version(k) for k in ('reportlab','pypdfium2','Pillow')},
           processing='A uses the 10 ns grouping rule. B shows the largest paired increase over nominal phases. C joins 0.125 ms samples. D shows 0.03125 ms extrema with paired symbols offset horizontally.')
 (here/'figure.json').write_text(json.dumps(meta,indent=2)+'\n')

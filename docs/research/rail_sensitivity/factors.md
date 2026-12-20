@@ -38,7 +38,7 @@ The [envelopes](../../../data/rail_sensitivity/factors/envelopes.csv) identify w
 
 ## Reproduction
 
-Use Python 3.9+ and Matplotlib 3.9.4 for the plot. The analysis reads the [run table](../../../data/rail_sensitivity/runs.csv.gz), [pair table](../../../data/rail_sensitivity/pairs.csv.gz) and tasks. It checks selected H030–H033 entries, matching anchors, retained grids, eligibility changes and factor selection. In the matrix, d_ denotes perturbed minus reference. Units follow column suffixes. Level uses kg for mass, N/m for kg (leg stiffness), s/m for alpha, seconds for ramp and degrees for angles. Joint levels use stiffness followed by mass. Positive stroke is downward.
+The [current plots](../../../pics/landing_figures/README.md) use Times New Roman, Python 3.12, Matplotlib 3.10.8 and NumPy 2.5.5. The analysis reads the [run table](../../../data/rail_sensitivity/runs.csv.gz), [pair table](../../../data/rail_sensitivity/pairs.csv.gz) and tasks. It checks selected H030–H033 entries, matching anchors, retained grids, eligibility changes and factor selection. In the matrix, d_ denotes perturbed minus reference. Units follow column suffixes. Level uses kg for mass, N/m for kg (leg stiffness), s/m for alpha, seconds for ramp and degrees for angles. Joint levels use stiffness followed by mass. Positive stroke is downward.
 
 ```sh
 set -eu

@@ -1,10 +1,23 @@
 # Reproduce E04 and E06
 
-Use the root of this branch. Python 3.9.6 with assertions, Apple clang 21.0.0 with C++17, NumPy 2.0.2 and Matplotlib 3.9.4 produced the tables and plots. Run on a fresh output path. The independent dependency is the exact solver from [PR #22](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/22), not a second copy of its source. H058 used an extracted tree at the pinned revision. If the source hashes match, the integrated repository root can also supply SOURCE. To extract the same version from Git when it is absent, use the following commands.
+Run the blocks from the repository root in one shell with assertions enabled. Set `NUM_PY` and `PLOT_PY` to the respective interpreter paths if the command names below differ on your system.
+
+- `NUM_PY` runs the solver and audits with Python 3.9.6 and NumPy 2.0.2. H058 used Apple clang 21.0.0 with C++17.
+- `PLOT_PY` rebuilds the current figures with Python 3.12, NumPy 2.5.5, Matplotlib 3.10.8 and [Times New Roman](../../pics/landing_figures/README.md#rebuild). The H058 plots used Matplotlib 3.9.4.
+
+The [input manifest](../../data/rail_sensitivity/inputs.json) pins the solver from [PR #22](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/22). Use the repository root as `SOURCE` when the five source hashes match. The audit checks these hashes.
 
 ```sh
 set -eu
+NUM_PY=${NUM_PY:-python3.9}
+PLOT_PY=${PLOT_PY:-python3.12}
 work=$(mktemp -d)
+SOURCE="$PWD"
+```
+
+If the solver files differ, extract the H058 dependency before running the checks.
+
+```sh
 git fetch origin refs/pull/22/head
 SOURCE="$work/source"
 mkdir "$SOURCE"
@@ -15,40 +28,48 @@ git archive e7fc1b7c3432d6eae9d0775a171848b8f447caed simulation/rail_random conf
 
 ```sh
 shasum -a 256 -c docs/research/rail_sensitivity/SHA256SUMS
-python3 -B simulation/rail_sensitivity/sample.py "$SOURCE" "$work/unused" --smoke
-python3 -B docs/research/rail_sensitivity/check_geometry.py
-python3 -B docs/research/rail_sensitivity/check_boundary.py data/rail_sensitivity data/rail_sensitivity/checks/boundary.csv
-python3 -B docs/research/rail_sensitivity/audit.py "$SOURCE" data/rail_sensitivity "$work/finite" --finite
+"$NUM_PY" -B simulation/rail_sensitivity/sample.py "$SOURCE" "$work/unused" --smoke
+"$NUM_PY" -B docs/research/rail_sensitivity/check_geometry.py
+"$NUM_PY" -B docs/research/rail_sensitivity/check_boundary.py data/rail_sensitivity data/rail_sensitivity/checks/boundary.csv
+"$NUM_PY" -B docs/research/rail_sensitivity/audit.py "$SOURCE" data/rail_sensitivity "$work/finite" --finite
 cmp "$work/finite/exclusions.csv" data/rail_sensitivity/geometry/exclusions.csv
-python3 -B docs/research/rail_sensitivity/attitude.py data/rail_sensitivity "$work/attitude"
+"$NUM_PY" -B docs/research/rail_sensitivity/attitude.py data/rail_sensitivity "$work/attitude"
 diff -qr "$work/attitude" data/rail_sensitivity/attitude
-python3 -B pics/rail_sensitivity/attitude/plot.py "$work/attitude" "$work/figure"
-cmp "$work/figure/attitude.pdf" pics/rail_sensitivity/attitude/attitude.pdf
-python3 -B docs/research/rail_sensitivity/audit.py "$SOURCE" data/rail_sensitivity "$work/stats"
+"$NUM_PY" -B docs/research/rail_sensitivity/audit.py "$SOURCE" data/rail_sensitivity "$work/stats"
 diff -qr data/rail_sensitivity/stats "$work/stats"
-python3 -B docs/research/rail_sensitivity/factors.py data/rail_sensitivity "$work/factors"
+"$NUM_PY" -B docs/research/rail_sensitivity/factors.py data/rail_sensitivity "$work/factors"
 diff -qr data/rail_sensitivity/factors "$work/factors"
-python3 -B pics/rail_sensitivity/factors/plot.py "$work/factors" "$work/f5"
-python3 -B pics/rail_sensitivity/plot.py data/rail_sensitivity "$work/stats" "$work/f6"
-cmp "$work/f5/factors.pdf" pics/rail_sensitivity/factors/factors.pdf
-cmp "$work/f6/holdout.pdf" pics/rail_sensitivity/holdout.pdf
+```
+
+## Rebuild the figures from the checked tables
+
+```sh
+"$PLOT_PY" -B pics/rail_sensitivity/attitude/plot.py "$work/attitude" "$work/figure"
+"$PLOT_PY" -B pics/rail_sensitivity/factors/plot.py "$work/factors" "$work/f5"
+"$PLOT_PY" -B pics/rail_sensitivity/plot.py data/rail_sensitivity "$work/stats" "$work/f6"
+for ext in pdf png
+do
+    cmp "$work/figure/attitude.$ext" "pics/rail_sensitivity/attitude/attitude.$ext"
+    cmp "$work/f5/factors.$ext" "pics/rail_sensitivity/factors/factors.$ext"
+    cmp "$work/f6/holdout.$ext" "pics/rail_sensitivity/holdout.$ext"
+done
 ```
 
 ## Full run and separate probes
 
 ```sh
-python3 -B simulation/rail_sensitivity/sample.py "$SOURCE" "$work/full"
+"$NUM_PY" -B simulation/rail_sensitivity/sample.py "$SOURCE" "$work/full"
 for f in "$work/full/"*; do cmp "$f" "data/rail_sensitivity/$(basename "$f")"; done
-python3 -B simulation/rail_sensitivity/geometry.py "$SOURCE" "$work/geometry"
+"$NUM_PY" -B simulation/rail_sensitivity/geometry.py "$SOURCE" "$work/geometry"
 for f in "$work/geometry/"*; do cmp "$f" "data/rail_sensitivity/geometry/$(basename "$f")"; done
-python3 -B simulation/rail_sensitivity/refine_geometry.py "$SOURCE" data/rail_sensitivity "$work/refined"
+"$NUM_PY" -B simulation/rail_sensitivity/refine_geometry.py "$SOURCE" data/rail_sensitivity "$work/refined"
 diff -qr "$work/refined" data/rail_sensitivity/geometry/diagnostic
 mkdir "$work/checks"
-python3 -B simulation/rail_sensitivity/boundary.py "$SOURCE" "$work/full" "$work/checks/boundary.csv"
-python3 -B simulation/rail_sensitivity/resolve.py "$SOURCE" "$work/checks"
-python3 -B simulation/rail_sensitivity/controls.py "$SOURCE" "$work/checks"
+"$NUM_PY" -B simulation/rail_sensitivity/boundary.py "$SOURCE" "$work/full" "$work/checks/boundary.csv"
+"$NUM_PY" -B simulation/rail_sensitivity/resolve.py "$SOURCE" "$work/checks"
+"$NUM_PY" -B simulation/rail_sensitivity/controls.py "$SOURCE" "$work/checks"
 diff -qr data/rail_sensitivity/checks "$work/checks"
-python3 -B simulation/rail_sensitivity/pad.py "$SOURCE" "$work/pad"
+"$NUM_PY" -B simulation/rail_sensitivity/pad.py "$SOURCE" "$work/pad"
 diff -qr data/rail_sensitivity/pad "$work/pad"
 ```
 

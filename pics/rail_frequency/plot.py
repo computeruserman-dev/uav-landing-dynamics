@@ -5,16 +5,17 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import pypdfium2
-import reportlab
+import sys
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 here=Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 root=here.parents[1]
 data=root/'data/rail_frequency'
-sources=[Path(__file__)]
+sources=[Path(__file__),Path(fonts.__file__)]
 
 
 def records(relative):
@@ -30,13 +31,12 @@ summary=records('summary.csv')
 assert (len(scan),len(pairs),len(summary))==(2001,184,24)
 freqs=sorted(set(float(r['f_Hz']) for r in summary))
 assert len(freqs)==8
-for font,file in [('Body','Vera.ttf'),('Bold','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(font,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,muted,green,rust,blue,rule,mint,sand,white=map(HexColor,
     ('#142E43','#425F71','#006B69','#A43E17','#265B91','#BDCFD8','#DEF1EF','#FBE8DC','#FFFFFF'))
 size=(584,480)
 out=here/'rail_frequency.pdf'
-c=Canvas(str(out),pagesize=size,invariant=1)
+c=Canvas(str(out),pagesize=size,invariant=1,initialFontName='Body')
 c.setTitle('Frequency and phase in a paired landing comparison | H031')
 c.setAuthor('UAV landing dynamics project')
 
@@ -139,7 +139,7 @@ doc=pypdfium2.PdfDocument(str(out))
 image=doc[0].render(scale=600/72).to_pil()
 image.save(out.with_suffix('.png'),dpi=(600,600))
 meta=dict(sha256={str(p.resolve().relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
-          pdf_points=size,png_pixels=image.size,dpi=600,
+          font=fonts.FONT,pdf_points=size,png_pixels=image.size,dpi=600,
           packages={k:version(k) for k in ('reportlab','pypdfium2','Pillow')},
           processing='A and B join the transfer scan. C and D show retained grid reductions across eight phases at each sampled frequency. No interpolation between landing frequencies.')
 (here/'figure.json').write_text(json.dumps(meta,indent=2)+'\n')

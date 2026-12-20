@@ -4,19 +4,33 @@ The English working paper is **Touchdown dynamics of an X500 v2 on a vibrating p
 
 ## Build
 
-Run from the directory containing the master file. The workspace uses `../../pics/x500_landing/` for the diagrams, drawing sources and figure sheet. The portable archive includes the drawing sources in `pics/x500_landing/` beside the master file. For an online LaTeX editor, choose `x500_landing.tex` and pdfLaTeX.
+Run from the directory containing the master file. The workspace uses `../../pics/x500_landing/` for the diagrams. In the portable archive the same files are in `pics/x500_landing/` beside the master file. For an online LaTeX editor, choose `x500_landing.tex` and pdfLaTeX.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error x500_landing.tex
 ```
 
-To rebuild the separate three-page figure sheet, run the following command from the directory containing `landing_schematics.tex`.
+The note imports pages 1–3 of `landing_schematics.pdf` as vector figures on pages 1, 4 and 11. The supplied sheet embeds Times New Roman for all labels and mathematical symbols. Building the note requires no local copy of this font. The text and equations outside the diagrams retain the note's newtx and Source Sans settings. The build was checked with TeX Live 2026 including TikZ, newtx, Source Sans, microtype, tabularx, caption, fancyhdr and hyperref.
+
+## Rebuild the diagrams
+
+Run the following commands from the directory containing `landing_schematics.tex`. Compiling the diagrams requires XeLaTeX, standalone, TikZ, fontspec, amsmath, accsupp and an installed copy of Times New Roman with regular, italic, bold and bold italic faces. No font files are distributed.
+
+To regenerate just the figure sheet after editing `physical_model.tikz`, `free_bodies.tikz`, `rail_vehicle.tikz`, `landing_style.tex` or `figure_fonts.tex`, run the following command. Then rebuild the note.
 
 ```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error landing_schematics.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error landing_schematics.tex
 ```
 
-The build was checked with TeX Live 2026. Use a full installation with TikZ, standalone, newtx, Source Sans, microtype, tabularx, caption, fancyhdr and hyperref. The figure sheet and paper use the same `physical_model.tikz`, `free_bodies.tikz`, `rail_vehicle.tikz` and `landing_style.tex`.
+For the full set, build into a new or empty directory with Python 3, pypdf, pypdfium2 and Pillow. The script checks the embedded fonts and page counts, then exports the sheet, four separate equation diagrams and seven 600 dpi PNG previews. Review the results before copying the PDFs and PNGs back to their matching paths.
+
+```sh
+output=$(mktemp -d)
+python3 -B build_figures.py "$output"
+echo "$output"
+```
+
+Each `eq*` directory also supports direct XeLaTeX compilation of its own master file from within that directory. All diagrams use the small set of mathematical glyphs mapped in `figure_fonts.tex`. In the rotation diagram, the installed font lacks ℛ and ≃. The drawing adds a short stroke to italic R and stacks a tilde over a minus. PDF `ActualText` preserves both Unicode characters for readers that support it.
 
 ## Reading order
 

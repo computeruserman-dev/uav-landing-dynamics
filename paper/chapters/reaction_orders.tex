@@ -1,0 +1,70 @@
+\chapter{Touchdown contrasts with positive guide reaction}\label{app:orders}
+
+% data/n4/states/runs.csv, phase_deg=91.5, kind=C, levels 2 and 3.
+% Bits in descending order encode psi_c, q, s and u. See check_comparisons.py.
+At $\varphi=91.5\dg$, Table~\ref{tab:stateeffects} assigns the
+change in whole-landing peak force to four touchdown coordinates by
+averaging over all 24 replacement orders. Some intermediate states
+require a tensile guide reaction. Here we ask whether excluding every
+order that passes through such a state changes the relative importance
+of the four coordinates.
+
+\section*{Selection of complete orders}
+Each order visits five states. The first uses all four rigid touchdown
+coordinates with C10 hardware. Each substitution replaces one coordinate
+by its natural C10 value, so the fifth state is the natural C10 start.
+We retained an order only if $R>0$ at touchdown and at every subsequent
+time step over $40\unit{s}$ for each of its five states on both grids.
+All 16 passive runs completed on both time grids. The initial
+reactions ranged from 46.11 to $63.24\unit{N}$, so testing only
+the initial values would retain all 24 orders. On each grid,
+only ten of the 16 runs had a strictly positive sampled minimum.
+
+The same eight orders passed at time steps of 125 and
+$62.5\unit{\mu s}$. In every retained order, guide stroke $s$ and
+guide rate $u$ changed before the base phase $\psi_c$. Closing speed
+$q$ could change at any position. This explains how the two admissible
+phase contrasts out of eight in Table~\ref{tab:stateeffects} can
+appear in eight complete orders. The phase substitution can follow
+either $s$ and $u$ alone or all three other substitutions.
+
+\begin{table}[htbp]
+\centering
+\caption{Changes in whole-landing peak force (N) for the eight retained
+orders at $62.5\unit{\mu s}$. Read the substitutions from left to
+right. The force columns keep the same coordinate order in every row.
+Means use unrounded values.}
+\label{tab:orders}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Replacement order & Base phase $\psi_c$ & Closing speed $q$ & Stroke $s$ & Rate $u$\\
+\midrule
+$q,\ s,\ u,\ \psi_c$ & $+3.464$ & $+0.424$ & $-1.295$ & $+0.556$\\
+$q,\ u,\ s,\ \psi_c$ & $+3.464$ & $+0.424$ & $-1.396$ & $+0.657$\\
+$s,\ q,\ u,\ \psi_c$ & $+3.464$ & $+0.362$ & $-1.233$ & $+0.556$\\
+$s,\ u,\ \psi_c,\ q$ & $+3.463$ & $+0.360$ & $-1.233$ & $+0.559$\\
+$s,\ u,\ q,\ \psi_c$ & $+3.464$ & $+0.359$ & $-1.233$ & $+0.559$\\
+$u,\ q,\ s,\ \psi_c$ & $+3.464$ & $+0.419$ & $-1.396$ & $+0.662$\\
+$u,\ s,\ \psi_c,\ q$ & $+3.463$ & $+0.360$ & $-1.336$ & $+0.662$\\
+$u,\ s,\ q,\ \psi_c$ & $+3.464$ & $+0.359$ & $-1.336$ & $+0.662$\\
+\midrule
+Mean of 8 orders & $+3.464$ & $+0.383$ & $-1.307$ & $+0.609$\\
+Mean of all 24 orders & $+3.478$ & $+0.391$ & $-1.343$ & $+0.624$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section*{Effect of the restriction}
+Giving each retained order equal weight preserved the sign of all
+four mean contributions and their ranking by absolute magnitude
+(Table~\ref{tab:orders}). The base phase had the largest effect,
+followed by stroke, guide rate and closing speed. The largest change
+in a restricted mean between the two time grids was less than
+$0.00006\unit{N}$.
+
+The restricted average changes the weight of the intermediate
+contrasts. The endpoints remain fixed, so each order still gives
+the same net state effect of $+3.15\unit{N}$. Agreement between the grids
+does not prove positivity between samples or establish that a mixed
+starting state can arise in free descent.

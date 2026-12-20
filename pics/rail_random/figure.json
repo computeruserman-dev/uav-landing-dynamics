@@ -1,11 +1,28 @@
 {
-  "matplotlib": "3.9.4",
-  "numpy": "2.0.2",
+  "font": "Times New Roman",
+  "dpi": 600,
+  "matplotlib": "3.10.8",
+  "numpy": "2.5.5",
   "inputs": {
     "data/rail_random/modes.csv": "cd3e877d9d37584bf81c7d33e27f4dec70f43d62a3ee2630d41d641d0eaf2636",
     "data/rail_random/quality.csv": "8b63a3818bc8a31de8d58b8593dd9c8ed094646e34fce54dbcd6a699e2604756",
     "data/rail_random/summary.csv": "4df887fb3527edcadf4da151b57dcb233934ad745d75dadc28c5c193f9b7a93a",
     "config/rail_random/design.json": "889eb4716adcd53abdac70e40e517ae7447aa460a54f8b198c639d9f37853785",
-    "pics/rail_random/plot.py": "f247019bc4d249ee12d3954d8242d2733512a748a9fab0813c8c15c1f6be8563"
+    "pics/rail_random/plot.py": "2fade2a6668de5d55579284e26406e1e311e4e085d5aa268a3a9baeb40145979",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab"
+  },
+  "sha256": {
+    "data/rail_random/modes.csv": "cd3e877d9d37584bf81c7d33e27f4dec70f43d62a3ee2630d41d641d0eaf2636",
+    "data/rail_random/quality.csv": "8b63a3818bc8a31de8d58b8593dd9c8ed094646e34fce54dbcd6a699e2604756",
+    "data/rail_random/summary.csv": "4df887fb3527edcadf4da151b57dcb233934ad745d75dadc28c5c193f9b7a93a",
+    "config/rail_random/design.json": "889eb4716adcd53abdac70e40e517ae7447aa460a54f8b198c639d9f37853785",
+    "pics/rail_random/plot.py": "2fade2a6668de5d55579284e26406e1e311e4e085d5aa268a3a9baeb40145979",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab"
+  },
+  "outputs": {
+    "rail_random.pdf": "450f773edd39c73338b98f2cdb58af3d72e7899ce9d578f5c48124e0249ed97f",
+    "rail_random.png": "650f8939f415a84228e9c51b51df6998447817017000386b49ca398d914fe516"
   }
 }

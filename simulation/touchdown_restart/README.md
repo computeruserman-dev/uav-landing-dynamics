@@ -33,7 +33,7 @@ Run `python3 -B docs/research/touchdown_restart/test_audit.py` to verify the rig
 
 ## Plot
 
-Using Python 3.12 with Matplotlib 3.10.8 and NumPy 2.5.5, run the [plot script](../../pics/touchdown_restart/plot.py) against the archived data.
+Using Times New Roman and Python 3.12 with Matplotlib 3.10.8 and NumPy 2.5.5, run the [plot script](../../pics/touchdown_restart/plot.py) against the archived data.
 
 ```sh
 work=$(mktemp -d)

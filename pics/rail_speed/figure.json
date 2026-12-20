@@ -1,9 +1,11 @@
 {
   "sha256": {
-    "pics/rail_speed/plot.py": "f01dd500b5d1285aef35f5872e7288b50c243a035e67221c13e6efa54d3093cf",
+    "pics/rail_speed/plot.py": "f0ce0acd05df1f22dfc2091d38063bd2dafe5d1525cc8e283cf011e2bcfa12b9",
+    "pics/landing_figures/reportlab_fonts.py": "f5ff28da5195e0fab3345e688e6973eadb0dba16c52886f87b86884be1722a09",
     "data/rail_speed/pairs.csv": "5c34e5a83dd02587bda5dab97951ee53f8c360becf03ffc029c8ffc681d4007f",
     "data/rail_speed/summary.csv": "77d5198b0ae374bbd645babc9fe60125fd6a4c7206f475857d3ba4eef00da13c"
   },
+  "font": "Times New Roman",
   "pdf_points": [
     568,
     473

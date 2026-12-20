@@ -2,10 +2,16 @@
   "matplotlib": "3.10.8",
   "numpy": "2.5.5",
   "dpi": 600,
+  "font": "Times New Roman",
   "sha256": {
-    "pics/mount_heave/plot.py": "f3956358b6e7c1ad4555e9e0a7e95b7bb6bb625ed7dbc04ca0cdb7cb8f056438",
+    "pics/mount_heave/plot.py": "b63003a255b557981f29921cacc4df59f8365d0cbcc5e010b4ce431bc60246cd",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
     "data/mount_heave/tables/pairs.csv": "05a955f0499512442f5b9870df87e98dc39fc28e85f2860d2c0389252b3ab73f",
     "data/mount_heave/trace.csv": "aadd2ffa521e528a143dacda7d1c78ca17b452531afd2326eba9fa0de101d93f"
   },
-  "processing": "U = 0.93 m/s throughout. A uses 0.25 ms trace samples. B cells are centered on sampled r and damping ratios. C and D show positive reduction and negative amplification. Gray indicates the 0.5 percentage point guard. Lines join samples."
+  "processing": "1.25 Hz heave with U = 0.93 m/s. (a) Fine-grid peak markers on 0.25 ms traces. (b) Stepped fills preserve the discrete grid. The dashed segment spans the (d) sweep at fixed r. (c) and (d) show whole-landing reductions. Gray marks the \u00b10.5% guard. Ranges in (d) span sampled damping values only.",
+  "reference": "map_0273",
+  "phase_minimum": "phase_0043",
+  "phase_minimum_deg": 91.65,
+  "phase_minimum_pct": -2.980998102708976
 }

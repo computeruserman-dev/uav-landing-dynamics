@@ -1,9 +1,11 @@
 {
   "sha256": {
-    "pics/rail_roll/plot.py": "df4a1e9418fc508b4e8517bb6505fd01c6d51ad57f5c71e67d4cd8fc0e5186d6",
+    "pics/rail_roll/plot.py": "c13b336383f1783524294aaaab368660a24e257e4feb3b72541b66c72ee62f60",
+    "pics/landing_figures/reportlab_fonts.py": "f5ff28da5195e0fab3345e688e6973eadb0dba16c52886f87b86884be1722a09",
     "data/rail_roll/pairs.csv": "43c9c4e511cf09153c1827b9edf04ae8b8caf0d3df816e1dd64a4fa0927008c1",
     "data/rail_roll/traces.csv.gz": "2a20e7d463af4825eb9bd13cd150332bcf2a37834b43c1c906e30a8b8146b472"
   },
+  "font": "Times New Roman",
   "pdf_points": [
     604,
     500

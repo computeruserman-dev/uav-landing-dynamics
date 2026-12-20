@@ -5,28 +5,28 @@ import gzip
 import hashlib
 import json
 from importlib.metadata import version
-import reportlab
+import sys
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 import pypdfium2 as pdf
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / 'landing_figures'))
+import reportlab_fonts as fonts
+
 data = here.parents[1]/'data/rail_pilot'
 files = [data/(k+'0.csv.gz') for k in 'BC']
-for name,file in [('Body','Vera.ttf'), ('Strong','VeraBd.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path(reportlab.__file__).parent/'fonts'/file)))
+fonts.register()
 ink,slate,teal,copper,grid = map(HexColor,('#142E43','#425F71','#006C70','#B8421C','#D5E0E7'))
 dest = here/'rail_response.pdf'
-c = Canvas(str(dest),pagesize=(530,400),invariant=1)
+c = Canvas(str(dest),pagesize=(530,400),invariant=1,initialFontName='Body')
 c.setTitle('Rail pilot | Simulated landing at 1 m/s, nominal phase 0 degrees')
 c.setAuthor('UAV landing dynamics project')
 c.setLineJoin(1)
 
 def text(x,y,label,size=8.5,col=ink,bold=False,align='left'):
     c.setFillColor(col)
-    c.setFont('Strong' if bold else 'Body',size)
+    c.setFont('Bold' if bold else 'Body',size)
     {'left':c.drawString,'mid':c.drawCentredString,'right':c.drawRightString}[align](x,y,str(label))
 
 def legend(x,y,label,col,dash=()):
@@ -102,8 +102,8 @@ c.save()
 doc = pdf.PdfDocument(str(dest))
 img = doc[0].render(scale=600/72).to_pil()
 img.save(dest.with_suffix('.png'),dpi=(600,600))
-info = dict(source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files+[Path(__file__)]},
+info = dict(source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files+[Path(__file__),Path(fonts.__file__)]},
             packages={n:version(n) for n in ['reportlab','pypdfium2','Pillow']},
-            pdf_points=[530,400], png_pixels=img.size, dpi=600,
+            font=fonts.FONT,pdf_points=[530,400], png_pixels=img.size, dpi=600,
             processing='All output nodes to 1.5 s or 150 ms. Linear segments. No filtering.')
 (here/'figure.json').write_text(json.dumps(info,indent=2)+'\n')

@@ -14,6 +14,9 @@ import numpy as np
 
 script = Path(__file__).resolve()
 root = script.parents[3]
+sys.path.insert(0, str(root / 'pics/landing_figures'))
+import style as st
+
 source = root/'data/rail_speed/pairs.csv'
 out = Path(sys.argv[1])
 out.mkdir()
@@ -35,7 +38,8 @@ active = [k for k in ordered if not peak[k]['tension']]
 assert len(ordered) == 12 and len(active) == 7
 
 ink, red, blue, grid = '#142C40', '#BD471D', '#176787', '#DCE4EA'
-mpl.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9.4, 'pdf.fonttype': 42,
+st.typography()
+mpl.rcParams.update({'font.size': 9.4,
                      'axes.spines.right': False, 'axes.spines.top': False, 'axes.axisbelow': True,
                      'axes.edgecolor': '#85959D', 'axes.labelcolor': ink, 'text.color': ink,
                      'xtick.color': ink, 'ytick.color': ink})
@@ -85,9 +89,9 @@ for ax, key, title, limits, ticks in [
 fig.savefig(out/'design.pdf', metadata={'CreationDate': None})
 fig.savefig(out/'design.png', dpi=600)
 plt.close(fig)
-meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=600,
+meta = dict(matplotlib=mpl.__version__, numpy=np.__version__, dpi=600, font=st.FONT,
             sha256={str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
-                    for p in (script, source)},
+                    for p in (script, source, Path(st.__file__))},
             processing='Each coordinate is a separate maximum across 3 descents and 8 phases per mount. '
                        'Tension means any negative minimum total reaction over these 24 histories.')
 (out/'figure.json').write_text(json.dumps(meta, indent=2)+'\n')

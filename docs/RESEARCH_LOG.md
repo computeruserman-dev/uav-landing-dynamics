@@ -461,7 +461,7 @@ Use the identifier alone as a level-two heading. Include the following informati
 
 **19 December 2026 · [Issue #18](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/18) · [D045](DECISIONS.md#d045)**
 
-[Anchors and independent tracks](research/rail_sensitivity/README.md) use the separate #17 solver at e0d48ee. The [rerun](../simulation/rail_sensitivity/README.md) completed 17,188 integrations. The initial event export failed while selecting trace fields. The corrected pass reproduced the saved task, pair and event-bearing run files. All 48 H033 checks passed after including crossover rows. The 36 anchored rigid gear stops and four unresolved mixed comparisons remain outside rankings. Finer diagnostic gates passed on both affected tasks. The pad supplement separately excluded 16 guide stops. Stats, F5–F6 and archived inputs checked. See the [cross-study index](research/rail_sensitivity/evidence.md) for Chapter 5. Confirm real leg, thrust and guide properties before extrapolating.
+[Anchors and independent tracks](research/rail_sensitivity/README.md) use the separate #17 solver at e0d48ee. The [rerun](../simulation/rail_sensitivity/README.md) completed 17,188 integrations. The initial event export failed while selecting trace fields. The corrected pass reproduced the saved task, pair and event-bearing run files. All 48 H033 checks passed after including crossover rows. At 12 [anchor tasks](research/rail_sensitivity/factors.md), the rigid control reached the leg stop. Each stop excluded comparisons with three mounts. These 36 pairs and four unresolved mixed comparisons remain outside the rankings. Finer diagnostic gates passed on both affected tasks. The pad supplement separately excluded 16 guide stops. Stats, F5–F6 and archived inputs checked. See the [cross-study index](research/rail_sensitivity/evidence.md) for Chapter 5. Confirm real leg, thrust and guide properties before extrapolating.
 
 ## H055
 
@@ -507,9 +507,97 @@ Corrected a 15° display offset in the rigid return bars of [F2](../pics/rail_co
 
 Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the student made the repository public. GitHub and the CLI confirmed public visibility. The connector returned 403 on Issue creation, so the CLI opened the Issue. Checked links, handoff IDs and the documentation diff. No settings or research changes. Resume Chapters 4–5 from the [H059 report](#h059) and [H058 evidence](#h058).
 
+## H061
+
+**19 December 2026 · English results chapters and figure revision · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D039](DECISIONS.md#d039)–[D046](DECISIONS.md#d046)**
+
+- **Draft** · [Chapters 4 and 5](../paper/chapters/landing_response.pdf) cover the four controls, contact events, rail eligibility and the second compression before release. The [source guide](../paper/chapters/README.md) links claims to the existing evidence through [H058](#h058). The separate workflow revision [#28](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/28) uses H060.
+- **Figures** · [Six plates](../pics/landing_figures/README.md) use 168 mm vector output and 600 dpi previews. Compared the plotted arrays, phase order, extrema, masks and classifications with the archived rows and previous scripts. At 91.5° the two whole peaks in the phase control differ by 3.464 N. The maximum simultaneous sample difference is 4.040 N. The travel grid retains all 51 stopped pairs and all 43 reaction flags. No simulation inputs or results changed.
+- **Figure 5.5** · Adapted the supplied plotting design to the project CLI, font and manifest. Rechecked all 187 cell centers after replacing separate tiles with stepped fills. The markers use the finer whole peaks. At fixed r = 0.25 and ζ = 0.10 the largest increase among 91 phase samples was 2.98% at 91.65°. The 91.5° reference gave 2.90%. In the 61-point damping scan, the sign changed inside the guard. The first sampled reduction beyond it was at ζ = 0.148.
+- **Verification** · Rebuilt all 33 illustrations and matched the PNGs byte for byte. The [font checker](../pics/landing_figures/check.py) verified embedded Times New Roman. The [mechanics drawings](dynamics/README.md#rebuild-the-diagrams) require XeLaTeX and two composite glyphs. The note uses the compiled sheet so the master remains portable with pdfLaTeX. Checked eight study manifests. Local and portable renders matched for the 20-page draft, [18-page report](progress_report/README.md) and [14-page mechanics note](dynamics/README.md).
+- **Resume** · Review the draft and integrate the chapter inputs with the full thesis and its final template. Retain the separate denominators and unresolved cases. H058 remains the scientific stopping point. No integration rerun or new physical validation was performed.
+
+## H062
+
+**19 December 2026 · Thesis figures and report captions · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D039](DECISIONS.md#d039)–[D046](DECISIONS.md#d046)**
+
+- **Revision** · Extended the [H061](#h061) Figure 5.5 conventions to the [other ten figures](../pics/landing_figures/README.md) in the [thesis](../paper/chapters/README.md) and [progress report](progress_report/README.md). Updated the plotting scripts, keys, sample labels, captions and portable sources. Figure 5.5 stayed unchanged.
+- **Evidence** · Checked 288 phase comparisons, the 36-pair ranges, the two rail screens and six holdout distributions against saved rows. Ten refinement flags in Figure 4.2 belong to other mounts even where they overlap C25D25. Rechecked the 64 vessel samples, 132 map entries, restart denominators, state contrasts and heave subsets. The 3.46 N peak difference and the maximum simultaneous difference of 4.04 N at 84 ms measure different effects.
+- **Verification** · Repeated the [figure builds and checks](../pics/landing_figures/README.md#rebuild) in fresh directories. All eleven vector plates matched their exports at 168 mm with 600 dpi PNGs. Checked color, grayscale, embedded Times New Roman in all 33 illustrations and eight study checksum lists. The first typesetting pass added a page to each document. Adjusting draft line spacing and tightening the report text restored 20 and 18 pages. Local and portable renders matched page by page at 1,120 pixels on the long edge.
+- **Resume** · Review the captions, placement and numbering against the final thesis template. No new simulation, calibration or research decision. [H058](#h058) remains the latest scientific result.
+
+## H063
+
+**19 December 2026 · Figure review · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D039](DECISIONS.md#d039)–[D046](DECISIONS.md#d046)**
+
+- **Revision** · Revised nine [thesis figures](../pics/landing_figures/README.md) from [H062](#h062), including eight in the [report](progress_report/README.md). Kept Figures 5.1 and 5.3 unchanged. Labelled the four first releases at their original times. The [phase counts](research/rail_controls/README.md) sum to 0, 1 and 9 at the three speeds. At 1 m/s and 0° only C20D25 has an uncertain sign. In [S15_P91.5](research/heave_limits/README.md) the +0.03522% bar is only 0.077 pt high. Its dot and leader identify a result inside the guard.
+- **Interpretation** · Printed the narrow percentile and bootstrap intervals, identified completed pairs, replaced the damping bracket with sampled ranges and specified both C10 baselines. The [state comparison](research/n4/states.md) separates a 3.464 N change in sampled peaks from a 4.040 N maximum simultaneous difference. All reported differences use unrounded data.
+- **Checks** · Repeated the [eleven exports](../pics/landing_figures/README.md#rebuild) and checked source rows, Times New Roman embedding, color, grayscale and eight checksum lists. An initial table heading touched the damping curve and one report line spilled onto a new page. Moving the heading and shortening the report text fixed both. Fresh local and portable renders matched for the [20-page draft](../paper/chapters/README.md) and 18-page report.
+- **Resume** · Check final page placement when integrating the full thesis template. No changes to data, simulations or decisions. [H058](#h058) remains the scientific endpoint.
+
+## H064
+
+**19 December 2026 · Print review · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D044](DECISIONS.md#d044)–[D046](DECISIONS.md#d046)**
+
+- **Figures** · Moved the [fixed-input confidence intervals](../data/rail_sensitivity/stats/summary.csv) in Figure 5.2(a) to a separate column outside the force axis. The three upper endpoints are 193.247, 194.176 and 198.014 N, all below 200 N. Kept the point estimates and threshold aligned with (b). Moved both C25 versus C10 percentage formulas to the [thesis](../paper/chapters/chapter5.tex) and [report](progress_report/landing_progress.tex) captions. Clarified the stationary base in Figure 4.2 and the decay time in Figure 5.8.
+- **Checks** · Verified column and marker positions, recomputed the eight reductions from [matched runs](../data/touchdown_restart/runs.csv) and repeated the [figure builds](../pics/landing_figures/README.md#rebuild). Checked eight checksum lists and inspected the four revised figures in both documents. Tightened the report text after the formulas caused a page break. Local and portable renders matched on all 20 and 18 pages.
+- **Next** · Check placement in the eventual thesis template. No data or model changes, simulation rerun or new validation. [H058](#h058) remains the scientific endpoint.
+
+## H065
+
+**19 December 2026 · Results chapter review · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D041](DECISIONS.md#d041)–[D046](DECISIONS.md#d046)**
+
+- **Revision** · Revised the [English draft](../paper/chapters/landing_response.pdf) and [source guide](../paper/chapters/README.md). The largest absolute interaction was 0.93% of the corresponding stationary reduction. The step comparison supplies a diagnostic, not an error bound. The maximum bandwidth effect on G was 0.0612 percentage points over 108 matched comparisons.
+- **Selection** · On the same bilateral histories, dropping only the nonnegative reaction requirement raised C20D10 eligibility from 666 to 745 of 1,000 mixed arrivals. C25D25 remained at 692. Keep the original screen primary. In mixed_0890 the rigid control failed its numerical check, although C20D10 completed with a negative minimum reaction. No unilateral motion was inferred.
+- **Mechanism** · Explained 760 complete regular pairs out of 1,080, the shared rigid stops and the eight C10 baselines requiring tension in 20 damping comparisons. Table 5.4 gives four state changes averaged over 24 orders. Table 5.5 compares thrust histories. Of 19 regular increases in the thrust sweep, six already occurred in the first cycle. S15 at 90.75° shows why time refinement alone cannot establish phase coverage.
+- **Checks** · The data tree matches 8f57180. Ran [check_comparisons.py](../paper/chapters/check_comparisons.py) and checked the paired bootstrap separately. Repositioned floats to keep all eleven figures on their original pages. Both [builds](../paper/chapters/README.md#build-and-compare) compiled cleanly and all 21 rendered pages matched. Checked the eight citations using the LaTeX auxiliary file after a line-based search missed a multiline citation.
+- **Next** · Review the two design criteria and contact assumptions before integration. [H058](#h058) remains the latest numerical study. No solver rerun, new measurements or changes to the H064 report or artwork.
+
+## H066
+
+**19 December 2026 · Second chapter review · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D038](DECISIONS.md#d038)–[D041](DECISIONS.md#d041), [D044](DECISIONS.md#d044)–[D046](DECISIONS.md#d046)**
+
+- **Arrival and selection** · The [draft](../paper/chapters/landing_response.pdf) uses the level descent datum even for tilted approaches. On 998 complete mixed arrivals C20D10 had a median paired advantage of 0.91 N over C25D25. Distinguished the two bootstrap procedures and checked the reaction screen with rotated feet. Removing only that screen raised the C20D10 count from 621 to 690 of 1,000 while C25D25 remained at 643.
+- **Peak reversal** · The governing rigid peak moved to the first cycle between 91.60° and 91.65°. In 18 of the 19 regular cases of amplification at 80 ms, both peaks fell relative to immediate cutoff. The rigid peak fell further. [Table 5.6](../paper/chapters/contact_state.tex) contrasts one such case with the exception at S13_P90. [Appendix A](../paper/chapters/reaction_orders.tex) repeats the state attribution for eight orders with strictly positive guide reaction at all five starts on both grids. The signs and ranking by magnitude agree with Table 5.4.
+- **Checks** · Ran [check_comparisons.py](../paper/chapters/check_comparisons.py) against the unchanged data tree at 8f57180 and checked both bootstrap calculations separately. Corrected the appendix heading after inspecting the first render. Both [builds](../paper/chapters/README.md#build-and-compare) compiled cleanly. All 23 page renders matched, with eight citations, eight numbered equations, ten tables and eleven figures.
+- **Next** · Review Tables 5.5–5.6 and A.1 together with Sections 5.6–5.8 before integration. [H058](#h058) remains the numerical endpoint. No solver rerun, hardware validation or change to the figures or progress report.
+
+## H067
+
+**19 December 2026 · Chapter criteria and joint settings · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D039](DECISIONS.md#d039)–[D041](DECISIONS.md#d041), [D045](DECISIONS.md#d045)–[D046](DECISIONS.md#d046)**
+
+- **Criteria** · [Section 5.6.3](../paper/chapters/contact_state.tex) and [Appendix A](../paper/chapters/reaction_orders.tex) distinguish 16 positive initial reactions from ten strictly positive 40 s histories at 91.5°. Both grids retain eight of 24 orders. Table 5.4 counts individual contrasts. The phase sweep has 41 higher passive peaks and 37 samples that meet the two-grid amplification criterion.
+- **Joint settings** · Of the 72 [mass and stiffness pairs](../data/rail_sensitivity/factors/matrix.csv), six rigid stops excluded 18 pairs already counted in the overall 36. Among the 54 completed pairs, 18 exceeded the design compression limit and 36 exceeded the force limit. Clarified attitude, speed matching and the unrounded inputs to the 0.727 N difference.
+- **Checks and next step** · Ran the [archive checks](../paper/chapters/check_comparisons.py) against the data tree at 8f57180. Adjusted paragraph lengths to preserve figure, table and equation pages. Both [clean builds](../paper/chapters/README.md#build-and-compare) matched on all 23 rendered pages. Review Sections 5.2 and 5.6 before integration. [H058](#h058) remains the scientific endpoint. No solver rerun, hardware validation or change to the plots or progress report.
+
 ## H068
 
 **20 December 2026 · Assignment handling · [Issue #27](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/27) · [D048](DECISIONS.md#d048)**
 
 - **Outcome** · Following [H060](#h060), removed the assignment from the Git index and added a [single-path exclusion](../.gitignore). The [requirements map](REQUIREMENTS.md) retains the original section numbers. Prior commits still contain the file.
 - **Checks and next step** · Checked the local file digest, ignore rule, tracked paths and documentation links. Literature and research outputs are unchanged. H061–H067 belong to the [chapter draft](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/30). Reconcile both handoffs before integration. [H058](#h058) remains the scientific endpoint.
+
+## H069
+
+**20 December 2026 · Chapter evidence and figure reproduction · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D045](DECISIONS.md#d045)–[D046](DECISIONS.md#d046)**
+
+- **Correction to [H054](#h054)** · Twelve rigid controls reached the leg stop in the [factor matrix](../data/rail_sensitivity/factors/matrix.csv), excluding 36 pairs. The [chapter checks](../paper/chapters/check_comparisons.py) now verify all three mounts per stop and the six stopped controls in the joint subset. The archive passed. In-memory changes to the task, mount and exclusion reason each failed as expected.
+- **Figures** · Added the missing parent directory for the two sensitivity scripts in the [rebuild guide](../pics/landing_figures/README.md#earlier-figures) and documented the [H038 font requirements](../simulation/heave_speed/README.md#implementation). A fresh rebuild matched 79 of 85 outputs byte for byte. Six XeLaTeX PDFs differed in timestamp metadata. Their page streams, text, dimensions and 300 dpi renders matched.
+- **Handoff** · Reconciled the two draft histories, including [H060](#h060) and [H068](#h068), and checked the document links. Review the [chapter draft](../paper/chapters/README.md) against the latest base after the [workflow review](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/28). No manuscript, figure, report or archived result changed in this revision. No integrator rerun. [H058](#h058) remains the scientific endpoint.
+
+## H070
+
+**20 December 2026 · Chapter and report review · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [D033](DECISIONS.md#d033) · [D041](DECISIONS.md#d041)**
+
+- **Reproduction** · Split the numerical and plotting environments in the [controls](../simulation/rail_controls/README.md), [random rail](../simulation/rail_random/README.md), [selection](../simulation/rail_selection/README.md) and [sensitivity](../simulation/rail_sensitivity/README.md) guides. The E03 simulation and figure manifests record different NumPy versions. In fresh directories, the full E03 run reproduced 348 comparisons from 928 integrations. All ten output files, the stop table and three figure files matched byte for byte. Other studies received selected checks without full reruns.
+- **Evidence** · The [chapter checks](../paper/chapters/check_comparisons.py) now match H039 run IDs within their original batches. The [grid check](../data/heave_limits/tables/checks.csv) takes the maximum over three force measures. Recomputing peak force alone gave maximum changes of 0.00414% for 589 complete pairs and 0.00727% for 127 stopped pairs. Of 35 complete pairs with a higher passive peak, 34 met the two-grid criterion. All 34 peaked in the first contact episode and nine already showed an increase in the first cycle.
+- **Publications** · Distinguished fixed rail amplitude from fixed vertical speed and clarified the reaction test in the [report](progress_report/README.md). Enlarged labels on pages 7 and 9 and revised the [diagram](../pics/research_story/README.md). Local and portable renders matched on all 23 chapter and 18 report pages. Checked 31 figure PDFs and 249 inventory entries. The diagram rebuild changed PDF metadata but preserved its page stream and 300 dpi rendering.
+- **Next step** · Review Section 5.7 and report pages 14 and 16 in [PR #30](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/30) after the [workflow merge](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/28). The data archive and [H058](#h058) scientific endpoint stand. No new measurements or physical validation.
+
+## H071
+
+**20 December 2026 · Chapter and report comparison windows · [Issue #29](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/29) · [PR #30](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/30) · [D029](DECISIONS.md#d029), [D038](DECISIONS.md#d038)–[D042](DECISIONS.md#d042), [D046](DECISIONS.md#d046)**
+
+- **Evidence** · Recounted the [716 pairs](../data/heave_limits/tables/pairs.csv) on both grids for [Section 5.7](../paper/chapters/contact_state.tex) and [report pages 14–16](progress_report/README.md#check-the-evidence). Of 589 complete pairs, 35 had higher passive peaks. S19_P105 stayed within the guard. All 34 amplified cases peaked in the first episode and nine had higher first-cycle peaks. S16_P91.5 illustrates sustained contact. Of 52 inputs shared with [H039](#h039), 50 reused archived pairs and two were recomputed in [H055](#h055).
+- **Interpretation** · Four rigid stops excluded 12 [rotated-foot comparisons](../data/rail_sensitivity/geometry/exclusions.csv). Clarified which phases trigger the Figure 5.4 tension marker. [Appendix A](../paper/chapters/reaction_orders.tex) requires positive reaction at every sample of all five histories on both grids. Eight of 24 orders qualify. This check leaves the sign between samples unresolved.
+- **Checks and next step** · Ran the [comparison checks](../paper/chapters/check_comparisons.py) and verified 249 inventory entries. Shortened page 11 after the first build displaced its note. Fresh local and portable builds matched on all 23 chapter and 18 report pages. Checked internal links and package contents. Await student review before integration. [H058](#h058) remains the scientific endpoint. No solver rerun or hardware validation.

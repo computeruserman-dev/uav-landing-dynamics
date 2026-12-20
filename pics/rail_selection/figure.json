@@ -1,14 +1,30 @@
 {
-  "matplotlib": "3.9.4",
+  "matplotlib": "3.10.8",
   "sha256": {
     "mount_requirements.csv": "f8c5898b7f2bd2806cb343b347997c7eab49ea2eef76e18aad391bbab12dd247",
     "summary.csv": "442194e3bb30d47b8cc8936f7cbb3d7275bb31844fbbee628c3f40653a10796f",
     "pareto.csv": "54b086c1f7df7ee05c9ee545b6c8025c339c76cdae030d1136f25a91a706fe34"
   },
-  "script_sha256": "28b563e49da0582785158776d6a96b713f6ab4808a018696f413a751cad7f0d0",
+  "sources": {
+    "pics/rail_selection/plot.py": "d2ad3ac943537f57d217fbf1444f199759c07924080e2f46e712d544b3b1d265",
+    "config/rail_selection/limits.json": "dc15e582d669b8f5569395b006f8d720ce907c629cc204387928fc848ce880bb",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
+    "data/rail_selection/mount_requirements.csv": "f8c5898b7f2bd2806cb343b347997c7eab49ea2eef76e18aad391bbab12dd247",
+    "data/rail_selection/summary.csv": "442194e3bb30d47b8cc8936f7cbb3d7275bb31844fbbee628c3f40653a10796f",
+    "data/rail_selection/pareto.csv": "54b086c1f7df7ee05c9ee545b6c8025c339c76cdae030d1136f25a91a706fe34",
+    "data/rail_selection/inputs.json": "7ce74fbe3740c5332579a7603650242791d32d3b9e76f955558776b0dec8e63e"
+  },
+  "script_sha256": "d2ad3ac943537f57d217fbf1444f199759c07924080e2f46e712d544b3b1d265",
+  "font": "Times New Roman",
+  "dpi": 600,
+  "width_mm": 168,
+  "height_mm": 103,
+  "style_sha256": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+  "plates_sha256": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
   "config_sha256": "dc15e582d669b8f5569395b006f8d720ce907c629cc204387928fc848ce880bb",
   "outputs": {
-    "selection.pdf": "ce7fc21e65843e2310f2a11b923d5218a5ce6f0f092c70434927a010e6108fa7",
-    "selection.png": "534b217a8c017c29b2f13a13cd736da22842f9a16fb00293502276c7a3e69809"
+    "selection.pdf": "dfa2789ba6aeca81aacb86006cc84e73eb4284fbb03921c558f0771b4ae4d902",
+    "selection.png": "209b44d4880b757dc478874e8a211229c536190349d74938069c133dd3ecd37b"
   }
 }
