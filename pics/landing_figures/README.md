@@ -1,6 +1,6 @@
 # Landing figures
 
-The 33 research illustrations and four [single-column versions](../ieee_landing/README.md) use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of the 37 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
+The 45 PDFs contain 49 pages with embedded Times New Roman. The 40 preview images cover the 33 original illustrations, four [single-column versions](../ieee_landing/README.md), two [guide plots](../guide_capacity/README.md) and one [leg stiffness plot](../leg_reversal/README.md). The [thesis figures](../thesis/README.md) add nine vector-only pages in seven PDFs. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
 
 ## Eleven plates for Chapters 4 and 5
 
@@ -53,7 +53,7 @@ done
 python3 -B pics/landing_figures/check.py
 ```
 
-The [checker](check.py) inspects every research PDF and matching preview. For the eleven plates it also checks physical width, vector content, resolution and the hashes of the current script, style and inputs. The numerical comparisons above used the archived rows and the earlier plots. No simulation rerun is needed for typography.
+The [checker](check.py) verifies fonts and selectable text on every page. It checks the seven vector-only PDFs and their renderers against the [thesis inventory](../../paper/thesis/SHA256SUMS), requires three pages in the thesis schematic sheet and rejects raster content in these PDFs. All other figures require a matching PNG per page, including the three named previews of the [original schematics](../x500_landing/landing_schematics.pdf). For the eleven plates it also checks physical width, vector content, resolution and the hashes of the current script, style and inputs. The numerical comparisons above used the archived rows and the earlier plots. No simulation rerun is needed for typography.
 
 ## Earlier figures
 

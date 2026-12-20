@@ -12,6 +12,12 @@ PRINT = {'rail_controls/reference', 'rail_controls/phase', 'rail_random/rail_ran
          'n4/map/map', 'n4/states/states', 'touchdown_restart/touchdown_restart',
          'ship_landing/ship_landing', 'heave_limits/limits', 'mount_heave/mount_heave'}
 SHEET = ('physical_model', 'free_bodies', 'rail_vehicle')
+# These figures ship only as vector PDFs. All other illustrations need previews.
+VECTOR_ONLY = {
+    'thesis/landing_schematics': 3,
+    'thesis/limits': 1, 'thesis/local': 1, 'thesis/phase': 1,
+    'thesis/restart': 1, 'thesis/selection': 1, 'thesis/states': 1,
+}
 
 
 def fonts(resources):
@@ -60,15 +66,33 @@ def check_sources(path):
         assert sha256((PICS.parent / source).read_bytes()).hexdigest() == digest, source
 
 
+def check_thesis_inventory():
+    """Check that every vector-only figure and its renderer match the thesis archive."""
+    manifest = PICS.parent / 'paper/thesis/SHA256SUMS'
+    hashes = {name: h for h, name in
+              (line.split('  ', 1) for line in manifest.read_text().splitlines())}
+    assets = [PICS / (key + '.pdf') for key in VECTOR_ONLY]
+    assets.extend(PICS / 'thesis' / (name + '.py') for name in ('rail', 'heave', 'restart'))
+    for path in assets:
+        name = path.relative_to(PICS.parent).as_posix()
+        assert sha256(path.read_bytes()).hexdigest() == hashes[name], name
+
+
 def check(path):
     pages = PdfReader(path).pages
     key = path.relative_to(PICS).with_suffix('').as_posix()
     names = SHEET if key == 'x500_landing/landing_schematics' else (path.stem,)
-    assert len(pages) == len(names), key
-    for page, name in zip(pages, names):
+    assert len(pages) == VECTOR_ONLY.get(key, len(names)), key
+    previews = []
+    for index, page in enumerate(pages):
         assert set(fonts(page['/Resources'])), key
         assert page.extract_text().strip(), key
-        with Image.open(path.with_name(name + '.png')) as png:
+        if key in VECTOR_ONLY:
+            assert not page.images, key
+            continue
+        preview = path.with_name(names[index] + '.png')
+        previews.append(preview)
+        with Image.open(preview) as png:
             if key in PRINT:
                 mm = float(page.mediabox.width) * 25.4 / 72
                 assert abs(mm - 168) < .01, (key, mm)
@@ -78,7 +102,7 @@ def check(path):
                 assert not page.images, key
                 check_sources(path)
             png.verify()
-    return len(pages)
+    return len(pages), previews
 
 
 if __name__ == '__main__':
@@ -86,7 +110,15 @@ if __name__ == '__main__':
         raise RuntimeError('Use Python with assertions enabled')
     files = sorted(PICS.rglob('*.pdf'))
     assert all((PICS / (name + '.pdf')).is_file() for name in PRINT)
-    count = sum(check(p) for p in files)
-    assert count == len(list(PICS.rglob('*.png')))
-    print(f'{len(files)} PDFs, {count} pages and matching PNGs. Times New Roman embedded.')
+    check_thesis_inventory()
+    count, previews = 0, []
+    for pdf in files:
+        pages, images = check(pdf)
+        count += pages
+        previews.extend(images)
+    found = set(PICS.rglob('*.png'))
+    assert len(previews) == len(set(previews)), 'Duplicate preview assignment'
+    assert found == set(previews), found.symmetric_difference(previews)
+    print(f'{len(files)} PDFs, {count} pages, {len(previews)} matching PNGs and '
+          f'{sum(VECTOR_ONLY.values())} vector-only pages. Times New Roman embedded.')
     print(f'{len(PRINT)} vector plates at 168 mm with 600 dpi previews and matching source hashes.')

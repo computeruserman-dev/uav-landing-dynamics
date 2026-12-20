@@ -2,6 +2,13 @@
 
 [Thesis](uav_landing.pdf) · [Technical supplement](technical_supplement.pdf) · [Build and evidence guide](README.md) · [Issue #33](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/33) · [D050](../../docs/DECISIONS.md#d050)
 
+## H076 · Review corrections
+
+- [Section IV-A](chapter4.tex), p. 5. The recurrence count covers all 394 integrations in the harmonic sweep, including the refinements. Of the 22 that failed the 8 s recurrence check, ten used 1 m/s and twelve used 1.5 m/s. See [moving](../../data/rail_controls/moving_runs.csv) and [stationary](../../data/rail_controls/stationary_runs.csv) records.
+- Section IV-D, p. 7. The 0.026 N and 0.017 N bounds are for C. The [pitch comparison](../../data/rail_frequency/pitch.csv#L42-L45) separates the rigid and spring-mounted columns.
+- [Supplement II](supplement.tex), p. 2. The center frequency in cycles per meter determines the angular wave number used in the appendix. The [replay](../../simulation/screen_audit/reproduce_table_vi.py#L228-L235) uses the bin center and the arrival position in meters.
+- [Code and data availability](uav_landing.tex), p. 14. [Supplement Table I](reaction_orders.tex) lists the eight orders with strictly positive sampled reactions and reports mean effects over both eight and 24 orders.
+
 ## H074 · Editorial revision
 
 The 63 notes refer to a 21-page proof. The [27-page H073 draft](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/b99a113a5b1c3e2f56ecd1c85458bbc177ca6636/paper/thesis/uav_landing.pdf) had already added the screening audit, matched thrust histories and leg controls. The 15-page thesis reports the central comparisons and the 6-page supplement gives the detailed checks. All figure and table numbers below refer to the new thesis unless marked as supplementary. No simulation input, archived result or classification changed in this revision.

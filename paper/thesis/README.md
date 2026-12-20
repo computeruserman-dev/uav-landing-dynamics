@@ -23,7 +23,7 @@ The working title belongs to this revision. The assignment and [requirements map
 
 The starting point was the editable six-section project from the 21-page layout proof. Its source PDF has SHA-256 `4c0c532b13ca02fc7c5e386cac5d00142aa8170e2c231c41f1fb55b463884585`. The extracted text matched the review input after removing whitespace (75,464 characters, SHA-256 `8a3fa3c306bff350b0577426b3b95a3fc021234d76b7a20e0c8e7f30543e0564`). The [earlier results chapters](../chapters/README.md) and their PDFs remain historical editions. [Reference 8](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/8f57180c55fbeb9eb160f22ced03139ef59aeea3/docs/research/rail_sensitivity/evidence.md) identifies the original archive. The new analyses are [versioned separately](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research).
 
-The [27-page H073 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/b99a113a5b1c3e2f56ecd1c85458bbc177ca6636/paper/thesis/uav_landing.pdf) added numerical controls after the original layout proof. The editorial revision retains those results and uses [new figure layouts](../../pics/thesis/README.md). It builds independently of the [separate figure proof](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/32). The thesis has ten figures, five tables, twelve numbered equations in the text and five in its appendix. The supplement has its own numbering. The archived file `table_vi.zip` reconstructs the current Table V. Its name and the short identifiers in the raw data retain their original meanings.
+The [27-page H073 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/b99a113a5b1c3e2f56ecd1c85458bbc177ca6636/paper/thesis/uav_landing.pdf) added numerical controls after the original layout proof. The editorial revision retains those results and uses [new figure layouts](../../pics/thesis/README.md). The [IEEE figure proof](../ieee_figures/README.md) remains a separate example with its own numbering and placement commands. The thesis has ten figures, five tables, twelve numbered equations in the text and five in its appendix. The supplement has its own numbering. The archived file `table_vi.zip` reconstructs the current Table V. Its name and the short identifiers in the raw data retain their original meanings.
 
 ## Reproduce the paper
 
@@ -52,6 +52,7 @@ Run from the root with assertions enabled. These checks read existing records. T
 ```sh
 set -eu
 shasum -a 256 -c paper/thesis/SHA256SUMS
+python3 -B pics/landing_figures/check.py
 python3 -B docs/dynamics/check_equations.py
 python3 -B docs/dynamics/check_carriers.py
 python3 -B docs/research/rail_cross_level/check_cross_level.py
@@ -62,4 +63,4 @@ python3 -B docs/research/leg_reversal/audit.py data/leg_reversal
 python3 -B paper/thesis/check_evidence.py
 ```
 
-The [thesis check](check_evidence.py) traverses both mixed-arrival archives and the crossed thrust records, checks the reaction example and the stiffness cases, and compares the printed data in thesis Tables II–V and supplement Tables II–III against the numerical files. The separate reproduction guides cover the [408 diagnostic integrations](../../simulation/screen_audit/README.md), [17,481 additional rail integrations including controls](../../simulation/guide_capacity/README.md) and [1,581 full heave integrations and independent checks](../../simulation/leg_reversal/README.md). Keep all reproduction outputs in fresh directories.
+See the [figure guide](../../pics/landing_figures/README.md#rebuild) for the preview and vector checks and the [thesis renderers](../../pics/thesis/README.md) for independent regeneration. The [thesis check](check_evidence.py) traverses both mixed-arrival archives and the crossed thrust records, checks the reaction example and the stiffness cases, and compares the printed data in thesis Tables II–V and supplement Tables II–III against the numerical files. The separate reproduction guides cover the [408 diagnostic integrations](../../simulation/screen_audit/README.md), [17,481 additional rail integrations including controls](../../simulation/guide_capacity/README.md) and [1,581 full heave integrations and independent checks](../../simulation/leg_reversal/README.md). Keep all reproduction outputs in fresh directories.

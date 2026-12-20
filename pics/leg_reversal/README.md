@@ -2,12 +2,12 @@
 
 [Two-column PDF](reversal.pdf) · [600 dpi PNG](reversal.png) · [Plot source](plot.py) · [Inputs](figure.json) · [Research and data](../../docs/research/leg_reversal/README.md)
 
-Use Python 3.12, Matplotlib 3.10.8, NumPy 2.5.5 and the installed Times New Roman family. The [shared style](../landing_figures/style.py) embeds TrueType fonts. The 181 × 132 mm vector plate uses ordinary text from 8.35 to 9.8 PDF points. Run from the repository root into a fresh directory.
+Use Python 3.12, Matplotlib 3.10.8, NumPy 2.5.5 and the installed Times New Roman family. The [shared style](../landing_figures/style.py) embeds TrueType fonts. The 181 × 132 mm vector plate uses ordinary text from 8.35 to 9.8 PDF points. Use the Agg backend to preserve the canvas dimensions on macOS. Run from the repository root into a fresh directory.
 
 ~~~sh
 set -eu
 work=$(mktemp -d)
-python3 -B pics/leg_reversal/plot.py data/leg_reversal "$work/figure"
+MPLBACKEND=Agg python3 -B pics/leg_reversal/plot.py data/leg_reversal "$work/figure"
 for file in reversal.pdf reversal.png figure.json
 do
     cmp "$work/figure/$file" "pics/leg_reversal/$file"

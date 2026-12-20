@@ -14,14 +14,14 @@ and \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee
 at revision \texttt{5dbee59} document the new runs in
 Sections~\ref{app:capacity} and~\ref{app:legs}.
 
-The file \texttt{arrival\_inputs.csv} lists one track seed
-per mixed arrival. In order of increasing frequency,
-draw 593 independent phases with Python's MT19937 generator
-initialized from this integer. In \texttt{frequency\_bins.csv},
-multiply each amplitude by $\exp[2\pi\mathrm{i}(u+\nu\ell_0)]$
-with uniform draw $u\in[0,1)$ and arrival position $\ell_0$.
-Apply the complex gains from the main paper's appendix, dividing the
-tabulated scaled pitch gain by $9.50\unit{m}$ to recover pitch.
+For each arrival, seed Python's MT19937 with the integer in
+\texttt{arrival\_inputs.csv}. Read the 593 bins in
+\texttt{frequency\_bins.csv} in ascending order. The center
+$\nu$ (\texttt{center\_cpm}) is in cycles per meter, so
+$\kappa=2\pi\nu$. At position $\ell_0$ in meters, multiply each
+amplitude by $\exp[2\pi\mathrm{i}(u+\nu\ell_0)]$ with an independent
+uniform draw $u\in[0,1)$. Apply the appendix gains and divide
+the scaled pitch gain by $9.50\unit{m}$.
 Join \texttt{paired\_results.csv} to the inputs by task and to
 \texttt{screen\_margins.csv} by model, task and mount. Every
 margin must be nonnegative. For example, an upward excursion
