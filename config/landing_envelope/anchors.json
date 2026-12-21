@@ -1,0 +1,14 @@
+{
+  "pilot_bases": ["stationary","rail_pitch","rail","vessel_pitch","vessel"],
+  "pilot_V": [0.05,0.1], "pilot_ms": [0,15.6,80],
+  "pilot_phase": 91.5, "pilot_mount": "C25D10",
+  "L01": ["rail_pitch",0.05,0], "L02": ["rail_pitch",0.05,15.6], "L03": ["rail_pitch",0.05,80],
+  "L04": ["rail_pitch",0.1,80], "L05": ["stationary",0.05,80],
+  "B01": ["stationary","rail_pitch"], "B02": ["vessel_pitch","vessel"],
+  "B03": 91.5, "B04": 90, "B05": "archive only",
+  "local_V": [0.04,0.045,0.05,0.055,0.06,0.07,0.08,0.09,0.1],
+  "local_ms": [60,70,75,80,85,90,100],
+  "local_deg": [85,90,91,91.5,92,93,95],
+  "withheld_V": [0.0525,0.0875,0.225], "withheld_ms": [67,83,117],
+  "withheld_deg": [37,88.7,92.4,184,302], "withheld_mounts": ["C25D10","C25D25"]
+}
