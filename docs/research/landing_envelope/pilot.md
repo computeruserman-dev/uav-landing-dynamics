@@ -37,6 +37,8 @@ Among all 30 pilot comparisons there were 23 reductions on both measures, five f
 
 ## Reproduction and cost
 
+Two additional clean runs of the archived solver, with one and three workers, produced identical anchor and pilot stage records. SHA-256 comparisons matched all 300 compressed attempts to the main study. Both independent integrations reproduced the audit CSV byte for byte.
+
 Run the [stage commands](../../../simulation/landing_envelope/README.md) for anchors and pilot, then use Python 3.9 with NumPy 2.0.2 and SciPy 1.13.1 for the independent check. The output CSV must be new.
 
 ```sh

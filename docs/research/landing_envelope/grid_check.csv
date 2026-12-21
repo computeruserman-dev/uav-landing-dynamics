@@ -1,0 +1,6 @@
+study,base,pairs,complete,first_grid_failures,reversals,after_separation,both_valid_refined,G1_class_changed,G_class_changed,peak_origin_changed,eligible_changed,relaxed_changed,p_returns_changed,r_returns_changed,cycle_sensitive_changed,p_P_max_shift,r_P_max_shift,G_max_shift,G1_max_shift
+regular,stationary,960,960,0,52,1,,,,,,,,,,,,,
+regular,rail_pitch,23040,23040,2,1215,14,22,0,0,0,0,0,0,0,0,3.0559181851685935e-08,1.1489539986087038e-08,1.4542300696973598e-07,1.260379924872268e-07
+regular,vessel_pitch,23040,23039,1,1062,1,23039,0,0,0,0,0,0,0,0,2.8169523602628033e-08,2.9409079616016243e-09,2.3426331097198272e-08,1.566249352435989e-08
+probe,rail_pitch,960,960,0,55,1,,,,,,,,,,,,,
+probe,vessel_pitch,960,960,0,38,0,960,0,0,0,0,0,0,0,0,2.0987485527257377e-08,2.7758062515204074e-09,2.0226330832429085e-08,1.0520963655835658e-08
