@@ -390,6 +390,14 @@ Extend [D051](#d051). Keep full-history screening common when changing the ranki
 
 Preserve the original definition of reversal. For alternative valley depths report the archive, observed first closures and common sample separately. Comparing [paired IDs](../data/mount_selection_loss/segmentation_changes.csv) revealed one re-entry between 50 and 100 µm. Count near ties separately from numerical convergence. Revisit the illustrative screen and phase set if measured guide constraints, thrust histories or carrier data become available.
 
+## D053
+
+**Adopted for the speed range comparison · 22 December 2026 · [H079](RESEARCH_LOG.md#h079) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Extend [D052](#d052) to one installation per carrier and thrust schedule. Intersect full-history eligibility across every required speed and phase before minimizing each mount's worst force. A compromise mount can miss first place at every single speed. Withhold a group if any pair is unresolved. Report agreement of the choices, equality of the two maxima and the [governing event](../data/speed_range_selection/governing_events.csv) separately.
+
+Use the same complete groups at every sampled upper speed. Hold the ten-speed candidate sets constant in a second comparison to check whether screening explains all changes. The [results](research/speed_range_selection/README.md) show differences even under this restriction. A different speed range, thrust schedule or measured guide capacity requires a new comparison. The sampled points establish no universal cutoff.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
