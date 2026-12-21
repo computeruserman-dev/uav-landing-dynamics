@@ -1,0 +1,4 @@
+study,status,reason,pair_id,arrival_id,base,mount,V,ms,phase,r_stop,p_stop,level,window,r_id,p_id
+four,numerical_unresolved,p_grazing,p5ef7bcba3d32200124,a40189e95231f2daa0d,vessel_pitch,C25D25,1.0,200.0,75.0,,,4,39.999998135847434,b6e266119396114687,78e395cbc870858b5c
+regular,numerical_unresolved,p_grazing,p5ef7bcba3d32200124,a40189e95231f2daa0d,vessel_pitch,C25D25,1.0,200.0,75.0,,,4,39.999998135847434,b6e266119396114687,78e395cbc870858b5c
+midpoint,numerical_unresolved,p_grazing,p91e0744340d130cae0,a64c68f39ac7ca3cb3b,rail_pitch,C20D10,0.3,125.0,195.0,,,5,16,1139e664e15929d333,236bc06cf12e5d5371
