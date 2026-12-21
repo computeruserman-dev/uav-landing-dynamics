@@ -382,6 +382,14 @@ Retain [D039](#d039) and [D040](#d040) for the separate prescribed-heave compari
 
 Hold hardware fixed across carriers. Keep [screening](research/landing_envelope/README.md#what-changes-in-an-engineering-decision) separate from the mechanical stop and reserve joint rankings for complete twelve-way comparisons. Preserve the unweighted regular matrix and the [older cohorts](research/landing_envelope/legacy.md) separately. The two unresolved near-contact cases, incomplete prediction on withheld inputs and [measurement gaps](research/landing_envelope/applicability.csv) preclude a continuous operating boundary or a service frequency. Revisit these choices with calibrated leg, guide, thrust and motion histories. D050 and H076 remain in the [preceding review](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34).
 
+## D052
+
+**Adopted for the selection comparison · 22 December 2026 · [H078](RESEARCH_LOG.md#h078) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Extend [D051](#d051). Keep full-history screening common when changing the ranking metric. Evaluate both choices by their actual full peak. For known carrier, speed and thrust duration with unknown phase, require the same hardware to pass every sampled phase before minimizing its worst peak. Report individual arrival choices separately. The [phase comparison](research/mount_selection_loss/README.md#e2--fixing-hardware-before-phase-is-known) shows why the two maxima may occur at different phases.
+
+Preserve the original definition of reversal. For alternative valley depths report the archive, observed first closures and common sample separately. Comparing [paired IDs](../data/mount_selection_loss/segmentation_changes.csv) revealed one re-entry between 50 and 100 µm. Count near ties separately from numerical convergence. Revisit the illustrative screen and phase set if measured guide constraints, thrust histories or carrier data become available.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

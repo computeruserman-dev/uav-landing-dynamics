@@ -2,16 +2,16 @@
 
 [Thesis, 16 pages](uav_landing.pdf) · [Technical supplement, 14 pages](technical_supplement.pdf) · [Editable offline sources](uav_landing_sources.zip) · [Claim register](../../docs/research/mount_selection_loss/claims.csv) · [Figure sources](../../pics/mount_selection_loss/README.md)
 
-The H078 review draft retains the title and unsigned byline of [H077](../landing_envelope/README.md). These simulations use prescribed inputs and illustrative limits. No joint X500 measurements of actual thrust and closing speed establish a service frequency.
+The H078 review draft retains the title and unsigned byline of [H077](../landing_envelope/README.md). These simulations use prescribed inputs and illustrative limits. The project lacks joint X500 records of actual thrust and closing speed. The simulations give no service frequency.
 
 ## Changes for review
 
 | Location | Comparison and evidence |
 |---|---|
 | Abstract, I–III | Distinguish a known arrival from one fixed installation over 24 phases. Define the first compression, first contact episode and full window separately. |
-| IV and V-A–C | Keep the historical sampled peaks in Table II and report the refined timing separately. Compare pitch at fixed vessel heave. Keep 998 joint completions distinct from the 1,000 mixed arrivals planned for Table V. Its historical [replay archive](../../data/screen_audit/table_vi.zip) retains its filename. |
+| IV and V-A–C | Keep the historical sampled peaks in Table II and report the refined timing separately. Compare pitch at fixed vessel heave. Keep 998 joint completions distinct from the 1,000 mixed arrivals planned for Table V. Its historical [replay archive](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/ed2a0855ba7c154a9c8e94cacd2094801a5f95f3/data/screen_audit/table_vi.zip) retains its filename. |
 | V-D–F, Figs. 8–10 and Table VI | Distinguish 2,329 reversals in 47,039 resolved pairs from total amplification. Report the signed [restart effects](../../data/mount_selection_loss/mechanism_contrasts.csv) and check net storage and local release in the [L03 energy interval](../../data/mount_selection_loss/energy_interval_check.csv). |
-| V-G–H, Fig. 11, Table VII and VI Conclusions | The two choices differ in 2,452 of 3,919 complete [known arrivals](../../data/mount_selection_loss/loss_summary.csv) and 96 of 159 [moving scenarios](../../data/mount_selection_loss/fixed_summary.csv) with fixed hardware. Median excess peak forces, including zeros, are 4.60 N and 3.67 N respectively. The rail illustration was selected after the sweep. Its two maxima occur at different phases. |
+| V-G and V-H, Fig. 11, Table VII and Section VI | The two choices differ in 2,452 of 3,919 complete [known arrivals](../../data/mount_selection_loss/loss_summary.csv) and 96 of 159 [moving scenarios](../../data/mount_selection_loss/fixed_summary.csv) with fixed hardware. Median excess peak forces, including zeros, are 4.60 N and 3.67 N respectively. The rail illustration was selected after the sweep. Its two maxima occur at different phases. |
 | Supplement VIII | Tables IV–X and Figs. 9–10 cover near ties, merging with censored cycles, phase extrema, the [288 rail pairs](../../data/mount_selection_loss/rail_case_phase.csv), replay events and [coverage](../../data/mount_selection_loss/fixed_mount_coverage.csv). One vessel pair remains unresolved. |
 
 ## Rebuild and verify
