@@ -374,6 +374,14 @@ The student designated the IEEE Transactions LaTeX template for the formal manus
 
 Scaling a 168 mm plate to one column would reduce a 7.5 pt label to 3.95 pt. The [proposed placements](../paper/ieee_figures/README.md) use four plots drawn at column width and seven spanning both columns. The 8 pt target for ordinary plot text is a project choice. Preserve the [chapter edition](../paper/chapters/README.md) and [progress report](progress_report/README.md). Recheck float order, captions and numbering with the full text.
 
+## D051
+
+**Adopted for this study · 21 December 2026 · [H077](RESEARCH_LOG.md#h077) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Retain [D039](#d039) and [D040](#d040) for the separate prescribed-heave comparisons. For the expanded [carrier and stationary tests](research/landing_envelope/protocol.md), rank the whole-window force after checking both time levels. Report first-cycle and first-episode results separately. Count a reversal only across both sides of the ±0.5% band. Label later compressions by contact episode and cycle, with a separate [shallow-valley diagnostic](research/landing_envelope/grid.md). A third compression and returns can also govern. The accepted full-window peak is invariant to merging shallow valleys, while the inferred first-cycle relief need not be.
+
+Hold hardware fixed across carriers. Keep [screening](research/landing_envelope/README.md#what-changes-in-an-engineering-decision) separate from the mechanical stop and reserve joint rankings for complete twelve-way comparisons. Preserve the unweighted regular matrix and the [older cohorts](research/landing_envelope/legacy.md) separately. The two unresolved near-contact cases, incomplete prediction on withheld inputs and [measurement gaps](research/landing_envelope/applicability.csv) preclude a continuous operating boundary or a service frequency. Revisit these choices with calibrated leg, guide, thrust and motion histories. D050 and H076 remain in the [preceding review](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34).
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

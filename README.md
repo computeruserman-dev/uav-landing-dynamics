@@ -1,8 +1,10 @@
 # UAV landing dynamics
 
-*Bachelor's thesis in progress · Working title “Dynamic Modeling and Response Analysis of UAV Landings on a Moving and Vibrating Platform”*
+*Bachelor's thesis in progress · Provisional title “Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles”*
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
+
+[Revised thesis (PDF)](paper/landing_envelope/uav_landing.pdf) · [Technical supplement](paper/landing_envelope/technical_supplement.pdf) · [Portable sources and dependency](paper/landing_envelope/README.md) · [Landing envelope](docs/research/landing_envelope/README.md)
 
 [Chapters 4 and 5 (PDF)](paper/chapters/landing_response.pdf) · [Thesis sources and evidence](paper/chapters/README.md) · [Progress report through H058 (PDF)](docs/progress_report/landing_progress.pdf) · [LaTeX and page sources](docs/progress_report/README.md) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
@@ -29,6 +31,10 @@ In case C, force peaked **16.5 ms** after touchdown. The pad reached maximum com
 [Response curves (PDF)](pics/rail_pilot/rail_response.pdf) · [Source rows A, B0 and C0](data/rail_pilot/runs.csv) with `grid=fine` and `planned_cycles=20`
 
 ## 2. Landing studies
+
+### Landing envelope
+
+The [matched comparison](docs/research/landing_envelope/README.md) extends the test to slower approaches and different thrust durations. Of 47,040 regular pairs, 47,039 had a resolved ranking. In 2,329 a first-cycle reduction became an increase over the full window. All those reversals passed the illustrative limits on both sides. See [Figs. 8 and 9](pics/landing_envelope/README.md), the [data](data/landing_envelope/) and [independent checks](docs/research/landing_envelope/audit.md). The [runner](simulation/landing_envelope/README.md) keeps regular phases, targeted examples, controls and held-out checks separate.
 
 ### Rail studies
 
@@ -134,6 +140,6 @@ Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The aud
 
 [Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The [numerical stage](docs/research/n4/README.md) is complete within the sampled conditions. The [results chapters](paper/chapters/README.md) are drafted for review. Integration with the full thesis and experimental validation remain open.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The [numerical stage](docs/research/n4/README.md) is complete within the sampled conditions. The [historical chapters](paper/chapters/README.md) remain available. The [revised edition](paper/landing_envelope/README.md) applies an incremental change to the manuscript in [PR #34](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34) in an isolated copy. Main-branch integration and experimental validation remain open.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.
