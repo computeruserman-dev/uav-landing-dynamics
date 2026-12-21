@@ -1,0 +1,10 @@
+base,layer,planned,evaluated,complete,usable,exclusions
+stationary,pair,960,960,960,960,0
+stationary,arrival,80,80,80,80,0
+rail_pitch,pair,23040,23040,23040,23040,0
+rail_pitch,arrival,1920,1920,1920,1920,0
+vessel_pitch,pair,23040,23040,23039,23039,1
+vessel_pitch,arrival,1920,1920,1919,1919,1
+stationary,fixed,80,80,80,80,0
+rail_pitch,fixed,80,80,80,80,0
+vessel_pitch,fixed,80,80,79,79,1
