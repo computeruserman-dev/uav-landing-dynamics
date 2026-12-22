@@ -1,0 +1,79 @@
+--- a/paper/thesis/check_build.py
++++ b/paper/thesis/check_build.py
+@@ -20 +20 @@
+-    pages, figures, tables, equations, sections = (17, 12, 7, 17, 1) if main else (16, 10, 13, 0, 8)
++    pages, figures, tables, equations, sections = (17, 13, 7, 17, 1) if main else (16, 10, 13, 0, 8)
+@@ -27,4 +27,4 @@
+-        "fig:geometry": "1", "fig:vehicle": "2", "fig:forces": "3",
+-        "fig:railpulse": "4", "fig:railphase": "5", "fig:railspace": "6",
+-        "fig:railholdout": "7", "fig:speeddecay": "8", "fig:contacthistory": "11",
+-        "fig:selectionloss": "9", "tab:cost": "VI",
++        "fig:approaches": "1", "fig:geometry": "2", "fig:vehicle": "3", "fig:forces": "4",
++        "fig:railpulse": "5", "fig:railphase": "6", "fig:railspace": "7",
++        "fig:railholdout": "8", "fig:speeddecay": "9", "fig:contacthistory": "12",
++        "fig:selectionloss": "10", "tab:cost": "VI",
+@@ -32,2 +32,2 @@
+-        "sec:criterion": "III-E", "fig:speedrange": "10",
+-        "fig:states": "12", "tab:slow": "VII", "tab:inputs": "I", "tab:railreference": "II",
++        "sec:criterion": "III-E", "fig:speedrange": "11",
++        "fig:states": "13", "tab:slow": "VII", "tab:inputs": "I", "tab:railreference": "II",
+@@ -103,0 +104,5 @@
++        assert r"\newlabel{fig:approaches}{{1}{1}" in aux
++        assert r"\newlabel{sec:intro}{{I}{1}" in aux
++        first = " ".join(text[0].split())
++        assert "Dashed paths illustrate approaches" in first and "(b) a ship deck" in first
++        assert ("goto", "figure.1") in links
+--- a/paper/thesis/introduction.tex
++++ b/paper/thesis/introduction.tex
+@@ -0,0 +1,8 @@
++\begin{figure*}[!b]
++\centering
++\includegraphics[width=\linewidth]{\LandingRoot landing_design/approaches.pdf}
++\caption{Dashed paths illustrate approaches to a pad on (a) a train roof
++and (b) a ship deck. The model covers vertical descent after alignment.}
++\label{fig:approaches}
++\end{figure*}
++\Needspace{6\baselineskip}
+@@ -3,2 +11,3 @@
+-\IEEEPARstart{A}{s} the feet of a descending multirotor meet a
+-landing pad on a railcar, they push the pad toward the carbody.
++\IEEEPARstart{W}{hen} a multirotor lands on a train or ship,
++its feet push the landing pad toward the roof or deck
++(Fig.~\ref{fig:approaches}).
+@@ -11,0 +21 @@
++\PhysicalDiagram
+--- a/paper/thesis/package.py
++++ b/paper/thesis/package.py
+@@ -28 +28,2 @@
+-    assert len(files) == 22 and len(assets) == 20
++    assert len(files) == 22 and len(assets) == 21
++    assert "pics/landing_design/approaches.pdf" in assets
+--- a/paper/thesis/portable.md
++++ b/paper/thesis/portable.md
+@@ -3 +3 @@
+-Extract the whole directory. Compile the thesis and its technical supplement separately with pdfLaTeX. Use TeX Live with IEEEtran and the packages in `layout.tex`. Build from the extracted directory.
++Extract the whole directory. Compile the thesis and its technical supplement separately with pdfLaTeX. Use TeX Live with IEEEtran, stfloats and the packages in `layout.tex`. Build from the extracted directory.
+@@ -11 +11 @@
+-This v6 draft uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 22 TeX sources together and all 20 vector PDFs in their subdirectories under `pics/`. The first three diagrams use separate pages of one PDF. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
++This v6 draft uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 22 TeX sources together and all 21 figure PDFs in their subdirectories under `pics/`. Figure 1 pairs the supplied train and ship illustrations in a single PDF with vector panel labels. Figures 2, 3 and 4 use pages 1, 3 and 2 of the schematic collection, respectively. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
+@@ -18 +18 @@
+-- [Rigid and passive comparisons](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope) support thesis Figs. 8 and 11, Table VII and Section VII of the supplement. The prescribed-heave comparison remains a separate test. Figures in each document have their own numbering.
++- [Rigid and passive comparisons](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope) support thesis Figs. 9 and 12, Table VII and Section VII of the supplement. The prescribed-heave comparison remains a separate test. Figures in each document have their own numbering.
+@@ -20 +20 @@
+-- [Mount selection results](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/data/mount_selection_loss) and [analysis scripts](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/simulation/mount_selection_loss) support the updated mechanism checks, thesis Figs. 9 and 12 and Table VI, and Section VIII of the supplement. The files in this ZIP suffice for offline typesetting. Regenerate the values in 'findings.tex' using the verifier in the corresponding paper directory in the repository.
++- [Mount selection results](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/data/mount_selection_loss) and [analysis scripts](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/simulation/mount_selection_loss) support the updated mechanism checks, thesis Figs. 10 and 13 and Table VI, and Section VIII of the supplement. The files in this ZIP suffice for offline typesetting. Regenerate the values in 'findings.tex' using the verifier in the corresponding paper directory in the repository.
+@@ -22 +22 @@
+-- [Speed range decisions](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/data/speed_range_selection) and [analysis scripts](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/simulation/speed_range_selection) support thesis Section V-F and Fig. 10, and supplement Tables XII and XIII. See the guide under paper/landing_design for the full reconstruction.
++- [Speed range decisions](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/data/speed_range_selection) and [analysis scripts](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/simulation/speed_range_selection) support thesis Section V-F and Fig. 11, and supplement Tables XII and XIII. See the guide under paper/landing_design for the full reconstruction.
+--- a/paper/thesis/rail_design.tex
++++ b/paper/thesis/rail_design.tex
+@@ -42,0 +43 @@
++\LandingRailholdout
+@@ -86 +86,0 @@
+-\LandingRailholdout
+--- a/paper/thesis/uav_landing.tex
++++ b/paper/thesis/uav_landing.tex
+@@ -3,0 +4 @@
++\usepackage{stfloats}
+@@ -53 +53,0 @@
+-\PhysicalDiagram

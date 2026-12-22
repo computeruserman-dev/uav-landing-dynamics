@@ -1,5 +1,20 @@
 # Figures for the landing design comparison
 
+## Approach to the pad
+
+[Figure 1](approaches.pdf) · [Layout](approaches.tex) · [Train roof, panel (a)](train_approach.png) · [Ship deck, panel (b)](ship_approach.png)
+
+The two supplied illustrations show successive positions of a multirotor approaching a pad. The dashed paths are conceptual. The simulated descent begins after alignment. Both 1448 × 1086 PNGs retain their source pixels. The layout leaves out the same 70-pixel top margin of blank sky in each view, adds vector panel labels and separates the views with a fine rule. The [edition verifier](../../paper/landing_design/verify.py) compares the source pixels with both the combined PDF and the first page of the thesis.
+
+From this directory, run the following with pdfLaTeX, newtxtext and TikZ. The byte comparison used TeX Live 2026.
+
+~~~sh
+set -eu
+work=$(mktemp -d)
+pdflatex -output-directory="$work" -interaction=nonstopmode -halt-on-error approaches.tex
+cmp "$work/approaches.pdf" approaches.pdf
+~~~
+
 ## Geometry and rail suspension
 
 [Vector drawings](landing_schematics.pdf) · [Landing platform](landing_platform.tex) · [Rail suspension](rail_suspension.tex) · [Force balances](force_balances.tex) · [Shared linework](linework.tex) · [Build and checks](schematics.py)
@@ -12,7 +27,7 @@ The [H082 drawing](force_balances.tex) on manuscript page 4 uses heavy black arr
 
 ## Rebuild the three diagrams
 
-The collection retains the original asset order. Pages 1, 3 and 2 supply Figs. 1, 2 and 3 respectively. The builder fits each drawing uniformly to the original width and divides the remaining vertical space equally above and below. It checks page boxes, grayscale drawing commands, labels, embedded fonts and neutral gray rendering at 216 dpi for all three plates.
+The collection retains the original asset order. Pages 1, 3 and 2 supply Figs. 2, 3 and 4 respectively. The builder fits each drawing uniformly to the original width and divides the remaining vertical space equally above and below. It checks page boxes, grayscale drawing commands, labels, embedded fonts and neutral gray rendering at 216 dpi for all three plates.
 
 To regenerate the collection, run from the repository root with Git, pdfLaTeX, standalone, TikZ, newtx, NumPy, pypdf and pypdfium2. The byte comparison used TeX Live 2026 and pypdf 6.21.4. Different tool versions may emit different PDF encodings.
 
@@ -26,11 +41,11 @@ cmp "$work/new/landing_schematics.pdf" pics/landing_design/landing_schematics.pd
 
 ## Contact and load histories
 
-[Reference response, Fig. 4](reference.pdf) · [First compression and return, Fig. 9](mount_selection.pdf) · [Study guide](../../docs/research/landing_design/README.md)
+[Reference response, Fig. 5](reference.pdf) · [First compression and return, Fig. 10](mount_selection.pdf) · [Study guide](../../docs/research/landing_design/README.md)
 
 The [renderer](plot.py) reuses the [rail response](../rail_controls/plot.py) and [selection](../speed_range_selection/plot.py) routines and their input checks. It edits the legend and labels on the plot axes before saving new vector PDFs and 600 dpi previews. The [manifest](figure.json) records the source and output hashes and the render environment. Earlier figures remain available.
 
-In Fig. 4 the shaded interval starts when the last pair leaves and ends at recontact. The square at 1.66 mm comes from the 0.25 ms sample in [the trace](../../data/rail_controls/reference.csv). The caption distinguishes 1.68 mm interpolated at the refined peak. In Fig. 9(a), the inset at 17–22 ms gives the [accepted first peaks](../../data/mount_selection_loss/rail_case_replay_check.csv) at 0° on the two passive mounts. The shaded interval of complete separation belongs only to C25D10. The [last release and first return](../../data/mount_selection_loss/rail_case_events.csv) precede its 52.65 N peak. Panel (b) marks independent [maxima across phases](../../data/mount_selection_loss/rail_case_phase.csv). The [earlier figure guide](../speed_range_selection/README.md) identifies all four source populations and the unchanged upper-speed comparison.
+In Fig. 5 the shaded interval starts when the last pair leaves and ends at recontact. The square at 1.66 mm comes from the 0.25 ms sample in [the trace](../../data/rail_controls/reference.csv). The caption distinguishes 1.68 mm interpolated at the refined peak. In Fig. 10(a), the inset at 17–22 ms gives the [accepted first peaks](../../data/mount_selection_loss/rail_case_replay_check.csv) at 0° on the two passive mounts. The shaded interval of complete separation belongs only to C25D10. The [last release and first return](../../data/mount_selection_loss/rail_case_events.csv) precede its 52.65 N peak. Panel (b) marks independent [maxima across phases](../../data/mount_selection_loss/rail_case_phase.csv). The [earlier figure guide](../speed_range_selection/README.md) identifies all four source populations and the unchanged upper-speed comparison.
 
 Run from the project root. Replotting needs Matplotlib, NumPy, Pillow and the Times New Roman faces used by the shared style. Verification uses Pillow, pypdf and pypdfium2. The two commands can use separate Python environments. Exact output bytes depend on the fonts and rendering versions.
 

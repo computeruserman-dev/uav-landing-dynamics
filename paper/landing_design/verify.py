@@ -4,6 +4,8 @@ from collections import Counter
 import csv
 from hashlib import sha256
 from pathlib import Path
+from PIL import Image
+from pypdf import PdfReader
 import shutil
 import sys
 
@@ -11,6 +13,22 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from paper.mount_selection_loss.verify import MASTERS, build, check, run
+
+
+def check_approaches():
+    # Both originals must survive typesetting at native resolution and in reading order.
+    figures = ROOT / 'pics' / HERE.name
+    source, = PdfReader(figures / 'approaches.pdf').pages
+    first = PdfReader(HERE / 'uav_landing.pdf').pages[0]
+    for page in (source, first):
+        train, ship = page.images
+        for body, filename in ((train, 'train_approach.png'), (ship, 'ship_approach.png')):
+            with Image.open(figures / filename) as original:
+                assert body.image.size == original.size == (1448, 1086)
+                assert body.image.mode == original.mode == 'RGB'
+                assert body.image.tobytes() == original.tobytes(), filename
+    assert source.extract_text().split() == ['(a)', '(b)']
+    print('Verified both source images against the two-panel PDF and thesis page 1.')
 
 
 def check_resolutions(tree):
@@ -43,6 +61,7 @@ def prepare(work):
     # The three state equations now precede the transfer equations in the appendix.
     (source / 'contact_state.tex').rename(source / 'mechanisms.tex')
     run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h079.patch')
+    run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h082.patch')
     shutil.copyfile(HERE / 'design_claims.py', source / 'design_claims.py')
     # Replace only the isolated source asset after checking H079 and the three replacement plates.
     diagrams = tree / 'pics' / HERE.name
@@ -100,7 +119,8 @@ if __name__ == '__main__':
     target.mkdir()
     check(ROOT, 'paper/landing_design/SHA256SUMS')
     run(ROOT, sys.executable, '-B', 'pics/landing_design/verify.py')
+    check_approaches()
     checkout = prepare(target)
     compare_delivery(checkout, target)
     edition(checkout)
-    print('H082 drawings and H080 text checked against H079, the review register, both builds and the delivery.')
+    print('H083 introduction and prior revisions checked against H079, the review register, both builds and the delivery.')
