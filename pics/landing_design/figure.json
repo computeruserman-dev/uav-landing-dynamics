@@ -1,0 +1,35 @@
+{
+  "dpi": 600,
+  "font": "Times New Roman",
+  "inputs": {
+    "config/landing_envelope/design.json": "bc7ab3c3b075c181b0042acea8ad90d569414bf7c3fd6619232ac04b58f4fb22",
+    "data/mount_selection_loss/arrival_loss.csv": "1d09168e339977a9afa908716185dd09bcee85cfade8aee01a44ac5c67327469",
+    "data/mount_selection_loss/fixed_phase_selection.csv": "867417c37c7b18100e24478bcc07900eb98cb175367efe3f03ead0046e1a80c7",
+    "data/mount_selection_loss/rail_case_events.csv": "ddccf61ee739eec10831dbfe60ca6b7bf83c0b3930dbf29d2a066e02470a9bc3",
+    "data/mount_selection_loss/rail_case_mounts.csv": "e37a87628f48eddaf197f35e7cdca27eaaee103bb74f611cc94d72693ffe40be",
+    "data/mount_selection_loss/rail_case_phase.csv": "6a9925e713cb022e8ed8ddb194024c3cb43427d4882face8f7df7a09d88cf87c",
+    "data/mount_selection_loss/rail_case_replay_check.csv": "0dd35f26c8d81e1d3edcb7768a6a609ebd2be23a920309be80392514d062fe7d",
+    "data/mount_selection_loss/traces/P000_C15D10/nodes.csv": "a480c776b73d532de8a30d851ed922a852e7a2e134ee6bd7e6aeee11a1b6f67b",
+    "data/mount_selection_loss/traces/P000_C25D10/nodes.csv": "f91f6dc9d7c4dbac6c205daf82251ac88581c7eae81227d3ec5376ea3dc1fd25",
+    "data/rail_controls/moving_runs.csv": "abfd93ac5177cbbf65eecb11418f4815deaa00ca3603e8fe8bc85af0999e9350",
+    "data/rail_controls/reference.csv": "956057d48bd097a762d6de093060cfda36cecd784d3eed05afbda4646d68abd9",
+    "data/rail_controls/stationary_runs.csv": "020c83f075854015ee7ccb8eacfbf69dec5259d027cea8d1a6702fafa757a505",
+    "data/speed_range_selection/prefix_summary.csv": "940a4256e896b119580b6c6fc1b5b3a5b56a8b843a23ea96cccbdcebe56d2710",
+    "data/speed_range_selection/range_prefix.csv": "f005de3f7a7ed0d01813baa8271bb18ce511f831d8c61979ed67481f4528c705",
+    "pics/landing_design/plot.py": "fc828afb677f706f005551e081d2025efb2c057bc5b12c63094c1aa65a518228",
+    "pics/landing_envelope/plot.py": "f45455f562a4e9f3385670a19acd1378421c96a07eb004615b66831871fc32a0",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/rail_controls/plot.py": "17bd6c9c3880e5bd0e0ebcca19d8b7190acfcc275f55828b879b92ef5a472a6b",
+    "pics/speed_range_selection/plot.py": "a98d539e46d55fa3dc7bb89342b8a8ad227bd2dad8360769bde80334fe3e252d"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "outputs": {
+    "mount_selection.pdf": "bb81b3f2d62cbd6cdc01849f804719036599f5f88911a73775f9f8e4f07c690d",
+    "mount_selection.png": "44fd8b903dc2f138af374f23af2c25c96779426300f98e0fade63d9b18e4bb0b",
+    "reference.pdf": "75aa5d1027e34f9d2ee64bbc433628dbacb7bff9169ce88c024332a2a640f839",
+    "reference.png": "83558e1f33d79bcba061edb8a42843e3a386103f0b033d0881c1864e1012d0bb"
+  },
+  "python": "3.12.16"
+}
