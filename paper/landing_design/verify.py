@@ -44,7 +44,7 @@ def prepare(work):
     (source / 'contact_state.tex').rename(source / 'mechanisms.tex')
     run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h079.patch')
     shutil.copyfile(HERE / 'design_claims.py', source / 'design_claims.py')
-    # Replace only the isolated source asset after checking H079 and the original force plate.
+    # Replace only the isolated source asset after checking H079 and the three replacement plates.
     diagrams = tree / 'pics' / HERE.name
     collection = tree / 'pics/thesis/landing_schematics.pdf'
     run(tree, sys.executable, '-B', diagrams / 'schematics.py', collection)
@@ -103,4 +103,4 @@ if __name__ == '__main__':
     checkout = prepare(target)
     compare_delivery(checkout, target)
     edition(checkout)
-    print('H081 drawings and H080 text checked against H079, the review register, both builds and the delivery.')
+    print('H082 drawings and H080 text checked against H079, the review register, both builds and the delivery.')

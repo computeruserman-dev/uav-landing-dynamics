@@ -12,7 +12,15 @@ import pypdfium2 as pdfium
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = '61f21eaf33aed0b17fa8fbf16be21041dcbd62709ff08533fa0363e11384a720'
-PLATES = {0: 'landing_platform', 2: 'rail_suspension'}
+# In the archive the force diagram precedes the rail suspension.
+PLATES = ('landing_platform', 'force_balances', 'rail_suspension')
+LABELS = {
+    'landing_platform': ('Longitudinalview', 'Passivefeet', '2a=238.2mm', '2bf=241.6mm', 'h=228.6mm'),
+    'force_balances': ('Aircraft/pitchplane', 'Aircraft/rollplane', 'Pad/pitchplane', 'Onemasslesssupport',
+                       'N2+N3', 'N1+N4', 'N3+N4', 'N1+N2', '+θ', '+φ', 'mpg', 'MGθ', 'Fromairframe',
+                       'Compressionδi', 'Rate', 'Frompad'),
+    'rail_suspension': ('Urail,+x', 'u−−', 'u−+', 'u+−', 'u++', 'SecondaryK2,C2', 'PrimaryK1,C1'),
+}
 COLLECTION = 'landing_schematics.pdf'
 
 
@@ -21,9 +29,6 @@ def build(original, output):
     shutil.copyfile(HERE / 'linework.tex', output / 'linework.tex')
     writer = PdfWriter()
     for index, frame in enumerate(PdfReader(original).pages):
-        if index not in PLATES:
-            writer.add_page(frame)
-            continue
         name = PLATES[index]
         shutil.copyfile(HERE / (name + '.tex'), output / (name + '.tex'))
         subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', name + '.tex'],
@@ -47,8 +52,6 @@ def check(original, target):
     assert len(new.pages) == len(old.pages) == 3
     for i, page in enumerate(new.pages):
         assert page.mediabox == old.pages[i].mediabox
-        if i not in PLATES:
-            continue
         ops = {op for _, op in ContentStream(page.get_contents(), new).operations}
         assert {b'G', b'g'} <= ops
         assert not ops.intersection(b'rg RG k K cs CS sc SC scn SCN sh Do BI'.split())
@@ -57,16 +60,20 @@ def check(original, target):
             assert obj['/Subtype'] != '/Type3'
             assert any(key in obj['/FontDescriptor'] for key in ('/FontFile', '/FontFile2', '/FontFile3'))
         text = ''.join(normalize('NFKC', page.extract_text()).split())
-        expected = ('Longitudinalview', 'Passivefeet', '2a=238.2mm', '2bf=241.6mm', 'h=228.6mm') if i == 0 else (
-            'Urail,+x', 'u−−', 'u−+', 'u+−', 'u++', 'SecondaryK2,C2', 'PrimaryK1,C1')
-        assert all(s in text for s in expected), text
-    with pdfium.PdfDocument(str(original)) as a, pdfium.PdfDocument(str(target)) as b:
-        left = a[1].render(scale=3)
-        right = b[1].render(scale=3)
-        assert left.to_numpy().tobytes() == right.to_numpy().tobytes()
-        left.close()
-        right.close()
-    print('Verified grayscale plates 1 and 3, embedded fonts, labels, page sizes and unchanged force plate 2.')
+        assert all(label in text for label in LABELS[PLATES[i]]), text
+        if PLATES[i] == 'force_balances':
+            # The pitch-plane and pad diagrams share the same two pairs of feet.
+            for term in ('N2+N3', 'N1+N4', 'Ni'):
+                assert text.count(term) == 2, term
+    with pdfium.PdfDocument(str(target)) as doc:
+        for page in doc:
+            bitmap = page.render(scale=3)
+            pixels = bitmap.to_numpy()
+            assert (pixels[:, :, 0] == pixels[:, :, 1]).all()
+            assert (pixels[:, :, 1] == pixels[:, :, 2]).all()
+            bitmap.close()
+            page.close()
+    print('Verified three grayscale plates, embedded fonts, load labels and original page sizes.')
 
 
 if __name__ == '__main__':

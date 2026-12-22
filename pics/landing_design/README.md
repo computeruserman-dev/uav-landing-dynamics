@@ -2,13 +2,19 @@
 
 ## Geometry and rail suspension
 
-[Vector drawings](landing_schematics.pdf) · [Landing platform](landing_platform.tex) · [Rail suspension](rail_suspension.tex) · [Shared linework](linework.tex) · [Build and checks](schematics.py)
+[Vector drawings](landing_schematics.pdf) · [Landing platform](landing_platform.tex) · [Rail suspension](rail_suspension.tex) · [Force balances](force_balances.tex) · [Shared linework](linework.tex) · [Build and checks](schematics.py)
 
 The H081 plates use black outlines, gray fills and lighter dimension lines. Foot labels, spans, the downward gap, both suspension stages and the two signs on each axle follow the [v6 model](../../paper/landing_design/README.md). The motor, blade, guide and wheel details are schematic. The hatch marks the moving support surface.
 
-The three PDF pages remain in the original asset order. Page 1 supplies Fig. 1 and page 3 supplies Fig. 2. Page 2 retains the H076 force diagram for Fig. 3. The builder fits each new drawing uniformly to the original width and divides the remaining vertical space equally above and below. It checks the page boxes, grayscale drawing commands, labels, embedded fonts and the original force drawing at 216 dpi.
+## Force balances
 
-To regenerate the collection, run from the repository root with Git, pdfLaTeX, standalone, TikZ, newtx, pypdf and pypdfium2. The byte comparison used TeX Live 2026 and pypdf 6.21.4. Different tool versions may emit different PDF encodings.
+The [H082 drawing](force_balances.tex) on manuscript page 4 uses heavy black arrows for loads, lighter arrows for positive motion and fine lines for dimensions. In A and B, the fore and right pairs both include foot 1. Nose-up pitch is counterclockwise in A and right-side-down roll is clockwise in B. The corresponding pitch-plane loads act downward on the pad in C. Panel D isolates a compressed leg. Both end loads point inward. The caption describes the equal and opposite forces exerted by the leg on the airframe and pad.
+
+## Rebuild the three diagrams
+
+The collection retains the original asset order. Pages 1, 3 and 2 supply Figs. 1, 2 and 3 respectively. The builder fits each drawing uniformly to the original width and divides the remaining vertical space equally above and below. It checks page boxes, grayscale drawing commands, labels, embedded fonts and neutral gray rendering at 216 dpi for all three plates.
+
+To regenerate the collection, run from the repository root with Git, pdfLaTeX, standalone, TikZ, newtx, NumPy, pypdf and pypdfium2. The byte comparison used TeX Live 2026 and pypdf 6.21.4. Different tool versions may emit different PDF encodings.
 
 ~~~sh
 set -eu
