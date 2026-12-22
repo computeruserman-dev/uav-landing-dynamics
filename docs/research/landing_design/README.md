@@ -1,10 +1,12 @@
 # Evidence for the moving-pad design comparison
 
-[Thesis and supplement](../../../paper/landing_design/README.md) · [Review resolutions](review_resolution.csv) · [Numerical register](claims.csv) · [Updated plots](../../../pics/landing_design/README.md) · [Decision D053](../../DECISIONS.md#d053)
+[Thesis and supplement](../../../paper/landing_design/README.md) · [H084 review changes](revision.md) · [Sensitivity checks](selection_checks.md) · [Earlier review resolutions](review_resolution.csv) · [Numerical register](claims.csv) · [Updated plots](../../../pics/landing_design/README.md) · [Decision D054](../../DECISIONS.md#d054)
 
 ## Scope and reading order
 
-[H083](../../RESEARCH_LOG.md#h083) places the two supplied [approach illustrations](../../../pics/landing_design/README.md#approach-to-the-pad) in Fig. 1 on page 1. The paths provide context for the train and ship landings. The model begins after horizontal alignment. Figures 1–12 of H082 become Figs. 2–13 on the same pages. Supplement numbering and the numerical evidence are unchanged. Figure numbers in this guide refer to H083 unless an earlier edition is named.
+[H084](../../RESEARCH_LOG.md#h084) retains the primary design limits and the 24 nominal phases. The [review changes](revision.md) identify where the thesis distinguishes passive mount selection from reversal against rigid support. Added checks show how the speed distribution, one additional phase and an extra 0.03 mm of guide travel affect the decisions. The [effective potential](../../../pics/landing_design/README.md#mount-potential-in-the-supplement) uses the stroke from static equilibrium. The updated 18-page thesis and 16-page supplement use 2,406 registered values.
+
+[H083](../../RESEARCH_LOG.md#h083) places the two supplied [approach illustrations](../../../pics/landing_design/README.md#approach-to-the-pad) in Fig. 1 on page 1. The paths provide context for the train and ship landings. The model begins after horizontal alignment. Figures 1–12 of H082 become Figs. 2–13 on the same pages. Supplement numbering and the numerical evidence are unchanged. Figure numbers in this guide refer to H084 unless an earlier edition is named.
 
 H080 revises the presentation of [H079](../speed_range_selection/README.md) at [09ef891](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/09ef8917d5ffc741f22f4f8a2a4edda76bba2d2f). The original 16-page thesis matched SHA-256 `48fe72fd4a74222f02528d754f167bfacdfbcaefee587e54dd971fa3a6bb0694`. Its abstract opened with the twelve mounts and did not give a penalty median. The new opening identifies the vehicle, aircraft and mount. The study retains its simulated inputs and illustrative limits. The equations, solver, population and qualification rules are unchanged.
 
@@ -35,7 +37,7 @@ The [80 qualifying group and mount combinations](../../../data/speed_range_selec
 
 ## Editorial and build checks
 
-The review register uses the original page and item IDs. Appendix B of the supplied review brief matched 134 distinct IDs in order, with categories B 25, M 31, R 48 and T 30. There are 109 rewrites, 17 moves, seven merges, one deletion and no retained or blocked items. Check the source and location columns in the reconstructed tree. Examples include the opening in 01.01, the return in 01.02, the two stroke estimates in 06.07, the ship comparison in 08.05, the subgroup in 13.08 and 15.07, the threshold check in 14.02 and the redundant archive history in 16.05.
+The H080 review register uses the original page and item IDs. Appendix B of the supplied review brief matched 134 distinct IDs in order, with categories B 25, M 31, R 48 and T 30. There are 109 rewrites, 17 moves, seven merges, one deletion and no retained or blocked items. Check the source and location columns in the reconstructed tree. Examples include the opening in 01.01, the return in 01.02, the two stroke estimates in 06.07, the ship comparison in 08.05, the subgroup in 13.08 and 15.07, the threshold check in 14.02 and the redundant archive history in 16.05.
 
 - **III.** The step sizes now explain how a short flight can be misclassified. The elastic control checks the numerical implementation against an analytical result. It provides no physical calibration.
 - **IV.** The 1.66 mm sampled and 1.68 mm refined strokes at peak load belong in Fig. 5. The text compares about 1.7 mm with the later 17.37 mm at 65 ms, so the reader can see why the guide needs a separate travel check.

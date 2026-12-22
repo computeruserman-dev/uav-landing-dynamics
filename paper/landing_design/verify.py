@@ -52,7 +52,7 @@ def prepare(work):
     tree = work / 'source'
     (baseline / 'source').rename(tree)
     check(tree, 'paper/thesis/SHA256SUMS')
-    for folder in ('docs/research', 'pics'):
+    for folder in ('docs/research', 'pics', 'data'):
         study = Path(folder) / HERE.name
         shutil.copytree(ROOT / study, tree / study)
     source = tree / 'paper/thesis'
@@ -62,6 +62,7 @@ def prepare(work):
     (source / 'contact_state.tex').rename(source / 'mechanisms.tex')
     run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h079.patch')
     run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h082.patch')
+    run(tree, 'patch', '-p1', '-F', '0', '-t', '-i', HERE / 'h083.patch')
     shutil.copyfile(HERE / 'design_claims.py', source / 'design_claims.py')
     # Replace only the isolated source asset after checking H079 and the three replacement plates.
     diagrams = tree / 'pics' / HERE.name
@@ -120,7 +121,8 @@ if __name__ == '__main__':
     check(ROOT, 'paper/landing_design/SHA256SUMS')
     run(ROOT, sys.executable, '-B', 'pics/landing_design/verify.py')
     check_approaches()
+    run(ROOT, sys.executable, '-B', 'docs/research/landing_design/check_selection.py')
     checkout = prepare(target)
     compare_delivery(checkout, target)
     edition(checkout)
-    print('H083 introduction and prior revisions checked against H079, the review register, both builds and the delivery.')
+    print('H084 manuscript verified against the archived evidence, both builds and the delivery.')

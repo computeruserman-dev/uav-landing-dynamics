@@ -398,6 +398,14 @@ Extend [D052](#d052) to one installation per carrier and thrust schedule. Inters
 
 Use the same complete groups at every sampled upper speed. Hold the ten-speed candidate sets constant in a second comparison to check whether screening explains all changes. The [results](research/speed_range_selection/README.md) show differences even under this restriction. A different speed range, thrust schedule or measured guide capacity requires a new comparison. The sampled points establish no universal cutoff.
 
+## D054
+
+**Adopted for the v6 review · 22 December 2026 · [H084](RESEARCH_LOG.md#h084) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Retain [D052](#d052) and [D053](#d053) for the main results. Apply the same full-history screen before minimizing either peak. Keep all complete single-speed scenarios equally weighted, including agreements. Report the [extra 91.5° phase and 25.03 mm travel checks](research/landing_design/selection_checks.md) separately. Adding one phase changes individual winners on the vessel. The small travel change admits a different train mount even though the criteria still agree. Use measured constraints and actual arrival distributions before making hardware or service claims.
+
+Use effective mount potential for the quadratic term in Eq. (16). Stroke is measured from static equilibrium. Pad gravity cancels the linear preload term in the physical spring energy. The [L03 record](../data/mount_selection_loss/energy_interval_check.csv) separates the net rise from the fall after maximum stroke. Retain the historical field names, signed work terms and energy balance. Revisit this interpretation for a different preload or guide law.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

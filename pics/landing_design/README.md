@@ -56,3 +56,16 @@ python3 -B pics/landing_design/plot.py --out "$work/figures"
 python3 -B pics/landing_design/verify.py "$work/figures"
 for f in "$work/figures/"*; do cmp "$f" "pics/landing_design/$(basename "$f")"; done
 ```
+
+## Mount potential in the supplement
+
+[Supplement Fig. 7](restart_energy.pdf) · [Preview](restart_energy.png) · [Source](restart_energy.py) · [L03 energy interval](../../data/mount_selection_loss/energy_interval_check.csv)
+
+The label in panel (b) identifies the potential relative to static equilibrium. The script checks the archived quadratic term against the L03 stroke and distinguishes the change after maximum stroke from base work. The plotted bars and the [earlier figure](../landing_envelope/restart_energy.pdf) retain their original values. Use the shared plotting environment from the repository root. The byte comparison used Matplotlib 3.11.2, NumPy 2.5.3 and Pillow 12.3.0.
+
+```sh
+set -eu
+work=$(mktemp -d)
+python3 -B pics/landing_design/restart_energy.py --out "$work/energy"
+for ext in pdf png; do cmp "$work/energy/restart_energy.$ext" "pics/landing_design/restart_energy.$ext"; done
+```
