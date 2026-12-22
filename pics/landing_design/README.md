@@ -1,4 +1,24 @@
-# Contact and load histories in the design comparison
+# Figures for the landing design comparison
+
+## Geometry and rail suspension
+
+[Vector drawings](landing_schematics.pdf) · [Landing platform](landing_platform.tex) · [Rail suspension](rail_suspension.tex) · [Shared linework](linework.tex) · [Build and checks](schematics.py)
+
+The H081 plates use black outlines, gray fills and lighter dimension lines. Foot labels, spans, the downward gap, both suspension stages and the two signs on each axle follow the [v6 model](../../paper/landing_design/README.md). The motor, blade, guide and wheel details are schematic. The hatch marks the moving support surface.
+
+The three PDF pages remain in the original asset order. Page 1 supplies Fig. 1 and page 3 supplies Fig. 2. Page 2 retains the H076 force diagram for Fig. 3. The builder fits each new drawing uniformly to the original width and divides the remaining vertical space equally above and below. It checks the page boxes, grayscale drawing commands, labels, embedded fonts and the original force drawing at 216 dpi.
+
+To regenerate the collection, run from the repository root with Git, pdfLaTeX, standalone, TikZ, newtx, pypdf and pypdfium2. The byte comparison used TeX Live 2026 and pypdf 6.21.4. Different tool versions may emit different PDF encodings.
+
+~~~sh
+set -eu
+work=$(mktemp -d)
+git show 69ef222737423fbd46cee9e8a9b8d4e96c9fd114:pics/thesis/landing_schematics.pdf > "$work/original.pdf"
+python3 -B pics/landing_design/schematics.py "$work/original.pdf" --out "$work/new"
+cmp "$work/new/landing_schematics.pdf" pics/landing_design/landing_schematics.pdf
+~~~
+
+## Contact and load histories
 
 [Reference response, Fig. 4](reference.pdf) · [First compression and return, Fig. 9](mount_selection.pdf) · [Study guide](../../docs/research/landing_design/README.md)
 
