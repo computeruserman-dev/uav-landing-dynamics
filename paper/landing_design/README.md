@@ -1,0 +1,33 @@
+# Landing on a moving pad with a passive mount
+
+[Thesis v6, 17 pages](uav_landing.pdf) · [Technical supplement, 16 pages](technical_supplement.pdf) · [Offline LaTeX sources](uav_landing_sources.zip) · [Evidence and reading guide](../../docs/research/landing_design/README.md) · [Review record](../../docs/research/landing_design/review_resolution.csv) · [Figure sources](../../pics/landing_design/README.md)
+
+This H080 edition starts with the spring and damper between the pad and the carrier. Section IV asks why the reference pad lowers the force on the aircraft. Section V asks which mounts satisfy the installation limits, which of those give the lowest peak and whether the answer changes with the descent speeds the aircraft must cover. The title, unsigned byline, 10 pt class and line spacing follow [H079](../speed_range_selection/README.md). The PDF subject identifies the edition.
+
+## Edit and compile offline
+
+Extract the entire ZIP and follow its README in the extracted directory. It includes 22 editable TeX files, 20 vector PDFs, instructions and a SHA-256 manifest. The first three diagrams share a multipage file. A TeX installation with IEEEtran, pdfLaTeX and latexmk is sufficient for both documents. Rebuilding the numerical tables or changing a plotted curve also requires the repository sources.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+latexmk -pdf -interaction=nonstopmode -halt-on-error uav_landing.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error technical_supplement.tex
+```
+
+## Rebuild and verify
+
+For a full evidence check, use a checkout that contains the [H076 object](https://github.com/computeruserman-dev/uav-landing-dynamics/commit/69ef222737423fbd46cee9e8a9b8d4e96c9fd114). See the [baseline guide](../landing_envelope/README.md) for retrieval. Run from the repository root with Git, tar, patch, TeX Live, Python 3.10 or newer, NumPy, Pillow, pypdf and pypdfium2. Tests used TeX Live 2026 and Python 3.12.16. Keep assertions enabled and use a new destination outside the repository.
+
+```sh
+set -eu
+work=$(mktemp -d)
+git cat-file -e '69ef222737423fbd46cee9e8a9b8d4e96c9fd114^{commit}'
+shasum -a 256 -c paper/landing_design/SHA256SUMS
+python3 -B paper/landing_design/verify.py "$work/edition"
+```
+
+The [verifier](verify.py) checks the new figure inventory and calls the [H079 verifier](../speed_range_selection/verify.py) to build H076 through H079 in isolation. It verifies the inherited manifest and the v5 thesis hash before renaming `contact_state.tex` to `mechanisms.tex`. The [zero-context patch](h079.patch) requires this exact tree and runs with fuzz disabled. It moves the state equations to the appendix, reorders the comparison and mechanism sections, updates the supplement, and checks the revised numbering and captions. The [new calculations](design_claims.py) extend the existing generator. The verifier regenerates `findings.tex`, checks the [register](../../docs/research/landing_design/claims.csv) and checks the 134 original review IDs, categories, dispositions and file locations.
+
+The resulting editable copy is in `$work/edition/source/paper/thesis/`. Its inherited review notes describe earlier editions. The script compares the local build, the extracted ZIP build and the delivered PDFs for text, numbering, citations, bookmarks, link actions and 180 dpi page renders. It checks the archive against the edited sources. PDF metadata can vary between runs. To change the figures, follow the [plot instructions](../../pics/landing_design/README.md).
+
+[PR #36](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/36) retains the separate manuscript dependency in [PR #34](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34). Compare the eventual base against H076 and repeat the four revisions and full checks after integration. The ZIP compiles independently.
