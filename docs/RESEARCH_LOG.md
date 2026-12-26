@@ -641,3 +641,11 @@ Updated [AGENTS.md](../AGENTS.md#6-commits-and-research-artifacts) after the stu
 - **New evidence** · [Six conditions](research/ijass/README.md#targeted-checks-after-the-angular-comparison) added 20,736 pairs, all complete. At 25 mm the 360-angle choices agreed with those on 72 angles. The changed vessel P choice gave just 0.0180 N advantage over its original competitor. The largest independently refined rail stroke at sampled angles was 25.025889 mm.
 - **Checks** · Re-exported the new angles and repeated the reduction into a fresh directory. Files matched. [Independent analysis](research/ijass/check_refinement.py) verified 96 choices at both time levels, cross-checked the three coarser phase sets and combined 1,008 additional transient checks with the 72 earlier guide cases. Two [intermediate flags](../data/ijass/refinement/extra_retries.csv) required time refinement.
 - **Next step** · Use the [numerical archive](../data/ijass/README.md) for the revised article and its simulated re-review. The six conditions were selected after phase transfer. The primary denominator, withheld case and absence of empirical validation remain unchanged.
+
+## H088
+
+**26 December 2026 · Precision of historical bootstrap intervals · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37) · [D055](DECISIONS.md#d055)**
+
+- **Outcome** · Addressed [S3](research/ijass/round-1.md#corrections-to-check-in-a-journal-version) by measuring Monte Carlo variation at fixed inputs. Across 100 independent repetitions per method, the [standard deviations](../data/ijass/precision/endpoints.csv) of the 12 endpoints ranged from 0.033 to 0.209 N. The original 1,000 arrivals, four missing peaks and conditional eligibility comparison are unchanged.
+- **Checks** · [Extraction and resampling](../simulation/ijass/README.md#finite-resampling-check) from the pinned archive and from the portable inputs produced identical files. A separate sorted-sample interpolation matched the three known estimates and all 12 first-batch endpoints. The sample standard deviations also matched a standard-library calculation. The [manifest](../data/ijass/SHA256SUMS) covers 62 files.
+- **Next step** · Keep resampling noise distinct from physical uncertainty in the supplement. Complete the article build and obtain independent simulated decisions on the same package.

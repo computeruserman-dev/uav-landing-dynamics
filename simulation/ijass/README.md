@@ -27,6 +27,7 @@ python3 -B "$s/study.py" "$w/main" --workers 6
 python3 -B "$s/records.py" "$w/main" "$w/results/records"
 python3 -B "$s/decisions.py" "$w/results/records" "$w/results/decisions"
 python3 -B "$s/baseline.py" "$w/main" "$w/results/decisions" "$w/results/baseline"
+python3 -B "$s/resampling.py" "$w/results/precision"
 python3 -B "$s/examples.py" "$w/main" "$w/results/examples"
 python3 -B "$s/perturb.py" "$w/variants" "$w/results/controls" --workers 2
 python3 -B "$s/transient.py" "$w/results/transient.csv" --workers 2 --records "$w/results/records"
@@ -79,3 +80,9 @@ After refining the angles, use the independent transient solver to check the two
 python3 -B "$s/transient.py" "$w/results/refinement/transient.csv" --workers 6 --records "$w/results/records" --fine-comparison "$w/results/refinement/extra.csv.gz"
 python3 -B docs/research/ijass/check_refinement.py "$w/results" "$w/results/refinement/independent.csv"
 ```
+
+## Finite resampling check
+
+[resampling.py](resampling.py) checks the pinned Table VI archive from `69ef222`, extracts the three linearized mount peaks on aligned arrivals, and leaves all four missing values blank. To repeat the statistical calculation outside Git, add `--inputs data/ijass/precision/inputs.csv` to the command above. Compare all three outputs in [precision](../../data/ijass/precision/) after running it.
+
+For each of 100 batches, draw 1,000 bootstrap samples of size 1,000 with replacement, or 2,000 samples restricted to the three original withdrawal groups. Use identical indices across mounts in a batch. NumPy's PCG64 generators use children 0–99 and 100–199 of SeedSequence(37261226), respectively. Each mount's 95th percentile excludes missing peaks within the resample. Use linear interpolation at zero-based rank `(n-1)u` for a fraction `u` in both percentile steps. Report the sample standard deviation of each endpoint over batches with divisor 99. It estimates Monte Carlo noise for a single batch. The 100 batches do not enlarge the original sample. This separate precision check leaves the archived endpoints unchanged.
