@@ -1,0 +1,9 @@
+{
+  "archive": "8f57180c55fbeb9eb160f22ced03139ef59aeea3",
+  "absolute_bands": {"min_R_N": 0.05, "max_mm": 0.01},
+  "halvings": 2,
+  "interior_fractions": [0.25, 0.5, 0.75],
+  "weight_80ms": [0, 0.20, 0.25, 0.333, 0.5, 1],
+  "p95_draws": 1000,
+  "stratified_draws": 2000
+}

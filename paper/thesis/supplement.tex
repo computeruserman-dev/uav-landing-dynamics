@@ -1,0 +1,365 @@
+\section{Replaying the Rail Screen}\label{app:audit}
+
+\subsection*{From arrival to decision}
+Reference~\cite{Archive} identifies the original studies. The revision
+provides \href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/ed2a0855ba7c154a9c8e94cacd2094801a5f95f3/data/screen_audit/table_vi.zip}{\texttt{table\_vi.zip}}
+with a file index in \texttt{README.md}. After extraction, run
+\texttt{python3 reproduce\_table\_vi.py} with Python 3.9 or later.
+The standard-library check reconstructs the input at touchdown,
+checks grid pairs and rebuilds Table~V of the main paper. The
+\texttt{--intervals} option adds the bootstrap checks using NumPy.
+The archive includes signed events and extrema for both geometries.
+The \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research/guide_capacity}{matched thrust study}
+and \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research/leg_reversal}{leg stiffness study}
+at revision \texttt{5dbee59} document the new runs in
+Sections~\ref{app:capacity} and~\ref{app:legs}.
+
+For each arrival, seed Python's MT19937 with the integer in
+\texttt{arrival\_inputs.csv}. Read the 593 bins in
+\texttt{frequency\_bins.csv} in ascending order. The center
+$\nu$ (\texttt{center\_cpm}) is in cycles per meter, so
+$\kappa=2\pi\nu$. At position $\ell_0$ in meters, multiply each
+amplitude by $\exp[2\pi\mathrm{i}(u+\nu\ell_0)]$ with an independent
+uniform draw $u\in[0,1)$. Apply the appendix gains and divide
+the scaled pitch gain by $9.50\unit{m}$.
+Join \texttt{paired\_results.csv} to the inputs by task and to
+\texttt{screen\_margins.csv} by model, task and mount. Every
+margin must be nonnegative. For example, an upward excursion
+to $s=-18\unit{mm}$ leaves $2\unit{mm}$ of upward travel.
+
+\begin{table}[!tb]
+\centering
+\caption{Smallest margins among confirmed passes on the last two
+grids, before extra refinement. Each column can come from a
+different arrival. P and F denote preceding and final grids.
+Force and reaction are in N. Travel and leg margins are in mm.}
+\label{tab:margins}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Mount & Grid & Force & Leg & Down & Up & Reaction\\
+\midrule
+\multicolumn{7}{l}{Linearized feet}\\
+C20D10 & P & .0035 & .0045 & .0961 & 13.829 & .0478\\
+       & F & .0017 & .0042 & .0951 & 13.829 & .0478\\
+C25D25 & P & .0264 & .0143 & .0093 & 15.437 & 19.9274\\
+       & F & .0264 & .0114 & .0086 & 15.437 & 19.9271\\
+C20D50 & P & .1490 & .0272 & 7.8628 & 17.733 & 13.4242\\
+       & F & .1453 & .0252 & 7.8628 & 17.733 & 13.4209\\
+\midrule
+\multicolumn{7}{l}{Rotated feet}\\
+C20D10 & P & .1092 & .0246 & .2093 & 13.852 & .0251\\
+       & F & .1092 & .0246 & .2085 & 13.851 & .0251\\
+C25D25 & P & .0922 & .0057 & .0132 & 15.412 & 19.6521\\
+       & F & .0539 & .0035 & .0132 & 15.412 & 19.6521\\
+C20D50 & P & .1229 & .0016 & 7.9286 & 17.777 & 14.0180\\
+       & F & .1229 & .0016 & 7.9286 & 17.777 & 14.0180\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Event resolution in the mixed study}
+For the 16\,s mixed rail histories we grouped foot events within
+$10\unit{ns}$ of the first event of a group and compared the
+ordered groups between grids. A full return needs a sampled gap
+above $10\unit{nm}$ at all four feet simultaneously, with more
+than $10\unit{ns}$ from release to strike. A near-zero interior
+turn of a foot gap can prevent resolution. A verified stop must
+agree in type and event sequence on two grids, with stop times
+within $0.2\unit{ms}$ and energy residuals within 0.1\% of initial
+descent kinetic energy up to the limit. Neither unresolved nor
+stopped pairs enter the peak comparison.
+
+\subsection*{Thresholds and time steps}
+Across 2,996 complete linearized and 2,956 complete rotated pairs,
+no combined decision changed between the last two grids.
+In the linearized model, the C20D50 force on arrival 0484 and
+C25D25 compression on 0997 crossed their individual limits. Both
+already failed other tests. Table~\ref{tab:margins} illustrates why
+the actual margins matter even among passes.
+
+We replayed 34 combinations of geometry and arrival, each with
+four systems at the retained step and two further halvings. These
+408 diagnostic integrations cover 14 numerically unresolved blocks, 13
+boundary blocks and both geometries for the four reaction sign
+changes under rotation of the feet, with one overlap. We selected
+boundary cases when a final margin was no larger in magnitude than
+its last grid change. As a post hoc check we also examined $|\min R|\le0.05\unit{N}$
+or $|\max s-25\unit{mm}|\le0.01\unit{mm}$ as additional probes.
+All 39 decisions in the boundary blocks persisted.
+
+Within each step we checked stationary points of a cubic Hermite
+stroke and its implied reaction. We also evaluated interpolated
+foot gaps and rates at quarter, half and three-quarter steps.
+For C20D10 the refined minima on linearized arrival 0221 and rotated
+arrival 0899 were $+0.0474$ and $+0.0245\unit{N}$, respectively.
+On linearized arrival 0817, C25D25 reached $24.9914\unit{mm}$
+at $70.76\unit{ms}$. These probes test sensitivity to sampling.
+They give no rigorous bound on continuous extrema.
+
+\subsection*{Exclusions and diagnostic counts}
+The four original linearized exclusions involve brief apparent
+separations without a sampled open state. On 0313 the C20D10
+history failed the numerical check. On 0890 B failed it, excluding
+three pairs. Extra grids at 31.25 and $15.625\unit{\mu s}$ resolved
+all four. C20D10 exceeded the compression limit on 0313 and
+required tension on 0890. C25D25 and C20D50 passed on 0890.
+Including these diagnostic results would give counts of 693, 666
+and 647 in the order C25D25, C20D10 and C20D50. Varying only
+the four unknown outcomes in the original table bounds the
+C25D25 advantage between $26-2=24$ and $26+1=27$. This is a
+missing-outcome bound conditional on the accepted cases.
+
+With rotated feet the 12 pairs excluded by four rigid leg stops
+remain unranked. Of the other 32 exclusions, 29 involved short
+open intervals and three involved a gap turn. Further refinement
+resolved 26, giving diagnostic counts of 649, 626 and 581.
+On 0102 a rigid foot gap turned at $-3.39\unit{nm}$, inside the
+clearance tolerance. On 0118 the apparent $0.544\unit{\mu s}$
+opening lacked a confirming sample. These two rigid histories
+leave six pairs unresolved. Allowing for numerical exclusions alone
+gives an original advantage of 11 to 33 passes and a diagnostic
+range of 21 to 25. The file \texttt{exclusion\_reasons.csv}
+links each exclusion to the responsible history.
+
+\LandingWide{guide_capacity/capacity}{%
+Screening the same 1,000 mixed arrivals for different guide specifications.
+(a) Linearized and (b) rotated feet at 25\,mm of downward travel. Symbols locate the first tie with C25D25.
+(c), (d) Mount and count with the most confirmed passes at each combination of allowable tension and downward travel.
+The other limits are 200\,N total gear force, 20\,mm leg compression and 20\,mm upward travel.}{capacity}
+
+\section{Thrust Decay and Guide Capacity}\label{app:capacity}
+
+\subsection*{Changing the mix and changing the thrust}
+Let $w$ be the fraction of $80\unit{ms}$ arrivals, preserving the
+334 to 333 ratio of the shorter groups in Table~V of the main paper.
+The reweighted pass fraction for C25D25 minus that for C20D10 is
+\[
+ D(w)=w\,\frac{74}{333}-(1-w)\,\frac{48}{667}.
+\]
+The two fractions coincide at $w=0.2446$. At $w=0.20$, C20D10
+leads by 1.31 percentage points. These are weighted comparisons
+of different tracks and aircraft. They cannot determine the effect
+of changing thrust on a particular arrival.
+
+For a controlled comparison, we kept all other inputs of each
+arrival and replayed the two unassigned thrust histories, starting
+each ramp at the first strike of its own system. This adds 6,000
+pairs to the original 3,000 without creating new independent arrivals.
+Of 9,000 pairs, 8,970 completed and showed lower passive peaks on
+both grids. There were 29 numerical exclusions and one downward
+stop (C25D25 on 0256 with immediate cutoff).
+Table~\ref{tab:crossed} retains the original grid rules.
+
+\begin{table}[!b]
+\centering
+\caption{Confirmed passes out of the same 1,000 arrivals at each
+decay time, with linearized feet and 25 mm available. The last
+column drops only the reaction test for C20D10.}
+\label{tab:crossed}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$R\ge0$ at all samples} & Either sign\\
+\cmidrule(lr){2-4}
+Decay (ms) & C20D10 & C25D25 & C20D50 & C20D10\\
+\midrule
+0 & 560 & 473 & 427 & 561\\
+15.6 & 774 & 676 & 652 & 774\\
+80 & 617 & 863 & 820 & 880\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\LandingWide{guide_capacity/reaction}{%
+Matched rail arrivals with linearized feet. (a) Each thrust duration uses the same 1,000 inputs.
+(b) Gear force and (c) guide reaction on arrival 0590 for C20D10.
+Shading in (b) shows the first interval with all feet clear at 80\,ms decay.
+(d) Components at minimum reaction for the 79 original C20D10 arrivals that fail only the reaction test.
+Each point uses the instantaneous preload and spring contribution on the horizontal axis.}{reaction}
+
+The same mounts led on the 986 arrivals with all nine pairs
+complete. In a separate refinement of the new runs, C25D25 on
+0608 at $15.6\unit{ms}$ crossed the leg limit from 19.999764 to
+$20.000062\unit{mm}$ as the step fell from 250 to $62.5\unit{\mu s}$.
+This sensitivity concerns an added ramp. The original arrival in
+Table~V of the main paper keeps its assigned ramp. At
+$15.625\unit{\mu s}$ the compression was $20.000081\unit{mm}$.
+Among 25 numerical exclusions in the new runs, 22 resolved on
+additional refinement. On 0908 at $15.6\unit{ms}$, B remained
+unresolved even at $3.90625\unit{\mu s}$, with a fourth-foot
+gap turn at $-8.71\unit{nm}$. Including only the new
+diagnostics preserved the winners. One recovered pass offset the
+loss on 0608, leaving 676 C25D25 passes at $15.6\unit{ms}$.
+
+For C20D10 alone, 989 arrivals completed at all three durations.
+Extending decay from 0 to $80\unit{ms}$ lowered both peak gear force
+and maximum downward travel on every one, by medians of
+$15.52\unit{N}$ and $2.54\unit{mm}$. Maximum upward acceleration
+rose on 915 arrivals. Of the passes at immediate cutoff, 199 failed
+at $80\unit{ms}$. Every one of these losses arose solely from the
+reaction condition. Meanwhile 257 previously ineligible
+arrivals qualified, a net gain of 58 in the matched set. A longer ramp can relieve the legs while increasing
+the demand for restraint during rebound.
+
+\subsection*{How much tension changes the choice}
+For each bilateral history define the required tensile capacity
+$T_{\rm req}=\max(0,-\min R)$. At each downward allowance we
+retained histories meeting the other limits, then counted those
+whose demand did not exceed a trial capacity. This changes only
+the screen. Figure~\ref{fig:capacity} uses the original mixture.
+
+At $25\unit{mm}$ the 79 additional C20D10 passes all came from the
+$80\unit{ms}$ group. Their demands ranged from 0.132 to
+$16.907\unit{N}$. Ordered by demand, the 26th and 27th cases
+brought C20D10 level with C25D25 and then ahead at about 4.10 and
+$4.16\unit{N}$, respectively. The corresponding rotated-foot values
+were 3.08 and $3.09\unit{N}$. Two additional halvings preserved
+these comparisons to the precision shown. With only $20\unit{mm}$
+available, C20D50 led with 646 and 577 passes, respectively.
+These empirical breakpoints do not size a mechanical restraint.
+
+\LandingWide{leg_reversal/reversal}{%
+Prescribed heave at 1.25\,Hz, $U=0.93\,\mathrm{m/s}$ and $V=1\,\mathrm{m/s}$ with immediate cutoff.
+(a) Upward velocities and (b) compression rate for $2.5\,\mathrm{kN/m}$ per leg at $r=0.25$, $\zeta=0.10$ and $91.5^\circ$.
+Shading marks the second compression. The dotted line marks the force peak on the $31.25\,\mu\mathrm{s}$ grid.
+(c) Leg stiffness and rate controls at the same phase and mount. Restarts use the reference $\alpha_g$. Gray denotes $\pm0.5\%$.
+(d) Amplified pairs among eight stiffnesses at $\alpha_g=1/3\,\mathrm{s/m}$.
+Parentheses count the subset with positive sampled guide reaction.}{reversal}
+
+\subsection*{Timing and source of the demand}
+For the 79 linearized cases the minimum reaction occurred
+118.25--$129.00\unit{ms}$ after touchdown. The pad was above
+equilibrium and moving upward relative to the base in every case.
+At those instants $m_pg+K_ps$ was already negative in 61 cases.
+In the other 18 the damping term took the sum below zero. This
+decomposition holds the state fixed. Removing the damper would
+change the trajectory. In 78 cases all feet had already cleared the
+pad and contact had resumed. Arrival 0695 had yet to separate fully.
+
+Figure~\ref{fig:reaction} follows arrival 0590, the median demand.
+Full release came at $52.555\unit{ms}$ and the next strike at
+$82.06\unit{ms}$. At $124.5\unit{ms}$ the four legs together
+carried $34.01\unit{N}$, while the support resultant was
+$46.107-48.283-3.397=-5.573\unit{N}$. Compressive foot forces
+and a tensile demand on the guide can therefore coexist.
+
+\section{Relative Motion and Leg Stiffness}\label{app:legs}
+
+\subsection*{A second compression without a second strike}
+We repeated the $1.25\unit{Hz}$ heave comparison at $V=1\unit{m/s}$,
+$U=0.93\unit{m/s}$ and immediate cutoff. On the natural C25D10
+trajectory at $91.5\dg$ with $2{,}500\unit{N/m}$ per leg, the
+compression rate changed from negative to positive at
+$65.80\unit{ms}$ while compression was still $2.522\unit{mm}$.
+The relative motion equation in the main paper gave an acceleration of
+$+10.84\unit{m/s^2}$ at this minimum. At $105.875\unit{ms}$,
+the archived peak time, the pad and aircraft velocities were
+about $-0.324$ and $-0.344\unit{m/s}$ with upward positive.
+The legs were thus compressing at about $0.020\unit{m/s}$.
+The pad only began rising at $135.78\unit{ms}$
+(Fig.~\ref{fig:reversal}). Halving the step from 62.5 to
+$31.25\unit{\mu s}$ moved the peak one finer step earlier and
+left the rounded force unchanged.
+
+\subsection*{What varies with stiffness}
+At fixed $\alpha_g$, increasing $k_g$ raises both the elastic
+stiffness and the multiplier $k_g\alpha_g$ in the rate force.
+For natural approaches at fixed $\alpha_g$ across the eight
+stiffnesses in Fig.~\ref{fig:reversal}(c), the
+first-cycle reduction remained between 21.38 and 22.00\%.
+Whole-landing $G$ rose from $-3.69\%$ at $2{,}000\unit{N/m}$ to
+$+3.15\%$ at $5{,}000\unit{N/m}$. At $3{,}500\unit{N/m}$ the
+result was undecided ($+0.17\%$). Holding $k_g\alpha_g$ at the
+reference product instead gave a reduction of $0.93\%$ there.
+Holding this product fixes the rate coefficient at a given
+compression. The compression trajectory itself still changes.
+
+Starting the passive mount from B's touchdown state restored a
+$2.10\%$ reduction at the reference stiffness. At
+$2{,}000\unit{N/m}$ this restart still gave $G=-0.93\%$, but the
+guide demanded $0.54\unit{N}$ of tension. The reference restart
+does not settle the effect of other legs.
+
+We crossed eight stiffnesses with $r=0.22,0.25,0.26$,
+$\zeta=0.10,0.15,0.25$ and five phases from $90\dg$ to $93\dg$
+in $0.75\dg$ steps. All 360 pairs reduced the first-cycle force.
+The full peaks gave 313 reductions, 16 undecided comparisons and
+31 increases beyond the guard. The second compression governed
+all 31 increases. Only 18 had strictly positive sampled reaction.
+The three damping ratios gave 29, two and zero increases in
+120 pairs each. These are counts on a local grid.
+
+\subsection*{A local test for recompression}
+At the first compression maximum $x_1$, suppose that the guide
+contribution to relative acceleration and the damping coefficient
+keep their instantaneous values. With $u=\dot s$ define
+\[
+\begin{gathered}
+ a=g+(K_ps+C_pu)/m_p,\\
+ \omega_0^2=4k_g(1/m+1/m_p),\quad
+ \gamma=\omega_0^2\alpha_g x_1/2 .
+\end{gathered}
+\]
+While the force stays positive the approximation obeys
+$\ddot x+2\gamma\dot x+\omega_0^2x=a$. With zero initial
+compression rate and $\gamma<\omega_0$, the next minimum is
+\[
+ \widehat{x}_{\min}=\frac{a}{\omega_0^2}
+ -\left(x_1-\frac{a}{\omega_0^2}\right)
+ \exp\left(\frac{-\pi\gamma}{\sqrt{\omega_0^2-\gamma^2}}\right).
+\]
+A positive estimate predicts a second compression before release.
+The approximation needs the initial response up to $x_1$.
+Subsequent guide motion and changing damping can invalidate it.
+
+\newpage
+We tested this rule without fitting a threshold on 60 separate
+combinations of three stiffnesses (2,125, 3,250 and
+$3{,}750\unit{N/m}$), two frequency ratios (0.23 and 0.255), two
+damping ratios (0.08 and 0.14) and five phases ($86.4\dg$,
+$90.37\dg$, $91.24\dg$, $92.12\dg$ and $95.6\dg$). It identified
+41 of the 52 recompressions and all eight cases of separation
+first. Only 11 of the 60 pairs showed amplification. The rule
+missed 11 recompressions and cannot determine the peak ranking.
+
+One miss illustrates the importance of the observation window.
+With $2{,}125\unit{N/m}$ per leg, $r=0.23$, $\zeta=0.08$ and
+$86.4\dg$, the estimated minimum was $-0.875\unit{mm}$. The actual
+simulated minimum was $+0.531\unit{mm}$. The passive peak was
+21.10\% lower in the first cycle, 8.36\% higher in the first episode
+and 12.90\% lower over the full window because the largest rigid
+peak occurred after a return.
+
+Including controls for rate and initial state, we evaluated 451
+comparisons representing 450 distinct pair inputs. One combination
+occurs in both the fixed-product and rate sweeps. We integrated 527
+distinct histories over $40\unit{s}$ at 125, 62.5 and
+$31.25\unit{\mu s}$ and independently checked their first
+$0.8\unit{s}$ in relative coordinates at 31.25 and
+$15.625\unit{\mu s}$. A separate four-foot calculation also checked 85 early
+histories. These checks share the assumed contact law.
+
+\section{Distinguishing a Return in a Physical Test}\label{app:measurement}
+
+The force law can give zero force before a foot clears the pad.
+To test for full separation, measure each foot's clearance
+relative to the local pad surface. With measured gap $\hat g_i$
+and error bound $e_i$, require $\hat g_i-e_i>0$ at all four
+feet over a common interval that survives the timing uncertainty.
+A subsequent closing contact then counts as a return. If the
+interval cannot be resolved, leave the event unclassified.
+
+In the vessel comparison in Section V-D of the thesis, the
+smallest of the four gaps reached only $6.50\unit{\mu m}$ during
+one brief opening. A trial displacement resolution of
+$1\unit{\mu m}$ would leave part of that margin for zero offset
+and dynamic error. The total uncertainty at the limiting foot
+would still have to be smaller than the opening.
+
+Use a common timing pulse to measure residual skew among
+channels. Report the trial-to-trial scatter in nominal arrival
+time separately from this skew and from the measured strike
+times. The $1.67\unit{ms}$ phase increment in Section V-G
+describes the spacing between approaches. It sets no universal
+sampling rate for the load or clearance sensors.

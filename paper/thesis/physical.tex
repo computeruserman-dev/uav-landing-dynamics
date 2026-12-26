@@ -1,0 +1,101 @@
+\section{Physical System and Assumptions}\label{sec:physical}
+
+\subsection{Aircraft and landing gear}
+% docs/dynamics/x500_landing.tex, topics 01, 02 and 06.
+After horizontal alignment, the aircraft descends over the pad
+center and is free to heave, roll and pitch (Fig.~\ref{fig:geometry}).
+It matches the carrier's horizontal velocity. We neglect yaw,
+sliding, aerodynamic moments and feedback from the landing to the
+carrier.
+
+The axes point forward, right and down. We measure scalar heights
+upward from the mean unloaded surface. Positive roll $\phi$ lowers
+the right side and positive pitch $\theta$ raises the nose. Uppercase
+$\Phi$ and $\Theta$ denote the corresponding carrier angles. To
+first order the height change at foot offsets $(x_i,y_i)$ is
+$x_i\theta-y_i\phi$. Positive roll thus brings feet 1 and 2
+closer to a level pad.
+
+\begin{table}[!t]
+\centering
+\caption{Reference aircraft and trial leg and mount parameters}
+\label{tab:inputs}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Quantity & Symbol & Value \\
+\midrule
+Aircraft mass & $m$ & $2.35\unit{kg}$ \\
+Roll inertia & $I_x$ & $0.0308\unit{kg\,m^2}$ \\
+Pitch inertia & $I_y$ & $0.0354\unit{kg\,m^2}$ \\
+Longitudinal half-span & $a$ & $119.1\unit{mm}$ \\
+Lateral half-span & $b_f$ & $120.8\unit{mm}$ \\
+Height of $G$ above free tips & $h$ & $228.6\unit{mm}$ \\
+\midrule
+Stiffness per leg & $k_g$ & $2500\unit{N/m}$ \\
+Rate coefficient per leg & $\alpha_g$ & $(1/3)\unit{s/m}$ \\
+Moving mass of pad & $m_p$ & $4.70\unit{kg}$ \\
+Unloaded natural frequency & $f_p$ & $5.00\unit{Hz}$ \\
+Mount damping ratio & $\zeta$ & $0.25$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We used the X500~v2 geometry and mass properties
+from~\cite[Tables~1 and~3]{Gar24}. The leg and mount parameters in
+Table~\ref{tab:inputs} are trial values. We idealize the gear as
+four independent, massless vertical supports and include its mass
+in $m$. Each transmits equal force magnitudes at its two ends and
+can only push. A static curve for a different absorber
+suggests the stiffness scale~\cite[Fig.~14(b)]{Zha18e}. Neither
+damping nor leg travel has been measured on this aircraft.
+We take $g=9.81\unit{m/s^2}$.
+
+\CarrierDiagram
+\subsection{Rigid and spring mounts}
+% docs/research/rail_controls/protocol.md. config/rail_pilot/benchmark.json.
+The receiving surface is rigid in all four cases. On the moving
+base the pad is either rigidly mounted (B) or guided vertically
+on a spring and damper (C). Cases A and D repeat these
+arrangements on a stationary base, respectively. All pads follow
+the attitude of their base.
+
+Let $b$ and $z_p$ be the upward displacements of the local base
+and pad center. The stroke $s=b-z_p$ is positive downward from
+equilibrium under the pad's own weight. Preload shortens the
+reference spring by $9.94\unit{mm}$. We adjust installation height
+to align the mean unloaded surfaces. The guide can transmit force
+in either direction. We also check whether its vertical reaction
+stays nonnegative at every sample.
+
+The reference aircraft-to-pad mass ratio is $m/m_p=0.50$. For
+unloaded natural frequency $f_p$ and damping ratio $\zeta$, the
+spring and damper coefficients are
+\begin{equation}
+ K_p=m_p\omega_p^2,\qquad C_p=2\zeta m_p\omega_p,\quad
+ \omega_p=2\pi f_p .
+ \label{eq:mountcoeff}
+\end{equation}
+At the reference excitation of $1.25\unit{Hz}$, mount codes give
+the frequency ratio $r=\Omega/\omega_p$ and $\zeta$ in hundredths,
+where $\Omega$ is the excitation angular frequency. For example,
+C20D10 has $r=0.20$, $\zeta=0.10$ and $f_p=6.25\unit{Hz}$.
+The codes follow the hardware when the excitation changes.
+
+\subsection{Motion at the mounting point}
+% docs/dynamics/rail_input.tex, topics 10 and 11.
+Four axles traverse the same profile at different times
+(Fig.~\ref{fig:vehicle}). The primary suspension connects the
+wheelsets to two bogies and the secondary suspension connects
+the bogies to the carbody. Each bogie and the carbody can heave
+and pitch. These six coordinates follow model~A
+in~\cite[Secs.~2.1--2.2.1]{Dum23}. We assume the wheels follow
+the track and omit carbody bending. Bogie centers are
+$19\unit{m}$ apart and wheelsets on a bogie are $2.56\unit{m}$
+apart.
+
+The landing equations also accept wave-induced vessel motion or
+prescribed pure heave. For a harmonic of base amplitude $A_b$,
+the peak vertical base speed is $U=A_b\Omega$. We use
+$U_{\mathrm{rail}}$ for horizontal train speed and $V$ for
+aircraft descent speed.
