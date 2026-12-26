@@ -6,6 +6,8 @@
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
+[IEEE Transactions edition · article (PDF)](paper/ijass_ieee/uav_landing.pdf) · [Supplement (PDF)](paper/ijass_ieee/technical_supplement.pdf) · [Editable sources](paper/ijass_ieee/uav_landing_sources.zip) · [Figures](pics/ijass_ieee/README.md) · [Build and provenance](paper/ijass_ieee/README.md)
+
 [Revised thesis v6 (PDF)](paper/landing_design/uav_landing.pdf) · [Introduction figure](pics/landing_design/approaches.pdf) · [Technical supplement](paper/landing_design/technical_supplement.pdf) · [Offline sources](paper/landing_design/uav_landing_sources.zip) · [Revision and rebuild](paper/landing_design/README.md) · [Review changes](docs/research/landing_design/revision.md) · [Evidence](docs/research/landing_design/README.md) · [H079](paper/speed_range_selection/README.md) · [H078](paper/mount_selection_loss/README.md) · [H077](paper/landing_envelope/README.md)
 
 [H076 thesis · 15 pages (PDF)](paper/thesis/uav_landing.pdf) · [Technical supplement · 6 pages (PDF)](paper/thesis/technical_supplement.pdf) · [Build and evidence](paper/thesis/README.md) · [Revision record](paper/thesis/revision.md) · [Portable LaTeX](paper/thesis/uav_landing_sources.zip) · [Table V data and replay](data/screen_audit/table_vi.zip)
