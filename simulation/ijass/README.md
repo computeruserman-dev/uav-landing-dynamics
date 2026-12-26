@@ -89,7 +89,7 @@ For each of 100 batches, draw 1,000 bootstrap samples of size 1,000 with replace
 
 ## Contact work and observation time
 
-The following checks were added after inspection of the first journal version. Use the completed phase results in `$w/results`. Historical re-extraction requires the earlier Git object. To use the portable reductions instead, pass `--flags data/ijass/observation/flags.csv` to [paired_intervals.py](paired_intervals.py) with the bundled data root as its first argument.
+The checks below followed inspection of the first and second journal versions. Use the completed phase results in `$w/results`. Historical re-extraction requires the earlier Git object. To use the portable reductions instead, pass `--flags data/ijass/observation/flags.csv` to [paired_intervals.py](paired_intervals.py) with the bundled data root as its first argument.
 
 ```sh
 set -eu
@@ -100,8 +100,10 @@ python3 -B "$s/contact_work.py" "$r/examples" "$w/contact"
 python3 -B "$s/paired_intervals.py" "$r" "$w/paired"
 mkdir "$r/observation"
 cp "$w/durations/"*.csv "$w/contact/"*.csv "$w/paired/"*.csv "$r/observation/"
+python3 -B "$s/phase_pairs.py" "$r" "$r/observation/phase_pairs.csv"
 diff -rq data/ijass/observation "$r/observation"
 (cd "$r" && shasum -a 256 -c "$OLDPWD/data/ijass/SHA256SUMS")
+python3 -B "$s/screen_audit.py" --data "$r"
 ```
 
 [episodes.py](episodes.py) rechecks the nested maxima, the first release against the return count, and all single-speed eligibility and selection on the original phases at both accepted levels. It also records the latest complete passive peak in each of the three distinct sets of 24 angles. These times are observed after full integration. The original stop, settling, travel and force screens still require the full record.
@@ -109,3 +111,7 @@ diff -rq data/ijass/observation "$r/observation"
 [contact_work.py](contact_work.py) uses left-right symmetry to integrate two pairs of legs, heave, pitch, relative stroke and four work integrals. The independent implementation uses the free complex stroke to find the earliest strike, splits the integration at thrust cutoff and integrates to 0.12 s using DOP853 with relative and absolute tolerances of 2 × 10⁻¹² and 2 × 10⁻¹⁴ in SI units. Maximum steps are 250, 125 and 62.5 µs. The original events locate the search intervals. Root solves use 0.1 ms on either side of the recorded individual strikes and 1 ms on either side of the first compression trough. The force search uses 1 ms on either side of the later peak. The velocity sign check samples 1,001 times including the endpoints. The computation tests two local interpretations and never replaces a 16 or 40 s integration. The [work balance](../../docs/research/ijass/observation.md) states the signs.
 
 For the prior rail example, [paired_intervals.py](paired_intervals.py) reads the complete flags or the pinned archive, preserves the PCG64 prefix draws of the earlier study, sorts the available peaks per resample and compares all endpoints with [the original intervals](../../data/ijass/baseline/mixed_intervals.csv). It also multiplies integer counts for the three possible paired eligibility differences within each schedule. Accumulating the resulting mass and comparing with 1/40 and 39/40 of the total count yields the two conditional quantiles without generating another resample.
+
+[phase_pairs.py](phase_pairs.py) reads the three compressed grids after the original decisions have been frozen. It checks the same nominal phase on both mounts at both accepted time levels. It verifies each difference of maxima against the transfer or reaction table and counts phase-specific changes in order under refinement. See [the paired comparisons](../../docs/research/ijass/observation.md#matched-phases-and-separate-maxima).
+
+[screen_audit.py](screen_audit.py) checks the historical linear-foot results directly against the two finest archived grids. It verifies the digest of the original Table VI ZIP, matches each task, ramp and mount to the extracted peaks and flags, recomputes all five inequalities and checks the maximum over the four legs. A completed observation needs its finest-grid flag. A numerical exclusion keeps both flag and peak blank. The analysis reports separately how often the previous grid changes the joint outcome. See [the counts by mount](../../docs/research/ijass/observation.md#historical-eligibility).

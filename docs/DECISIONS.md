@@ -394,6 +394,12 @@ The [transfer comparison](../data/ijass/decisions/transfer.csv) changed the reop
 
 Retain the three objectives and whole-record constraints of [D055](#d055). Distinguish the end of a first contact episode from a fixed shorter record. In 51 of the 69 single-speed disagreements recovered by the first-episode criterion, no qualifying trajectory ends the episode early. Describe recompression through relative closure. The [work balance](research/ijass/observation.md#work-during-renewed-compression) shows that the landing gear can compress further while doing work on the pad. Define a return by the first strike after flight and report subsequent strikes separately. No screen, marker or denominator is changed. Measurements of signed foot clearance and surface velocity could test this interpretation.
 
+## D058
+
+**Adopted interpretation · 26 December 2026 · [H092](RESEARCH_LOG.md#h092) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain the minimax objectives in [D055](#d055) and the reaction constraint in [D056](#d056). Compare the selected mounts at matched individual phases as a separate diagnostic. In the [vessel comparison](research/ijass/observation.md#matched-phases-and-separate-maxima) the first-episode mount wins at 30 of 48 phases yet has a larger maximum. The selected alternative in the rail example meets the reaction constraint despite a higher load at seven individual phases. Interpret an advantage over a phase set as a comparison of separate maxima. A requirement to do at least as well at every phase, or to minimize the load in expectation, would define a different design problem and would need its own physical rationale.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

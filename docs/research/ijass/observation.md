@@ -35,3 +35,37 @@ For the rail case in Fig. 2(a), C25D10, 0.20 m/s, 60 ms and 255°, the first tro
 ## First strike after flight
 
 The [event sequence](../../../data/ijass/examples/events.csv) for C25D10 in Fig. 2(b) has active sets 6, 15, 9, 0, 9 and 15, where feet 1 and 4 form the front pair (9) and 2 and 3 the rear pair (6). At 45.85 ms all feet are clear. At 71.73 ms the front pair returns at a nominal-input phase advanced to 30.73°. The rear gap is still 52.6 µm. The rear pair returns at 72.03 ms, and the later force peaks at 99.33 ms. The independent roots agree with the [event table](../../../data/ijass/examples/events.csv) to within 10 ns. These figures describe computed times. Observing the same sequence on a rig would require synchronized, signed tip clearance measurements with calibrated spatial and temporal uncertainty.
+
+## Matched phases and separate maxima
+
+This check followed the second journal version. It keeps the original choices and exclusions. For a load trace reduced to a peak on each phase, write $X(a)$ and $Y(a)$ for the values on two mounts. The difference of their separate maxima and the difference at a matched angle are
+
+$$
+D=\max_a X(a)-\max_a Y(a),\qquad d(a)=X(a)-Y(a).
+$$
+
+A positive $D$ can coexist with a negative $d(a)$. The [matched records](../../../data/ijass/observation/phase_pairs.csv) and [implementation](../../../simulation/ijass/phase_pairs.py) distinguish these questions. Each row below counts only comparisons between different mounts. The gear rows use the 48 interleaved angles. The reaction row uses the original 24 angles and the [reaction constraint](controls.md#guide-reaction-as-an-additional-constraint).
+
+| Peak and comparison, left minus right | Different choices | Matched angles | Negative differences | Choices with any negative difference |
+|---|---:|---:|---:|---:|
+| Gear force, Q choice minus P choice | 96 | 4,608 | 63 | 6 |
+| Gear force, E choice minus P choice | 27 | 1,296 | 30 | 1 |
+| Net reaction, Q choice minus constrained alternative | 94 | 2,256 | 62 | 8 |
+
+There were no ties between different mounts in these comparisons, and no sign at any matched angle changed between the last two time levels. These are counts on a deterministic grid. The rows overlap, and summing their denominators would have no physical interpretation.
+
+On the vessel at 0.15 m/s and 150 ms, C10D50 (E) gave the lower load at 30 angles. Its maximum reached 29.011 N, compared with 27.785 N on C15D50 (P). On the rail platform at 0.30 m/s and 80 ms the guide peaks on C25D10 and C20D50 were 81.804 and 81.288 N. At 270° alone they were 80.696 and 81.170 N. The constrained alternative had the larger reaction at seven angles. In both examples a choice made on the worst case leaves a trade-off at individual phases.
+
+## Historical eligibility
+
+[The archived reconstruction](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/69ef222737423fbd46cee9e8a9b8d4e96c9fd114/simulation/screen_audit/reproduce_table_vi.py#L72-L77) applies the same five inclusive limits as Eq. (7) to each completed synthetic arrival, using nodal extrema on the [final time grid](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/69ef222737423fbd46cee9e8a9b8d4e96c9fd114/simulation/screen_audit/reproduce_table_vi.py#L147-L158). The main study additionally requires eligibility across all phases and speeds in the specified decision. The earlier indicator is local to one arrival.
+
+[The independent check](../../../simulation/ijass/screen_audit.py) matched the passive records in `mixed_runs.csv.gz` and `paired_results.csv` to the [flags](../../../data/ijass/observation/flags.csv) and [available peaks](../../../data/ijass/precision/inputs.csv) by task and withdrawal schedule for the linearized geometry. Each row has 1,000 planned comparisons. Four unresolved pairs have no reported extrema in the paired export. They count as unconfirmed in the pass fraction and are omitted from the corresponding load quantiles.
+
+| Mount | Complete | Confirmed passes | Failed despite a peak at or below 200 N | Failed only on reaction | Flag changes on refinement |
+|---|---:|---:|---:|---:|---:|
+| C25D25 | 999 | 692 | 156 | 0 | 0 |
+| C20D10 | 998 | 666 | 189 | 79 | 0 |
+| C20D50 | 999 | 646 | 125 | 0 | 0 |
+
+The reaction-only column is part of the preceding column. For example, C20D10 at `mixed_0005` reached 173.247 N, 16.026 mm of compression and signed travel from −6.751 to 17.628 mm. Its minimum net reaction of −4.419 N failed the nonnegative requirement. No reranking or imputation is involved.
