@@ -1,6 +1,6 @@
 # Landing figures
 
-The 33 research illustrations and four [single-column versions](../ieee_landing/README.md) use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of the 37 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
+The original 33 research illustrations and four [single-column versions](../ieee_landing/README.md) use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of their 37 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
 
 ## Eleven plates for Chapters 4 and 5
 
@@ -50,10 +50,13 @@ do
         cmp "$file" "pics/$study/${file##*/}"
     done
 done
+python3 -B pics/landing_figures/test_check.py
 python3 -B pics/landing_figures/check.py
 ```
 
-The [checker](check.py) inspects every research PDF and matching preview. For the eleven plates it also checks physical width, vector content, resolution and the hashes of the current script, style and inputs. The numerical comparisons above used the archived rows and the earlier plots. No simulation rerun is needed for typography.
+The [checker](check.py) verifies embedded fonts and selectable text on every page. Each page normally has one PNG preview. For the eleven plates the checker also verifies physical width, vector content, resolution and hashes of the current script, style and inputs.
+
+Each [manuscript specification](deliveries/) names the PDFs that have no preview and gives their exact page counts. These pages must be vector-only unless the specification names original image panels. The checker compares each panel’s mode, dimensions and pixels with its PNG and allows additional font families only on the named pages. Every PNG must have one purpose. The specification filename matches a topic in `pics/` and `paper/`. The artwork and renderers must match the topic’s SHA-256 manifest or, for an archive specification, the verified source ZIP. Run the [regression tests](test_check.py) and the checker from the root after adding a manuscript. No simulation rerun is needed for typography.
 
 ## Earlier figures
 
