@@ -72,3 +72,10 @@ Run [refine.py](refine.py) after the three primary phase files and transfer tabl
 ```sh
 python3 -B "$s/refine.py" "$w/fine" "$w/results" "$w/results/refinement" --workers 6
 ```
+
+After refining the angles, use the independent transient solver to check the two competing vessel mounts and the extra rail phases. [The check](../../docs/research/ijass/check_refinement.py) verifies all 96 decisions, the governing loads and step comparisons for these cases.
+
+```sh
+python3 -B "$s/transient.py" "$w/results/refinement/transient.csv" --workers 6 --records "$w/results/records" --fine-comparison "$w/results/refinement/extra.csv.gz"
+python3 -B docs/research/ijass/check_refinement.py "$w/results" "$w/results/refinement/independent.csv"
+```

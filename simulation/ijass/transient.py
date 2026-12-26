@@ -135,10 +135,20 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--records", type=Path, help="Compare to archived full-window records")
-    p.add_argument("--guide-comparison", action="store_true",
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--guide-comparison", action="store_true",
                    help="Check every mount and angle in the post-review rail trade-off example")
+    mode.add_argument("--fine-comparison", type=Path, metavar="ADDED_RECORDS",
+                      help="Check the added rail stroke angles and vessel P contenders")
     args = p.parse_args()
-    if args.guide_comparison:
+    if args.fine_comparison and not args.records:
+        p.error("--fine-comparison also requires the primary --records directory")
+    if args.fine_comparison:
+        specs = [("rail_pitch", 1.5, 80, "C25D10", i) for i in range(360) if i % 5]
+        specs.extend(("vessel_pitch", .075, 60, m, i)
+                     for m in ("C10D50", "C15D50") for i in range(360))
+        assert len(specs) == 1008
+    elif args.guide_comparison:
         specs = [("rail_pitch", .3, 80, f"C{f}D{z}", angle)
                  for f, z, angle in itertools.product((10, 15, 20, 25), (10, 25, 50), range(0, 360, 5))]
         assert len(specs) == 864
@@ -148,7 +158,10 @@ def main():
     assert len(specs) == len(set(specs))
     data = {}
     if args.records:
-        for f in sorted(args.records.glob("*.csv.gz")):
+        files = sorted(args.records.glob("*.csv.gz"))
+        if args.fine_comparison:
+            files.append(args.fine_comparison)
+        for f in files:
             for r in read_csv(f):
                 key = (r["base"], float(r["V"]), float(r["ms"]), r["mount"], float(r["phase"]))
                 if key in set_of_specs:
