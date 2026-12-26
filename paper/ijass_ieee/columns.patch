@@ -1,0 +1,361 @@
+--- a/discussion.tex
++++ b/discussion.tex
+@@ -111 +110,0 @@
+-\Needspace{8\baselineskip}
+--- a/introduction.tex
++++ b/introduction.tex
+@@ -3 +3,10 @@
+-A soft mount lets a landing pad descend with an arriving aircraft. The legs
++\begin{figure*}[!b]
++\centering\paperfig{landing_design/approaches}
++\caption{Approaches to a landing pad on (a) a train roof and (b) a ship deck.
++The dashed paths are illustrative. The model begins with vertical descent after horizontal alignment.}
++\label{fig:approaches}
++\end{figure*}
++
++\IEEEPARstart{A}{ multirotor} landing on a railcar or a vessel encounters
++a moving support (Fig.~\ref{fig:approaches}). A soft mount lets the pad
++descend with the aircraft. The legs
+--- a/model.tex
++++ b/model.tex
+@@ -3 +3 @@
+-\begin{figure}[tbp]
++\begin{figure*}[!t]
+@@ -5 +5 @@
+-\fig{geometry}
++\paperfig{landing_design/landing_platform}
+@@ -13 +13 @@
+-\end{figure}
++\end{figure*}
+@@ -32,3 +32,5 @@
+-  g_i=z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi),\qquad
+-  \delta_i=[-g_i]_+,\quad [u]_+=\max(u,0).
+-  \label{eq:gap}
++ \begin{aligned}
++ g_i &=z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi),\\
++ \delta_i &=[-g_i]_+,\qquad [u]_+=\max(u,0).
++ \end{aligned}
++ \label{eq:gap}
+@@ -47,2 +49,5 @@
+- m\ddot z=T-mg+\F,\qquad I_x\ddot\phi=-\sum_i y_i N_i,\qquad
+- I_y\ddot\theta=\sum_i x_i N_i .
++ \begin{gathered}
++ m\ddot z=T-mg+\F,\\
++ I_x\ddot\phi=-\sum_i y_iN_i,\qquad
++ I_y\ddot\theta=\sum_i x_iN_i .
++ \end{gathered}
+@@ -54,2 +59,4 @@
+- m_p\ddot s+C_p\dot s+K_p s=m_p\ddot b+\F,\qquad
+- R=m_pg+K_p s+C_p\dot s .
++ \begin{aligned}
++ m_p\ddot s+C_p\dot s+K_p s &=m_p\ddot b+\F,\\
++ R &=m_pg+K_p s+C_p\dot s .
++ \end{aligned}
+@@ -63 +70 @@
+-\begin{table}[tbp]
++\begin{table*}[!t]
+@@ -77 +84 @@
+-\end{table}
++\end{table*}
+@@ -84,2 +91,4 @@
+- b=B\cos(\omega t+\varphi),\qquad
+- \Theta=A\cos(\omega t+\varphi+\lambda),\qquad \Phi=0 .
++ \begin{aligned}
++ b &=B\cos(\omega t+\varphi),\\
++ \Theta &=A\cos(\omega t+\varphi+\lambda),\qquad \Phi=0 .
++ \end{aligned}
+--- a/references.tex
++++ b/references.tex
+@@ -0,0 +1,2 @@
++% Balance the columns on the final page of the supplied-class build.
++\IEEEtriggeratref{7}
+@@ -3,3 +5,3 @@
+-\bibitem{Gar24} Garlow AW, Rogers JD (2024)
+-Simulation-Based Analysis of Multirotor Unmanned Aerial Vehicle Landings on a Moving Ground Vehicle.
+-AIAA SCITECH 2024 Forum, paper 2024-1696. \doi{10.2514/6.2024-1696}
++\bibitem{Gar24} A.~W.~Garlow and J.~D.~Rogers,
++``Simulation-Based Analysis of Multirotor Unmanned Aerial Vehicle Landings on a Moving Ground Vehicle,''
++in \emph{AIAA SCITECH 2024 Forum}, 2024, paper 2024-1696, \doi{10.2514/6.2024-1696}.
+@@ -7,3 +9,3 @@
+-\bibitem{Ste26} Stephenson J, Greeff M (2026)
+-Impact-Aware Model Predictive Control for UAV Landing on a Heaving Platform.
+-Preprint, \href{https://arxiv.org/abs/2604.21078}{arXiv:2604.21078}
++\bibitem{Ste26} J.~Stephenson and M.~Greeff,
++``Impact-Aware Model Predictive Control for UAV Landing on a Heaving Platform,''
++preprint, 2026, \href{https://arxiv.org/abs/2604.21078}{arXiv:2604.21078}.
+@@ -11,3 +13,3 @@
+-\bibitem{Tun25} Tunney I, Bass J, Lussier Desbiens A (2026)
+-Friction Shock Absorbers and Reverse Thrust for Fast Multirotor Landing on High-Speed Vehicles.
+-Journal of Field Robotics 43, 1068--1090. \doi{10.1002/rob.70069}
++\bibitem{Tun25} I.~Tunney, J.~Bass, and A.~Lussier Desbiens,
++``Friction Shock Absorbers and Reverse Thrust for Fast Multirotor Landing on High-Speed Vehicles,''
++\emph{Journal of Field Robotics}, vol.~43, pp.~1068--1090, 2026, \doi{10.1002/rob.70069}.
+@@ -15,4 +17,3 @@
+-\bibitem{Zha18e} Zhang K, Chermprayong P, Tzoumanikas D, Li W, Grimm M, Smentoch M,
+-Leutenegger S, Kovac M (2019)
+-Bioinspired design of a landing system with soft shock absorbers for autonomous aerial robots.
+-Journal of Field Robotics 36, 230--251. \doi{10.1002/rob.21840}
++\bibitem{Zha18e} K.~Zhang, P.~Chermprayong, D.~Tzoumanikas, W.~Li, M.~Grimm, M.~Smentoch, S.~Leutenegger, and M.~Kovac,
++``Bioinspired design of a landing system with soft shock absorbers for autonomous aerial robots,''
++\emph{Journal of Field Robotics}, vol.~36, pp.~230--251, 2019, \doi{10.1002/rob.21840}.
+@@ -20,4 +21,4 @@
+-\bibitem{Ram25} Ramirez JP, Dux R, Hamaza S (2025)
+-Continuum Twisted Tower Origami Landing Gear for Drones: Design, Modelling and Experiments.
+-IEEE 8th International Conference on Soft Robotics (RoboSoft).
+-\doi{10.1109/RoboSoft63089.2025.11020912}
++\bibitem{Ram25} J.~P.~Ramirez, R.~Dux, and S.~Hamaza,
++``Continuum Twisted Tower Origami Landing Gear for Drones: Design, Modelling and Experiments,''
++in \emph{IEEE 8th International Conference on Soft Robotics (RoboSoft)}, 2025,
++\doi{10.1109/RoboSoft63089.2025.11020912}.
+@@ -25,3 +26,3 @@
+-\bibitem{Jo21} Jo BH, Jang DS, Hwang JH, Choi YH (2021)
+-Experimental Validation for the Performance of MR Damper Aircraft Landing Gear.
+-Aerospace 8, 272. \doi{10.3390/aerospace8090272}
++\bibitem{Jo21} B.~H.~Jo, D.~S.~Jang, J.~H.~Hwang, and Y.~H.~Choi,
++``Experimental Validation for the Performance of MR Damper Aircraft Landing Gear,''
++\emph{Aerospace}, vol.~8, Art.~no.~272, 2021, \doi{10.3390/aerospace8090272}.
+@@ -29,3 +30,3 @@
+-\bibitem{Si24} Si J, Li B, Wang L, Deng C, Wang J, Wang S (2024)
+-A UAV autonomous landing system integrating locating, tracking, and landing in the wild environment.
+-Journal of Intelligent \& Robotic Systems 110, 51. \doi{10.1007/s10846-023-02041-8}
++\bibitem{Si24} J.~Si, B.~Li, L.~Wang, C.~Deng, J.~Wang, and S.~Wang,
++``A UAV autonomous landing system integrating locating, tracking, and landing in the wild environment,''
++\emph{Journal of Intelligent \& Robotic Systems}, vol.~110, Art.~no.~51, 2024, \doi{10.1007/s10846-023-02041-8}.
+@@ -33,3 +34,3 @@
+-\bibitem{Qiu24} Qiu W, Wang S, Niu A, Fan K, Han G, Chen H (2024)
+-Modeling and analysis of landing collision dynamics for an active helideck based on the Stewart platform.
+-Ocean Engineering 297, 117107. \doi{10.1016/j.oceaneng.2024.117107}
++\bibitem{Qiu24} W.~Qiu, S.~Wang, A.~Niu, K.~Fan, G.~Han, and H.~Chen,
++``Modeling and analysis of landing collision dynamics for an active helideck based on the Stewart platform,''
++\emph{Ocean Engineering}, vol.~297, Art.~no.~117107, 2024, \doi{10.1016/j.oceaneng.2024.117107}.
+@@ -37,2 +38 @@
+-\bibitem{Zhu25} Zhu H, Peng S, Gao L (2025)
+-Chinese utility model \href{https://patents.google.com/patent/CN222988399U/zh}{CN222988399U},
++\bibitem{Zhu25} H.~Zhu, S.~Peng, and L.~Gao, Chinese utility model \href{https://patents.google.com/patent/CN222988399U/zh}{CN222988399U},
+@@ -41,3 +41,3 @@
+-\bibitem{Lop98} Lopac V, Danani\'{c} V (1998)
+-Energy conservation and chaos in the gravitationally driven Fermi oscillator.
+-American Journal of Physics 66, 892--902. \doi{10.1119/1.18979}
++\bibitem{Lop98} V.~Lopac and V.~Danani\'{c},
++``Energy conservation and chaos in the gravitationally driven Fermi oscillator,''
++\emph{American Journal of Physics}, vol.~66, pp.~892--902, 1998, \doi{10.1119/1.18979}.
+@@ -45,3 +45,2 @@
+-\bibitem{Archive} UAV landing dynamics (2026)
+-\emph{Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles}.
+-Thesis draft, v6, and accompanying numerical archive.
++\bibitem{Archive} UAV landing dynamics, \emph{Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles},
++thesis draft, v6, and accompanying numerical archive, 2026.
+@@ -50,3 +49,3 @@
+-\bibitem{Dur26} Durmu\c{s}o\u{g}lu A (2026)
+-Robust Semi-Active Control of Quadrotor UAV--Landing Gear for Touchdown-Induced Vibration Suppression Under Uncertain Conditions.
+-Mathematics 14, 2195. \doi{10.3390/math14122195}
++\bibitem{Dur26} A.~Durmu\c{s}o\u{g}lu,
++``Robust Semi-Active Control of Quadrotor UAV--Landing Gear for Touchdown-Induced Vibration Suppression Under Uncertain Conditions,''
++\emph{Mathematics}, vol.~14, Art.~no.~2195, 2026, \doi{10.3390/math14122195}.
+@@ -54,3 +53,3 @@
+-\bibitem{Hunt75} Hunt KH, Crossley FRE (1975)
+-Coefficient of Restitution Interpreted as Damping in Vibroimpact.
+-Journal of Applied Mechanics 42, 440--445. \doi{10.1115/1.3423596}
++\bibitem{Hunt75} K.~H.~Hunt and F.~R.~E.~Crossley,
++``Coefficient of Restitution Interpreted as Damping in Vibroimpact,''
++\emph{Journal of Applied Mechanics}, vol.~42, pp.~440--445, 1975, \doi{10.1115/1.3423596}.
+@@ -58,3 +57,3 @@
+-\bibitem{Dum23} Dumitriu M, Apostol II, St\u{a}nic\u{a} DI (2023)
+-Influence of the Suspension Model in the Simulation of the Vertical Vibration Behavior of the Railway Vehicle Car Body.
+-Vibration 6, 512--535. \doi{10.3390/vibration6030032}
++\bibitem{Dum23} M.~Dumitriu, I.~I.~Apostol, and D.~I.~St\u{a}nic\u{a},
++``Influence of the Suspension Model in the Simulation of the Vertical Vibration Behavior of the Railway Vehicle Car Body,''
++\emph{Vibration}, vol.~6, pp.~512--535, 2023, \doi{10.3390/vibration6030032}.
+--- a/results.tex
++++ b/results.tex
+@@ -25 +25 @@
+-\begin{figure}[tbp]
++\begin{figure*}[!t]
+@@ -34 +34 @@
+-\end{figure}
++\end{figure*}
+@@ -59 +59 @@
+-\begin{figure}[tbp]
++\begin{figure*}[!t]
+@@ -66 +66 @@
+-\end{figure}
++\end{figure*}
+@@ -100 +100 @@
+-\begin{table}[tbp]
++\begin{table*}[!t]
+@@ -117 +117 @@
+-\end{table}
++\end{table*}
+@@ -130 +130 @@
+-\begin{figure}[tbp]
++\begin{figure*}[!t]
+@@ -138 +138 @@
+-\end{figure}
++\end{figure*}
+@@ -201 +201 @@
+-\begin{figure}[tbp]
++\begin{figure*}[t]
+@@ -210 +210 @@
+-\end{figure}
++\end{figure*}
+--- a/selection.tex
++++ b/selection.tex
+@@ -15,3 +15,5 @@
+- q=\max_{0\leq\tau\leq\tau_Q}\F(\tau),\qquad
+- e=\max_{0\leq\tau\leq\tau_E}\F(\tau),\qquad
+- p=\max_{0\leq\tau\leq\tau_P}\F(\tau).
++ \begin{aligned}
++ q &=\max_{0\leq\tau\leq\tau_Q}\F(\tau),\\
++ e &=\max_{0\leq\tau\leq\tau_E}\F(\tau),\\
++ p &=\max_{0\leq\tau\leq\tau_P}\F(\tau).
++ \end{aligned}
+@@ -34 +36,2 @@
+- p\leq200\unit{N},\qquad \max_{i,\tau}\delta_i\leq20\unit{mm},\qquad
++ \begin{gathered}
++ p\leq200\unit{N},\qquad \max_{i,\tau}\delta_i\leq20\unit{mm},\\
+@@ -35,0 +39 @@
++ \end{gathered}
+--- a/supplement_checks.tex
++++ b/supplement_checks.tex
+@@ -14 +14 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -33 +33 @@
+-in Sec.~4.5, combine Rail Single and Vessel Matched, then compare
++in Sec.~IV-E, combine Rail Single and Vessel Matched, then compare
+@@ -37 +37 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -73 +73 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -97,2 +97,5 @@
+- T(\tau)=\tfrac12 mg[1+\cos(\pi\tau/d)]\quad(0\leq\tau\leq d),
+- \qquad T(\tau)=0\quad(\tau>d).
++ T(\tau)=
++ \begin{cases}
++ \tfrac12 mg[1+\cos(\pi\tau/d)], & 0\leq\tau\leq d,\\
++ 0, & \tau>d.
++ \end{cases}
+@@ -104 +107 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -170 +173 @@
+-of flight. Distinguishing both strikes in Fig.~2(b) would require
++of flight. Distinguishing both strikes in Fig.~3(b) would require
+@@ -263 +266 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -274 +277 @@
+-\end{table}
++\end{table*}
+@@ -325 +328 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -338 +341 @@
+-\end{table}
++\end{table*}
+@@ -365,0 +369,2 @@
++% Balance the final two columns at the start of the paired comparison.
++\newpage
+--- a/supplement_choices.tex
++++ b/supplement_choices.tex
+@@ -1 +0,0 @@
+-\Needspace{9\baselineskip}
+@@ -41 +40 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -56 +55 @@
+-comparison in Fig.~5 of the article, minimize $P_j$ over
++comparison in Fig.~6 of the article, minimize $P_j$ over
+@@ -68 +67 @@
+-\begin{table}[htbp]
++\begin{table}[!t]
+@@ -92 +91 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -102 +101 @@
+-\end{table}
++\end{table*}
+@@ -106 +105 @@
+-For Fig.~2(a) define $u_i=z-h+x_i\theta-y_i\phi$ as the height
++For Fig.~3(a) define $u_i=z-h+x_i\theta-y_i\phi$ as the height
+@@ -128 +127 @@
+-maximization. For Fig.~2(b) root solves of the front and rear gaps
++maximization. For Fig.~3(b) root solves of the front and rear gaps
+@@ -156 +155 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -166 +165 @@
+-\end{table}
++\end{table*}
+@@ -213 +212 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -222 +221 @@
+-\end{table}
++\end{table*}
+@@ -234 +233 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -246 +245 @@
+-\end{table}
++\end{table*}
+@@ -256 +255 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -267,3 +266,3 @@
+-\end{table}
+-
+-\begin{figure}[tbp]
++\end{table*}
++
++\begin{figure*}[t]
+@@ -278 +277 @@
+-\end{figure}
++\end{figure*}
+@@ -299 +298 @@
+-\begin{table}[htbp]
++\begin{table*}[!t]
+@@ -311 +310 @@
+-\end{table}
++\end{table*}
+--- a/supplement_model.tex
++++ b/supplement_model.tex
+@@ -5 +5,10 @@
+-For the rail calculation we retain heave and pitch of the carbody
++\begin{figure*}[!b]
++\centering\paperfig{landing_design/rail_suspension}
++\caption{Railcar input model. Four wheelsets sample the same track profile
++at different times. The two bogies transmit the motion to the carbody through
++the secondary suspension. Their heave and pitch are $Z_\pm$ and $\beta_\pm$.
++The carbody displacement is $b=Z$ at the centred guide and $b_\pm=Z\pm L\Theta$ above the bogies.}
++\label{fig:rail}
++\end{figure*}
++
++For the rail calculation (Fig.~\ref{fig:rail}) we retain heave and pitch of the carbody
+@@ -16,2 +25,4 @@
+- \widehat u_s=\widehat r_t\cos(\kappa l)\cos(\kappa L),\qquad
+- \widehat u_a=\mathrm{i}\widehat r_t\cos(\kappa l)\sin(\kappa L).
++ \begin{aligned}
++ \widehat u_s&=\widehat r_t\cos(\kappa l)\cos(\kappa L),\\
++ \widehat u_a&=\mathrm{i}\widehat r_t\cos(\kappa l)\sin(\kappa L).
++ \end{aligned}
+@@ -74,2 +85,2 @@
+-\begin{figure}[tbp]
+-\centering\paperfig[page=2]{x500_landing/landing_schematics}
++\begin{figure*}[!t]
++\centering\paperfig{landing_design/force_balances}
+@@ -80 +91 @@
+-\end{figure}
++\end{figure*}
+@@ -107,2 +118,4 @@
+- \dot{\mathcal E}=T\dot z+m_p\ddot b\,\dot s+
+- \sum_i N_i\dot w_i^0-C_p\dot s^2-\sum_i (N_i-k_g\delta_i)\dot\delta_i .
++ \begin{aligned}
++ \dot{\mathcal E}={}&T\dot z+m_p\ddot b\,\dot s+\sum_i N_i\dot w_i^0\\
++ &{}-C_p\dot s^2-\sum_i (N_i-k_g\delta_i)\dot\delta_i .
++ \end{aligned}
+@@ -174 +187 @@
+-\begin{table}[htbp]
++\begin{table}[!t]

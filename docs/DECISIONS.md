@@ -414,6 +414,14 @@ Retain [D052](#d052) and [D053](#d053) for the main results. Apply the same full
 
 Use effective mount potential for the quadratic term in Eq. (16). Stroke is measured from static equilibrium. Pad gravity cancels the linear preload term in the physical spring energy. The [L03 record](../data/mount_selection_loss/energy_interval_check.csv) separates the net rise from the fall after maximum stroke. Retain the historical field names, signed work terms and energy balance. Revisit this interpretation for a different preload or guide law.
 
+## D059
+
+**Adopted for the IEEE edition · 26 December 2026 · [H099](RESEARCH_LOG.md#h099) · [Issue #39](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/39)**
+
+The student requested the supplied IEEE Transactions template for the journal article and supplement, the [approach illustration](../pics/landing_design/approaches.pdf) in the Introduction and the monochrome v6 diagrams. The [original layout note](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/research/ijass/sources.md#L29) records a neutral review format. Its [geometry script](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/pics/ijass/geometry.py#L1-L17) used a different drawing set. The [v6 originals](../pics/landing_design/README.md) remain intact.
+
+Use the [separate IEEE edition](../paper/ijass_ieee/README.md) with the unmodified IEEEtran V1.8b class from the supplied kit. Match the article notation and preserve the footprint assumption in [Fig. 2](../pics/ijass_ieee/README.md). Retain colours in the five numerical plots. This presentation choice leaves the thesis under [D049](#d049) and preserves the scope of [D055](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/DECISIONS.md#d055) and the interpretation in [D058](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/DECISIONS.md#d058). Keep the original review files and their simulated assessments separate. Revisit the byline and venue requirements before any external submission.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
