@@ -1,4 +1,4 @@
-"""Check two clean builds, their links, numbering and rendered pages."""
+"""Compare both clean builds with the distributed PDFs and source archive."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -14,10 +14,10 @@ if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
 
 
-def inspect(folder, master):
+def check_typesetting(folder, master):
     stem = Path(folder) / master
     main = master == "uav_landing"
-    pages, figures, tables, equations, sections = (15, 10, 5, 17, 1) if main else (6, 3, 3, 0, 5)
+    figures, tables, equations, sections = (10, 5, 17, 1) if main else (3, 3, 0, 5)
     log = stem.with_suffix(".log").read_text(errors="replace")
     assert not re.search(r"(Warning:|Overfull|Underfull|Missing character:|^!)", log, re.M)
     aux = stem.with_suffix(".aux").read_text()
@@ -44,13 +44,18 @@ def inspect(folder, master):
     else:
         assert ordered == ["Archive"]
     assert ordered == re.findall(r"\\bibcite\{(.*?)\}", aux)
-    path = stem.with_suffix(".pdf")
+
+
+def inspect(folder, master):
+    path = folder / (master + ".pdf")
+    main = master == "uav_landing"
+    pages, figures = (15, 10) if main else (6, 3)
     pdf = PdfReader(path)
     assert len(pdf.pages) == pages
     dests = pdf.named_destinations
     assert all(0 <= pdf.get_destination_page_number(d) < len(pdf.pages) for d in dests.values())
     text, links = [], []
-    for page in pdf.pages:
+    for index, page in enumerate(pdf.pages, 1):
         assert list(page.mediabox) == [0, 0, 612, 792]
         text.append(page.extract_text())
         for link in page.get("/Annots", []):
@@ -58,13 +63,14 @@ def inspect(folder, master):
             action = annotation["/A"]
             if action["/S"] == "/GoTo":
                 assert action["/D"] in dests
-                links.append(("goto", action["/D"]))
+                links.append((index, "goto", action["/D"],
+                              pdf.get_destination_page_number(dests[action["/D"]])))
             else:
                 assert action["/S"] == "/URI" and action["/URI"].startswith("https://")
-                links.append(("url", action["/URI"]))
+                links.append((index, "url", action["/URI"], None))
             left, bottom, right, top = annotation["/Rect"]
             assert 0 <= left < right <= 612 and 0 <= bottom < top <= 792
-    urls = {link for kind, link in links if kind == "url"}
+    urls = {link for _, kind, link, _ in links if kind == "url"}
     assert any(url.endswith("/data/screen_audit/table_vi.zip") for url in urls)
     assert any("8f57180c55" in url and url.endswith("evidence.md") for url in urls)
     if main:
@@ -90,12 +96,26 @@ def render(folder, master):
             page.close()
 
 
-left, right, bundle = map(Path, sys.argv[1:])
-files = sources()
-with ZipFile(bundle) as z:
-    assert z.namelist() == sorted(files) and all(z.read(k) == v for k, v in files.items())
-for master in ("uav_landing", "technical_supplement"):
-    assert inspect(left, master) == inspect(right, master)
-    a, b = list(render(left, master)), list(render(right, master))
-    assert a == b, [i for i, (x, y) in enumerate(zip(a, b), 1) if x != y]
-print("Both documents agree in source inventory, numbering, text, links and 180 dpi renders.")
+def compare(left, right, bundle, delivery):
+    files = sources()
+    for path in (bundle, delivery / "uav_landing_sources.zip"):
+        with ZipFile(path) as z:
+            assert z.namelist() == sorted(files), path
+            for name, content in files.items():
+                assert z.read(name) == content, (path, name)
+    for master in ("uav_landing", "technical_supplement"):
+        for folder in (left, right):
+            check_typesetting(folder, master)
+        expected = inspect(left, master)
+        images = list(render(left, master))
+        for folder in (right, delivery):
+            assert inspect(folder, master) == expected, (folder, master)
+            actual = list(render(folder, master))
+            assert images == actual, (folder, master, [
+                i for i, (a, b) in enumerate(zip(images, actual), 1) if a != b])
+    print("Checkout, portable build and delivery agree in sources, text, links and 180 dpi renders.")
+
+
+if __name__ == "__main__":
+    left, right, bundle = map(Path, sys.argv[1:])
+    compare(left, right, bundle, Path(__file__).resolve().parent)

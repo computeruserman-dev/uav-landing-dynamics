@@ -33,6 +33,6 @@ For §2(4) and §4 part 5, [H039](research/mount_heave/README.md) identifies a r
 | Proposed under D008–D010 | Compare rigid and isolated mounts at matched nominal phase. Keep similarity optional | P1–P2 must test overlap, observability, comparability and validation limits |
 | Student selection and delegated design under [D018](DECISIONS.md#d018) | X500 v2 reference with a [four-support model](research/landing_design.md) for the terminal descent | [Drop references](research/drop_references.md) cover partial checks only |
 | Open technical inputs | Actual gear properties, thrust history, vehicle response and excitation, mount constraints and matched test data. The [pilot protocol](research/rail_pilot/protocol.md) defines provisional stopping and integration rules | Distinguish the assumed design case from a measured vehicle |
-| Open administrative details | The student reported supervisor guidance on rail priority and cross-carrier scope. No thesis template is recorded | Check formal guidance if it becomes available |
+| Open administrative details | The student reported supervisor guidance on rail priority and cross-carrier scope. The student selected the IEEE Transactions template under [D049](DECISIONS.md#d049) | Confirm institutional formatting and front matter separately |
 
 [Task plan](EARLY_STAGE_PLAN.md) · [Decisions](DECISIONS.md) · [Study outline](research/research_scope_and_undermind_prompts.md)

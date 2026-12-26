@@ -1,6 +1,6 @@
 # Landing figures
 
-The 45 PDFs contain 49 pages with embedded Times New Roman. The 40 preview images cover the 33 original illustrations, four [single-column versions](../ieee_landing/README.md), two [guide plots](../guide_capacity/README.md) and one [leg stiffness plot](../leg_reversal/README.md). The [thesis figures](../thesis/README.md) add nine vector-only pages in seven PDFs. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
+The original 33 research illustrations and four [single-column versions](../ieee_landing/README.md) use Times New Roman. The three-page [schematic sheet](../x500_landing/landing_schematics.pdf) accounts for three of their 37 previews. The [previous figures](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/2ac1694c4e3643f38400924d3fe52e6177407c34/pics) remain available for comparison. Original literature and sealed historical archives are unchanged.
 
 ## Eleven plates for Chapters 4 and 5
 
@@ -50,10 +50,13 @@ do
         cmp "$file" "pics/$study/${file##*/}"
     done
 done
+python3 -B pics/landing_figures/test_check.py
 python3 -B pics/landing_figures/check.py
 ```
 
-The [checker](check.py) verifies fonts and selectable text on every page. It checks the seven vector-only PDFs and their renderers against the [thesis inventory](../../paper/thesis/SHA256SUMS), requires three pages in the thesis schematic sheet and rejects raster content in these PDFs. All other figures require a matching PNG per page, including the three named previews of the [original schematics](../x500_landing/landing_schematics.pdf). For the eleven plates it also checks physical width, vector content, resolution and the hashes of the current script, style and inputs. The numerical comparisons above used the archived rows and the earlier plots. No simulation rerun is needed for typography.
+The [checker](check.py) verifies embedded fonts and selectable text on every page. Each page normally has one PNG preview. For the eleven plates the checker also verifies physical width, vector content, resolution and hashes of the current script, style and inputs.
+
+Each [manuscript specification](deliveries/) names the PDFs that have no preview and gives their exact page counts. These pages must be vector-only unless the specification names original image panels. The checker compares each panel’s mode, dimensions and pixels with its PNG and allows additional font families only on the named pages. Every PNG must have one purpose. The specification filename matches a topic in `pics/` and `paper/`. The artwork and renderers must match the topic’s SHA-256 manifest or, for an archive specification, the verified source ZIP. Run the [regression tests](test_check.py) and the checker from the root after adding a manuscript. No simulation rerun is needed for typography.
 
 ## Earlier figures
 
