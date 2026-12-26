@@ -1,0 +1,28 @@
+{
+  "rail_pitch": {
+    "omega_rad_s": 7.853981633974483,
+    "heave_m": 0.0009505391306425672,
+    "pitch_rad": 0.00016139580713150553,
+    "pitch_lead_deg": 176.801747012423
+  },
+  "vessel_pitch": {
+    "omega_rad_s": 0.7853982,
+    "heave_m": 0.04760066518072787,
+    "pitch_rad": 0.004202344250072084,
+    "pitch_lead_deg": 43.33554348779208
+  },
+  "diagnostic_window_s": 0.5,
+  "solver": "DOP853",
+  "max_step_s": [0.001, 0.0005],
+  "rtol": 1e-10,
+  "atol": 1e-12,
+  "probe_spacing_s": 0.00005,
+  "controls": [
+    ["rail_pitch", 0.3, 80, ["C25D10", "C15D10"], [0, 255, 270]],
+    ["rail_pitch", 0.2, 60, ["C25D10", "C10D25"], [255]],
+    ["rail_pitch", 1.0, 0, ["C25D25"], [0, 90, 270]],
+    ["vessel_pitch", 0.05, 200, ["C20D10", "C10D50"], [85, 90, 95]],
+    ["vessel_pitch", 1.0, 200, ["C25D25"], [75]]
+  ],
+  "guide_check": ["rail_pitch", 1.5, 80, "C25D10"]
+}

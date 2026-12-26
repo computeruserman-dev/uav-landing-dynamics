@@ -374,6 +374,12 @@ The student designated the IEEE Transactions LaTeX template for the formal manus
 
 Scaling a 168 mm plate to one column would reduce a 7.5 pt label to 3.95 pt. The [proposed placements](../paper/ieee_figures/README.md) use four plots drawn at column width and seven spanning both columns. The 8 pt target for ordinary plot text is a project choice. Preserve the [chapter edition](../paper/chapters/README.md) and [progress report](progress_report/README.md). Recheck float order, captions and numbering with the full text.
 
+## D055
+
+**Adopted numerical comparison · 26 December 2026 · [H085](RESEARCH_LOG.md#h085) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Prepare a separate journal study of the effect of the load window on passive mount selection. Retain [D049](#d049) for the thesis and preserve the [v6 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/paper/landing_design). Its single additional phase changed individual minimizers. The [protocol fixed before production](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md) therefore freezes choices on 24 phases and evaluates them on 48 interleaved angles. Compare first compression, the first contact episode and the full record under identical whole-record constraints. Preserve any loss of eligibility or unresolved event. Keep retrospective minima and signed test differences distinct. Hardware feasibility and occurrence probabilities remain open.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
