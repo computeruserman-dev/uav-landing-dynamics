@@ -192,9 +192,9 @@ histreversal,baseline/amplification.csv,"Regular grid with stationary, sum rever
 long,baseline/extended_windows.csv,Unique extended rechecks,1517,"1,517",
 regularLong,baseline/extended_windows.csv,Rechecks labelled regular,303,303,
 probeLong,baseline/extended_windows.csv,Rechecks labelled probe,12,12,
-MixedRow1,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C25D25, P95_N",,C25D25 & 212.35 & 210.65 (0.11) & 214.50 (0.21) & 210.59 (0.03) & 214.35 (0.09),table header
-MixedRow2,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C20D10, P95_N",,C20D10 & 211.16 & 209.63 (0.11) & 213.47 (0.14) & 209.53 (0.06) & 213.30 (0.07),table header
-MixedRow3,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C20D50, P95_N",,C20D50 & 217.06 & 215.58 (0.17) & 219.56 (0.08) & 215.38 (0.14) & 219.54 (0.05),table header
+MixedRow1,baseline/mixed_intervals.csv + precision/endpoints.csv + observation/availability.csv,"Linearized, C25D25, P95_N",,C25D25 & 999 & 212.35 & 210.65 (0.11) & 214.50 (0.21) & 210.59 (0.03) & 214.35 (0.09),table header
+MixedRow2,baseline/mixed_intervals.csv + precision/endpoints.csv + observation/availability.csv,"Linearized, C20D10, P95_N",,C20D10 & 998 & 211.16 & 209.63 (0.11) & 213.47 (0.14) & 209.53 (0.06) & 213.30 (0.07),table header
+MixedRow3,baseline/mixed_intervals.csv + precision/endpoints.csv + observation/availability.csv,"Linearized, C20D50, P95_N",,C20D50 & 999 & 217.06 & 215.58 (0.17) & 219.56 (0.08) & 215.38 (0.14) & 219.54 (0.05),table header
 stratifiedlo,baseline/mixed_intervals.csv,eligibility_pp stratified lo,0.6,0.6,percentage points
 stratifiedhi,baseline/mixed_intervals.csv,eligibility_pp stratified hi,4.7,4.7,percentage points
 stratifiedvalue,baseline/mixed_intervals.csv,eligibility_pp stratified value,2.6,2.6,percentage points
@@ -219,3 +219,22 @@ FineCheckRow8,refinement/independent.csv,"C15D50 72 across phases, P_N",,C15D50 
 FineCheckRow9,refinement/independent.csv,"C15D50 360 across phases, P_N",,C15D50 & 360 & 207 & 29.761703 & 29.761703 & 0.01,table header
 fineStroke,refinement/independent.csv,"360 angles, rail, stroke-rate root",25.025889129260722,25.025889,mm
 fineSpare,refinement/independent.csv,"Gap to 25.03 mm, rail, C25D10",4.110870739278738,4.1,micrometre
+noneReleased,observation/episodes.csv,"Original Q switches, none release",51,51,
+noneRecovered,observation/episodes.csv,"Original Q switches, none release, E = P winner",51,51,
+someReleased,observation/episodes.csv,"Original Q switches, some release",38,38,
+someRecovered,observation/episodes.csv,"Original Q switches, some release, E = P winner",18,18,
+allReleased,observation/episodes.csv,"Original Q switches, all release",7,7,
+allRecovered,observation/episodes.csv,"Original Q switches, all release, E = P winner",0,0,
+allEqual,observation/episodes.csv,"Q switches, all E and P maxima agree",60,60,
+latestPeak,observation/peak_times.csv,Latest complete passive peak time,0.2877615531089506,0.288,s
+rearTouch,observation/return.csv,"Rail, rear strike after flight",72.03044966038696,72.03,ms
+rearGap,observation/return.csv,"Rail, rear gap at first strike after flight",52.588194398437565,52.6,micrometre
+bodyDrop,observation/contact.csv,"Rail, trough to second peak, du_mean_m",5.399811738005569,5.40,mm
+padDrop,observation/contact.csv,"Rail, trough to second peak, dw_mean_m",1.3510808661737301,1.35,mm
+workPad,observation/contact.csv,"Rail, trough to second peak, W_pad_J",-28.86862702679071,-28.87,mJ
+workBody,observation/contact.csv,"Rail, trough to second peak, W_on_body_J",-123.34165538734965,-123.34,mJ
+legGain,observation/contact.csv,"Rail, trough to second peak, leg_elastic_change_J",90.64177202864747,90.64,mJ
+legDiss,observation/contact.csv,"Rail, trough to second peak, dissipation_J",3.831256331911566,3.83,mJ
+net0,observation/support.csv,"Net confirmed pass count, 0 s",-23,-23,
+net156,observation/support.csv,"Net confirmed pass count, 0.0156 s",-25,-25,
+net800,observation/support.csv,"Net confirmed pass count, 0.08 s",74,+74,

@@ -338,9 +338,11 @@ def previous(reg):
     assert max(col(earlier,"max_rigid_change_N")+col(earlier,"max_passive_change_N")) == 0.
     for group in ("regular", "probe"):
         v(group+"Long", int(one(earlier, source=group)["n"]), locator="Rechecks labelled "+group)
+    sample = reg.file("observation/availability")
     precision = reg.file("precision/endpoints")
     mixed = reg.file("baseline/mixed_intervals")
-    reg.source += " + precision/endpoints.csv"
+    reg.source += " + precision/endpoints.csv + observation/availability.csv"
+
     def estimate(r, k):
         sd = one(precision, method=r["method"], mount=r["system"])
         assert sd["batches"] == "100" and sd["draws"] == r["draws"]
@@ -348,7 +350,8 @@ def previous(reg):
 
     for r in where(mixed, method="unstratified"):
         t = one(mixed, system=r["system"], method="stratified")
-        reg.row("Mixed", [r["system"], val(r,"value"), estimate(r,"lo"), estimate(r,"hi"),
+        n = one(sample, mount=r["system"])["available"]
+        reg.row("Mixed", [r["system"], n, val(r,"value"), estimate(r,"lo"), estimate(r,"hi"),
                            estimate(t,"lo"), estimate(t,"hi")],
                 "Linearized, "+r["system"]+", P95_N")
     reg.source = "baseline/mixed_intervals.csv"
@@ -357,6 +360,36 @@ def previous(reg):
         for k in ("lo", "hi", "value"):
             v(method+k, row[k], ".1f", locator=f"eligibility_pp {method} {k}", unit="percentage points")
 
+
+
+def observation(reg):
+    v = reg.value
+    rows = where(reg.file("observation/episodes"), change_Q="1")
+    assert len(rows) == int(reg.values["changed"]) and count(rows, "recovered") == int(reg.values["recovered"])
+    for coverage in ("none", "some", "all"):
+        sub = where(rows, coverage=coverage)
+        locator = f"Original Q switches, {coverage} release"
+        v(coverage+"Released", len(sub), locator=locator)
+        v(coverage+"Recovered", count(sub, "recovered"), locator=locator+", E = P winner")
+    v("allEqual", len(where(rows, unequal_maxima=0)), locator="Q switches, all E and P maxima agree")
+    times = reg.file("observation/peak_times")
+    assert count(times, "complete") == int(reg.values["complete"].replace(",", ""))
+    v("latestPeak", max(col(times, "P_s")), ".3f", locator="Latest complete passive peak time", unit="s")
+    returns = one(reg.file("observation/return"), step_limit_s="6.25e-05")
+    assert abs(float(returns["front_s"])*1000 - float(reg.values["tReturn"])) < .005
+    v("rearTouch", float(returns["rear_s"])*1000, ".2f", locator="Rail, rear strike after flight", unit="ms")
+    v("rearGap", float(returns["rear_gap_at_front_m"])*1e6, ".1f",
+      locator="Rail, rear gap at first strike after flight", unit="micrometre")
+    contact = one(reg.file("observation/contact"), step_limit_s="6.25e-05")
+    for name, k, factor in (("bodyDrop", "du_mean_m", -1000), ("padDrop", "dw_mean_m", -1000),
+                            ("workPad", "W_pad_J", 1000), ("workBody", "W_on_body_J", 1000),
+                            ("legGain", "leg_elastic_change_J", 1000), ("legDiss", "dissipation_J", 1000)):
+        v(name, factor*float(contact[k]), ".2f", locator="Rail, trough to second peak, "+k,
+          unit="mm" if k.endswith("_m") else "mJ")
+    for r in reg.file("observation/support"):
+        tag = "net"+str(round(float(r["ramp_s"])*10000))
+        v(tag, int(r["plus"])-int(r["minus"]), "+.0f",
+          locator="Net confirmed pass count, "+r["ramp_s"]+" s")
 
 
 def finer(reg):
@@ -388,6 +421,6 @@ if __name__ == "__main__":
     p.add_argument("--data", type=Path, default=ROOT/"data/ijass")
     args = p.parse_args()
     registry = Register(args.data)
-    for make in (performance, examples, previous, finer):
+    for make in (performance, examples, previous, finer, observation):
         make(registry)
     registry.export(args.out)

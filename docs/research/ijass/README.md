@@ -2,7 +2,7 @@
 
 [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37) · [Study design](protocol.md) · [Additional checks](controls.md) · [Simulation guide](../../../simulation/ijass/README.md) · [Data dictionary](../../../data/ijass/README.md) · [First assessment](round-1.md)
 
-[Article and supplement](../../../paper/ijass/README.md) · [Source register](sources.md) · [Response to the first review](response.md)
+[Article and supplement](../../../paper/ijass/README.md) · [Source register](sources.md) · [First response](response.md) · [Second assessment and response](round-2.md)
 
 ## What changes with the observation window?
 

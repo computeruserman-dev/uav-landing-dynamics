@@ -155,12 +155,23 @@ A fall within uncertainty should be treated as unresolved or
 merged under the prespecified measurement rule. Use the same
 rule for all mounts and show sensitivity to plausible thresholds.
 Withhold the ranking if plausible choices reverse it.
-Never merge across a verified flight. Require measured positive
-clearance at every tip for an interval that exceeds the time
-resolution, then a closing strike. A zero force sample can
-also result from sensor drift, saturation or the end of an
-unloaded extension. Numerical guards in nanometres and
-nanoseconds are inappropriate as instrument specifications.
+
+Never merge across a verified flight. A fully extended leg can
+touch the surface or be above it. With either sensing method
+track every tip and the corresponding point on the pad in the
+same calibrated frame. Estimate the uncertainty in each signed
+gap from tracking, pose, local surface and synchronization errors.
+Require the lower uncertainty bound on all four gaps to remain
+positive simultaneously for longer than the time resolution.
+The first verified closing strike by any foot ends this interval
+of flight. Distinguishing both strikes in Fig.~2(b) would require
+resolving a delay of about 0.30~ms. That capability must be
+tested in the pilot. A second resolved strike is unnecessary
+to establish a return. Where the data cannot distinguish full
+release from continued contact, leave the episode boundary
+unresolved. A zero force sample alone cannot establish flight.
+Numerical event tolerances are unsuitable as instrument
+specifications.
 
 \subsection{Unit of replication and summary}
 
@@ -288,14 +299,15 @@ experiment.
 
 \begin{table}[htbp]
 \caption{Earlier synthetic rail sample with linearized feet.
+The available count $n$ is specific to each mount.
 The estimated 95th percentile of the whole-record gear load
 and the central 95\% bootstrap intervals are in N. Parentheses
 give the Monte Carlo standard deviation of each endpoint in N.}
 \label{tab:mixed}
-\begin{stab}{lrrrrr}
- & & \multicolumn{2}{c}{Unstratified} & \multicolumn{2}{c}{By withdrawal time}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Mount & Estimate & Lower & Upper & Lower & Upper\\
+\begin{stab}{lrrrrrr}
+ & & & \multicolumn{2}{c}{Unstratified} & \multicolumn{2}{c}{By withdrawal time}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Mount & $n$ & Estimate & Lower & Upper & Lower & Upper\\
 \midrule\RowsMixed
 \end{stab}
 \end{table}
@@ -319,8 +331,11 @@ the input model and availability of results.
 For the pass comparison use a paired difference of indicators
 for confirmed eligibility, C25D25 minus C20D10. All 1,000
 planned arrivals stay in the denominator. An unresolved entry
-cannot contribute a confirmed pass. The observed difference
-was \res{stratifiedvalue} percentage points, with a stratified
+cannot contribute a confirmed pass. At 0, 15.6 and 80~ms the
+differences in pass counts were $\res{net0}$, $\res{net156}$ and
+$\res{net800}$, respectively. The direction of the aggregate
+comparison therefore depends on the schedule mix. The overall
+difference was \res{stratifiedvalue} percentage points, with a stratified
 interval of \res{stratifiedlo} to \res{stratifiedhi} percentage
 points. For a direct check, form each group's empirical mass
 function on $-1,0,1$ and convolve it with itself for the
@@ -341,6 +356,7 @@ trajectory values $q,e,p$ in N. Use
 phase governing each maximum and \sourcepath{decisions/transfer.csv}
 for the signed comparisons. Check \sourcepath{checks/},
 \sourcepath{examples/}, \sourcepath{controls/},
-\sourcepath{refinement/}, \sourcepath{baseline/} and \sourcepath{precision/} for the
+\sourcepath{refinement/}, \sourcepath{baseline/},
+\sourcepath{precision/} and \sourcepath{observation/} for the
 distinct diagnostics. The article and supplement use unrounded
 records for differences and rounded values for display.

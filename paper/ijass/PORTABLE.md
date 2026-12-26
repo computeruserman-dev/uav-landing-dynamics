@@ -16,7 +16,7 @@ echo "$b"
 (cd paper/ijass && latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir="$b" technical_supplement.tex)
 ```
 
-The root manifest checks this bundle. The separate [study manifest](../../data/ijass/SHA256SUMS) also lists the full numerical records, which are available in the [fixed study snapshot](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/1e71d8e8ac4363ddde353d1ace62b14d68376dcf/data/ijass). It is intended for a full repository checkout.
+The root manifest checks this bundle. The separate [study manifest](../../data/ijass/SHA256SUMS) also lists the full numerical records, which are available in the [fixed study snapshot](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/00ae11e812e44e029ead50788a86d121e2a23bc5/data/ijass). It is intended for a full repository checkout.
 
 ## Audit or edit the figures and tables
 
@@ -32,7 +32,7 @@ python3 -B pics/ijass/figures.py "$w/plots"
 
 ## Reproduce the simulation
 
-The [full guide](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/1e71d8e8ac4363ddde353d1ace62b14d68376dcf/simulation/ijass/README.md) gives the environment, timing levels, long record conventions, recovery and historical data dependencies. The bundled solver is pinned to revision `cbf0875` and verified on import. To reproduce the new experiments from the extraction root, use Python 3.12, clang++ with C++17, NumPy and SciPy. Provide several GB on a local disk. Use a fresh working directory without spaces. Set the number of workers for the machine.
+The [full guide](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/00ae11e812e44e029ead50788a86d121e2a23bc5/simulation/ijass/README.md) gives the environment, timing levels, long record conventions, recovery and historical data dependencies. The bundled solver is pinned to revision `cbf0875` and verified on import. To reproduce the new experiments from the extraction root, use Python 3.12, clang++ with C++17, NumPy and SciPy. Provide several GB on a local disk. Use a fresh working directory without spaces. Set the number of workers for the machine.
 
 ```sh
 set -eu
@@ -47,6 +47,7 @@ python3 -B "$s/decisions.py" "$r/records" "$r/decisions"
 python3 -B "$s/reaction.py" "$r/decisions" "$r/decisions/reaction.csv"
 python3 -B "$s/resampling.py" "$r/precision" --inputs data/ijass/precision/inputs.csv
 diff -r data/ijass/precision "$r/precision"
+python3 -B "$s/paired_intervals.py" data/ijass "$w/paired" --flags data/ijass/observation/flags.csv
 python3 -B "$s/examples.py" "$w/main" "$r/examples"
 python3 -B "$s/perturb.py" "$w/variants" "$r/controls" --workers 2 --source solver
 python3 -B "$s/transient.py" "$r/transient.csv" --workers 4 --records "$r/records"
@@ -55,6 +56,12 @@ python3 -B docs/research/ijass/audit.py "$r" "$r/checks"
 python3 -B "$s/refine.py" "$w/fine" "$r" "$r/refinement" --workers 6 --source solver
 python3 -B "$s/transient.py" "$r/refinement/transient.csv" --workers 4 --records "$r/records" --fine-comparison "$r/refinement/extra.csv.gz"
 python3 -B docs/research/ijass/check_refinement.py "$r" "$r/refinement/independent.csv"
+python3 -B "$s/episodes.py" "$r" "$w/durations"
+python3 -B "$s/contact_work.py" "$r/examples" "$w/contact"
+mkdir "$r/observation"
+cp "$w/durations/"*.csv "$w/contact/"*.csv "$w/paired/"*.csv "$r/observation/"
+diff -r data/ijass/observation "$r/observation"
+(cd "$r" && grep -v '  baseline/' "$OLDPWD/data/ijass/SHA256SUMS" | shasum -a 256 -c -)
 ```
 
 The historical checks in [baseline.py](../../simulation/ijass/baseline.py) additionally require the two original Git objects and a repository checkout. The source bundle includes their checked summaries. Scripts with new results should write to fresh directories. Compare values as well as exclusion IDs if compilers or library versions differ. Rerunning a numerical model does not calibrate its parameters.

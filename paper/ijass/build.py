@@ -47,7 +47,7 @@ def dependencies():
                     "pics/x500_landing/landing_schematics.pdf", "data/ijass/examples/*",
                     "data/ijass/baseline/*.csv", "data/ijass/baseline/audit.json",
                     "data/ijass/checks/*.csv", "data/ijass/decisions/*.csv", "data/ijass/precision/*.csv",
-                    "data/ijass/transient.csv", "data/ijass/guide.csv",
+                    "data/ijass/transient.csv", "data/ijass/guide.csv", "data/ijass/observation/*.csv",
                     "data/ijass/refinement/*.csv", "data/ijass/SHA256SUMS"):
         for p in sorted(ROOT.glob(pattern)):
             if p.is_file() and not p.name.startswith("."):

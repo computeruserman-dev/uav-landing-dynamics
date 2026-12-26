@@ -90,14 +90,43 @@ only to these cases.
 \begin{table}[htbp]
 \caption{Peak gear forces in N at 1.00~m/s on the railcar with immediate
 thrust cutoff. The freely responding and prescribed installations use
-C25D25. Forces are shown at 125~$\mu$s after runs at 500 and 250~$\mu$s.
-Differences precede rounding.}
+C25D25. The peaks use a 125~$\mu$s integration step after
+refinement from 500 and 250~$\mu$s. Differences precede rounding.}
 \label{tab:forced}
 \begin{stab}{rrrrrr}
 Phase (deg) & Rigid & Responding & Prescribed & Prescribed $-$ rigid & Prescribed $-$ responding\\
 \midrule\RowsForced
 \end{stab}
 \end{table}
+
+\subsection{Work and the timing of the two contact examples}
+
+For Fig.~2(a) define $u_i=z-h+x_i\theta-y_i\phi$ as the height
+of the unloaded tip for the current body pose and $w_i=w_i^0-s$
+as the local pad height. For $\delta_i>0$,
+$\dot\delta_i=\dot w_i-\dot u_i$.
+Use the first trough and the subsequent peak of $\F$ on C25D10
+as the endpoints. The work supplied by the pad is
+$W_w=\int\sum_i N_i\dot w_i\,dt$. The work done on the aircraft
+is $W_u=\int\sum_i N_i\dot u_i\,dt$. Thus $W_w-W_u$ equals the
+increase in leg spring energy plus the leg dissipation in
+Eq.~\eqref{eq:power}. The values $W_w=\res{workPad}$~mJ and
+$W_u=\res{workBody}$~mJ account for \res{legGain}~mJ stored and
+\res{legDiss}~mJ dissipated. The pad descends at both foot pairs
+at all 1,001 equally spaced samples in this interval. The signed
+work at the moving pad therefore opposes the increase in leg
+energy. Weight and residual thrust together do positive net work
+as the aircraft descends.
+
+For this check we integrated both symmetric pairs, aircraft
+heave and pitch, stroke and work to 0.12~s with DOP853. The maximum
+steps were 250, 125 and 62.5~$\mu$s. Relative and absolute tolerances
+were $2\times10^{-12}$ and $2\times10^{-14}$ in SI units. We located
+the trough by a zero of mean shortening rate and the peak by local
+maximization. For Fig.~2(b) root solves of the front and rear gaps
+agree with the original return times to within 10~ns. The rear
+clearance at the front strike is $\res{rearGap}\,\mu$m. These checks
+use the original event neighbourhoods and assess local timing only.
 
 \section{Rankings, time resolution and shallow minima}\label{sec:sranking}
 
@@ -140,6 +169,23 @@ unchanged. On the original grid the mean-based $Q$ and $P$ choices
 differed in \res{meansEarly} of \res{single} single-speed decisions.
 This checks dependence on the objective. It does not give a
 probability to any phase.
+
+\subsection{When does the first episode end early?}
+
+For each of the \res{changed} original changes from $j_Q$ to $j_P$,
+classify the $24|\Aset|$ eligible records by whether full release
+occurs before the observation limit. In \res{noneReleased} decisions
+none of the records had a release. In \res{someReleased} only a
+subset did, and in \res{allReleased} all did. At both time levels,
+\res{allEqual} of the \res{recovered} cases with $j_E=j_P$ had
+$E_j=P_j$ for every eligible mount. Shortening a record can leave
+the governing phase maximum unchanged.
+
+The latest passive gear-force maximum among the \res{complete}
+completed primary comparisons occurred \res{latestPeak}~s after
+first touch. This was established after integration. A short test
+of that duration would omit checks on later motion, guide travel,
+reaction and contact.
 
 \subsection{How to count a small trough}
 

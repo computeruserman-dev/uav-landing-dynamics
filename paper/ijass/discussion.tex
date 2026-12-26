@@ -2,17 +2,20 @@
 
 \subsection{What an early load measurement can establish}
 
-For a given descent speed, the risk of ending the record too early
-depends on whether the mount can continue to return energy to the
-legs. During compression, downward stroke rate reduces the approach
-speed in Eq.~\eqref{eq:gap}. During recovery, the same term can increase
-it. A second peak may then occur without release. If the feet separate,
-the next closure depends also on the free motion of the aircraft and
-pad during flight. The first-episode criterion captures the former
-mechanism and misses the latter. This distinction extends the
-observation of simultaneous force reduction and rebound in drop
-tests~\cite{Ram25} to an explicit choice among pad mounts in a
-coupled model.
+The legs shorten when the aircraft approaches the local surface,
+even if both are descending. In Fig.~\ref{fig:histories}a, between
+the first trough in mean shortening and the next force peak, the
+airframe descends \res{bodyDrop}~mm and the pad centre descends
+\res{padDrop}~mm. The pad does negative work on the legs during
+that interval (Supplement S2). The aircraft supplies the energy
+for recompression. Upward motion of the pad can also increase
+closing speed in Eq.~\eqref{eq:gap}.
+
+If all feet separate, the next strike depends on how the aircraft
+and pad move during flight. An observer stopping at release misses
+the ensuing loads. Lower impact forces and stronger rebound
+also occurred together in drop tests with compliant onboard
+gear~\cite{Ram25}.
 
 A prescribed-motion check illustrates the importance of feedback.
 At 1.00~m/s on the railcar with immediate cutoff, we forced C25D25
@@ -89,9 +92,12 @@ or a smaller reaction margin than the model predicts.
 
 For this multirotor and mount family, the first compression often
 missed the load that determined the preferred mount at a specified
-descent speed. Observing until first release resolved many of
-these disagreements, but left the choices exposed to return impacts.
-The distinction persisted on angles withheld from selection.
+descent speed. Using the first contact episode improved agreement,
+but only \res{someRecovered} of the \res{recovered} recovered choices
+involved any shorter records. With no release, the episode lasted
+to the observation limit. Where the feet did separate, stopping at
+release could miss the governing impact. The advantage of the
+full-record choices persisted on angles withheld from selection.
 Across all ten descent speeds the largest first impact governed
 instead. That agreement gives no assurance about a narrower speed
 range. Assessing the guide independently also identified mounts
@@ -99,10 +105,10 @@ that could reduce gear load without increasing the peak net
 reaction. The next physical question is whether those joint
 savings survive measured leg properties and guide tolerances.
 
+\Needspace{8\baselineskip}
 \section*{Data and code availability}
 The \href{https://github.com/computeruserman-dev/uav-landing-dynamics}{UAV landing dynamics repository}
-contains the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/1e71d8e8ac4363ddde353d1ace62b14d68376dcf/data/ijass}{pair records, decisions and refinements},
+contains the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/00ae11e812e44e029ead50788a86d121e2a23bc5/data/ijass}{pair records, decisions and refinements},
 the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md}{phase study protocol} and
-the earlier implementation~\cite{Archive}. The accompanying supplement
-describes the targeted refinements, checks and exclusions. The source
-archive includes editable tables, plotting code and build instructions.
+the earlier implementation~\cite{Archive}. The source archive
+includes the solver, table and figure generators and build instructions.

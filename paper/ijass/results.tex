@@ -2,8 +2,10 @@
 
 \subsection{Numerical coverage}
 
-The three grids give 11,520 approaches, each with one rigid record and
-twelve passive records. Of \res{planned} planned pairs, \res{complete}
+The 72 distinct angles, two carriers, ten speeds and eight withdrawal
+schedules give 11,520 approaches. Each has one rigid record and twelve
+passive records. The union reuses the original and interleaved runs.
+Of \res{planned} planned pairs, \res{complete}
 passed the numerical checks. The exception was C25D25 on the vessel at
 1.00~m/s, 200~ms and $75^\circ$. A near-touch could not be resolved
 under the clearance rule. We withhold this single-speed decision and
@@ -45,11 +47,12 @@ At 0.30~m/s with 80~ms decay (Fig.~\ref{fig:histories}b), nominal
 arrival at $0^\circ$ produces first touch on C25D10 at a heave
 phase of $\res{tAngle}^\circ$, before the mean-plane crossing.
 The initial peak of \res{tQ}~N is smaller than the \res{otherQ}~N
-on C15D10. All feet on C25D10 clear the pad at \res{tRelease}~ms
-and return at \res{tReturn}~ms after touch. The base phase at
-return is $\res{tReangle}^\circ$. The next strike produces
-\res{tP}~N at \res{tPeak}~ms. Ending the observation at release
-would miss this peak. C15D10 stays in contact throughout.
+on C15D10. All feet on C25D10 are clear by \res{tRelease}~ms.
+The front pair returns at \res{tReturn}~ms, when the base phase is
+$\res{tReangle}^\circ$. The rear pair follows at \res{rearTouch}~ms.
+The force reaches \res{tP}~N at \res{tPeak}~ms after first touch.
+Ending the observation at release would miss this peak.
+C15D10 stays in contact throughout.
 
 \subsection{Selection at a specified descent speed}\label{sec:single}
 
@@ -83,13 +86,16 @@ more individual phases. A minimax choice need not win at every angle.
 For the same \res{changed} first-cycle choices, the governing load
 came during a later compression in sustained contact in \res{continuous}
 and after full separation in \res{returned}. Optimizing the first episode
-recovered the full-record choice in \res{recovered}.
-The episode and first-cycle choices coincided in \res{sameEarly}
-of the remaining \res{episode}. On the vessel at 0.15~m/s and
-150~ms, each window selected a different mount.
-Counting where the peak occurs and asking how reoptimization
-changes the winner give different totals because all candidates
-enter the latter comparison.
+recovered the full-record choice in \res{recovered}. In
+\res{noneReleased} of those \res{recovered} decisions, no eligible
+trajectory reached full separation, so the first episode used the
+entire record. Where only some eligible records ended the episode
+early, agreement returned in \res{someRecovered} of \res{someReleased}
+decisions. Where all did, it returned in none of \res{allReleased}.
+These counts include every eligible mount at all 24 phases
+(Supplement S3). Of the \res{episode} choices where $j_E\ne j_P$,
+\res{sameEarly} retained the first-cycle choice. On the vessel at
+0.15~m/s and 150~ms, each window selected a different mount.
 
 \begin{table}[tbp]
 \caption{Reoptimization on each phase set. $n$ counts completed single-speed
@@ -151,7 +157,8 @@ the vessel at 0.075~m/s and 60~ms, C15D50 displaced C10D50 by
 \res{retune}~N. The largest increase in the worst load of a fixed
 $j_P$ was \res{maxDrift}~N at a different condition, 0.05~m/s
 and 40~ms on the vessel. This increase compares the same mount
-across phase sets. It does not measure the benefit of switching mounts. Supplement S4 examines the affected decisions at finer
+across phase sets. It does not measure the benefit of switching
+mounts. Supplement S4 examines the affected decisions at finer
 angular spacing.
 
 \subsection{Why the ten-speed choices agree}\label{sec:range}
