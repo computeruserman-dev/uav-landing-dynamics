@@ -86,3 +86,26 @@ python3 -B docs/research/ijass/check_refinement.py "$w/results" "$w/results/refi
 [resampling.py](resampling.py) checks the pinned Table VI archive from `69ef222`, extracts the three linearized mount peaks on aligned arrivals, and leaves all four missing values blank. To repeat the statistical calculation outside Git, add `--inputs data/ijass/precision/inputs.csv` to the command above. Compare all three outputs in [precision](../../data/ijass/precision/) after running it.
 
 For each of 100 batches, draw 1,000 bootstrap samples of size 1,000 with replacement, or 2,000 samples restricted to the three original withdrawal groups. Use identical indices across mounts in a batch. NumPy's PCG64 generators use children 0–99 and 100–199 of SeedSequence(37261226), respectively. Each mount's 95th percentile excludes missing peaks within the resample. Use linear interpolation at zero-based rank `(n-1)u` for a fraction `u` in both percentile steps. Report the sample standard deviation of each endpoint over batches with divisor 99. It estimates Monte Carlo noise for a single batch. The 100 batches do not enlarge the original sample. This separate precision check leaves the archived endpoints unchanged.
+
+## Contact work and observation time
+
+The following checks were added after inspection of the first journal version. Use the completed phase results in `$w/results`. Historical re-extraction requires the earlier Git object. To use the portable reductions instead, pass `--flags data/ijass/observation/flags.csv` to [paired_intervals.py](paired_intervals.py) with the bundled data root as its first argument.
+
+```sh
+set -eu
+r="$w/results"
+s=simulation/ijass
+python3 -B "$s/episodes.py" "$r" "$w/durations"
+python3 -B "$s/contact_work.py" "$r/examples" "$w/contact"
+python3 -B "$s/paired_intervals.py" "$r" "$w/paired"
+mkdir "$r/observation"
+cp "$w/durations/"*.csv "$w/contact/"*.csv "$w/paired/"*.csv "$r/observation/"
+diff -rq data/ijass/observation "$r/observation"
+(cd "$r" && shasum -a 256 -c "$OLDPWD/data/ijass/SHA256SUMS")
+```
+
+[episodes.py](episodes.py) rechecks the nested maxima, the first release against the return count, and all single-speed eligibility and selection on the original phases at both accepted levels. It also records the latest complete passive peak in each of the three distinct sets of 24 angles. These times are observed after full integration. The original stop, settling, travel and force screens still require the full record.
+
+[contact_work.py](contact_work.py) uses left-right symmetry to integrate two pairs of legs, heave, pitch, relative stroke and four work integrals. The independent implementation uses the free complex stroke to find the earliest strike, splits the integration at thrust cutoff and integrates to 0.12 s using DOP853 with relative and absolute tolerances of 2 × 10⁻¹² and 2 × 10⁻¹⁴ in SI units. Maximum steps are 250, 125 and 62.5 µs. The original events locate the search intervals. Root solves use 0.1 ms on either side of the recorded individual strikes and 1 ms on either side of the first compression trough. The force search uses 1 ms on either side of the later peak. The velocity sign check samples 1,001 times including the endpoints. The computation tests two local interpretations and never replaces a 16 or 40 s integration. The [work balance](../../docs/research/ijass/observation.md) states the signs.
+
+For the prior rail example, [paired_intervals.py](paired_intervals.py) reads the complete flags or the pinned archive, preserves the PCG64 prefix draws of the earlier study, sorts the available peaks per resample and compares all endpoints with [the original intervals](../../data/ijass/baseline/mixed_intervals.csv). It also multiplies integer counts for the three possible paired eligibility differences within each schedule. Accumulating the resulting mass and comparing with 1/40 and 39/40 of the total count yields the two conditional quantiles without generating another resample.

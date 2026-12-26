@@ -388,6 +388,12 @@ Retain [D055](#d055) and report a second load path alongside gear force. In the 
 
 The [transfer comparison](../data/ijass/decisions/transfer.csv) changed the reoptimized codes in four single-speed conditions. Use [targeted integer angles](research/ijass/controls.md#one-degree-resolution-after-phase-transfer) in these and two other diagnostic conditions. Preserve the prior 24/48 split and the unranked case irrespective of the outcome. The added samples are selected after seeing the transfer results and cannot estimate the frequency of changes elsewhere.
 
+## D057
+
+**Adopted interpretation · 26 December 2026 · [H090](RESEARCH_LOG.md#h090) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain the three objectives and whole-record constraints of [D055](#d055). Distinguish the end of a first contact episode from a fixed shorter record. In 51 of the 69 single-speed disagreements recovered by the first-episode criterion, no qualifying trajectory ends the episode early. Describe recompression through relative closure. The [work balance](research/ijass/observation.md#work-during-renewed-compression) shows that the landing gear can compress further while doing work on the pad. Define a return by the first strike after flight and report subsequent strikes separately. No screen, marker or denominator is changed. Measurements of signed foot clearance and surface velocity could test this interpretation.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

@@ -25,6 +25,8 @@ In all 96 original Q vs P changes, the original P choice had the lower worst loa
 
 On the original grid the [governing records](../../../data/ijass/decisions/envelopes.csv) of the 96 changed Q choices include 60 later peaks in sustained contact and 36 following full separation. The first-episode choice agreed with P in 69 of these 96. Among the other 27, Q and E chose the same mount in 26. At 0.15 m/s and 150 ms on the vessel, all three choices differed. Use the episode of the actual governing record, since phase maxima can occur at different angles. The [worked examples](../../../data/ijass/examples/cases.csv) separate nominal phase, actual touch and later return.
 
+The [observation-time and work checks](observation.md) separate changes in the criterion from actual reductions in observed duration. In 51 of the 69 cases where E selected the P winner after Q differed, the entire eligible set remained in its first episode until the limit. In one rail example renewed closure increased leg energy even as both pad contact points descended.
+
 ### One installation and two load paths
 
 On the original grid all 80 eligible group and mount combinations across the 15 complete speed groups had their largest gear load during the first cycle at 1.50 m/s. Q, E and P therefore gave the same choice in each group. On the corresponding 150 single-speed problems Q and P differed in 90 before imposing the group screens and in 78 using those screens. The disappearance of the remaining 78 changes follows from maximizing across speeds. [Combining all schedules as well](../../../data/ijass/checks/schedules.csv) leaves three eligible rail mounts on the original grid and no decision for the vessel because one record is incomplete.
