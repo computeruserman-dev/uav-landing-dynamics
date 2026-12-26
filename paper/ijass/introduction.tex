@@ -1,0 +1,52 @@
+\section{Introduction}\label{sec:introduction}
+
+A soft mount lets a landing pad descend with an arriving aircraft. The legs
+compress more slowly, but the mount can drive the pad back up while the
+aircraft is still settling. A designer who uses the first compression to
+compare mounts can therefore miss the largest load. How often does the
+choice change if the recording continues until the aircraft has settled
+into the motion of the carrier? Would it suffice to record until the
+aircraft first leaves the pad?
+
+Landing success and structural loading call for different measurements.
+In simulations of a multirotor landing on a turning ground vehicle,
+the aircraft could bounce or slide off after reaching the
+dock~\cite[Table~7]{Gar24}. A controller for a heaving platform uses a
+velocity jump and restitution to anticipate rebound~\cite[Secs.~5 and~7]{Ste26}.
+These treatments of impact resolve changes of momentum. Many force
+histories can give the same impulse. In 38 vehicle trials with friction
+absorbers and reverse thrust, Tunney et al.~\cite[Sec.~6]{Tun25}
+reported no visible bounce. A landing with continuous contact
+can still have several load peaks.
+
+Experiments illustrate the distinction. In drops with soft onboard
+absorbers, Zhang et al.~\cite[Sec.~5]{Zha18e} measured peak frame
+acceleration. Ramirez et al.~\cite[Figs.~8 and~9]{Ram25} measured lower
+peak force with compliant origami gear and observed more bounce than
+with a rigid baseline. In drop tests of a different system, an aircraft
+strut with a magnetorheological damper, Jo et al.~\cite[Sec.~5]{Jo21}
+observed two peaks while the ground reaction stayed positive.
+These experiments motivate separating peaks within contact from loads
+after a return. They do not establish the size of either effect for a
+multirotor on a compliant deck.
+
+The designer can also put the compliance on the carrier. Reported
+quantities for active platforms include a deviation in vertical platform
+force~\cite[Fig.~18(d)]{Si24} and actuator loads following a helicopter
+touchdown~\cite[Figs.~26 and~27]{Qiu24}. A passive UAV platform with
+springs and air cushions has been described~\cite{Zhu25}. With a passive
+support, the aircraft itself changes the platform trajectory. Even a
+point mass bouncing on a spring-supported plate can alter the motion
+between impacts~\cite[Sec.~IV]{Lop98}. We keep the aircraft gear fixed
+and let the pad respond to the sum of the simultaneous foot forces.
+
+An earlier numerical study of this system~\cite[Sec.~V]{Archive}
+compared selection by first compression and by the entire landing at
+24 nominal phases. We reproduce those results, introduce a third
+choice based on the first uninterrupted contact, and evaluate the
+original choices at 48 interleaved phases without retuning them.
+We also isolate the effect of requiring one mount to cover ten descent
+speeds while holding the candidates fixed. The engineering question
+is the load paid for a particular choice of observation window when
+arrival phase is unknown. All screens and comparisons here concern
+a finite set of simulated conditions.

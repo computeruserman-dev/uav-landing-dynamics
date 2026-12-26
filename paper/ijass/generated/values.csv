@@ -1,0 +1,221 @@
+key,file,locator,raw,formatted,unit
+planned,checks/integration.csv,"All three grids, sum planned",138240,"138,240",
+complete,checks/integration.csv,"All three grids, sum complete",138239,"138,239",
+newPairs,checks/integration.csv,"plus5 and plus10, sum complete",92160,"92,160",
+IntegrationRow1,checks/integration.csv,"original, maxima over completed pairs",,"$0$ & 46,079 & 1.315 & 5.066 & 2.801 & 2.496",table header
+IntegrationRow2,checks/integration.csv,"plus5, maxima over completed pairs",,"$5$ & 46,080 & 0.360 & 5.063 & 2.804 & 2.496",table header
+IntegrationRow3,checks/integration.csv,"plus10, maxima over completed pairs",,"$10$ & 46,080 & 0.248 & 5.054 & 2.815 & 2.496",table header
+single,decisions/decisions.csv,"Original single, complete",159,159,
+ranges,decisions/decisions.csv,"Original range, complete",15,15,
+combinations,decisions/decisions.csv,"Original complete range, sum n",80,80,
+fixed,decisions/decisions.csv,"Original fixed, complete",150,150,
+commonBefore,decisions/decisions.csv,"Single, available range, sum switch_Q",90,90,
+commonAfter,decisions/decisions.csv,"Original fixed, sum switch_Q",78,78,
+fixedE,decisions/decisions.csv,"Original fixed, sum switch_E",14,14,
+changed,decisions/decisions.csv,"Original single, switch_Q",96,96,
+episode,decisions/decisions.csv,"Original single, sum switch_E",27,27,
+unchanged,decisions/decisions.csv,"Original single, count Q=P",63,63,
+recovered,decisions/decisions.csv,"Single Q switch, E=P",69,69,
+sameEarly,decisions/decisions.csv,"Single Q switch, E=Q",26,26,
+counter,decisions/decisions.csv,"Single Q switch, matched_min_Q < 0",6,6,
+every,decisions/decisions.csv,"Single Q switch, positive at every phase",90,90,
+lowSwitch,decisions/decisions.csv,"Original single Q switch, speed at most 0.30",89,89,
+peakLoss,decisions/decisions.csv,"Original single, maximum loss_Q",14.70390446620787,14.70,N
+originalMedian,decisions/decisions.csv,"Original single, median loss_Q with zeros",3.67483645285434,3.67,N
+qPremium,decisions/decisions.csv,"Original single Q switch, median Q_penalty_P",0.9139029138683146,0.91,N
+relLoss,decisions/decisions.csv,"Original single Q switch, median loss_pct_Q",18.510233789276747,18.5,percent
+NearRow1,decisions/decisions.csv,"original single, Q, strict switches and disjoint sets",,Original 24 & Q & 159 & 96 & 89 & 78,table header
+NearRow2,decisions/decisions.csv,"original single, E, strict switches and disjoint sets",,Original 24 & E & 159 & 27 & 20 & 15,table header
+originalDisjointQ,decisions/decisions.csv,"original single, Q disjoint 1%",78,78,
+originalDisjointE,decisions/decisions.csv,"original single, E disjoint 1%",15,15,
+DipsRow1,decisions/decisions.csv,"original single, all depths closed and stable, Q",,Original 24 & 0 & 157 & 94 & 3.67 & 14.70,table header
+DipsRow2,decisions/decisions.csv,"original single, all depths closed and stable, Q10",,Original 24 & 10 & 157 & 93 & 3.67 & 14.70,table header
+DipsRow3,decisions/decisions.csv,"original single, all depths closed and stable, Q50",,Original 24 & 50 & 157 & 89 & 2.98 & 14.70,table header
+DipsRow4,decisions/decisions.csv,"original single, all depths closed and stable, Q100",,Original 24 & 100 & 157 & 87 & 2.60 & 14.70,table header
+NearRow3,decisions/decisions.csv,"test single, Q, strict switches and disjoint sets",,Refit 48 & Q & 160 & 95 & 87 & 76,table header
+NearRow4,decisions/decisions.csv,"test single, E, strict switches and disjoint sets",,Refit 48 & E & 160 & 26 & 19 & 15,table header
+testDisjointQ,decisions/decisions.csv,"test single, Q disjoint 1%",76,76,
+testDisjointE,decisions/decisions.csv,"test single, E disjoint 1%",15,15,
+DipsRow5,decisions/decisions.csv,"test single, all depths closed and stable, Q",,Refit 48 & 0 & 155 & 92 & 3.79 & 14.71,table header
+DipsRow6,decisions/decisions.csv,"test single, all depths closed and stable, Q10",,Refit 48 & 10 & 155 & 91 & 3.79 & 14.71,table header
+DipsRow7,decisions/decisions.csv,"test single, all depths closed and stable, Q50",,Refit 48 & 50 & 155 & 88 & 3.07 & 14.71,table header
+DipsRow8,decisions/decisions.csv,"test single, all depths closed and stable, Q100",,Refit 48 & 100 & 155 & 86 & 2.63 & 14.71,table header
+NearRow5,decisions/decisions.csv,"pooled single, Q, strict switches and disjoint sets",,Union 72 & Q & 159 & 95 & 86 & 76,table header
+NearRow6,decisions/decisions.csv,"pooled single, E, strict switches and disjoint sets",,Union 72 & E & 159 & 26 & 19 & 15,table header
+pooledDisjointQ,decisions/decisions.csv,"pooled single, Q disjoint 1%",76,76,
+pooledDisjointE,decisions/decisions.csv,"pooled single, E disjoint 1%",15,15,
+DipsRow9,decisions/decisions.csv,"pooled single, all depths closed and stable, Q",,Union 72 & 0 & 154 & 92 & 3.79 & 14.70,table header
+DipsRow10,decisions/decisions.csv,"pooled single, all depths closed and stable, Q10",,Union 72 & 10 & 154 & 91 & 3.79 & 14.70,table header
+DipsRow11,decisions/decisions.csv,"pooled single, all depths closed and stable, Q50",,Union 72 & 50 & 154 & 87 & 3.13 & 14.70,table header
+DipsRow12,decisions/decisions.csv,"pooled single, all depths closed and stable, Q100",,Union 72 & 100 & 154 & 85 & 2.81 & 14.70,table header
+RangeRow1,decisions/decisions.csv,"Original range, both carriers, duration 0.0 ms",,0 & 5 & C20D10 & 193.72 & 3 & C20D10 & 197.48,table header
+RangeRow2,decisions/decisions.csv,"Original range, both carriers, duration 15.6 ms",,15.6 & 6 & C20D10 & 185.46 & 6 & C20D10 & 189.16,table header
+RangeRow3,decisions/decisions.csv,"Original range, both carriers, duration 40.0 ms",,40 & 6 & C20D10 & 182.12 & 6 & C20D10 & 185.72,table header
+RangeRow4,decisions/decisions.csv,"Original range, both carriers, duration 60.0 ms",,60 & 6 & C20D10 & 181.44 & 6 & C20D10 & 185.01,table header
+RangeRow5,decisions/decisions.csv,"Original range, both carriers, duration 80.0 ms",,80 & 6 & C20D10 & 181.10 & 6 & C20D10 & 184.66,table header
+RangeRow6,decisions/decisions.csv,"Original range, both carriers, duration 100.0 ms",,100 & 6 & C25D10 & 180.45 & 5 & C25D25 & 185.25,table header
+RangeRow7,decisions/decisions.csv,"Original range, both carriers, duration 150.0 ms",,150 & 5 & C25D10 & 180.19 & 4 & C25D25 & 184.97,table header
+RangeRow8,decisions/decisions.csv,"Original range, both carriers, duration 200.0 ms",,200 & 4 & C25D25 & 181.29 & -- & Unresolved & --,table header
+StrataRow1,decisions/decisions.csv,"Original single, rail_pitch, complete only",,Rail & Single & 80 & 49 & 17 & 4.19 & 13.79,table header
+StrataRow2,decisions/decisions.csv,"Original fixed, rail_pitch, complete only",,Rail & Fixed & 80 & 44 & 12 & 2.04 & 12.50,table header
+StrataRow3,decisions/decisions.csv,"Original range, rail_pitch, complete only",,Rail & Range & 8 & 0 & 0 & 0.00 & 0.00,table header
+StrataRow4,decisions/decisions.csv,"Original single, vessel_pitch, complete only",,Vessel & Single & 79 & 47 & 10 & 2.65 & 14.70,table header
+StrataRow5,decisions/decisions.csv,"Original fixed, vessel_pitch, complete only",,Vessel & Fixed & 70 & 34 & 2 & 0.00 & 11.16,table header
+StrataRow6,decisions/decisions.csv,"Original range, vessel_pitch, complete only",,Vessel & Range & 7 & 0 & 0 & 0.00 & 0.00,table header
+continuous,decisions/envelopes.csv,"Original changed Q choices, peak in a later cycle during continuous contact",60,60,
+returned,decisions/envelopes.csv,"Original changed Q choices, peak on return",36,36,
+worstQ,decisions/envelopes.csv,"Original vessel 0.2, 80 ms, C25D10, P",46.46452431792988,46.46,N
+worstP,decisions/envelopes.csv,"Original vessel 0.2, 80 ms, C15D25, P",31.76061985172201,31.76,N
+FitRow1,decisions/summary.csv,"original single, all completed conditions",,Original 24 & 159 & 96 & 3.67 & 6.23 & 14.70 & 27 & 0.00 & 8.24 & 13.79,table header
+FitRow2,decisions/summary.csv,"test single, all completed conditions",,Refit 48 & 160 & 95 & 3.13 & 6.23 & 14.71 & 26 & 0.00 & 8.46 & 13.79,table header
+FitRow3,decisions/summary.csv,"pooled single, all completed conditions",,Union 72 & 159 & 95 & 3.19 & 6.23 & 14.70 & 26 & 0.00 & 8.46 & 13.79,table header
+medianQ,decisions/summary.csv,"transfer Q single, signed_median",3.64667305858201,3.65,N
+switchedQ,decisions/summary.csv,"transfer Q single, signed_changed",6.226789341234319,6.23,N
+maximumQ,decisions/summary.csv,"transfer Q single, signed_max",14.710447774844003,14.71,N
+medianE,decisions/summary.csv,"transfer E single, signed_median",0.0,0.00,N
+switchedE,decisions/summary.csv,"transfer E single, signed_changed",8.239496452192881,8.24,N
+maximumE,decisions/summary.csv,"transfer E single, signed_max",13.78910976771359,13.79,N
+minimumQ,decisions/transfer.csv,"Single, original Q switch, minimum signed transfer",0.28209439505048195,0.28,N
+minimumE,decisions/transfer.csv,"Single, original E switch, minimum signed transfer",0.8795027964062143,0.88,N
+shiftQ,decisions/transfer.csv,Single Q changes on test grid,3,3,
+shiftE,decisions/transfer.csv,Single E changes on test grid,2,2,
+shiftP,decisions/transfer.csv,Single P changes on test grid,1,1,
+retune,decisions/transfer.csv,Maximum test loss using original P winner,0.03620067596287768,0.0362,N
+maxDrift,decisions/transfer.csv,Largest change of maximum for frozen P choice,0.4778259081621208,0.478,N
+driftMicro,decisions/transfer.csv,Largest absolute step change in signed transfer,0.9084045800022977,0.91,microN
+ShiftsRow1,decisions/transfer.csv,vessel_pitch 0.05 60.0,,0.050 & 60 & C25D25 & C25D50 & C25D50 & C25D50 & C25D50 & C25D50,table header
+ShiftsRow2,decisions/transfer.csv,vessel_pitch 0.075 60.0,,0.075 & 60 & C25D25 & C25D50 & C10D50 & C15D50 & C10D50 & C15D50,table header
+ShiftsRow3,decisions/transfer.csv,vessel_pitch 0.15 150.0,,0.150 & 150 & C25D10 & C25D10 & C10D50 & C15D50 & C15D50 & C15D50,table header
+ShiftsRow4,decisions/transfer.csv,vessel_pitch 0.05 200.0,,0.050 & 200 & C20D10 & C10D50 & C15D50 & C15D50 & C15D50 & C15D50,table header
+means,checks/objectives.csv,"Original single, mean P vs worst P",32,32,
+meansEarly,checks/objectives.csv,"Original single, mean Q vs mean P",103,103,
+suffQ,checks/objectives.csv,"Original single, gap test for Q",63,63,
+suffE,checks/objectives.csv,"Original single, gap test for E",132,132,
+sQ,examples/cases.csv,contact C25D10 Q_N,27.76395705049024,27.76,N
+sP,examples/cases.csv,contact C25D10 P_N,42.86207518104196,42.86,N
+sTouch,examples/cases.csv,contact C25D10 tc_s,1.2508993799643717,1.25,ms
+sAngle,examples/cases.csv,contact C25D10 contact_deg,255.56290472098397,255.56,degree
+sPeak,examples/cases.csv,contact C25D10 P_s,92.97662305831908,92.98,ms
+tQ,examples/cases.csv,return C25D10 Q_N,38.19661921372794,38.20,N
+tP,examples/cases.csv,return C25D10 P_N,52.64787269572118,52.65,N
+tTouch,examples/cases.csv,return C25D10 tc_s,-3.44141208812624,-3.44,ms
+tAngle,examples/cases.csv,return C25D10 contact_deg,358.45136456034317,358.45,degree
+tPeak,examples/cases.csv,return C25D10 P_s,99.32910394668579,99.33,ms
+tRelease,examples/cases.csv,return C25D10 release_s,45.84752583503722,45.85,ms
+tReturn,examples/cases.csv,return C25D10 return_s,71.733571112156,71.73,ms
+tReangle,examples/cases.csv,return C25D10 return_deg,30.731471560813397,30.73,degree
+otherQ,examples/cases.csv,return C15D10 Q_N,38.63598956900748,38.64,N
+otherP,examples/cases.csv,return C15D10 P_N,38.63598956900748,38.64,N
+otherTouch,examples/cases.csv,return C15D10 tc_s,-3.304037267496525,-3.30,ms
+otherAngle,examples/cases.csv,return C15D10 contact_deg,358.5131832296266,358.51,degree
+otherPeak,examples/cases.csv,return C15D10 P_s,19.65241384506226,19.65,ms
+rivalQ,examples/cases.csv,contact C10D25 Q_N,29.44971242382485,29.45,N
+rivalP,examples/cases.csv,contact C10D25 P_N,29.44971242382485,29.45,N
+rivalTouch,examples/cases.csv,contact C10D25 tc_s,1.1728823379420112,1.17,ms
+rivalAngle,examples/cases.csv,contact C10D25 contact_deg,255.5277970520739,255.53,degree
+rivalPeak,examples/cases.csv,contact C10D25 P_s,23.10522413253784,23.11,ms
+dipTime,examples/cycles.csv,892d5714ea995d80d2 first cycle,54.461534023285,54.46,ms
+dipVal,examples/cycles.csv,892d5714ea995d80d2 first trough,0.214403137762,0.214,mm
+raises,decisions/reaction.csv,"Original single switches, delta_R > 0",33,33,
+saves,decisions/reaction.csv,"Original single switches, gain > 0",94,94,
+savesTrade,decisions/reaction.csv,"Original single switches, delta_R > 0 and gain > 0",31,31,
+saveMedian,decisions/reaction.csv,"Original single switches, median gain",6.079673220454296,6.08,N
+raildeltaR,decisions/reaction.csv,Original rail 0.30 m/s 80 ms delta_R,11.23204690888518,11.23,N
+railuncapped,decisions/reaction.csv,Original rail 0.30 m/s 80 ms uncapped,13.790846199271876,13.79,N
+railgain,decisions/reaction.csv,Original rail 0.30 m/s 80 ms gain,12.963386743376091,12.96,N
+railRQ,decisions/reaction.csv,Original rail 0.30 m/s 80 ms R_Q,81.8041481995999,81.80,N
+railRP,decisions/reaction.csv,Original rail 0.30 m/s 80 ms R_P,93.03619510848507,93.04,N
+railRalt,decisions/reaction.csv,Original rail 0.30 m/s 80 ms R_alt,81.28761054826253,81.29,N
+railPQ,decisions/reaction.csv,Original rail 0.30 m/s 80 ms P_Q,53.40482047620195,53.40,N
+railPP,decisions/reaction.csv,Original rail 0.30 m/s 80 ms P_P,39.61397427693007,39.61,N
+railPalt,decisions/reaction.csv,Original rail 0.30 m/s 80 ms P_alt,40.44143373282586,40.44,N
+GuideRow1,checks/guide.csv,Original rail 0.30 m/s 80 ms C25D10,,First cycle & C25D10 & 53.40 & 255 & 81.80 & 135,table header
+GuideRow2,checks/guide.csv,Original rail 0.30 m/s 80 ms C15D10,,Full record & C15D10 & 39.61 & 270 & 93.04 & 240,table header
+GuideRow3,checks/guide.csv,Original rail 0.30 m/s 80 ms C20D50,,Reaction cap & C20D50 & 40.44 & 270 & 81.29 & 240,table header
+ForcedRow1,examples/forced.csv,"Phase 0, 125 microseconds",,0 & 165.989 & 134.694 & 165.990 & 0.001 & 31.296,table header
+ForcedRow2,examples/forced.csv,"Phase 90, 125 microseconds",,90 & 165.054 & 133.837 & 164.985 & -0.069 & 31.147,table header
+ForcedRow3,examples/forced.csv,"Phase 270, 125 microseconds",,270 & 167.125 & 135.675 & 167.194 & 0.069 & 31.519,table header
+forcedMin,examples/forced.csv,"125 us, minimum forced minus passive",31.147158651405903,31.15,N
+forcedMax,examples/forced.csv,"125 us, maximum forced minus passive",31.519004889510597,31.52,N
+independentstepPN,transient.csv,Max absolute step_P_N,6.255290685430737e-08,6.26e-08,N
+independentstepRN,transient.csv,Max absolute step_R_N,5.834369289914321e-07,5.83e-07,N
+independentstepdownmm,transient.csv,Max absolute step_down_mm,1.232681334784047e-07,1.23e-07,mm
+independentminusfullPN,transient.csv,Max absolute minus_full_P_N,7.556712944278843e-08,7.56e-08,N
+independentminusfullRN,transient.csv,Max absolute minus_full_R_N,0.0009098856027947022,0.00091,N
+independentminusfulldownmm,transient.csv,Max absolute minus_full_down_mm,0.00010433966446399268,0.000104,mm
+StepRow1,transient.csv,"Max absolute differences, different scales by column",,90 & 0.063 & 0.076 & 0.104 & 0.910,table header
+densestepPN,guide.csv,Max absolute step_P_N,2.758265765123724e-06,2.76e-06,N
+densestepRN,guide.csv,Max absolute step_R_N,1.1289764643152012e-06,1.13e-06,N
+densestepdownmm,guide.csv,Max absolute step_down_mm,1.526590374112402e-07,1.53e-07,mm
+denseminusfullPN,guide.csv,Max absolute minus_full_P_N,1.923071707210511e-06,1.92e-06,N
+denseminusfullRN,guide.csv,Max absolute minus_full_R_N,0.001897521620861653,0.0019,N
+denseminusfulldownmm,guide.csv,Max absolute minus_full_down_mm,7.068048734204524e-05,7.07e-05,mm
+StepRow2,guide.csv,"Max absolute differences, different scales by column",,864 & 2.758 & 1.923 & 0.071 & 1.898,table header
+crit225,transient.csv,"225 degrees, stationary stroke rate",25.025745828801647,25.025746,mm
+node225,transient.csv,"225 degrees, observed stroke",25.02572243428484,25.025722,mm
+crit230,transient.csv,"230 degrees, stationary stroke rate",25.025809052804025,25.025809,mm
+node230,transient.csv,"230 degrees, observed stroke",25.02578833735566,25.025788,mm
+spare,transient.csv,25.03 mm less maximum stroke,4.190947195976236,4.2,micrometre
+AllowanceRow1,decisions/allowance.csv,"Original complete range, 24 mm",,24 & 15 & 10 & 0 & 5,table header
+AllowanceRow2,decisions/allowance.csv,"Original complete range, 25 mm",,25 & 15 & 10 & 2 & 3,table header
+AllowanceRow3,decisions/allowance.csv,"Original complete range, 25.03 mm",,25.03 & 15 & 9 & 3 & 3,table header
+AllowanceRow4,decisions/allowance.csv,"Original complete range, 26 mm",,26 & 15 & 5 & 9 & 1,table header
+scheduleP,checks/schedules.csv,Original combined rail P,194.6534318800718,194.65,N
+scheduleCount,checks/schedules.csv,Original combined rail n,3,3,
+ControlRow1,checks/controls.csv,"soft_rate, all six decisions",,"$2000$, fixed $\alpha_g$ & 6 & 0 & 4 & 1 & 12.65",table header
+ControlRow2,checks/controls.csv,"stiff_rate, all six decisions",,"$3000$, fixed $\alpha_g$ & 5 & 1 & 4 & 3 & 14.89",table header
+stiffrate,checks/controls.csv,"stiff_rate, empty set, least P",201.4063568776799,201.41,N
+ControlRow3,checks/controls.csv,"soft_product, all six decisions",,"$2000$, fixed $k_g\alpha_g$ & 6 & 0 & 4 & 1 & 11.96",table header
+ControlRow4,checks/controls.csv,"stiff_product, all six decisions",,"$3000$, fixed $k_g\alpha_g$ & 5 & 1 & 4 & 3 & 15.57",table header
+stiffproduct,checks/controls.csv,"stiff_product, empty set, least P",201.2737364404136,201.27,N
+ControlRow5,checks/controls.csv,"cosine, all six decisions",,Half cosine & 6 & 0 & 4 & 2 & 15.01,table header
+winnerchanges,baseline/audit.json,winner_changes,2452,"2,452",
+orderonlychanges,baseline/audit.json,order_only_changes,106,106,
+knownarrivals,baseline/audit.json,known_arrivals,3919,"3,919",
+fieldscompared,baseline/audit.json,fields_compared,5299108,"5,299,108",
+HistoricalRow1,baseline/amplification.csv,"C10D10, regular grid, speed ascending",,C10D10 & 126 & 99 & 57 & 21 & 0 & 0 & 0 & 0 & 0 & 0 & 303,table header
+HistoricalRow2,baseline/amplification.csv,"C10D25, regular grid, speed ascending",,C10D25 & 100 & 81 & 43 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & 226,table header
+HistoricalRow3,baseline/amplification.csv,"C10D50, regular grid, speed ascending",,C10D50 & 74 & 72 & 35 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 181,table header
+HistoricalRow4,baseline/amplification.csv,"C15D10, regular grid, speed ascending",,C15D10 & 119 & 117 & 101 & 74 & 16 & 0 & 0 & 0 & 0 & 0 & 427,table header
+HistoricalRow5,baseline/amplification.csv,"C15D25, regular grid, speed ascending",,C15D25 & 101 & 92 & 78 & 30 & 0 & 0 & 0 & 0 & 0 & 0 & 301,table header
+HistoricalRow6,baseline/amplification.csv,"C15D50, regular grid, speed ascending",,C15D50 & 76 & 66 & 54 & 3 & 0 & 0 & 0 & 0 & 0 & 0 & 199,table header
+HistoricalRow7,baseline/amplification.csv,"C20D10, regular grid, speed ascending",,C20D10 & 132 & 125 & 104 & 98 & 81 & 0 & 0 & 0 & 0 & 0 & 540,table header
+HistoricalRow8,baseline/amplification.csv,"C20D25, regular grid, speed ascending",,C20D25 & 97 & 78 & 87 & 59 & 4 & 0 & 0 & 0 & 0 & 0 & 325,table header
+HistoricalRow9,baseline/amplification.csv,"C20D50, regular grid, speed ascending",,C20D50 & 89 & 58 & 71 & 6 & 0 & 0 & 0 & 0 & 0 & 0 & 224,table header
+HistoricalRow10,baseline/amplification.csv,"C25D10, regular grid, speed ascending",,C25D10 & 163 & 164 & 125 & 98 & 91 & 0 & 0 & 0 & 0 & 0 & 641,table header
+HistoricalRow11,baseline/amplification.csv,"C25D25, regular grid, speed ascending",,C25D25 & 116 & 89 & 91 & 74 & 8 & 0 & 0 & 0 & 0 & 0 & 378,table header
+HistoricalRow12,baseline/amplification.csv,"C25D50, regular grid, speed ascending",,C25D50 & 78 & 57 & 61 & 12 & 0 & 0 & 0 & 0 & 0 & 0 & 208,table header
+histplanned,baseline/amplification.csv,"Regular grid with stationary, sum planned",47040,"47,040",
+histunresolved,baseline/amplification.csv,"Regular grid with stationary, sum unresolved",1,1,
+histamplification,baseline/amplification.csv,"Regular grid with stationary, sum amplification",3953,"3,953",
+histreversal,baseline/amplification.csv,"Regular grid with stationary, sum reversal",2329,"2,329",
+long,baseline/extended_windows.csv,Unique extended rechecks,1517,"1,517",
+regularLong,baseline/extended_windows.csv,Rechecks labelled regular,303,303,
+probeLong,baseline/extended_windows.csv,Rechecks labelled probe,12,12,
+MixedRow1,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C25D25, P95_N",,C25D25 & 212.35 & 210.65 (0.11) & 214.50 (0.21) & 210.59 (0.03) & 214.35 (0.09),table header
+MixedRow2,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C20D10, P95_N",,C20D10 & 211.16 & 209.63 (0.11) & 213.47 (0.14) & 209.53 (0.06) & 213.30 (0.07),table header
+MixedRow3,baseline/mixed_intervals.csv + precision/endpoints.csv,"Linearized, C20D50, P95_N",,C20D50 & 217.06 & 215.58 (0.17) & 219.56 (0.08) & 215.38 (0.14) & 219.54 (0.05),table header
+stratifiedlo,baseline/mixed_intervals.csv,eligibility_pp stratified lo,0.6,0.6,percentage points
+stratifiedhi,baseline/mixed_intervals.csv,eligibility_pp stratified hi,4.7,4.7,percentage points
+stratifiedvalue,baseline/mixed_intervals.csv,eligibility_pp stratified value,2.6,2.6,percentage points
+convolutionlo,baseline/mixed_intervals.csv,eligibility_pp convolution lo,0.5,0.5,percentage points
+convolutionhi,baseline/mixed_intervals.csv,eligibility_pp convolution hi,4.7,4.7,percentage points
+convolutionvalue,baseline/mixed_intervals.csv,eligibility_pp convolution value,2.6,2.6,percentage points
+FineRow1,refinement/choices.csv,"360 angles, vessel_pitch 0.05 60.0, 25 mm",,Vessel & 0.050 & 60 & C25D50 & C25D50 & C25D50 & 29.562 & 0.000 & 0.000,table header
+FineRow2,refinement/choices.csv,"360 angles, vessel_pitch 0.075 60.0, 25 mm",,Vessel & 0.075 & 60 & C25D50 & C15D50 & C15D50 & 29.762 & 1.199 & 0.018,table header
+FineRow3,refinement/choices.csv,"360 angles, vessel_pitch 0.15 150.0, 25 mm",,Vessel & 0.150 & 150 & C25D10 & C15D50 & C15D50 & 27.786 & 9.201 & 0.000,table header
+FineRow4,refinement/choices.csv,"360 angles, vessel_pitch 0.05 200.0, 25 mm",,Vessel & 0.050 & 200 & C10D50 & C15D50 & C15D50 & 25.004 & 0.424 & 0.000,table header
+FineRow5,refinement/choices.csv,"360 angles, vessel_pitch 0.05 40.0, 25 mm",,Vessel & 0.050 & 40 & C25D25 & C25D50 & C25D50 & 30.715 & 3.169 & 0.000,table header
+FineRow6,refinement/choices.csv,"360 angles, rail_pitch 1.5 80.0, 25 mm",,Rail & 1.500 & 80 & C20D10 & C20D10 & C20D10 & 181.103 & 0.000 & 0.000,table header
+fineLoss,refinement/choices.csv,"360 angles, vessel 0.075 m/s 60 ms",0.017985774020040424,0.0180,N
+FineCheckRow1,refinement/independent.csv,"C25D10 24 across phases, down_mm",,C25D10 & 24 & 225 & 25.025722 & 25.025746 & 103.83,table header
+FineCheckRow2,refinement/independent.csv,"C25D10 72 across phases, down_mm",,C25D10 & 72 & 230 & 25.025788 & 25.025809 & 104.34,table header
+FineCheckRow3,refinement/independent.csv,"C25D10 360 across phases, down_mm",,C25D10 & 360 & 228 & 25.025867 & 25.025889 & 104.37,table header
+FineCheckRow4,refinement/independent.csv,"C10D50 24 across phases, P_N",,C10D50 & 24 & 90 & 29.713348 & 29.713348 & 0.01,table header
+FineCheckRow5,refinement/independent.csv,"C10D50 72 across phases, P_N",,C10D50 & 72 & 95 & 29.776593 & 29.776593 & 0.01,table header
+FineCheckRow6,refinement/independent.csv,"C10D50 360 across phases, P_N",,C10D50 & 360 & 96 & 29.779688 & 29.779688 & 0.29,table header
+FineCheckRow7,refinement/independent.csv,"C15D50 24 across phases, P_N",,C15D50 & 24 & 210 & 29.736692 & 29.736692 & 0.00,table header
+FineCheckRow8,refinement/independent.csv,"C15D50 72 across phases, P_N",,C15D50 & 72 & 205 & 29.740392 & 29.740392 & 0.01,table header
+FineCheckRow9,refinement/independent.csv,"C15D50 360 across phases, P_N",,C15D50 & 360 & 207 & 29.761703 & 29.761703 & 0.01,table header
+fineStroke,refinement/independent.csv,"360 angles, rail, stroke-rate root",25.025889129260722,25.025889,mm
+fineSpare,refinement/independent.csv,"Gap to 25.03 mm, rail, C25D10",4.110870739278738,4.1,micrometre

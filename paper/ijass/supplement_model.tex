@@ -1,0 +1,190 @@
+\section{Forcing, balances and event resolution}\label{sec:snumerics}
+
+\subsection{From the excitation to local base motion}
+
+Use the real part of a complex amplitude times
+$\exp(\mathrm{i}\omega t)$. For wavelength 8~m the wavenumber is
+$\kappa=2\pi/(8\unit{m})$. The axle offsets from the carbody centre
+are $\pm L\pm l$ with $L=9.50$~m and $l=1.28$~m. With the same
+profile under both sides of the vehicle, average the two axle
+inputs on each bogie and then form their half-sum and half-difference.
+For track amplitude $\widehat r_t=1$~mm these inputs are
+\begin{equation}
+ \widehat u_s=\widehat r_t\cos(\kappa l)\cos(\kappa L),\qquad
+ \widehat u_a=\mathrm{i}\widehat r_t\cos(\kappa l)\sin(\kappa L).
+\end{equation}
+Bogie pitch cancels from the summed primary forces. Write
+$p_j=K_j+\mathrm{i}\omega C_j$ for the primary and secondary
+suspension impedances in force per displacement. The corresponding
+combination $\widehat H$ of bogie heights and the carbody output
+$\widehat Y$ follow from
+\begin{equation}
+ \begin{aligned}
+ (2p_2-M\omega^2)\widehat Y &= 2p_2\widehat H,\\
+ (2p_1+p_2-m_b\omega^2)\widehat H &=p_2\widehat Y+2p_1\widehat u .
+ \end{aligned}
+ \label{eq:suspension}
+\end{equation}
+Use $(\widehat Y,M)=(\widehat b,m_c)$ for $\widehat u_s$ and
+$(L\widehat\Theta,J_c/L^2)$ for $\widehat u_a$.
+Following model A of Dumitriu et al. [14, p.~515 and Table~1], use
+$m_c=34{,}000$~kg, $J_c=1{,}963{,}840$~kg\,m$^2$ and $m_b=3200$~kg.
+Combining both sides gives $(K_1,C_1)=(2.20,26.10)$ per wheelset
+and $(K_2,C_2)=(1.20,34.44)$ per bogie, in MN/m and kN\,s/m.
+The two factors of two count wheelsets per bogie and bogies per
+carbody. Wheel lift and carbody bending are excluded.
+
+For the vessel use the complex motion response at the indices in
+[15]. Before common phase rotation, at $\omega=0.7853982$~rad/s,
+the downward amplitude per metre of incident wave amplitude is
+0.4760066518 with phase 3.166596491~rad. The pitch amplitude is
+0.0420234425~rad/m with phase 0.7813517544~rad.
+Multiply both by 0.10~m and negate the downward response for
+upward heave. The relative pitch lead is then
+$0.7813517544-(3.166596491-\pi)$~rad, or $43.336^\circ$.
+For either carrier, rotate both complex outputs by
+$\exp[\mathrm{i}(\varphi-\arg\widehat b)]$. This operation sets
+the nominal heave phase without changing the relative pitch phase.
+
+\subsection{Approach and first contact}
+
+The periodic unloaded stroke and the complex height of the surface
+under foot $i$ are
+\begin{equation}
+ \widehat s=\frac{-m_p\omega^2\widehat b}
+ {K_p-m_p\omega^2+\mathrm{i}\omega C_p},\qquad
+ \widehat w_i=\widehat b-\widehat s+x_i\widehat\Theta .
+ \label{eq:sfree}
+\end{equation}
+Set $\widehat s=0$ for the rigid reference. For
+$A_*=\max_i|\widehat w_i|$, all prescribed approaches satisfy
+$V_d>\omega A_*$, so each free gap decreases strictly.
+We bisect each free gap zero in
+$|t|\leq A_*/V_d+0.001\unit{s}$ for 56 iterations.
+Take the earliest root and start the integration from that
+installation's own state. Position and velocity stay continuous
+at touch. The periodic initial stroke avoids an artificial
+transient in closing speed.
+
+\subsection{Guide moments and the energy balance}
+
+\begin{figure}[tbp]
+\centering\paperfig[page=2]{x500_landing/landing_schematics}
+\caption{Vertical loads in the model. The aircraft feels the upward
+leg forces. The guide carries the opposing load and supplies the
+couples required for the pad to follow the base attitude.}
+\label{fig:freebody}
+\end{figure}
+
+For pad inertias $J_{p,x}$ and $J_{p,y}$, the required guide
+couples in the sign convention of Fig.~\ref{fig:freebody} are
+\begin{equation}
+ M_\phi^G=J_{p,x}\ddot\Phi-\sum_i y_iN_i,\qquad
+ M_\theta^G=J_{p,y}\ddot\Theta+\sum_i x_iN_i.
+ \label{eq:couples}
+\end{equation}
+A maximum contact moment alone omits the angular inertia term.
+In a two-support example with attachment offsets $\pm a_s$ and
+no other couple, the reactions would be
+$(R\pm M_\theta^G/a_s)/2$ at each instant.
+One could be negative despite $R>0$. No attachment spacing,
+pad inertia or distribution of guide loads is assumed in the screen.
+
+For $\mathbf q=(z,\phi,\theta,s)^{\mathsf T}$,
+$\mathbf M=\mathrm{diag}(m,I_x,I_y,m_p)$ and
+$w_i^0=b+x_i\Theta-y_i\Phi$, define an energy using relative stroke,
+\begin{equation}
+ \mathcal E=\tfrac12\dot{\mathbf q}^{\mathsf T}\mathbf M\dot{\mathbf q}
+ +mgz+\tfrac12 K_p s^2+\tfrac12 k_g\sum_i\delta_i^2 .
+\end{equation}
+The linear change in energy from the spring preload cancels the
+pad's gravity term in $s$. Multiplying Eqs.~(3) and (4) by the
+generalized velocities and using Eq.~(1) gives
+\begin{equation}
+ \dot{\mathcal E}=T\dot z+m_p\ddot b\,\dot s+
+ \sum_i N_i\dot w_i^0-C_p\dot s^2-\sum_i (N_i-k_g\delta_i)\dot\delta_i .
+ \label{eq:power}
+\end{equation}
+Each leg dissipates $k_g\alpha_g\delta_i\dot\delta_i^2$ when its
+unclipped force is positive. If the clamp acts on extension,
+$-k_g\delta_i\dot\delta_i$ is also nonnegative.
+No compressed leg reached the clamp in the completed primary
+passive records. Integrating the power terms alongside the state
+checks the signs of the base work, thrust and dissipation.
+
+\subsection{Event order and refinement}\label{sec:sevents}
+
+The production solver uses identical initial left and right states
+and retains the front and rear pairs. It bisects a step recursively
+if a contact mask changes, a travel stop is reached, or endpoint
+rates indicate a possible interior turn near a contact or stop.
+The terminal subdivision width is $10^{-10}$~s. The thrust schedule
+ends on a step boundary. A bracketed change of sign of $\dot{\F}$
+from positive to negative is refined by 18 bisections within a
+fixed contact mask. We also evaluate forces at event nodes.
+Travel and reaction extrema use the accepted nodes. They are
+sampled estimates even when the gear force has an interior maximum.
+
+A compression cycle ends at the first minimum after a crest of
+$\bar\delta$, including a minimum caused by a change in the set of
+compressed legs. For a smooth turn we suppress flat tails where
+both endpoint rates have magnitude at most $10^{-13}$~m/s.
+At full release the current cycle closes. A return starts a new
+episode at the earliest subsequent foot strike. The solver flags
+a detected flight no longer than 10~ns or with maximum simultaneous
+clearance at most 10~nm, as well as unresolved near-tangencies.
+The force clamp alone does not change a contact mask.
+A missing end of the first cycle censors its comparison.
+A continuing episode is observed only to $\tau_P$.
+Peak-cycle assignments require agreement between grids and
+a gap from competing cycles larger than
+$\max(10^{-7}\unit{N},10^{-6}p)$. Ambiguity would preclude that
+assignment even if the peak force had converged.
+
+The rail sequence starts at 500 and 250~$\mu$s and allows successive
+halvings to 15.625~$\mu$s. The vessel sequence starts with 32,000,
+64,000 and 128,000 steps per period and allows up to 512,000.
+Use the final two levels for each arrival. A failure on any
+mount triggers refinement of the whole arrival. Each accepted
+pair must meet the following checks.
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Event masks, ordering, number of returns and governing
+episode agree. Event times differ by at most 0.2~ms.
+\item Changes in each of $q,e,p$ are at most the larger of
+$10^{-7}$~N and 0.1\% of its finer value. Each leg or guide
+travel extreme changes by at most 0.02~mm.
+\item The largest absolute integrated energy residual divided by
+$mV_d^2/2$ is at most 0.001 at either level.
+\item Check the force and leg limits and, on the passive pad,
+guide extension, reaction and compression allowances of 15, 20,
+25 and 30~mm. Refine a sign change or a margin no larger than
+its last change. The same test applies to the historical
+$\pm0.5\%$ comparison boundaries for initial and whole-record
+force relative to the rigid pad.
+\item Over the last three carrier periods all feet remain engaged
+at grid nodes. At matching phases in consecutive periods the
+differences in $z,a\theta,s$ and their rates are bounded by
+10~$\mu$m and 0.1~mm/s. A failed tail permits one window doubling.
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Largest diagnostics over complete paired records, with 46,080
+planned per origin. Force, travel and event entries are absolute changes
+between the last two levels. The residual column reports $10^7$ times
+the relative energy residual.}
+\label{tab:integration}
+\begin{stab}{rrrrrr}
+Origin (deg) & Complete & Event ($\mu$s) & Force ($\mu$N) & Travel ($\mu$m) & Residual\\
+\midrule\RowsIntegration
+\end{stab}
+\end{table}
+
+The original grid has six flagged comparisons during refinement and the
+$5^\circ$ offset has one. These are attempts, including repeated
+flags for the same pair. Only the vessel case at $75^\circ$ remained
+unresolved. The \historical{data/landing_envelope/tables/grazing.csv}{archived
+event bracket} for pair \texttt{p5ef7bcba3d32200124} places the rear
+gap near $-2.119$~nm at 275.424~ms. The last two step sizes give the same
+near-touch within the 10~nm guard. A convergence check on peak force
+alone would have missed the ambiguity.

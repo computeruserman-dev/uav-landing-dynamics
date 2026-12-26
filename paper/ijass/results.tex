@@ -1,0 +1,218 @@
+\section{Results}\label{sec:results}
+
+\subsection{Numerical coverage}
+
+The three grids give 11,520 approaches, each with one rigid record and
+twelve passive records. Of \res{planned} planned pairs, \res{complete}
+passed the numerical checks. The exception was C25D25 on the vessel at
+1.00~m/s, 200~ms and $75^\circ$. A near-touch could not be resolved
+under the clearance rule. We withhold this single-speed decision and
+the corresponding speed group on the original grid and on the union.
+All \res{newPairs} new pairs completed. No primary run reached a
+mechanical stop.
+
+An independent solver checked the first 0.5~s of 90 selected cases
+including the flagged case. In this subset every full-record gear
+maximum occurred within 0.5~s. The largest absolute difference between
+the two force maxima was below $10^{-6}$~N. Agreement in force cannot
+settle whether the feet cleared the pad. The numerical comparisons in
+Supplement S2 use the same physical assumptions.
+
+\subsection{Two ways to miss a late peak}\label{sec:paths}
+
+\begin{figure}[tbp]
+\centering\fig{histories}
+\caption{Two rail arrivals. Each curve starts at that installation's
+first touch. Panel (a) uses 0.20~m/s, 60~ms and nominal $255^\circ$.
+Panel (b) uses 0.30~m/s, 80~ms and nominal $0^\circ$. Shading marks
+the first cycle (green) and full separation (tan) for C25D10 alone.
+Open circles locate its initial and governing force peaks. Only the
+first 155~ms of the 16~s records are shown.}
+\label{fig:histories}
+\end{figure}
+
+At 0.20~m/s on the railcar, a 60~ms thrust decay makes the 5~Hz
+C25D10 attractive on initial loading (Fig.~\ref{fig:histories}a).
+At nominal $255^\circ$, it limits the first peak to \res{sQ}~N
+compared with \res{rivalQ}~N on C10D25. The mean shortening on
+C25D10 falls to \res{dipVal}~mm at \res{dipTime}~ms. The gear
+is still in contact. A second compression then raises the load
+to \res{sP}~N at \res{sPeak}~ms. On C10D25 the initial peak remains
+the largest. Recording through the first episode reveals this
+difference.
+
+At 0.30~m/s with 80~ms decay (Fig.~\ref{fig:histories}b), nominal
+arrival at $0^\circ$ produces first touch on C25D10 at a heave
+phase of $\res{tAngle}^\circ$, before the mean-plane crossing.
+The initial peak of \res{tQ}~N is smaller than the \res{otherQ}~N
+on C15D10. All feet on C25D10 clear the pad at \res{tRelease}~ms
+and return at \res{tReturn}~ms after touch. The base phase at
+return is $\res{tReangle}^\circ$. The next strike produces
+\res{tP}~N at \res{tPeak}~ms. Ending the observation at release
+would miss this peak. C15D10 stays in contact throughout.
+
+\subsection{Selection at a specified descent speed}\label{sec:single}
+
+\begin{figure}[tbp]
+\centering\fig{window_loss}
+\caption{Excess worst gear force $L_X$ in N on the original 24 angles.
+Each cell compares the selected mount with the full-record choice at
+one carrier, speed and withdrawal duration. Darker shading indicates a
+larger excess. A dot denotes zero. The cross marks the withheld decision.}
+\label{fig:loss}
+\end{figure}
+
+Of the \res{single} complete decisions on the original grid,
+\res{changed} gave different first-cycle and full-record choices.
+In \res{lowSwitch} of these the descent speed was at most 0.30~m/s
+(Fig.~\ref{fig:loss}). No change occurred at 0.75~m/s or above among
+the evaluable conditions. The largest penalty arose on the vessel
+at 0.20~m/s and 80~ms. The worst load on C25D10 was \res{worstQ}~N,
+compared with \res{worstP}~N on C15D25. The two worst loads occurred
+at the same nominal angle of $270^\circ$, on return for C25D10 and
+during first compression for C15D25.
+
+For the \res{changed} changed choices, switching to $j_P$ raised
+the worst first-cycle load by a median of \res{qPremium}~N.
+The median whole-record penalty for keeping $j_Q$ was
+\res{relLoss}\% of $P_{j_P}$. The full-record choice had a strictly
+lower $p$ at every original phase in \res{every} of those comparisons.
+In \res{counter}, the first-cycle choice had a lower $p$ at one or
+more individual phases. A minimax choice need not win at every angle.
+
+For the same \res{changed} first-cycle choices, the governing load
+came during a later compression in sustained contact in \res{continuous}
+and after full separation in \res{returned}. Optimizing the first episode
+recovered the full-record choice in \res{recovered}.
+The episode and first-cycle choices coincided in \res{sameEarly}
+of the remaining \res{episode}. On the vessel at 0.15~m/s and
+150~ms, each window selected a different mount.
+Counting where the peak occurs and asking how reoptimization
+changes the winner give different totals because all candidates
+enter the latter comparison.
+
+\begin{table}[tbp]
+\caption{Reoptimization on each phase set. $n$ counts completed single-speed
+decisions. The number changed compares codes with $j_P$. Medians include
+agreements as zeros except in the columns headed Diff., which use changed
+codes only. All load differences are in N.}
+\label{tab:fit}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr*{8}{r}@{}}
+\toprule
+ & & \multicolumn{4}{c}{First compression $L_Q$} &
+ \multicolumn{4}{c}{First episode $L_E$}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Set & $n$ & Changed & Median & Diff. & Max. & Changed & Median & Diff. & Max.\\
+\midrule
+\RowsFit
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:fit} gives the retrospective costs. The sufficient
+gap condition in Eq.~\eqref{eq:bound} held in \res{suffQ} original
+decisions for the first cycle and \res{suffE} for the first episode.
+On the original grid, allowing a 1\% margin above each optimum
+still left \res{originalDisjointQ} decisions without a common near-optimal
+mount for $Q$ and $P$. For $E$ and $P$ the corresponding count was
+\res{originalDisjointE}. Supplement S3 examines time-step and shallow-minimum
+sensitivity.
+
+\subsection{Fixed choices on the 48 interleaved phases}\label{sec:heldout}
+
+\begin{figure}[tbp]
+\centering\fig{transfer}
+\caption{Signed differences $\Delta_Q$ and $\Delta_E$ on the 48 new
+angles using the original selections. Within each speed, the rail (left)
+and vessel (right) symbols run in order of increasing withdrawal time.
+Fractions count positive differences among the evaluable decisions at
+that speed. Zero is retained for identical choices.}
+\label{fig:transfer}
+\end{figure}
+
+All three originally selected mounts remained eligible in each of
+the \res{single} evaluable single-speed decisions.
+In every one of the \res{changed} original switches, $j_P$ retained
+a lower worst load than $j_Q$ on the new phases
+(Fig.~\ref{fig:transfer}). The signed difference was zero in the
+other \res{unchanged}. Across all \res{single} decisions its median
+was \res{medianQ}~N. Among changed choices it ranged from
+\res{minimumQ} to \res{maximumQ}~N with a median of \res{switchedQ}~N.
+For the \res{episode} changes involving $j_E$ the median was
+\res{switchedE}~N and the minimum was \res{minimumE}~N.
+This larger conditional median concerns a smaller set of decisions,
+many of which involve substantial return loads.
+
+The original choices can still miss the best design on a finer grid.
+Reoptimizing on the 48 angles changed \res{shiftQ} first-cycle choices,
+\res{shiftE} first-episode choices and one full-record choice. On
+the vessel at 0.075~m/s and 60~ms, C15D50 displaced C10D50 by
+\res{retune}~N. The largest increase in the worst load of a fixed
+$j_P$ was \res{maxDrift}~N at a different condition, 0.05~m/s
+and 40~ms on the vessel. This increase compares the same mount
+across phase sets. It does not measure the benefit of switching mounts. Supplement S4 examines the affected decisions at finer
+angular spacing.
+
+\subsection{Why the ten-speed choices agree}\label{sec:range}
+
+The three objectives chose the same mount in each of the
+\res{ranges} complete original speed groups. Among the
+\res{combinations} eligible combinations of group and mount,
+the largest load always occurred at 1.50~m/s during the first
+cycle. Hence each eligible mount had $Q_j=E_j=P_j$ when evaluated
+over all speeds. The same pattern held for all 16 complete groups
+on the new angles. The load at the fastest descent governs these
+choices even when the same hardware has a serious return load at
+a lower speed.
+
+Two changes accompany the move to a range of speeds. Intersecting
+the constraints removes some candidates, and maximizing over
+speed changes the objective. On the \res{fixed} single-speed
+decisions with complete speed groups, restriction to the group
+candidates reduced the number of $Q$ versus $P$ changes from
+\res{commonBefore} to \res{commonAfter}. Repeating the comparison
+for $E$ and $P$ left \res{fixedE} changes. Only after maximizing
+across the ten speeds did all choices coincide.
+For a rail installation required to cover all eight withdrawal
+schedules as well, \res{scheduleCount} candidates remained.
+C25D25 limited the worst load to \res{scheduleP}~N. The corresponding
+vessel decision remains unresolved (Supplement S5).
+
+\subsection{The cost at the guide}\label{sec:guide}
+
+\begin{figure}[tbp]
+\centering\fig{guide_load}
+\caption{Peak reaction and peak gear force. (a) Each point represents
+one mount over the original 24 phases. The dashed line is the reaction
+budget of the first-cycle choice. (b) Each point represents a change
+from $j_Q$ to $j_P$ in one original single-speed decision. Positive
+vertical values denote a larger reaction on $j_P$. Shading denotes
+no increase relative to $j_Q$.}
+\label{fig:guide}
+\end{figure}
+
+Among the \res{changed} original changes of mount, using $j_P$
+increased the largest guide reaction in \res{raises}.
+For example, in the rail case at 0.30~m/s and 80~ms, the reduction
+of \res{railuncapped}~N in worst gear force came with a
+\res{raildeltaR}~N increase in peak reaction (Fig.~\ref{fig:guide}).
+On C25D10 the maximum gear force occurred at $255^\circ$ and
+the maximum guide reaction at $135^\circ$. On C15D10 these
+occurred at $270^\circ$ and $240^\circ$, respectively. These
+are separate design loads. They cannot be added as a simultaneous
+load case.
+
+In an additional comparison we capped each decision's largest
+reaction at the value on $j_Q$, then minimized $P$ again.
+In the same example C20D50 kept the reaction at
+\res{railRalt}~N, below the \res{railRQ}~N cap, and saved
+\res{railgain}~N of gear force. An independent transient
+calculation confirmed the reaction subset and the constrained
+choice (Supplement S2). Across all \res{changed} switches, the
+cap still allowed a strict reduction in \res{saves}, including
+\res{savesTrade} of the \res{raises} that would have increased
+the guide load. The median saving across the \res{changed},
+including zeros, was \res{saveMedian}~N. Each budget is derived
+from a comparison mount and would need to be replaced by an
+actual installation limit.

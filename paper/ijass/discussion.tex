@@ -1,0 +1,108 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What an early load measurement can establish}
+
+For a given descent speed, the risk of ending the record too early
+depends on whether the mount can continue to return energy to the
+legs. During compression, downward stroke rate reduces the approach
+speed in Eq.~\eqref{eq:gap}. During recovery, the same term can increase
+it. A second peak may then occur without release. If the feet separate,
+the next closure depends also on the free motion of the aircraft and
+pad during flight. The first-episode criterion captures the former
+mechanism and misses the latter. This distinction extends the
+observation of simultaneous force reduction and rebound in drop
+tests~\cite{Ram25} to an explicit choice among pad mounts in a
+coupled model.
+
+A prescribed-motion check illustrates the importance of feedback.
+At 1.00~m/s on the railcar with immediate cutoff, we forced C25D25
+to follow its unloaded trajectory during the entire landing. At
+nominal $0^\circ$, $90^\circ$ and $270^\circ$, the imposed motion
+raised the peak by \res{forcedMin}--\res{forcedMax}~N relative to the
+freely responding mount. Both calculations had the same approach
+and first contact. Imposing the motion requires an actuator that
+cancels the leg load on the pad. Its contrast with a rigid installation
+changes the approach and the later trajectory together. The small
+differences between those two prescriptions cannot isolate an effect
+of closing speed alone (Supplement S2).
+
+\subsection{Application and limits}
+
+When arrival phase cannot be scheduled and its distribution is
+unknown, an airframe designer may want to limit the largest gear
+load over the specified angles. The carrier operator must also
+accommodate the guide reaction, stroke, added mass and maintenance
+of the mount. The reaction cap illustrates one such constraint.
+We have no cost or reliability data for the installations.
+
+A payload sensitive to the initial shock could justify accepting
+a larger later peak. For a designer concerned with average load,
+minimizing the arithmetic mean of $p$ over the angles changes
+\res{means} of the \res{single} original minimax choices. Equal
+angular weights are an assumption. No distribution of operational
+arrival times was measured.
+
+The speed-range result depends on the fastest included descent, the
+thrust rule and the load limits. Changing the trial leg stiffness
+to 3000~N/m left no acceptable mount in two vessel checks
+(Supplement S5). At the rail travel boundary, changing the allowance
+from 25.00 to 25.03~mm altered one speed-range choice. The refined
+stroke left about $\res{fineSpare}\,\mu$m below the larger allowance.
+A drawing tolerance, pad friction or a shift in the preload could
+outweigh this difference. The calculation identifies a measurement
+need, with no basis for a manufacturing tolerance.
+
+The two harmonics exclude broadband forcing, oblique touchdown,
+braking and horizontal deck motion relative to the aircraft.
+Leg geometry is linearized, the support constrains pad attitude
+and the bearing moments are unmeasured. A nonnegative net $R$
+allows a tensile load at an individual attachment. Component
+selection requires the guide geometry, pad inertia and concurrent
+forces and moments. The model also omits bottoming response,
+rotor interaction with the deck and the controller's reaction
+to an unexpected return.
+
+\subsection{A bench comparison that could challenge the result}
+
+A useful first test would compare C25D10, C15D10 and C20D50
+at the rail conditions in Fig.~\ref{fig:guide}a. Measure leg
+force versus shortening and rate first. Then drive base heave
+and pitch together and randomize mount order within matched
+blocks of nominal phase and approach speed. Record actual
+contact times separately. Synchronize foot loads, leg displacement,
+pad stroke, attitude, thrust and guide reactions. The first-cycle
+boundary requires shortening at all four legs, including zero
+for clear feet. Simultaneous tip clearance and a later strike
+would distinguish flight from a trough in force.
+
+Set the filtering, minimum resolvable depth and minimum flight
+duration from the instrument noise and bandwidth before ranking
+mounts. For each repeat use the peak of the synchronized force
+sum. At each commanded phase average these trial peaks for that
+mount, then take the maximum of the phase means. Compare these
+maxima across mounts and repeat the entire calculation with matched
+sweeps resampled together. Supplement S6 specifies the missing-data
+and event checks. The test could reveal a different order of mounts
+or a smaller reaction margin than the model predicts.
+
+\section{Conclusions}\label{sec:conclusion}
+
+For this multirotor and mount family, the first compression often
+missed the load that determined the preferred mount at a specified
+descent speed. Observing until first release resolved many of
+these disagreements, but left the choices exposed to return impacts.
+The distinction persisted on angles withheld from selection.
+Across all ten descent speeds the largest first impact governed
+instead. That agreement gives no assurance about a narrower speed
+range. Assessing the guide independently also identified mounts
+that could reduce gear load without increasing the peak net
+reaction. The next physical question is whether those joint
+savings survive measured leg properties and guide tolerances.
+
+\section*{Data and code availability}
+The \href{https://github.com/computeruserman-dev/uav-landing-dynamics}{UAV landing dynamics repository}
+contains the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/1e71d8e8ac4363ddde353d1ace62b14d68376dcf/data/ijass}{pair records, decisions and refinements},
+the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md}{phase study protocol} and
+the earlier implementation~\cite{Archive}. The accompanying supplement
+describes the targeted refinements, checks and exclusions. The source
+archive includes editable tables, plotting code and build instructions.

@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\RunningTitle}{Observation window and passive mount selection}
+\input{layout}
+\input{generated/values}
+\hypersetup{pdftitle={Effect of the observation window on passive mount selection for UAV landings on moving platforms},
+            pdfsubject={A computational study of landing gear and guide loads}}
+\begin{document}
+\paperheading{Research article \quad\textperiodcentered\quad Review copy}
+{Effect of the observation window on passive mount selection for UAV landings on moving platforms}
+
+\noindent\htext{Abstract}\quad
+A compliant landing pad can soften the initial impact of an unmanned
+aerial vehicle (UAV) yet drive its landing gear into compression again.
+We investigated how long the combined gear force must be observed to
+select a spring and damper beneath a moving pad. A four-legged
+multirotor model landed on prescribed railcar and vessel motions.
+We screened twelve mounts over the full landing, then minimized the
+worst force over 24 arrival phases using three observation windows.
+At a specified descent speed, the first compression cycle and the full
+record selected different mounts in \res{changed} of \res{single}
+resolved conditions. Extending the window through the first
+uninterrupted contact reduced this count to \res{episode}. On 48
+additional phases, the original full-record choice retained the
+lower worst load in all \res{changed} comparisons, by a median of
+\res{switchedQ}~N. Its peak guide reaction was higher on the original
+grid in \res{raises} cases. When one installation had to cover ten
+speeds from 0.05 to 1.50~m/s, the first compression at the highest speed
+governed all \res{ranges} complete groups. Agreement across speeds
+therefore concealed later loads relevant at a single speed.
+These numerical findings depend on assumed leg properties and travel limits.
+
+\medskip\noindent\htext{Keywords}\quad Multirotor landing \enspace$\cdot$\enspace
+Moving platform \enspace$\cdot$\enspace Passive isolation \enspace$\cdot$\enspace
+Contact dynamics \enspace$\cdot$\enspace Peak force
+
+\input{introduction}
+\input{model}
+\input{selection}
+\input{results}
+\input{discussion}
+\input{references}
+\end{document}

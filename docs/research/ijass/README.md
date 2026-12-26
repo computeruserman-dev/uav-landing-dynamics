@@ -2,6 +2,8 @@
 
 [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37) · [Study design](protocol.md) · [Additional checks](controls.md) · [Simulation guide](../../../simulation/ijass/README.md) · [Data dictionary](../../../data/ijass/README.md) · [First assessment](round-1.md)
 
+[Article and supplement](../../../paper/ijass/README.md) · [Source register](sources.md) · [Response to the first review](response.md)
+
 ## What changes with the observation window?
 
 This study starts from the [v6 thesis](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/paper/landing_design) and its [numerical implementation](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/simulation/landing_envelope). It compares three load objectives after identical full-record screening. Q uses the first compression cycle, E the first continuous contact episode and P the full observation. For each, minimize the worst simultaneous gear force over the relevant phases and speeds. Each decision fixes the carrier and thrust withdrawal time. An unresolved pair withholds its decision. See [D055](../../DECISIONS.md#d055).

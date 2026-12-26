@@ -1,0 +1,270 @@
+\Needspace{9\baselineskip}
+\section{Independent transients and load paths}\label{sec:sindependent}
+
+\subsection{Absolute-coordinate calculation}
+
+The second implementation integrates all four leg forces, aircraft
+roll and pitch, and absolute pad displacement $z_p$ with SciPy
+DOP853. It solves
+\begin{equation}
+ m_p\ddot z_p + C_p\dot z_p+K_p z_p=C_p\dot b+K_p b-\F .
+ \label{eq:abs}
+\end{equation}
+Writing $h_p=K_p-m_p\omega^2$, $d_p=C_p\omega$ and $\beta=\omega t+\varphi$,
+the unloaded solution used for independent initialization is
+\begin{equation}
+ z_p=B\,\frac{(h_pK_p+d_p^2)\cos\beta+d_p(K_p-h_p)\sin\beta}
+                 {h_p^2+d_p^2}.
+\end{equation}
+We locate the free gap zeros with a bracketed Brent solve. After
+touch we integrate to 0.5~s with maximum steps of 1 and 0.5~ms,
+relative tolerance $10^{-10}$ and absolute tolerance $10^{-12}$
+in SI units. On a 50~$\mu$s sampling of dense output, bracket the
+largest observed value of each response by its two neighbours and
+refine by bounded scalar optimization. Retain endpoint maxima.
+For interior stroke maxima, solve $\dot s=\dot b-\dot z_p=0$
+within the bracket and check the optimized value to $10^{-9}$~mm.
+These checks can miss a narrower feature between trial times.
+
+The 90 cases cover 72 phases of the rail travel example, six
+release-example runs, two sustained-contact runs, three cutoff runs,
+six slow vessel runs and the unresolved vessel approach. The
+864-case guide check covers 0.30~m/s, 80~ms on rail at all 72 angles
+and twelve mounts. It includes the six release-example runs.
+The two sets therefore cover 948 distinct trajectories.
+Each long-record force maximum in these sets was reached within
+0.5~s. Table~\ref{tab:step} compares numerical extrema, including
+observed values on the flagged record, without assigning it a
+decision. The shorter check cannot verify later event sequences
+or guarantee a long-time maximum.
+
+\begin{table}[htbp]
+\caption{Largest absolute differences. Step refers to the two DOP853
+step limits for $p$. The other columns compare the finer transient
+with the entire production record, including sampled guide extrema.
+Units differ by column.}
+\label{tab:step}
+\begin{stab}{rrrrr}
+Cases & Step ($\mu$N) & Gear force ($\mu$N) & Stroke ($\mu$m) & Reaction (mN)\\
+\midrule\RowsStep
+\end{stab}
+\end{table}
+
+\subsection{Guide reaction budget}
+
+Write $R_j^*=\max_{\Dset,\tau}R_j(\tau)$. For the supplementary
+comparison in Fig.~5 of the article, minimize $P_j$ over
+$j\in\Aset$ with $R_j^*\leq R_{j_Q}^*$. The first-cycle choice
+itself satisfies this additional constraint. Table~\ref{tab:guide}
+lists three competitors. The independent calculation reproduced
+the subset meeting the reaction cap and the two whole-record
+minimizers, with and without the cap, on 24, 48 and 72 phases.
+The cap applies to the maximum over angles. It allows a larger
+reaction at a particular angle if the candidate's overall
+maximum remains within budget.
+
+\begin{table}[htbp]
+\caption{Rail at 0.30~m/s and 80~ms, original grid. Nominal phases
+of the gear and reaction maxima are given separately.}
+\label{tab:guide}
+\begin{stab}{llrrrr}
+Criterion & Mount & $P_j$ (N) & Phase (deg) & $R_j^*$ (N) & Phase (deg)\\
+\midrule\RowsGuide
+\end{stab}
+\end{table}
+
+\subsection{Forcing the unloaded trajectory}
+
+In the prescribed replay we retain the passive initial conditions
+and add a force $-\F$ to the right side of Eq.~(4) so that the pad
+keeps following its unloaded path. This is an upward actuator force
+in physical coordinates. Its contribution to the relative-coordinate
+balance in Eq.~\eqref{eq:power} is $-\F\dot s$.
+The replay and responding mount share first touch and the complete
+approach. The comparison tests the pad's subsequent response to
+foot loading over the full record. The rigid reference differs
+from the replay in first touch, pad velocity and subsequent motion.
+The near agreement of their peaks in Table~\ref{tab:forced} applies
+only to these cases.
+
+\begin{table}[htbp]
+\caption{Peak gear forces in N at 1.00~m/s on the railcar with immediate
+thrust cutoff. The freely responding and prescribed installations use
+C25D25. Forces are shown at 125~$\mu$s after runs at 500 and 250~$\mu$s.
+Differences precede rounding.}
+\label{tab:forced}
+\begin{stab}{rrrrrr}
+Phase (deg) & Rigid & Responding & Prescribed & Prescribed $-$ rigid & Prescribed $-$ responding\\
+\midrule\RowsForced
+\end{stab}
+\end{table}
+
+\section{Rankings, time resolution and shallow minima}\label{sec:sranking}
+
+The largest force is stored even if the same leg is no longer
+carrying load at the end of the window. For each mount, take
+independent maxima of the three force measures on the specified
+angles. A gap between candidate scores refers to the difference
+between the two lowest values of the same objective. Let
+$\epsilon_X=\max_{j\in\Aset}|X_{j,h}-X_{j,2h}|$ denote the largest
+absolute change between levels for a candidate maximum. Here $h$
+denotes the time increment of each contributing arrival. The
+maxima at the two levels may come from different phases.
+
+The screen sets and all three winners agreed between levels
+for all completed primary selections. With more than one
+candidate we also required the smaller of the two runner-up
+gaps to exceed $2\epsilon_X$ for a stable choice. The largest
+absolute change in a signed single-speed transfer, keeping the
+original winners fixed, was \res{driftMicro}~$\mu$N. For the
+reaction diagnostic the same check uses the nearest non-self
+distance from the cap and the force gap in the reduced set.
+These comparisons test sensitivity to one halving, without
+placing a bound on the continuum solution.
+
+\begin{table}[htbp]
+\caption{Sensitivity to small ranking differences. For tolerance $\eta$,
+form the sets $X_j\leq(1+\eta)X_{j_X}$ and $P_j\leq(1+\eta)P_{j_P}$
+over the same eligible candidates. The final columns count single-speed
+decisions in which these sets have no common mount.}
+\label{tab:near}
+\begin{stab}{llrrrr}
+Grid & $X$ & Complete & Different codes & Disjoint at 0.5\% & Disjoint at 1\%\\
+\midrule\RowsNear
+\end{stab}
+\end{table}
+
+For a separate sensitivity test, replace worst-over-phase force
+by the arithmetic mean of the per-phase peaks, keeping eligibility
+unchanged. On the original grid the mean-based $Q$ and $P$ choices
+differed in \res{meansEarly} of \res{single} single-speed decisions.
+This checks dependence on the objective. It does not give a
+probability to any phase.
+
+\subsection{How to count a small trough}
+
+For a depth threshold $\xi$, examine the first episode in order.
+Ignore each fall in mean shortening from a crest to its following
+trough if the depth is strictly less than $\xi$. Accumulate the
+peak over the joined cycles until the first retained trough or
+release. Never merge across flight. A first episode that lasts
+through the window can lack a closing trough after this operation.
+For comparisons across thresholds require closure at every threshold
+for both rigid and passive members of the complete mount records,
+at both time levels, and require stable choices for all four
+first-cycle rules and $P$.
+
+This common subset excludes the original vessel conditions at
+0.05~m/s with 60~ms decay and 0.075~m/s with 200~ms decay in addition
+to the unresolved decision. The unmerged primary result uses
+all \res{single} complete decisions. Its switch count therefore
+differs from the zero-threshold entry in Table~\ref{tab:dips}.
+Increasing the threshold removes some changes while leaving the
+largest penalties.
+
+\begin{table}[htbp]
+\caption{First-cycle choices on common single-speed subsets. Medians
+include zero losses. Refit 48 reoptimizes both choices on the two
+new grids together.}
+\label{tab:dips}
+\begin{stab}{lrrrrr}
+Grid & $\xi$ ($\mu$m) & Common & Changed & Median (N) & Maximum (N)\\
+\midrule\RowsDips
+\end{stab}
+\end{table}
+
+\section{Targeted phase refinement}\label{sec:sfine}
+
+Four vessel conditions changed at least one winner when the choices
+were recomputed on the 48 new phases (Table~\ref{tab:shifts}).
+To these we added the case with the largest absolute change in
+the worst load of a frozen full-record choice and the rail case
+previously identified near the 25.03~mm guide allowance.
+These six conditions were chosen after examining the transfer.
+They deliberately overrepresent sensitivity.
+
+\begin{table}[htbp]
+\caption{All changed codes on refitting the 48 new phases among the
+\res{single} evaluable original single-speed decisions. Every row is
+on the vessel. The columns give the optimized mount on each grid.}
+\label{tab:shifts}
+\begin{stab}[\small]{rrrrrrrr}
+ & & \multicolumn{2}{c}{First cycle} & \multicolumn{2}{c}{First episode} &
+ \multicolumn{2}{c}{Full record}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$V_d$ (m/s) & $d$ (ms) & 24 & 48 & 24 & 48 & 24 & 48\\
+\midrule\RowsShifts
+\end{stab}
+\end{table}
+
+For each condition we added the 288 integer angles absent from
+the 72-angle union. All $6\times288\times12=20{,}736$ additional
+pairs completed. Two comparisons required an extra step halving
+for a screening margin. Recompute the candidate set and all
+three objectives on the 360 angles. The winning codes on the
+72-angle union persisted in all six cases at 25~mm allowance.
+The loads themselves continued to change (Table~\ref{tab:fine}).
+
+\begin{table}[htbp]
+\caption{Decisions on 360 phases. The final three columns are in N.
+The last column scores the original 24-angle $j_P$ against the
+360-angle optimum. These diagnostic decisions are excluded from
+the 24/48 comparison.}
+\label{tab:fine}
+\begin{stab}[\small]{lrrlllrrr}
+Base & $V_d$ (m/s) & $d$ (ms) & $j_Q$ & $j_E$ & $j_P$ &
+$P_{j_P}$ & $L_Q$ & Frozen loss\\
+\midrule\RowsFine
+\end{stab}
+\end{table}
+
+\begin{figure}[tbp]
+\centering\fig{phase_peaks}
+\caption{Whole-record load $p$ at 0.075~m/s, 60~ms on the vessel.
+Panel (a) shows the two contenders at integer angles. Panels (b)
+and (c) enlarge the shaded intervals. Open symbols mark the
+original 15-degree samples. The filled symbols mark the largest
+values on the integer grid. Lines connect samples for readability.
+Actual contact times vary with phase and mount.}
+\label{fig:shift}
+\end{figure}
+
+For C10D50, sampling at $90^\circ$ misses the local high point
+at $96^\circ$ (Fig.~\ref{fig:shift}). C15D50 peaks near
+$207^\circ$ during a second compression. The 24-angle maximum
+of C10D50 was lower, while its 360-angle maximum exceeded that
+of C15D50 by \res{fineLoss}~N. The two designs are close compared
+with the assumed load limit. This change in code alone is weak
+grounds for a hardware decision.
+
+\subsection{Refined times of the force and travel extrema}
+
+For the two vessel contenders, repeat the independent 0.5~s
+calculation at all 360 angles. For C25D10 at 1.50~m/s and
+80~ms on the railcar add the 288 missing angles to the 72
+stroke checks in Section~\ref{sec:sindependent}. These 1,008
+additional transient calculations give three 360-angle series.
+All corresponding long-record gear maxima occurred within
+0.5~s. Table~\ref{tab:finecheck} gives the independently refined
+maxima and the largest discrepancy across the individual phases.
+
+\begin{table}[htbp]
+\caption{The rail rows (C25D10) give stroke in mm and the two
+vessel designs give gear force in N. Grid is the production maximum.
+Dense is the independently refined time maximum. The phase refers
+to the latter. The last column is $10^6$ times the maximum absolute
+difference over angles, in the row's units. Display precision serves
+only to compare computations.}
+\label{tab:finecheck}
+\begin{stab}{lrrrrr}
+Mount & Angles & Phase (deg) & Grid & Dense & Scaled discrepancy\\
+\midrule\RowsFineCheck
+\end{stab}
+\end{table}
+
+For the rail example, the largest refined stroke on the integer
+angles was \res{fineStroke}~mm. Thus the mount fails a 25~mm
+screen. At 25.03~mm it has only \res{fineSpare}~$\mu$m of
+calculated clearance. This comparison samples angle even after
+refining time. It cannot exclude a higher stroke between phases
+or quantify physical tolerances.
