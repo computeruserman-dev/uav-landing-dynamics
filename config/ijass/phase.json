@@ -1,0 +1,51 @@
+{
+  "solver_revision": "cbf0875b680383ea58dda0c1c1988a0787bdb4c4",
+  "inputs_sha256": {
+    "config/landing_envelope/anchors.json": "81f17b05dd5e0f23fc0d2a6138f1d09e33934200484e766b63285795b4970e54",
+    "config/landing_envelope/design.json": "bc7ab3c3b075c181b0042acea8ad90d569414bf7c3fd6619232ac04b58f4fb22",
+    "config/landing_envelope/gates.json": "2389dcf32d4a40217497479e643cefc422c57739b01e30ca4bece802fa447c24",
+    "config/rail_pilot/benchmark.json": "4d45e1574fff57a36038b37ea5bb674fd2461e20580d02458302e358d037f988",
+    "config/ship_landing/regular.json": "34ec63758091972e412ed65f4f193a2599f65789d647da5547245ef4e145e328",
+    "docs/dynamics/check_carriers.py": "604e965ba031b4ea458b749d61fe9d26e4665ee521ef1de844a1997758bbe47e",
+    "simulation/landing_envelope/compare.py": "fe311ef518846e42f3c7232a6b52880feeb0b87372034076643104815c3bb6cf",
+    "simulation/landing_envelope/design.py": "d4dd668424b0bd8ed6c00bed5f807b27f819903f1b78077190959dc0b81c280a",
+    "simulation/landing_envelope/engine.cpp": "13be8f521c79983da7cea43ac9199aa36ee0755cf37ddfe1ad729e5873b695d6",
+    "simulation/landing_envelope/run.py": "2757c7082ad8c3b641352af42b05581b6ab36008137bd7130909a1a8fa0b73bc"
+  },
+  "carriers": [
+    "rail_pitch",
+    "vessel_pitch"
+  ],
+  "phase_offset_deg": {
+    "original": 0,
+    "plus5": 5,
+    "plus10": 10
+  },
+  "primary_limits": {
+    "gear_N": 200,
+    "leg_mm": 20,
+    "up_mm": 20,
+    "down_mm": 25,
+    "min_reaction_N": 0
+  },
+  "shallow_valley_um": [
+    0,
+    10,
+    50,
+    100
+  ],
+  "near_optimal_percent": [
+    0.5,
+    1.0
+  ],
+  "guide_allowance_mm": [
+    24,
+    25,
+    25.03,
+    26
+  ],
+  "reference_mass_kg": 2.35,
+  "reference_leg_N_m": 2500,
+  "reference_leg_rate_s_m": 0.3333333333333333,
+  "reference_thrust": "linear"
+}

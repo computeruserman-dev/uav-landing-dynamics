@@ -1,0 +1,114 @@
+\section{How the observation window enters a design choice}\label{sec:choice}
+
+\subsection{Three loads from the same landing}
+
+Let $\bar\delta=\sum_i\delta_i/4$ include zeros for feet clear of the pad.
+After first touch, find the first local maximum of $\bar\delta$ and the
+minimum that follows it. That minimum ends the first compression cycle.
+If all feet separate sooner, the cycle ends at release. A strike by a
+previously unloaded foot can turn the mean shortening while other feet
+remain in contact. Such a strike alone does not start a new episode.
+The first episode ends only at full release or, if contact persists, at
+the observation limit. Write these three end times as $\tau_Q$,
+$\tau_E$ and $\tau_P$. We extract
+\begin{equation}
+ q=\max_{0\leq\tau\leq\tau_Q}\F(\tau),\qquad
+ e=\max_{0\leq\tau\leq\tau_E}\F(\tau),\qquad
+ p=\max_{0\leq\tau\leq\tau_P}\F(\tau).
+ \label{eq:windows}
+\end{equation}
+The sum precedes maximization, since individual feet can peak at
+different times. The first cycle measures the initial impact including
+early unloading. A designer might use it to limit the initial shock
+even if a later, slower compression matters less to a particular
+payload. That is a different design preference from minimizing the
+largest force. We evaluate the cost of that preference in units of
+gear force. Neither metric captures the frequency response of a payload.
+
+\subsection{Common constraints and the cost of an early choice}
+
+Let $\Dset$ contain all required speed and phase combinations for one
+carrier and withdrawal schedule. A mount belongs to $\Aset(\Dset)$
+if every record in $\Dset$ satisfies
+\begin{equation}
+ p\leq200\unit{N},\qquad \max_{i,\tau}\delta_i\leq20\unit{mm},\qquad
+ -20\unit{mm}\leq s(\tau)\leq25\unit{mm},\qquad R(\tau)\geq0
+ \label{eq:limits}
+\end{equation}
+throughout the observation window. These illustrative limits exclude
+net guide tension. They do not bound the load in an individual guide.
+We specify them to make comparisons reproducible. None is a certified
+rating. The full history is needed even for a decision based on $q$.
+
+For mount $j$, let $Q_j$, $E_j$ and $P_j$ be the separate maxima of
+$q$, $e$ and $p$ over $\Dset$. Their governing phases can differ.
+For $X\in\{Q,E,P\}$ choose
+\begin{equation}
+ j_X=\arg\min_{j\in\Aset}X_j,\qquad
+ L_X=P_{j_X}-P_{j_P} .
+ \label{eq:loss}
+\end{equation}
+We resolve exact ties by ascending code and count a change if
+$j_X\ne j_P$. We include agreements as zeros when reporting a median
+over all decisions. A change in the order of lower-ranked candidates
+does not count. No choice is assigned to an empty set or a decision
+with unresolved evidence.
+
+On the same grid $L_X\geq0$ by construction. Its size depends on
+the later load relative to the margin between candidates.
+In particular, write $B_j=P_j-X_j\geq0$ for the increase between
+two maxima. Substituting $P_j=X_j+B_j$ into Eq.~\eqref{eq:loss} gives
+\begin{equation}
+ L_X=\max_{j\in\Aset}\big\{B_{j_X}-B_j-(X_j-X_{j_X})\big\}
+ \ \leq\ B_{j_X}.
+ \label{eq:bound}
+\end{equation}
+If $B_{j_X}$ does not exceed the gap to the second lowest $X_j$,
+the early choice attains the minimum $P$. It can share that minimum.
+Conversely, a large increase alone cannot establish that a different
+mount would do better. The other mounts may incur similar increases.
+Equation~\eqref{eq:bound} is a diagnostic after the full screening.
+It does not permit shorter simulations.
+
+\subsection{Evaluation at previously unused phases}\label{sec:transfer}
+
+We first use the original set $\Dset_0$ with $\varphi=15^\circ k$,
+$k=0,\ldots,23$. With those choices fixed, we evaluate them on
+$\Dset_1$, formed by adding $5^\circ$ or $10^\circ$ to each of the
+24 angles. There is no common angle between the two sets. Check
+eligibility again before comparing the original selections.
+For two mounts that still qualify, define
+\begin{equation}
+ \Delta_X=P_{j_X(\Dset_0)}(\Dset_1)-P_{j_P(\Dset_0)}(\Dset_1).
+ \label{eq:transfer}
+\end{equation}
+A negative $\Delta_X$ favours the original early choice. Reoptimizing
+on $\Dset_1$ or on the 72-angle union answers a separate, retrospective
+question. All three grids sample the same deterministic harmonics.
+The additional phases test sensitivity to angular placement, with no
+claim about a continuous maximum or a distribution of arrival times.
+
+\subsection{Integration and exclusions}\label{sec:integration}
+
+On each arrival the rigid reference and all twelve mounts use common
+fourth-order Runge--Kutta grids. The symmetry in Fig.~\ref{fig:layout}
+keeps roll zero. The solver splits steps at thrust termination and
+subdivides possible contact and travel events. It refines interior
+force maxima using zeros of $\dot{\F}$ and samples travel and reaction
+at accepted nodes, including event substeps. We use 16~s on the railcar
+and five wave periods (about 40~s) on the vessel, measured from first
+touch. We check all feet for persistent contact and compare the last
+three periods for repeatability.
+
+A return requires a fully open interval longer than 10~ns with a
+simultaneous clearance above 10~nm at all feet. Ambiguous near-touches
+remain unresolved. We require agreement on event order, return count
+and governing episode between successive time steps, and test the
+peak loads, travel, constraint margins, energy balance and final
+periods (Supplement S1). We refine the common grid on failure.
+The model ends at 30~mm leg compression or guide travel to $-20$ or
+$+30$~mm. A stopped mount cannot be selected. A numerical failure for
+one candidate withholds all decisions that require the affected
+arrival. An independent integration with all four legs and absolute
+pad height checks the early transient and the most sensitive travel
+comparison (Supplement S2).

@@ -1,0 +1,82 @@
+%TC:ignore
+% Common typesetting for the review copy and its supplement.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[a4paper,textwidth=164mm,textheight=246mm,top=25mm,headheight=23pt,
+            headsep=5mm,footskip=11mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,caption,titlesec,fancyhdr}
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{Navy}{HTML}{153B52}
+\definecolor{Sea}{HTML}{006965}
+\definecolor{Slate}{HTML}{465A66}
+\definecolor{Rule}{HTML}{ADBDC5}
+\hypersetup{colorlinks=true,citecolor=Sea,urlcolor=Sea,linkcolor=Navy,
+            pdfauthor={},pdfdisplaydoctitle=true,bookmarksnumbered=true,
+            pdfkeywords={UAV landing, contact dynamics, passive mount, peak force, recontact}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}UAV landing dynamics}
+\fancyhead[R]{\small\color{Slate}\RunningTitle}
+\fancyfoot[C]{\small\color{Slate}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height.4pt\hfill}}
+\newcommand{\paperheading}[2]{%
+  \thispagestyle{plain}
+  \noindent{\sffamily\bfseries\small\color{Sea}#1\par}
+  \vspace{6pt}
+  \noindent{\fontsize{21.5}{24.5}\selectfont\bfseries\color{Navy}\raggedright #2\par}
+  \vspace{6pt}
+  \noindent{\color{Rule}\rule{\linewidth}{.5pt}}\par\vspace{7pt}}
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.25ex plus .4ex minus .3ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .3ex minus .2ex}{.8ex}
+\captionsetup{font=small,labelfont={bf,color=Navy},labelsep=quad,skip=6pt,
+              singlelinecheck=false,justification=justified}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.4pt plus .3pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 1pt}
+\setlength{\floatsep}{12pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\bibsep}{3pt plus .2pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\mount}[1]{\textup{#1}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degval}[1]{#1^{\circ}}
+\newcommand{\F}{F_{\Sigma}}
+\newcommand{\Dset}{\mathcal{D}}
+\newcommand{\Aset}{\mathcal{A}}
+\newcommand{\Xset}{\mathcal{X}}
+\newcommand{\figwidth}{\linewidth}
+\newcommand{\headrow}[1]{\textbf{\color{Navy}#1}}
+\newcommand{\topic}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\paperfig}[2][]{\includegraphics[width=\figwidth,#1]{../../pics/#2.pdf}}
+\newcommand{\fig}[1]{\paperfig{ijass/#1}}
+\newcommand{\spacer}{\addlinespace[2pt]}
+\newcommand{\htext}[1]{\textbf{\color{Navy}#1}}
+%TC:endignore

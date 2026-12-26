@@ -414,6 +414,32 @@ Retain [D052](#d052) and [D053](#d053) for the main results. Apply the same full
 
 Use effective mount potential for the quadratic term in Eq. (16). Stroke is measured from static equilibrium. Pad gravity cancels the linear preload term in the physical spring energy. The [L03 record](../data/mount_selection_loss/energy_interval_check.csv) separates the net rise from the fall after maximum stroke. Retain the historical field names, signed work terms and energy balance. Revisit this interpretation for a different preload or guide law.
 
+## D055
+
+**Adopted numerical comparison · 26 December 2026 · [H085](RESEARCH_LOG.md#h085) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Prepare a separate journal study of the effect of the load window on passive mount selection. Retain [D049](#d049) for the thesis and preserve the [v6 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/paper/landing_design). Its single additional phase changed individual minimizers. The [protocol fixed before production](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md) therefore freezes choices on 24 phases and evaluates them on 48 interleaved angles. Compare first compression, the first contact episode and the full record under identical whole-record constraints. Preserve any loss of eligibility or unresolved event. Keep retrospective minima and signed test differences distinct. Hardware feasibility and occurrence probabilities remain open.
+
+## D056
+
+**Adopted supplementary analyses · 26 December 2026 · [H086](RESEARCH_LOG.md#h086) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain [D055](#d055) and report a second load path alongside gear force. In the [rail example](../data/ijass/examples/extrema.csv) minimizing the largest gear force increased the peak guide reaction by 11.23 N. Check the best gear force attainable without raising that peak relative to the first-compression choice. Keep this [reaction constraint](research/ijass/controls.md#guide-reaction-as-an-additional-constraint) separate from the initial design objective. Revisit it when measured strengths, synchronous moments, stroke tolerances and operational schedules are available.
+
+The [transfer comparison](../data/ijass/decisions/transfer.csv) changed the reoptimized codes in four single-speed conditions. Use [targeted integer angles](research/ijass/controls.md#one-degree-resolution-after-phase-transfer) in these and two other diagnostic conditions. Preserve the prior 24/48 split and the unranked case irrespective of the outcome. The added samples are selected after seeing the transfer results and cannot estimate the frequency of changes elsewhere.
+
+## D057
+
+**Adopted interpretation · 26 December 2026 · [H090](RESEARCH_LOG.md#h090) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain the three objectives and whole-record constraints of [D055](#d055). Distinguish the end of a first contact episode from a fixed shorter record. In 51 of the 69 single-speed disagreements recovered by the first-episode criterion, no qualifying trajectory ends the episode early. Describe recompression through relative closure. The [work balance](research/ijass/observation.md#work-during-renewed-compression) shows that the landing gear can compress further while doing work on the pad. Define a return by the first strike after flight and report subsequent strikes separately. No screen, marker or denominator is changed. Measurements of signed foot clearance and surface velocity could test this interpretation.
+
+## D058
+
+**Adopted interpretation · 26 December 2026 · [H092](RESEARCH_LOG.md#h092) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain the minimax objectives in [D055](#d055) and the reaction constraint in [D056](#d056). Compare the selected mounts at matched individual phases as a separate diagnostic. In the [vessel comparison](research/ijass/observation.md#matched-phases-and-separate-maxima) the first-episode mount wins at 30 of 48 phases yet has a larger maximum. The selected alternative in the rail example meets the reaction constraint despite a higher load at seven individual phases. Interpret an advantage over a phase set as a comparison of separate maxima. A requirement to do at least as well at every phase, or to minimize the load in expectation, would define a different design problem and would need its own physical rationale.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
