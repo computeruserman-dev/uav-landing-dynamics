@@ -1,0 +1,205 @@
+\section{Equations of Motion and Numerical Verification}\label{sec:equations}
+
+\ForceDiagram
+\subsection{From track elevation to foot clearance}
+% docs/dynamics/rail_input.tex, axle phases and suspension transfer.
+For carrier heave $Z$ and mounting offset $(X_B,Y_B)$, the local
+base height $b$ and the reference height $w_i$ at foot $i$ are
+\begin{equation}
+\begin{aligned}
+ b &= Z+X_B\Theta-Y_B\Phi,\\
+ w_i &= h+b+x_i\Theta-y_i\Phi .
+\end{aligned}
+\label{eq:dynplane}
+\end{equation}
+Here $w_i$ is the height of the rigidly mounted surface beneath the
+foot plus $h$. A center installation removes the rotational contribution to $b$
+but leaves it in $w_i$. A spatial harmonic of wave number
+$\kappa$ gives a phase difference $\kappa\Delta x$ between axles
+separated by $\Delta x$. The suspension response at
+$\omega=\kappa U_{\mathrm{rail}}$ gives $Z$ and $\Theta$ at a
+common time origin~\cite{Dum23,Archive}. We differentiate each
+harmonic to retain the phase relation between the local velocity
+that affects foot closure and the base acceleration that drives
+the guide. The appendix gives the transfer equations and power balance.
+
+\subsection{Unilateral contact at the feet}
+Let $z$ denote the height of $G$. Subtracting the actual surface
+height $w_i-h-s$ from the free
+tip height gives the signed gap and its rate,
+\begin{equation}
+\begin{aligned}
+ g_i &= z+x_i\theta-y_i\phi-w_i+s,\\
+ \dot g_i &= \dot z+x_i\dot\theta-y_i\dot\phi-\dot w_i+\dot s .
+\end{aligned}
+\label{eq:dyngap}
+\end{equation}
+Positive downward stroke $s$ opens the gap. The closing speed at a
+strike at time $t_i$ is $-\dot g_i(t_i^-)$. Even if all four gaps
+are equal at one instant, relative angular velocity can give the
+feet different closing speeds.
+
+% docs/dynamics/x500_landing.tex, Eq. (9), release check and Eq. (25).
+With $[u]_+=\max(0,u)$ and $\delta_i=[-g_i]_+$, the contact law
+within the allowed leg travel is
+\begin{equation}
+ N_i =
+ \begin{cases}
+ k_g\delta_i[1-\alpha_g\dot g_i]_+, & g_i<0,\\
+ 0, & g_i\geq 0 .
+ \end{cases}
+\label{eq:dynforce}
+\end{equation}
+The rate term uses $\dot\delta_i=-\dot g_i$ during compression and
+unloading while the gap is negative. The force starts continuously
+from zero. During rapid unloading the bracket can vanish before the
+foot clears the pad. A detector based on force alone could then
+report a spurious separation.
+
+The dissipative term before clipping is
+$k_g\alpha_g\delta_i\dot\delta_i$. We use the displacement-dependent
+rate term of Hunt and Crossley~\cite[abstract]{Hunt75} with a
+linear spring and a no-tension clamp. The exponent of one, the
+clamp and the rate coefficient are modeling choices. At
+$\dot\delta_i=\pm1.5\unit{m/s}$ the trial coefficient changes
+the elastic force by $\pm50\%$.
+
+\subsection{Coupled aircraft and pad response}
+% docs/dynamics/x500_landing.tex, Eqs. (10)--(19).
+Fig.~\ref{fig:forces} shows the loads on the airframe and pad.
+Let $F_\Sigma=\sum_{i=1}^4N_i$ and let $T$ be the vertical thrust. Taking moments about the aircraft
+mass center and resolving the vertical forces gives
+\begin{equation}
+\begin{aligned}
+ m\ddot z &= T-mg+F_\Sigma,\\
+ I_x\ddot\phi &= -\sum_i y_iN_i,\\
+ I_y\ddot\theta &= \sum_i x_iN_i .
+\end{aligned}
+\label{eq:dynbody}
+\end{equation}
+Only the horizontal offsets enter the moments of the vertical
+forces. We freeze these arms at their nominal values in
+\eqref{eq:dynbody} and test the effect of rotating the feet in
+Section~\ref{sec:rotated}. The upward acceleration of the mass
+center is $a_G=(T+F_\Sigma)/m-g$. With immediate thrust cutoff,
+maximum upward acceleration equals peak gear force divided by
+mass, minus gravity. Residual thrust can shift the acceleration peak.
+
+The pad receives the opposite load. Let $K_p$ and $C_p$ denote the
+total stiffness and damping coefficient of the guide. Using its absolute acceleration
+$\ddot b-\ddot s$ and measuring stroke from the equilibrium under
+the pad's own weight gives
+\begin{equation}
+\begin{aligned}
+ m_p\ddot s+C_p\dot s+K_ps &= m_p\ddot b+F_\Sigma,\\
+ R &= m_pg+K_ps+C_p\dot s .
+\end{aligned}
+\label{eq:dynpad}
+\end{equation}
+The preload cancels from the stroke equation and remains in the
+upward support reaction $R$. A negative value indicates a demand
+for tension. With a rigid attachment, the constraint $s=0$
+replaces the stroke equation and force balance gives
+$R=m_p(g+\ddot b)+F_\Sigma$.
+
+Under an eccentric foot load, the guide must also supply a
+couple to enforce the prescribed pad attitude. A nonnegative
+$R$ alone cannot establish the moment capacity required of the
+guide.
+
+\subsection{Approach, touchdown and comparison windows}
+% docs/dynamics/x500_landing.tex, topics 05--06. simulation/rail_pilot/model.py.
+Each pair shares a nominal arrival time $t=0$, when the level,
+undeformed foot plane would cross the mean unloaded surface.
+Before contact $z=h-Vt$ and $T=mg$. For tilted approaches we
+retain this time datum and hold the specified roll and pitch
+with zero angular rates. For a harmonic input, nominal phase
+$\varphi$ is the base phase at $t=0$, measured from maximum
+upward displacement.
+
+The spring-mounted pad approaches touchdown in its unloaded
+steady state. Setting $F_\Sigma=0$ in \eqref{eq:dynpad} gives
+\begin{equation}
+ \widehat s =
+ \frac{-m_p\omega^2\widehat b}
+ {K_p-m_p\omega^2+\mathrm{i}\omega C_p}.
+\label{eq:dyninitial}
+\end{equation}
+We sum the harmonics and their derivatives to initialize stroke
+and stroke rate. Starting the pad at rest at an arbitrary phase
+would introduce a transient into the closing speed.
+
+The first closing zero of any gap defines touchdown. The two
+mounts can therefore have different contact times, base phases
+$\psi_c$ and closing speeds. At each system's first touch, thrust
+either vanishes immediately (the reference case) or decreases
+linearly from $mg$ to zero over the specified decay time. Positions
+and velocities remain continuous. Thrust stays off after cutoff.
+
+Each observation window $\mathcal W_j$ starts at that system's
+touchdown. We sum the four loads at each instant before taking
+the maximum. The peak gear force and percentage reduction are
+\begin{equation}
+ P_j=\max_{t\in\mathcal W_j}\sum_{i=1}^4 N_{i,j}(t),
+ \qquad G=100(1-P_C/P_B).
+ \label{eq:railpeak}
+\end{equation}
+A positive $G$ indicates a lower peak on the spring-mounted pad.
+The first-cycle peak $Q_j$ uses the same sum up to the first
+minimum of total leg compression after its first maximum, or
+full separation if earlier. The first contact episode lasts until
+all four feet clear the pad together and may contain several
+compressions. A foot can strike again while other feet still
+carry load. We count an aircraft return only after a positive
+interval of simultaneous clearance.
+
+A leg compression of $30\unit{mm}$ or guide stroke of $-20$ or
+$+30\unit{mm}$ ends integration. A stopped or numerically
+unresolved pair receives no whole-landing ranking.
+
+\subsection{Synthetic rail inputs}\label{sec:railprofiles}
+% config/rail_random/design.json. simulation/rail_random/random_rail.py.
+We sampled the mean vertical irregularity spectrum for Chinese
+high-speed ballastless track~\cite[pp.~27--28, Eq.~(11), Tables~1
+and~2]{Xin26}. Each spectral bin contributes a sinusoid with
+independent uniform phase and variance equal to its integrated
+one-sided spectral density. Because the vehicle model omits
+bending, we limited temporal frequency to $3\unit{Hz}$. This
+retained 0.005--0.300 cycles/m at $10\unit{m/s}$ and
+0.005--0.054 cycles/m at $200\unit{km/h}$. The latter speed tests
+the carrier model. The aircraft's ability to match it is unverified.
+
+Each pair shares a profile, speed and nominal arrival station.
+We sum the filtered harmonics every $5\unit{ms}$ and interpolate
+displacement, velocity and acceleration at the integration stages
+with a quintic Hermite polynomial.
+
+\subsection{Analytical and numerical checks}\label{sec:gates}
+% docs/research/rail_controls/README.md. docs/dynamics/x500_landing.tex, Eqs. (23)--(27).
+For an undamped level drop onto a stationary rigidly mounted pad,
+energy balance gives $2k_gd_*^2=mV^2/2+mgd_*$ at the first turning
+point. For $V=1\unit{m/s}$ the common compression $d_*$ is
+$17.807\unit{mm}$ and the total load is $178.07\unit{N}$~\cite{Archive}.
+
+% data/touchdown_restart/tables/refinement.csv and data/n4/states/tables/checks.csv.
+In pure heave with equal initial gaps, level attitude and zero
+angular rates, equal loads cancel in both moment sums. The
+symmetric vertical solution provides a check on the four-foot
+model. Across 65 touchdown restarts and 100 controlled initial
+states in prescribed heave, halving the step from 125 to
+$62.5\unit{\mu s}$ changed the peak force by less than
+$0.00066\%$ over $40\unit{s}$.
+
+% simulation/rail_sensitivity/sample.py and simulation/rail_random/random_rail.py.
+We used fourth-order Runge--Kutta integration with shorter steps
+near detected contact changes. For the mixed rail study we
+compared grids of 500 and $250\unit{\mu s}$, halving the step for
+all mounts as needed down to $62.5\unit{\mu s}$. We required
+consistent event order and return counts, event times within
+$0.2\unit{ms}$, travel extrema within $0.02\unit{mm}$ and agreement
+on the sign class of the minimum reaction. Force peaks had to agree
+within the larger of 0.1\% of the finer value and $10^{-7}\unit{N}$.
+The energy residual on each grid could not exceed 0.1\% of the
+initial descent kinetic energy. At the finest step, acceptance
+requires both members of a pair to pass. A failed rigid control
+therefore excludes all three comparisons for that arrival.

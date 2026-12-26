@@ -1,0 +1,25 @@
+{
+  "figures": {
+    "landing_schematics": {
+      "pages": 3
+    },
+    "limits": {
+      "pages": 1
+    },
+    "local": {
+      "pages": 1
+    },
+    "phase": {
+      "pages": 1
+    },
+    "restart": {
+      "pages": 1
+    },
+    "selection": {
+      "pages": 1
+    },
+    "states": {
+      "pages": 1
+    }
+  }
+}

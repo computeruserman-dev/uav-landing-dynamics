@@ -1,0 +1,165 @@
+\section{Rail Motion and Landing Response}\label{ch:response}
+
+To isolate the effect of rail motion, we repeated the rigidly
+mounted and spring-mounted landings on a stationary base.
+
+\LandingRailpulse
+\subsection{Reference conditions}\label{sec:railreference}
+% data/rail_frequency/inputs.csv, R at 1.25 Hz. data/rail_controls/factorial_pairs.csv.
+A sinusoidal track profile with $1\unit{mm}$ amplitude and
+$8\unit{m}$ wavelength excites the train at $1.25\unit{Hz}$
+when $U_{\mathrm{rail}}=10\unit{m/s}$. At the carbody center,
+the heave and pitch amplitudes are $0.951\unit{mm}$ and
+$0.161\unit{mrad}$. Peak vertical base speed is only
+$7.47\unit{mm/s}$, compared with the reference descent speed
+of $1\unit{m/s}$. We used the aircraft and C25D25 mount in
+Table~\ref{tab:inputs}, with level approach and immediate thrust
+cutoff. The observation window covers $16\unit{s}$ from each
+touchdown. Across the full harmonic sweep and its step refinements
+(12 mounts and three descent speeds), 22 of 394 integrations
+failed the repeatability check at $8\unit{s}$. All matched across
+the last three periods by $16\unit{s}$.
+
+\begin{table}[!tb]
+\centering
+\caption{Simulated response at $1\unit{m/s}$ over $16\unit{s}$ from each
+touchdown. The moving cases use $0\dg$ nominal phase.}
+\label{tab:railreference}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Stationary base} & \multicolumn{2}{c}{Moving base} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Response & A & D & B & C \\
+\midrule
+Peak gear force (N) & 166.084 & 134.753 & 165.986 & 134.692 \\
+Peak upward accel. ($\mathrm{m/s^2}$) & 60.86 & 47.53 & 60.82 & 47.51 \\
+Peak leg compression (mm) & 15.84 & 12.89 & 15.83 & 12.89 \\
+Max.\ downward stroke (mm) & --- & 17.45 & --- & 17.37 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why the peak falls}\label{sec:railpulse}
+% data/rail_controls/factorial_pairs.csv, V100_C25D25_P000 and stationary controls.
+At zero nominal phase, the spring-mounted pad reduced peak
+gear force by $31.294\unit{N}$ on the rail vehicle. The reduction
+on a stationary base was nearly identical at $31.331\unit{N}$
+(Table~\ref{tab:railreference}). Two effects could contribute
+on the rail vehicle. The unloaded pad moves relative to the
+base before touchdown, changing the initial encounter. Once a
+foot presses on the pad, the load itself changes the motion.
+
+% data/rail_pilot/replay.csv and data/rail_controls/factorial_pairs.csv, 0.25 ms.
+To separate these effects we continued the unloaded pad trajectory
+after touchdown. This replay preserved the initial gaps and closing
+speeds of C while preventing the pad from responding to the foot
+loads. At the three phases tested ($0\dg$, $90\dg$ and $270\dg$),
+the resulting peak differed from the rigidly mounted value by
+less than $0.07\unit{N}$. Allowing the pad to respond to the loads
+lowered the peak by $31.15$--$31.51\unit{N}$ relative to this
+replay.
+
+% data/rail_controls/reference.csv, C at 0.0165 s. moving_runs.csv, V100_C25D25_P000.
+In the moving reference case the pad had traveled only
+$1.66\unit{mm}$ relative to the base when the force peaked at
+$16.5\unit{ms}$. All four feet cleared the pad at
+$48.77\unit{ms}$. The pad continued downward, reaching
+$17.37\unit{mm}$ at $65\unit{ms}$ (Fig.~\ref{fig:railpulse}).
+Sizing the guide from the stroke at peak force would therefore
+miss most of the required travel.
+
+\LandingRailphase
+\subsection{Descent speed and arrival phase}\label{sec:railphase}
+% data/rail_controls/factorial_pairs.csv, G0_N, Gv_N, I_N, within_step_scale.
+We measured the change in force reduction due to rail motion in
+newtons by comparing the two bases,
+\begin{equation}
+ I=(P_B-P_C)-(P_A-P_D).
+ \label{eq:railinteraction}
+\end{equation}
+For the reference landing $I=-0.037\unit{N}$. We then crossed
+four frequency ratios ($0.10$, $0.15$, $0.20$, $0.25$) with
+three damping ratios ($0.10$, $0.25$, $0.50$) at fixed pad mass.
+Each mount faced eight nominal phases spaced by $45\dg$ at
+each of three descent speeds.
+
+The spring-mounted pad reduced peak gear force in all 288
+harmonic rail comparisons. Rail motion slightly increased the
+reduction at some phases and decreased it at others
+(Fig.~\ref{fig:railphase}). Across all cases, $I$ ranged from
+$-0.165$ to $+0.176\unit{N}$. Its magnitude never exceeded
+0.93\% of the corresponding stationary reduction $P_A-P_D$.
+In ten comparisons the sum of the absolute shifts in the four
+peaks under step refinement was at least as large as $|I|$,
+leaving its sign uncertain.
+
+\begin{table}[!tb]
+\centering
+\caption{Ranges of spring-mounted peaks and paired reductions over 96 comparisons
+per speed. The leg and stroke columns give separate maxima. The last
+column counts histories requiring tension.}
+\label{tab:railspeed}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$V$ & $P_C$ & $G$ & Leg & Stroke & $\min R<0$\\
+(m/s) & (N) & (\%) & (mm) & (mm) & (count) \\
+\midrule
+0.5 & 75.68--85.19   & 13.32--21.41 & 8.42  & 12.93 & 8 \\
+1.0 & 132.67--145.01 & 13.23--19.62 & 13.96 & 20.54 & 22 \\
+1.5 & 191.28--206.31 & 13.45--19.03 & 19.16 & 27.88 & 40 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% data/rail_speed/pairs.csv, matched by mount and phase.
+At every matched mount and phase, faster descent increased
+$P_C$, maximum leg compression and downward stroke
+(Table~\ref{tab:railspeed}). From 1.0 to $1.5\unit{m/s}$,
+the percentage reduction $G$ nevertheless increased in 16 of
+96 comparisons. In those cases a larger percentage benefit
+still left the aircraft carrying a greater load.
+
+% data/rail_speed/short_flight.csv, V150_C25D10_P270.
+Contact timing was more sensitive than the peak ranking.
+For C25D10 at $1.5\unit{m/s}$ and $270\dg$, a $0.50\unit{ms}$
+step missed a $0.241\unit{ms}$ flight. The next three halvings
+all resolved it. We compared A--D at a common $0.125\unit{ms}$
+step for this arrival and $0.25\unit{ms}$ elsewhere.
+
+\subsection{Frequency and angular motion}\label{sec:railfrequency}
+% data/rail_frequency/summary.csv, M endpoints. pitch.csv, 64 R-H contrasts.
+Equal peak vertical speed does not imply equal acceleration.
+At fixed $U$, the displacement amplitude is $U/\Omega$ and the
+acceleration amplitude is $U\Omega$. In a pure-heave control
+with C25D25, $V=1\unit{m/s}$ and $U=7.4655\unit{mm/s}$,
+raising frequency from 0.50 to $2.50\unit{Hz}$ widened the
+range of $G$ across phases from 0.038 to 0.366 percentage
+points. This comparison holds the mount coefficients fixed.
+
+In 64 comparisons with the same rail heave and with pitch
+retained or suppressed, pitch separated the first and last
+foot strikes on C by up to $45.20\unit{\mu s}$. On the finest grid,
+the interpolated total and largest single-foot peaks on C changed
+by at most $0.026\unit{N}$ and $0.017\unit{N}$, respectively.
+Prescribed roll could
+change whether the aircraft left the pad at all during a
+particular rebound.
+
+% data/rail_roll/events.csv, C_P315_A0500_F065_R000.
+With $0.50\unit{mrad}$ roll at $0.65\unit{Hz}$ superposed on
+the $1.25\unit{Hz}$ rail input, we followed four common periods
+($80\unit{s}$). At $315\dg$ nominal base phase and maximum
+positive roll at nominal arrival, feet 2, 1 and 3 lifted in
+succession while foot 4 stayed compressed. The aircraft returned
+twice, compared with three returns without roll.
+
+% docs/research/rail_random/external.md. Zha18e, Sec. 5.1 and Fig. 17a--b.
+The available measurements support only qualitative comparisons.
+The selected DR-Train cabin record~\cite{DRTrain} has an unresolved
+sampling rate and acceleration scale. The drop tests of Zhang
+\emph{et al.}~\cite[Fig.~17]{Zha18e} also showed increasing
+acceleration with descent speed, but used a different aircraft
+and magnetic retention on steel. Neither record calibrates the
+predicted four-foot loads.

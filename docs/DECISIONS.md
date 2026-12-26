@@ -374,6 +374,14 @@ The student designated the IEEE Transactions LaTeX template for the formal manus
 
 Scaling a 168 mm plate to one column would reduce a 7.5 pt label to 3.95 pt. The [proposed placements](../paper/ieee_figures/README.md) use four plots drawn at column width and seven spanning both columns. The 8 pt target for ordinary plot text is a project choice. Preserve the [chapter edition](../paper/chapters/README.md) and [progress report](progress_report/README.md). Recheck float order, captions and numbering with the full text.
 
+## D050
+
+**Adopted for this revision · 20 December 2026 · [H073](RESEARCH_LOG.md#h073) · [Issue #33](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/33)**
+
+Preserve the [D045](#d045) mixed-arrival screen and [D046](#d046) geometry comparison. The [diagnostics](research/screen_audit/README.md) resolve some excluded cases only at finer steps, so report them separately and retain the planned denominator. Compare the vertical tensile demand of the same bilateral histories against trial capacities. No claim follows for motion after a real support loses contact. [Matched ramps](research/guide_capacity/README.md) hold all inputs except thrust duration fixed for each arrival. The original stratum weights describe a separate question. A measured distribution or a physical release law would warrant a new study.
+
+For [heave controls](research/leg_reversal/README.md), distinguish changes in leg stiffness at fixed rate coefficient from changes at fixed stiffness times rate coefficient. A second compression is an event within contact. The force ratio in [D039](#d039) describes a completed trajectory. The local frozen-coefficient calculation requires a known first maximum and misses 11 recompressions in 60 held-out tests. Use full integrations for ranking. Revisit this choice if measured leg behavior or a validated predictive rule becomes available.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.
