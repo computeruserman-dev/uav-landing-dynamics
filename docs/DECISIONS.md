@@ -380,6 +380,14 @@ Scaling a 168 mm plate to one column would reduce a 7.5 pt label to 3.95 pt. The
 
 Prepare a separate journal study of the effect of the load window on passive mount selection. Retain [D049](#d049) for the thesis and preserve the [v6 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/paper/landing_design). Its single additional phase changed individual minimizers. The [protocol fixed before production](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md) therefore freezes choices on 24 phases and evaluates them on 48 interleaved angles. Compare first compression, the first contact episode and the full record under identical whole-record constraints. Preserve any loss of eligibility or unresolved event. Keep retrospective minima and signed test differences distinct. Hardware feasibility and occurrence probabilities remain open.
 
+## D056
+
+**Adopted supplementary analyses · 26 December 2026 · [H086](RESEARCH_LOG.md#h086) · [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37)**
+
+Retain [D055](#d055) and report a second load path alongside gear force. In the [rail example](../data/ijass/examples/extrema.csv) minimizing the largest gear force increased the peak guide reaction by 11.23 N. Check the best gear force attainable without raising that peak relative to the first-compression choice. Keep this [reaction constraint](research/ijass/controls.md#guide-reaction-as-an-additional-constraint) separate from the initial design objective. Revisit it when measured strengths, synchronous moments, stroke tolerances and operational schedules are available.
+
+The [transfer comparison](../data/ijass/decisions/transfer.csv) changed the reoptimized codes in four single-speed conditions. Use [targeted integer angles](research/ijass/controls.md#one-degree-resolution-after-phase-transfer) in these and two other diagnostic conditions. Preserve the prior 24/48 split and the unranked case irrespective of the outcome. The added samples are selected after seeing the transfer results and cannot estimate the frequency of changes elsewhere.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

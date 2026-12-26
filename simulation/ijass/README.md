@@ -52,3 +52,23 @@ git archive cbf0875b680383ea58dda0c1c1988a0787bdb4c4 simulation/landing_envelope
 [records.py](records.py) verifies the stage membership and checksums, reconstructs the three force peaks and merged valleys from ordered cycles, replays the paired acceptance checks and retains the final two levels. The rigid trajectory is shared by the twelve pairs at one arrival. The initial conditions, equation parameters and time levels plus the pinned source and run keys reproduce the full cycle and event logs. For a single attempt, import `solver` from [study.py](study.py), set `run = solver(work.resolve())` for the main integration directory and call `run.load_raw(work, attempt_id)`. The raw cache includes the events and cycles in the [H077 field order](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/simulation/landing_envelope/export.py).
 
 [decisions.py](decisions.py) uses only exported records. It checks the full set of expected coordinates and rejects missing or repeated entries. It ranks total leg force after intersecting the full-history screens at both time levels. Only resolved complete groups can enter a comparison. The original, test and pooled sets contain 24, 48 and 72 angles. Use the stored signed differences on previously unused phases to evaluate the fixed original decisions. The pooled minima answer a separate retrospective question.
+
+## Additional diagnostics
+
+Continue in the same shell after the full rebuild.
+
+```sh
+python3 -B "$s/reaction.py" "$w/results/decisions" "$w/results/decisions/reaction.csv"
+python3 -B "$s/transient.py" "$w/results/guide.csv" --guide-comparison --workers 4 --records "$w/results/records"
+python3 -B docs/research/ijass/audit.py "$w/results" "$w/results/checks"
+```
+
+[reaction.py](reaction.py) repeats the selection under a reaction budget set by the first-compression winner. The [independent audit](../../docs/research/ijass/audit.py) uses the standard library and original records without importing the simulation or ranking code. It also tests one installation for all eight withdrawal schedules, reconstructs the control study, and checks the travel allowances and signed transfers. [transient.py](transient.py) with the guide option checks the entire 72-angle trade-off example.
+
+## Targeted phase checks
+
+Run [refine.py](refine.py) after the three primary phase files and transfer table are available. The [six conditions](../../config/ijass/refine.json) are determined by the post-review checks in [the analysis plan](../../docs/research/ijass/controls.md#one-degree-resolution-after-phase-transfer). The same options for source material and resuming a cache are available as for the main integration. A partial export is never input to the primary decisions.
+
+```sh
+python3 -B "$s/refine.py" "$w/fine" "$w/results" "$w/results/refinement" --workers 6
+```

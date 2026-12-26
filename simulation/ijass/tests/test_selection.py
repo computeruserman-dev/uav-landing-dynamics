@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from decisions import DESIGNS, LEVELS, choice, transfer
 from records import first_peaks
+from reaction import contrast
 
 
 def fixture(q, e, p):
@@ -64,6 +65,19 @@ class Decisions(unittest.TestCase):
         result = transfer(choice(d), choice(e), d, e)
         self.assertEqual(result["Q_ok"], 0)
         self.assertNotIn("Q_signed", result)
+
+    def test_reaction_cap_uses_separate_peaks(self):
+        d = options()
+        d[DESIGNS[1]] = fixture(7, 12, 13)
+        for m in d.values():
+            m["R_max"] = 55
+        d[DESIGNS[2]]["R_max"] = 60
+        row = contrast(choice(d), d, "")
+        self.assertEqual((row["alt"], row["gain"], row["uncapped"]), (DESIGNS[1], 5, 8))
+        self.assertEqual(row["cap_margin"], 0)
+        d[DESIGNS[2]]["R_max"] = 50
+        row = contrast(choice(d), d, "")
+        self.assertEqual((row["alt"], row["gain"]), (DESIGNS[2], 8))
 
     def test_shallow_dip_and_full_release(self):
         # episode, cycle, start, end, force, time, crest, time, trough, closure

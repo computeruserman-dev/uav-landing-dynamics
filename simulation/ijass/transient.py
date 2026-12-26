@@ -135,8 +135,15 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--records", type=Path, help="Compare to archived full-window records")
+    p.add_argument("--guide-comparison", action="store_true",
+                   help="Check every mount and angle in the post-review rail trade-off example")
     args = p.parse_args()
-    specs = list(cases())
+    if args.guide_comparison:
+        specs = [("rail_pitch", .3, 80, f"C{f}D{z}", angle)
+                 for f, z, angle in itertools.product((10, 15, 20, 25), (10, 25, 50), range(0, 360, 5))]
+        assert len(specs) == 864
+    else:
+        specs = list(cases())
     set_of_specs = set(specs)
     assert len(specs) == len(set(specs))
     data = {}
