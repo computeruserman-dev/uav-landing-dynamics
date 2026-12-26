@@ -18,6 +18,8 @@ Work from the repository root. Use Python 3.12, TeX Live 2026 and the Git object
 set -eu
 d=$(mktemp -d)
 echo "$d"
+(cd paper/ijass && shasum -a 256 -c SHA256SUMS)
+python3 -B pics/landing_figures/check.py
 python3 -B paper/ijass/tabulate_results.py "$d/generated"
 diff -r paper/ijass/generated "$d/generated"
 python3 -B paper/ijass/build.py "$d/build"
@@ -25,7 +27,7 @@ python3 -B paper/ijass/build.py "$d/build"
 diff -u paper/ijass/SHA256SUMS "$d/build/SHA256SUMS"
 ```
 
-The ZIP contains editable TeX, the numerical reductions needed to rebuild the tables, the five plots and schematic sources, the solver snapshot and the study scripts. Full trajectory grids are [separately archived](../../data/ijass/README.md). A complete comparison against the earlier historical runs requires their Git objects. A fresh PDF build from the ZIP needs neither Git nor a simulation run.
+The [repository figure check](../../pics/landing_figures/README.md#rebuild) uses pypdf and Pillow. It checks the [six vector pages](../../pics/landing_figures/deliveries/ijass.json) and their renderers against the verified journal ZIP. The ZIP contains editable TeX, the numerical reductions needed to rebuild the tables, the five plots and schematic sources, the solver snapshot and the study scripts. Full trajectory grids are [separately archived](../../data/ijass/README.md). A complete comparison against the earlier historical runs requires their Git objects. A fresh PDF build from the ZIP needs neither Git nor a simulation run.
 
 ## Before external submission
 
