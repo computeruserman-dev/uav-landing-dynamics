@@ -382,6 +382,38 @@ Preserve the [D045](#d045) mixed-arrival screen and [D046](#d046) geometry compa
 
 For [heave controls](research/leg_reversal/README.md), distinguish changes in leg stiffness at fixed rate coefficient from changes at fixed stiffness times rate coefficient. A second compression is an event within contact. The force ratio in [D039](#d039) describes a completed trajectory. The local frozen-coefficient calculation requires a known first maximum and misses 11 recompressions in 60 held-out tests. Use full integrations for ranking. Revisit this choice if measured leg behavior or a validated predictive rule becomes available.
 
+## D051
+
+**Adopted for this study · 21 December 2026 · [H077](RESEARCH_LOG.md#h077) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Retain [D039](#d039) and [D040](#d040) for the separate prescribed-heave comparisons. For the expanded [carrier and stationary tests](research/landing_envelope/protocol.md), rank the whole-window force after checking both time levels. Report first-cycle and first-episode results separately. Count a reversal only across both sides of the ±0.5% band. Label later compressions by contact episode and cycle, with a separate [shallow-valley diagnostic](research/landing_envelope/grid.md). A third compression and returns can also govern. The accepted full-window peak is invariant to merging shallow valleys, while the inferred first-cycle relief need not be.
+
+Hold hardware fixed across carriers. Keep [screening](research/landing_envelope/README.md#what-changes-in-an-engineering-decision) separate from the mechanical stop and reserve joint rankings for complete twelve-way comparisons. Preserve the unweighted regular matrix and the [older cohorts](research/landing_envelope/legacy.md) separately. The two unresolved near-contact cases, incomplete prediction on withheld inputs and [measurement gaps](research/landing_envelope/applicability.csv) preclude a continuous operating boundary or a service frequency. Revisit these choices with calibrated leg, guide, thrust and motion histories. D050 and H076 remain in the [preceding review](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34).
+
+## D052
+
+**Adopted for the selection comparison · 22 December 2026 · [H078](RESEARCH_LOG.md#h078) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Extend [D051](#d051). Keep full-history screening common when changing the ranking metric. Evaluate both choices by their actual full peak. For known carrier, speed and thrust duration with unknown phase, require the same hardware to pass every sampled phase before minimizing its worst peak. Report individual arrival choices separately. The [phase comparison](research/mount_selection_loss/README.md#e2--fixing-hardware-before-phase-is-known) shows why the two maxima may occur at different phases.
+
+Preserve the original definition of reversal. For alternative valley depths report the archive, observed first closures and common sample separately. Comparing [paired IDs](../data/mount_selection_loss/segmentation_changes.csv) revealed one re-entry between 50 and 100 µm. Count near ties separately from numerical convergence. Revisit the illustrative screen and phase set if measured guide constraints, thrust histories or carrier data become available.
+
+## D053
+
+**Adopted for the speed range comparison · 22 December 2026 · [H079](RESEARCH_LOG.md#h079) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Extend [D052](#d052) to one installation per carrier and thrust schedule. Intersect full-history eligibility across every required speed and phase before minimizing each mount's worst force. A compromise mount can miss first place at every single speed. Withhold a group if any pair is unresolved. Report agreement of the choices, equality of the two maxima and the [governing event](../data/speed_range_selection/governing_events.csv) separately.
+
+Use the same complete groups at every sampled upper speed. Hold the ten-speed candidate sets constant in a second comparison to check whether screening explains all changes. The [results](research/speed_range_selection/README.md) show differences even under this restriction. A different speed range, thrust schedule or measured guide capacity requires a new comparison. The sampled points establish no universal cutoff.
+
+## D054
+
+**Adopted for the v6 review · 22 December 2026 · [H084](RESEARCH_LOG.md#h084) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)**
+
+Retain [D052](#d052) and [D053](#d053) for the main results. Apply the same full-history screen before minimizing either peak. Keep all complete single-speed scenarios equally weighted, including agreements. Report the [extra 91.5° phase and 25.03 mm travel checks](research/landing_design/selection_checks.md) separately. Adding one phase changes individual winners on the vessel. The small travel change admits a different train mount even though the criteria still agree. Use measured constraints and actual arrival distributions before making hardware or service claims.
+
+Use effective mount potential for the quadratic term in Eq. (16). Stroke is measured from static equilibrium. Pad gravity cancels the linear preload term in the physical spring energy. The [L03 record](../data/mount_selection_loss/energy_interval_check.csv) separates the net rise from the fall after maximum stroke. Retain the historical field names, signed work terms and energy balance. Revisit this interpretation for a different preload or guide law.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

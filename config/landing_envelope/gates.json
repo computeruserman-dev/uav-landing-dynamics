@@ -1,0 +1,14 @@
+{
+  "dt_us": [500, 250, 125, 62.5, 31.25, 15.625],
+  "vessel_steps": [32000, 64000, 128000, 256000, 512000],
+  "heave_dt_us": [125,62.5,31.25,15.625],
+  "force_relative": 0.001, "force_floor_N": 1e-7,
+  "event_s": 0.0002, "travel_mm": 0.02, "energy_relative": 0.001,
+  "tail_m": 1e-5, "tail_m_s": 0.0001,
+  "shallow_mm": [0,0.01,0.05,0.1],
+  "flags": ["-std=c++17","-O3","-ffp-contract=off"],
+  "pilot": "config/rail_pilot/benchmark.json",
+  "ship": "config/ship_landing/regular.json",
+  "reference": "69ef222737423fbd46cee9e8a9b8d4e96c9fd114",
+  "base": "6bf5220925967be8b9a7255359d9a392106f1896"
+}

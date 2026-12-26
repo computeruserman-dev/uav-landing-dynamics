@@ -1,0 +1,19 @@
+\documentclass[border=0bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,graphicx,tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfimageresolution=72
+% The two supplied 1448 by 1086 pixel files remain intact. Suppress only the
+% shared strip of empty sky above the approach paths in the printed layout.
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,outer sep=0pt]
+  \foreach \x/\scene/\panel in {0/train/a,264/ship/b}{
+    \node[anchor=south west] at (\x,0)
+      {\includegraphics[trim=0bp 0bp 0bp 70bp,clip,width=250bp]{\scene_approach.png}};
+    \node[anchor=north west,font=\bfseries\fontsize{11}{12}\selectfont]
+      at (\x+4,167) {(\panel)};
+  }
+  \draw[black!35,line width=.4bp] (257,2)--(257,173);
+\end{tikzpicture}
+\end{document}

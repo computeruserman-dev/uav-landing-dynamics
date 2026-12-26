@@ -1,0 +1,70 @@
+\documentclass[border=3bp]{standalone}
+\input{linework.tex}
+% The filled, heavier arrows denote loads. Slender arrows give positive motion.
+\tikzset{load/.style={draw=black,line width=1.27bp,
+    -{Latex[length=7.25bp,width=5.1bp]}},
+  motion/.style={axis,draw=mid,line width=.79bp}}
+\newcommand{\paneltitle}[4]{%
+  \node[font=\lettertype,anchor=base west] at (#1,#2) {#3};
+  \node[font=\heading,anchor=base west] at (#1+17,#2) {#4};}
+% Inputs are the centre abscissa, the horizontal coordinate, the half span,
+% and the two upward force sums in the order seen by the reader.
+\newcommand{\aircraftbalance}[5]{%
+\begin{scope}[shift={(#1,74)}]
+  \draw[edge,fill=wash,rounded corners=.65bp] (-75,-5.4) rectangle (75,5.4);
+  \foreach \x in {-54,54}{
+    \draw[edge] (\x,5.4)--(\x,17);
+    \draw[load] (\x,44)--(\x,18);
+    \draw[aux] (\x,-5.4)--(\x,-25);
+  }
+  \node[labelmath] at (-54,54) {$#4$};
+  \node[labelmath] at (54,54) {$#5$};
+  \draw[load] (0,-4.2)--(0,-41) node[right=3bp,labelmath] {$T$};
+  \draw[load] (0,4.2)--(0,40) node[right=3bp,labelmath] {$mg$};
+  \masspoint{0}{0}
+  \node[anchor=east] at (-6,-11.5) {$G$};
+  \draw[measure] (-54,-21)--(-2,-21) node[midway,above=2bp,labelmath] {$#3$};
+  \draw[measure] (2,-21)--(54,-21) node[midway,above=2bp,labelmath] {$#3$};
+  \draw[motion] (-94,0)--(-94,-27) node[above=2bp,labelmath] {$z$};
+  \draw[motion] (78.5,0)--(105,0) node[right=3bp,labelmath] {$#2$};
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}[proof]
+\path[use as bounding box] (0,0) rectangle (508,282);
+\draw[lite] (254,3)--(254,135) (2,142)--(506,142) (304,150)--(304,279);
+% A and B. The pitch and roll moments use opposite signs for a positive offset.
+\paneltitle{3}{13}{A}{Aircraft \, / \, pitch plane}
+\paneltitle{266}{13}{B}{Aircraft \, / \, roll plane}
+\aircraftbalance{124}{x}{a}{N_2+N_3}{N_1+N_4}
+\aircraftbalance{383}{y}{b_f}{N_3+N_4}{N_1+N_2}
+\draw[motion] (205,64) .. controls (203,52) and (196,43) .. (187,38);
+\node[labelmath] at (183,30.5) {$+\theta$};
+\draw[motion] (446,38) .. controls (455,43) and (462,52) .. (464,64);
+\node[anchor=west,labelmath] at (468,59.5) {$+\phi$};
+% C. Contact loads reverse on the pad. The guide supplies a reaction and a couple.
+\paneltitle{3}{160}{C}{Pad \, / \, pitch plane}
+\draw[edge,fill=black!12] (27,209.6) rectangle (265,220.4);
+\draw[load] (74,181)--(74,208.3);
+\draw[load] (218,181)--(218,208.3);
+\node[labelmath] at (74,172.5) {$N_2+N_3$};
+\node[labelmath] at (218,172.5) {$N_1+N_4$};
+\draw[load] (146,210.8)--(146,178) node[right=3bp,labelmath] {$R$};
+\draw[load] (146,219.2)--(146,252) node[right=3bp,labelmath] {$m_p g$};
+\masspoint{146}{215}
+\node[anchor=east] at (139.7,215) {$P$};
+\draw[load] (244,250) .. controls (236,232) and (215,231) .. (202,248);
+\node[anchor=east,labelmath] at (198,247.5) {$M_{\theta}^{G}$};
+\draw[motion] (13,215)--(13,186) node[above=3bp,labelmath] {$z_p$};
+\draw[motion] (279,215)--(279,246) node[right=3bp,labelmath] {$s$};
+\node[smalllabel] at (150,272) {The guide carries pitch and roll moments.};
+% D. Each arrow acts on the isolated leg and points into it during compression.
+\paneltitle{316}{160}{D}{One massless support}
+\parallelpair{358}{202}{10.2}{38}
+\draw[load] (358,172)--(358,201) node[midway,right=4bp,labelmath] {$N_i$};
+\draw[load] (358,270)--(358,241) node[midway,right=4bp,labelmath] {$N_i$};
+\node[anchor=west] at (395,186.5) {From airframe};
+\node[anchor=west] at (395,213) {Compression $\delta_i$};
+\node[anchor=west] at (395,229) {Rate $\dot{\delta}_i$};
+\node[anchor=west] at (395,255.5) {From pad};
+\end{tikzpicture}
+\end{document}

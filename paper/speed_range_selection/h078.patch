@@ -1,0 +1,807 @@
+--- a/paper/thesis/chapter4.tex
++++ b/paper/thesis/chapter4.tex
+@@ -3,2 +3,4 @@
+-To isolate the effect of rail motion, we repeated the rigidly
+-mounted and spring-mounted landings on a stationary base.
++In the reference rail landing the spring-supported pad reduced
++peak gear force from about \RefRigid{} to $\RefPassive{}\unit{N}$.
++We repeated both landings on a stationary base to isolate the
++contribution of rail motion.
+@@ -45,12 +46,0 @@
+-How much stroke does the force peak require? On the moving
+-reference base the pad had traveled only
+-$1.66\unit{mm}$ relative to the base when the force peaked at
+-$16.5\unit{ms}$ on the historical $0.25\unit{ms}$ trace.
+-The refined peak search in the speed and thrust study gave
+-$\FineAtPeak{}\unit{mm}$ at $\FineTime{}\unit{ms}$.
+-All four feet cleared the pad at
+-$48.77\unit{ms}$. The pad continued downward, reaching
+-$17.37\unit{mm}$ at $65\unit{ms}$ (Fig.~\ref{fig:railpulse}).
+-Sizing the guide from the stroke at peak force would therefore
+-miss most of the required travel.
+-
+@@ -58,2 +48 @@
+-What accounts for the force difference? At zero nominal
+-phase, the spring-mounted pad reduced peak
++At zero nominal phase, the spring-mounted pad reduced peak
+@@ -62,4 +51 @@
+-(Table~\ref{tab:railreference}). Two effects could contribute
+-on the rail vehicle. The unloaded pad moves relative to the
+-base before touchdown, changing the initial encounter. Once a
+-foot presses on the pad, the load itself changes the motion.
++(Table~\ref{tab:railreference}). The pad can affect both the approach and the response to load.
+@@ -68 +54 @@
+-To separate these effects we continued the unloaded pad trajectory
++To separate these effects, we continued the unloaded pad trajectory
+@@ -75 +61,13 @@
+-replay.
++replay. Yielding under load therefore accounted for almost all
++the relief in this example.
++
++The guide needed most of its travel after peak force. On the
++moving base the pad had traveled only $\SampledStroke{}\unit{mm}$ relative to the base when the force peaked at
++$16.5\unit{ms}$ on the historical $0.25\unit{ms}$ trace.
++The refined peak search in the speed and thrust study gave
++$\FineAtPeak{}\unit{mm}$ at $\FineTime{}\unit{ms}$.
++All four feet cleared the pad at
++$48.77\unit{ms}$. The pad continued downward, reaching
++$\GuideMax{}\unit{mm}$ at $65\unit{ms}$ (Fig.~\ref{fig:railpulse}).
++Sizing the guide from the stroke at peak force would therefore
++miss most of the required travel.
+@@ -176 +173,0 @@
+-Would a larger displacement change the comparison?
+@@ -190,5 +186,0 @@
+-
+-At fixed vessel heave, including pitch changed the return
+-count at four of eight phases while preserving the force
+-ranking. A direct comparison between carriers also changes
+-the heave amplitude and frequency.
+--- a/paper/thesis/chapter5.tex
++++ b/paper/thesis/chapter5.tex
+@@ -3,3 +3,2 @@
+-The pad continued to descend after the feet had lifted. Could
+-one fixed installation minimize force, limit travel and qualify
+-on the largest number of arrivals?
++A low force peak is useful only if the pad has room to move
++and the guide can supply the required reaction.
+@@ -28,2 +27,2 @@
+-The two contributions depend on the restart path. These cases
+-do not estimate how often either mechanism dominates.
++These contributions depend on the order in which we changed
++the restraint and the touchdown state.
+@@ -68,11 +67,8 @@
+-Both installations met the illustrative limits in all
+-\GridReversals{} reversals. Across the regular comparisons
+-no passive mount newly exceeded either common limit.
+-In L03, $P_p$ was \SlowWeight{} times aircraft weight. Upward
+-acceleration reached $\SlowAccel{}\unit{m/s^2}$, the most
+-loaded leg carried $\SlowLeg{}\unit{N}$ and downward travel
+-reached $\SlowStroke{}\unit{mm}$. The largest contact
+-contribution to pitch moment was $\SlowMoment{}\unit{N\,m}$.
+-Guide sizing must include the preload and inertia
+-in \eqref{eq:dynpad} and the couples in \eqref{eq:dynguide}. A guide that detaches under tension
+-requires a release model. Integration ends at a mechanical stop.
++Synchronize individual foot forces and gaps with aircraft
++attitude, acceleration, actual thrust, base and pad motion,
++guide stroke and reaction. Record through settling. The force
++sum identifies the peak, while the gaps distinguish another
++compression during contact from a return after flight. For
++matched L03 inputs, a measured $P_p-P_r$ below zero by more
++than the combined uncertainty would contradict the predicted
++increase. An interval spanning zero would leave the sign open.
+@@ -80,7 +76,7 @@
+-Kalinov~\cite[Sec.~5.6.4, Fig.~5-10b]{Kal20} describes a
+-$0.05\unit{m/s}$ descent of an F450 toward a ground robot
+-with fluctuating vertical speed. Separate $30\unit{Hz}$ force
+-tests included a shutdown command. We lack joint records
+-of X500 foot closing speeds and actual thrust after the command.
+-The contact law remains uncalibrated and the prescribed grid
+-cannot establish service frequencies.
++In L03, the passive peak was \SlowWeight{} times aircraft weight.
++Upward acceleration reached $\SlowAccel{}\unit{m/s^2}$, the
++most loaded leg carried $\SlowLeg{}\unit{N}$ and downward travel
++reached $\SlowStroke{}\unit{mm}$. The largest contact contribution
++to pitch moment was $\SlowMoment{}\unit{N\,m}$. Guide sizing must
++include preload, inertia and couples
++[\eqref{eq:dynpad}, \eqref{eq:dynguide}].
+@@ -88,9 +84,8 @@
+-For a paired test of L03, synchronize the four leg forces
+-and gaps with aircraft attitude and acceleration, total thrust,
+-base and pad motion, guide stroke and reaction. Record through
+-settling, including any flight and return. Use the shortest
+-target event in pilot tests to set sampling, bandwidth and
+-clock tolerances. For matched inputs a measured $P_p-P_r$
+-below zero by more than the combined uncertainty would
+-contradict the predicted increase. An interval spanning zero
+-would leave its sign unresolved.
++The limits are illustrative. The leg law and guide properties
++need calibration. The model ends at a mechanical stop and assumes
++a guide that can sustain tension. Loss of restraint would require
++new equations for release and return. Kalinov~\cite[Sec.~5.6.4,
++Fig.~5-10b]{Kal20} reports a $0.05\unit{m/s}$ F450 descent
++and separate force tests with a shutdown command. Estimating
++how often these conditions occur in service requires joint
++measurements of approach speed and actual thrust after touchdown.
+--- a/paper/thesis/check_build.py
++++ b/paper/thesis/check_build.py
+@@ -20 +20 @@
+-    pages, figures, tables, equations, sections = (16, 11, 7, 17, 1) if main else (14, 10, 10, 0, 8)
++    pages, figures, tables, equations, sections = (16, 12, 7, 17, 1) if main else (15, 10, 12, 0, 8)
+@@ -31 +31,2 @@
+-        "sec:loss": "V-G", "sec:implications": "V-H",
++        "sec:loss": "V-G", "sec:range": "V-H", "sec:implications": "V-I",
++        "sec:criterion": "III-E", "fig:speedrange": "12",
+@@ -42,0 +44 @@
++        "tab:range": "XI", "tab:prefix": "XII",
+@@ -87,0 +90,2 @@
++    from range_claims import VERSION as range_version
++    assert any(url.endswith(range_version + "/data/speed_range_selection") for url in urls)
+@@ -98 +102,8 @@
+-    assert all(s in joined for s in ("C25D10", "L03", "L05", "C15D10", "53.40", "39.61", "25.82"))
++    assert "RANGE_SNAPSHOT" not in joined and all("RANGE_SNAPSHOT" not in url for url in urls)
++    assert all(s in joined for s in ("C25D10", "L03", "L05", "C15D10", "53.40", "39.61", "181.10"))
++    if main:
++        assert all(s in joined for s in ("14.01", "13.79", "45.85", "71.73", "99.33"))
++        assert any("One mount across descent speeds" in title for title, _ in outline)
++    else:
++        assert all(s in joined for s in ("25.82", "34.81", "25.026", "8.21", "185.01"))
++        assert any(url.endswith(range_version + "/simulation/speed_range_selection") for url in urls)
+--- a/paper/thesis/claims.py
++++ b/paper/thesis/claims.py
+@@ -12 +12 @@
+-STUDY = ROOT / 'docs/research/mount_selection_loss'
++STUDY = ROOT / 'docs/research/speed_range_selection'
+@@ -803,0 +804,2 @@
++    from range_claims import ranges
++    ranges(c, rows, unique)
+--- a/paper/thesis/conclusions.tex
++++ b/paper/thesis/conclusions.tex
+@@ -3,5 +3,7 @@
+-At $1\unit{m/s}$ with immediate cutoff the reference rail
+-landing saved about $31\unit{N}$, nearly the same as at rest.
+-Prescribing the unloaded pad motion through contact removed
+-most of that benefit. Yielding under load accounted for the
+-saving. Most guide travel occurred after the force peak.
++The spring-supported pad reduced peak landing-gear force from
++about \RefRigid{} to $\RefPassive{}\unit{N}$ in the reference
++rail landing at $\RefDescent{}\unit{m/s}$ with immediate thrust cutoff.
++The pad yielded under load and continued downward after the
++aircraft lifted off. At peak force it had traveled only about
++a tenth of its maximum downward stroke. Sizing the guide at
++that instant would have underestimated the travel required.
+@@ -9,10 +11,8 @@
+-Among the twelve mounts, the first compression and the full
+-record favored different eligible designs on \PeakSwitch{}
+-of \ArrivalN{} complete arrivals. For one installation across
+-24 phases, the choices differed in \FixedChange{} of \FixedN{}
+-moving scenarios and the median excess in worst peak force
+-was $\FixedMedian{}\unit{N}$ including zeros. On rail at
+-$0.30\unit{m/s}$ with $80\unit{ms}$ decay, C15D10 saved
+-$\RailFixedLoss{}\unit{N}$ in worst peak force over C25D10
+-and used less travel. Guide reaction can further restrict
+-the choice.
++At a given descent speed, the choice of mount depended on how
++long we tracked the force. In \ReducedN{} scenarios, all twelve
++mounts reduced peak force relative to a rigid attachment at
++every sampled phase. Ranking the qualifying mounts by the first
++compression and by the full landing gave different choices in
++\ReducedChange{} of these scenarios. In all \PairedReduced{},
++the mount selected from the full record produced a lower full-landing
++peak at every matched phase.
+@@ -20,7 +20,8 @@
+-Of \GridComplete{} resolved rigid--passive comparisons,
+-\GridReversals{} showed first-cycle relief followed by a
+-higher full peak on the passive pad. Both installations passed
+-the illustrative limits in every reversal. The simulated grid
+-gives no service frequency. Paired tests should measure total
+-gear force through subsequent compressions and returns,
+-alongside actual thrust, guide reaction and travel.
++Requiring one mount to cover all ten speeds and \PhaseCount{} phases
++removed the difference between the choices. In each of the
++\RangeN{} complete combinations of vehicle and thrust schedule,
++the fastest descent, at $\FastSpeed{}\unit{m/s}$, set the worst
++load for every qualifying design. Compare mounts over the
++intended range of descent speeds and record force, travel and
++guide reaction through subsequent compressions and any return
++to the pad.
+--- a/paper/thesis/decision_checks.tex
++++ b/paper/thesis/decision_checks.tex
+@@ -1 +1 @@
+-\section{Choosing a Support Under Uncertain Arrival Phase}\label{app:decision}
++\section{Choosing a Support Across Phases and Speeds}\label{app:decision}
+@@ -4 +4 @@
+-\subsection*{A known arrival and a fixed support}
++\subsection*{A known arrival and one mount across phases}
+@@ -87,2 +87,2 @@
+-On the last two common grids both selected mounts agreed
+-for every complete decision. Each gap to the runner-up
++Each criterion selected the same mount on the last two
++common grids for every complete decision. Each gap to the runner-up
+@@ -123 +123 @@
+-& \multicolumn{2}{c}{Fixed, moving} & \multicolumn{2}{c}{Median loss (N)}\\
++& \multicolumn{2}{c}{Across phases} & \multicolumn{2}{c}{Median loss (N)}\\
+@@ -125 +125 @@
+-$h$ ($\mu$m) & Sample & Pairs & Reversals & $n$ & Changes & $n$ & Changes & Arrival & Fixed \\
++$h$ ($\mu$m) & Sample & Pairs & Reversals & $n$ & Changes & $n$ & Changes & Arrival & Phases \\
+@@ -132 +132 @@
+-The fixed median decreased more than the known-arrival
++The median across phases decreased more than the known-arrival
+@@ -145,3 +145,3 @@
+-C25D10 all four feet left the pad at $\RailRelease{}\unit{ms}$,
+-returned at $\RailReturn{}\unit{ms}$ and produced the peak
+-at $\RailPeakAt{}\unit{ms}$. C15D10 peaked in its first
++C25D10 the last pair of feet lifted at $\RailRelease{}\unit{ms}$.
++The first pair to return touched down at $\RailReturn{}\unit{ms}$.
++Total force peaked at $\RailPeakAt{}\unit{ms}$. C15D10 peaked in its first
+@@ -249,0 +250,107 @@
++
++\subsection*{Comparing the two mounts at the same phase}
++
++In \PairedAll{} of the \FixedChange{} scenarios with different
++choices, $P_{J_Q}(\varphi)-P_{J_P}(\varphi)$ was positive at
++every phase. The smallest such margin was
++$\PairedMargin{}\unit{N}$. The largest change in a paired
++difference between grids was $\PairedDrift{}\unit{N}$.
++The \MixedCount{} exceptions all involved the vessel. Among scenarios
++where all mounts reduced the peak at all phases, all
++\PairedReduced{} changes improved every matched phase.
++
++For known arrivals the median loss was $\ArrivalMedian{}\unit{N}$
++(\ArrivalRelative{}\% median relative loss) and remained
++$\CleanMedian{}\unit{N}$ without a strict reversal. Screening
++changed the unrestricted minimum-$P$ choice \ChoiceSwitch{}
++times, or \RelaxedSwitch{} when allowing tension.
++
++\subsection*{One passive mount across ten speeds}
++
++\begin{table}[!tb]
++\centering
++\caption{One mount per carrier and thrust duration over ten
++speeds and 24 phases. Each block gives the number eligible,
++the common choice and its maximum full force in newtons.
++Open denotes an incomplete comparison.}
++\label{tab:range}
++\footnotesize
++\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrlr@{}}
++\toprule
++& \multicolumn{3}{c}{Rail} & \multicolumn{3}{c}{Vessel}\\
++\cmidrule(lr){2-4}\cmidrule(l){5-7}
++$\tau_T$ (ms) & $n$ & Mount & $P^*$ & $n$ & Mount & $P^*$\\
++\midrule
++\RangeRows
++\bottomrule
++\end{tabular*}
++\end{table}
++
++Table~\ref{tab:range} retains all twelve mounts when checking
++completeness. The unresolved vessel pair in Section VII prevents
++a ranking for that entire group. We formed the intersection of
++the eligible sets over all \RangeSize{} arrivals in each complete
++group before minimizing the two maxima. This permits a
++compromise design that wins at no single speed.
++
++Across the \HardwareCount{} qualifying combinations of group
++and mount, the maximum of $P$ occurred at
++$\FastSpeed{}\unit{m/s}$ and $\WorstPhase\dg$. The archived
++times and cycle records place $Q$ and $P$ at the same instant
++in the first compression of each governing landing. The
++smallest gap to second place across the complete groups
++was $\SmallestGap{}\unit{N}$. On both time grids the candidate
++sets, winners and attaining phases agreed. Each winning margin
++exceeded twice the largest shift among candidates for that
++criterion.
++
++On rail with $\CaseDecay{}\unit{ms}$ decay, C15D10 passed
++\ReactPass{} of \RangeSize{} arrivals. All \ReactFails{}
++arrivals at the two highest speeds required tension.
++C25D10 passed \TravelPass{}. Its \TravelFails{} failures
++occurred at $\FastSpeed{}\unit{m/s}$, with a maximum downward
++stroke of $\DeepStroke{}\unit{mm}$ against the illustrative
++$25\unit{mm}$ limit. The screen excludes these histories from
++selection without implying damage.
++
++\subsection*{Expanding the speed range}
++
++\begin{table}[!tb]
++\centering
++\caption{Same \RangeN{} groups at every upper speed.
++Range screens the current speeds. All retains mounts eligible
++over all ten speeds. The two counts give groups with different
++choices and groups with $Q_j^*=P_j^*$ for every
++candidate. Median losses include agreements.}
++\label{tab:prefix}
++\footnotesize
++\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
++\toprule
++Upper speed & \multicolumn{2}{c}{Changes} & \multicolumn{2}{c}{Equal} &
++\multicolumn{2}{c}{Median $L$ (N)}\\
++\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
++(m/s) & Range & All & Range & All & Range & All\\
++\midrule
++\PrefixRows
++\bottomrule
++\end{tabular*}
++\end{table}
++
++Each row of Table~\ref{tab:prefix} covers every listed speed
++up to that row and all 24 phases. At $\CaseSpeed{}\unit{m/s}$
++alone the criteria differed in all \SingleCaseCount{} scenarios. The cumulative
++comparison excludes the incomplete vessel group at every
++upper speed. The All columns apply the ten-speed screen retrospectively.
++It isolates changes in the load objective within an unchanged
++set of alternatives. The difference between paths depends on
++which candidates remain available.
++
++For the train at $\CaseSpeed{}\unit{m/s}$ alone with
++$\CaseDecay{}\unit{ms}$ decay, restricting the choice to the
++\RailCandidates{} mounts eligible over all ten speeds still
++gave \ControlQ{} for $Q$ and \ControlP{} for $P$. The excess
++force was $\ControlLoss{}\unit{N}$. Thus removing candidates
++alone did not reconcile the two choices. Agreement at an upper
++speed of $\FirstAgreement{}\unit{m/s}$ applies to the sampled
++speeds and phases. It establishes no continuous threshold.
++
+@@ -252,3 +358,0 @@
+-Use the speed and thrust archive linked in Section VII and
+-the separate
+-\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/data/mount_selection_loss}{selection tables and event histories}.
+@@ -256,4 +360,9 @@
+-\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/simulation/mount_selection_loss}{analysis and replay scripts}
+-use the archived attempts, including the shared rigid control
+-for each arrival. The archive distinguishes regular comparisons,
+-the additional phase probes and the controlled heave tests.
++\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/346bb5b3420da9c1ce9c0047331a6ebd5675412f/data/mount_selection_loss}{single-speed tables}
++retain the phase maxima and return histories.
++The \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/data/speed_range_selection}{speed-range tables}
++identify each governing pair and passive attempt. For example,
++the rail choice at $\CaseDecay{}\unit{ms}$ uses pair
++\texttt{\RangePair{}} and attempt \texttt{\RangeRun{}}.
++The \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/simulation/speed_range_selection}{analysis scripts}
++match these keys within the regular study and independently
++reconstruct the rankings from the single-speed summaries.
+--- a/paper/thesis/envelope_checks.tex
++++ b/paper/thesis/envelope_checks.tex
+@@ -143,0 +144,7 @@
++The archive fields \texttt{G1} and \texttt{P1} denote
++$G_{\rm cyc}$ and $P_{\rm ep}$, respectively. In L03 the passive
++first peak at $\FirstAt{}\unit{ms}$ lay \SlowGain{}\% below
++the rigid peak at $\RigidAt{}\unit{ms}$. Mean leg compression
++reached its trough at $\TroughAt{}\unit{ms}$, before the passive
++maximum at $\PassiveAt{}\unit{ms}$.
++
+--- a/paper/thesis/equations.tex
++++ b/paper/thesis/equations.tex
+@@ -166,3 +166 @@
+-the analogous ratio for $P_{\rm ep}$ (archive fields
+-\texttt{G1} and \texttt{P1} denote $G_{\rm cyc}$ and
+-$P_{\rm ep}$, respectively). An unfinished first cycle
++an analogous reduction for $P_{\rm ep}$. An unfinished first cycle
+@@ -178,7 +176,24 @@
+-We compare the mounts minimizing $Q$ and $P$ within the
+-same set passing the full record checks of Section~\ref{sec:screen}.
+-For a known arrival we rank each mount at that phase.
+-For a fixed installation we first require qualification at
+-all 24 phases for a given carrier, speed and thrust schedule,
+-then minimize the largest $Q$ or $P$ across them. We break
+-exact ties by mount code and omit incomplete sets.
++
++\subsection{Selecting one mount for a set of arrivals}\label{sec:criterion}
++
++For a given carrier and thrust schedule, let $\mathcal A$
++contain the arrivals to be covered. At each arrival $a$, let
++$\mathcal F_a$ contain the mounts that meet the force, leg,
++travel and reaction limits in Section~\ref{sec:screen} over
++the full record. Both rankings use the same candidates.
++For $X=Q$ or $P$, we select
++\[
++ \mathcal F=\bigcap_{a\in\mathcal A}\mathcal F_a,\qquad
++ X_j^*=\max_{a\in\mathcal A}X_j(a),\qquad
++ J_X=\arg\min_{j\in\mathcal F} X_j^* .
++\]
++We evaluate both selections by their worst full peak.
++The excess force from choosing by the first compression is
++$L=P^*_{J_Q}-P^*_{J_P}$. The maxima can occur at different
++phases or speeds. We break exact ties by mount code and
++withhold a choice if any pair is unresolved or no mount qualifies.
++
++A known arrival gives one element of $\mathcal A$. For an
++unknown phase, $\mathcal A$ includes all 24 nominal phases
++at one descent speed or at every speed in the specified set.
++The mount retains its physical coefficients throughout.
+--- a/paper/thesis/introduction.tex
++++ b/paper/thesis/introduction.tex
+@@ -9,2 +9,2 @@
+-Which load should determine the choice of support, and how
+-long should it be measured?
++After a brief separation the aircraft may also return to a
++pad that is already moving upward.
+@@ -54,12 +54,6 @@
+-Our primary application is a rail vehicle. Dumitriu \emph{et al.}~\cite{Dum23}
+-showed that carbody vibration differs between the center and
+-positions above the bogies. We prescribe the motion at the mounting
+-point and compare the same aircraft landing on two rigid pads,
+-one fixed to the carrier and one supported by a spring and damper.
+-The approaches share a nominal arrival time, but pad motion can
+-change when and how fast the feet make contact. With residual thrust, acceleration also depends
+-on when the force occurs. A guide sensor includes the moving
+-pad's inertia and preload. We therefore use the simultaneous
+-sum of the four leg forces. The cited measurements leave open
+-how a passive receiving pad should be selected when the
+-vehicle phase at touchdown is unknown.
++Dumitriu \emph{et al.}~\cite{Dum23} showed that railcar vibration
++differs between the center and positions above the bogies.
++We prescribe the local motion at the pad mount on a train and,
++for comparison, on a ship. We use the simultaneous sum of leg
++forces because residual thrust also affects acceleration and
++pad inertia contributes to the guide reaction.
+@@ -67,7 +61,8 @@
+-We ask three questions. How much of the peak reduction comes
+-from yielding under load? Which travel and reaction constraints
+-change the choice of a fixed support? When does a first compression
+-misrepresent the benefit over the full record? We quantify the
+-extra force incurred by selecting a mount on that first compression,
+-first for known arrivals and then for one installation that must
+-accommodate every sampled phase.
++A designer may know the descent speed yet have little control
++over the phase of the moving surface at touchdown. The cited
++studies leave open how long to track the load when selecting a
++passive mount for these arrivals. We examine how the pad yields
++under load and whether the mount that limits the first compression
++also limits the largest force over the landing. We first choose
++one mount across phases at a prescribed speed. We then require
++one mount to cover the entire set of descent speeds.
+--- a/paper/thesis/mount_cost.tex
++++ b/paper/thesis/mount_cost.tex
+@@ -4,14 +4,12 @@
+-Even when every candidate reduces force relative to the rigid
+-pad, the first compression can favor the mount with the largest
+-full peak. Consider a rail approach at $0.30\unit{m/s}$ with
+-$80\unit{ms}$ linear thrust decay, selected after inspecting
+-the results. At $0\dg$, C25D10 beat C15D10 by
+-$\RailQGap{}\unit{N}$ on $Q$. After complete separation it
+-peaked on return at $\RailZeroQ{}\unit{N}$
+-(Fig.~\ref{fig:selectionloss}(a)). C15D10 peaked on the
+-first compression at $\RailZeroP{}\unit{N}$. Thus C25D10
+-ranked last of twelve on $P$, costing $\RailZeroLoss{}\unit{N}$.
+-Even within 1\% of the minimum $Q$, the candidates excluded
+-C15D10. Both mounts have $\zeta=0.10$ but their natural
+-frequencies (5 and $8.33\unit{Hz}$) and damping coefficients
+-differ.
++On rail at $\CaseSpeed{}\unit{m/s}$ with $\CaseDecay{}\unit{ms}$
++thrust decay, all twelve mounts reduced peak gear force relative
++to a rigid attachment at every phase. Yet C25D10 ranked first
++on $Q$ and last on $P$ at each phase. We chose this example
++after the sweep. At $0\dg$, the C25D10 first peak was
++$\RailQGap{}\unit{N}$ lower than that of C15D10. The aircraft
++left C25D10 at $\RailRelease{}\unit{ms}$ and returned at
++$\RailReturn{}\unit{ms}$. Thrust continued to decay during
++flight. On return the force reached $\RailZeroQ{}\unit{N}$ at
++$\RailPeakAt{}\unit{ms}$. C15D10 peaked in its first compression
++at $\RailZeroP{}\unit{N}$, a difference of
++$\RailZeroLoss{}\unit{N}$ (Fig.~\ref{fig:selectionloss}(a)).
+@@ -19,8 +17,6 @@
+-All 288 comparisons passed the screen and showed relief.
+-C25D10 minimized $Q$ and C15D10 minimized $P$ at each phase.
+-Across phases the worst $P$ for C25D10 was the largest
+-of the twelve, $\RailWorstQ{}\unit{N}$ at $\RailPhaseQ\dg$.
+-Choosing C15D10 reduced this maximum by \RailSaving{}\%
+-to $\RailWorstP{}\unit{N}$ at $\RailPhaseP\dg$
+-(Fig.~\ref{fig:selectionloss}(b)). Maximum downward travel
+-also fell from \RailTravelQ{} to $\RailTravelP{}\unit{mm}$.
++Across 24 phases, switching to C15D10 reduced the worst peak
++by $\RailFixedLoss{}\unit{N}$, from $\RailWorstQ{}\unit{N}$
++at $\RailPhaseQ\dg$ to $\RailWorstP{}\unit{N}$ at
++$\RailPhaseP\dg$ (Fig.~\ref{fig:selectionloss}(b)). Maximum
++downward travel fell from \RailTravelQ{} to
++$\RailTravelP{}\unit{mm}$.
+@@ -30,4 +26,3 @@
+-\caption{Extra peak force from selecting by $Q$. Each row gives
+-the sample size, number of different choices and loss in newtons.
+-Only rows marked different condition on a change of hardware.
+-The lower block uses one mount across phases.}
++\caption{Extra full peak force from selecting by $Q$. Losses in
++newtons include zeros except in rows labeled Different. P95 is
++the sample 95th percentile. All reduce is a subset of No reversal.}
+@@ -39,0 +35 @@
++\multicolumn{6}{@{}l}{\textit{Known arrival}}\\
+@@ -41,0 +38 @@
++\multicolumn{6}{@{}l}{\textit{One mount across 24 phases at one speed}}\\
+@@ -47,15 +44,10 @@
+-To measure this cost for a known arrival, let $j_Q$ and $j_P$
+-minimize the two peaks among the mounts qualifying with
+-$25\unit{mm}$ downward travel and nonnegative reaction.
+-We charge both choices their full peak. The loss is
+-$L=P_{j_Q}-P_{j_P}$ and its percentage is $100L/P_{j_P}$.
+-Of \ArrivalN{} complete arrivals, \PeakSwitch{} gave
+-different choices. The median loss including zeros was
+-$\ArrivalMedian{}\unit{N}$ and the median percentage was
+-\ArrivalRelative{}\%. Even among arrivals with no
+-reversals the median was $\CleanMedian{}\unit{N}$
+-(Table~\ref{tab:cost}). All choices agreed at the three
+-highest sampled speeds, starting at $0.75\unit{m/s}$
+-(Fig.~\ref{fig:selectionloss}(c)). Separately, screening
+-changed the unrestricted minimum-$P$ choice \ChoiceSwitch{}
+-times, or \RelaxedSwitch{} with tension allowed.
++Even where all twelve mounts reduced force at every phase,
++the two criteria selected different mounts in \ReducedChange{}
++of \ReducedN{} scenarios (Table~\ref{tab:cost}). Across all
++\FixedN{} complete moving scenarios the choices differed in
++\FixedChange{}. The median loss was $\FixedMedian{}\unit{N}$
++including agreements. The largest was $\FixedMax{}\unit{N}$
++on the vessel (Fig.~\ref{fig:selectionloss}(d)).
++For a known arrival the choice changed in \PeakSwitch{} of
++\ArrivalN{} cases, including stationary landings
++(Fig.~\ref{fig:selectionloss}(c)).
+@@ -63,16 +55,46 @@
+-For hardware fixed before arrival we use the same loss
+-formula with each peak replaced by its maximum over phase.
+-Every complete scenario had at least four common candidates
+-on rail or three on the vessel. The unresolved vessel pair
+-excluded one scenario. Choices differed in \FixedChange{}
+-of \FixedN{} complete moving scenarios, including \ReducedChange{}
+-of \ReducedN{} where all twelve mounts reduced force at
+-every phase. The largest loss, $\FixedMax{}\unit{N}$,
+-occurred on the vessel at $0.20\unit{m/s}$ and $80\unit{ms}$
+-(Fig.~\ref{fig:selectionloss}(d)). These results assume the
+-carrier, descent speed and thrust schedule are known.
+-No mount had confirmed passes across the planned grid
+-with nonnegative reaction. C25D25 passed all resolved
+-arrivals with one unknown. Even allowing a 1\% tolerance
+-on both peaks left \FixedDisjoint{} fixed scenarios with no common
+-near-optimal mount.
++Allowing 1\% above each minimum still left \FixedDisjoint{}
++of \FixedN{} scenarios without a common near-optimal mount.
++On the \CommonN{} scenarios comparable under all four cycle
++definitions, merging falls below $100\unit{\mu m}$ reduced
++the median loss from \CommonRaw{} to $\CommonDeep{}\unit{N}$
++(Supplement VIII).
++
++\subsection{One mount across descent speeds}\label{sec:range}
++
++Keeping the same train and $\CaseDecay{}\unit{ms}$ thrust
++schedule, we required one mount to pass all \RangeSize{}
++combinations of speed and phase. Both earlier choices dropped
++out. C15D10 required tension at the two highest speeds.
++C25D10 exceeded the $25\unit{mm}$ downward allowance at
++\TravelFails{} phases. Of the \RailCandidates{} qualifying mounts,
++\RailWinner{} minimized both peak measures. Its largest force
++was $\RangeLoad{}\unit{N}$ at $\FastSpeed{}\unit{m/s}$.
++
++\begin{figure}[!tb]
++\centering
++\includegraphics[width=\linewidth]{\LandingRoot speed_range_selection/speed_range.pdf}
++\caption{Groups selecting different mounts among the same
++\RangeN{} carrier and thrust combinations. Each discrete upper
++limit includes all sampled speeds from \LowSpeed{}~m/s through
++that limit. Open symbols restrict the choice to mounts that
++qualify over all ten speeds. Each line joins the two counts for one limit.}
++\label{fig:speedrange}
++\end{figure}
++
++The criteria agreed within each of the \RangeN{} complete
++groups, with \MinCandidates{} to \MaxCandidates{} mounts
++available per group. For every qualifying mount, the worst
++force occurred at $\FastSpeed{}\unit{m/s}$ during the first
++compression. Thus $Q_j^*=P_j^*$ even when a later peak
++governed a slower landing.
++
++We expanded the range one speed at a time from
++$\LowSpeed{}\unit{m/s}$ (Fig.~\ref{fig:speedrange}).
++With the upper speed at $\CaseSpeed{}\unit{m/s}$, choices
++differed in all \PrefixCase{} groups. At $\NextSpeed{}\unit{m/s}$
++the count fell to \PrefixNext{}. At $\FirstAgreement{}\unit{m/s}$
++they agreed in every group, although only \EqualAtAgreement{}
++had $Q_j^*=P_j^*$ for every candidate. Restricting each group to its ten-speed candidates
++still left \FixedPrefixCase{} different choices at the
++$\CaseSpeed{}\unit{m/s}$ upper limit. Changes in the governing
++loads therefore mattered even without further exclusions.
+--- a/paper/thesis/operating_limits.tex
++++ b/paper/thesis/operating_limits.tex
+@@ -4,10 +4,6 @@
+-Changing thrust duration changed which mount qualified most
+-often. Would the reduction itself survive a slower approach?
+-We retained the twelve physical mounts and the reference aircraft,
+-then crossed ten descent speeds from 0.05 to $1.5\unit{m/s}$ with
+-eight linear thrust durations from cutoff to $200\unit{ms}$
+-(Fig.~\ref{fig:speeddecay}). Each combination received one stationary
+-test and 24 equally spaced nominal phases on each carrier with
+-pitch retained. Each of the 3,920 arrivals shared a rigid control
+-across all mounts. These are prescribed inputs, with no sampling
+-weights for service use.
++We crossed ten descent speeds from 0.05 to $1.50\unit{m/s}$
++with eight linear thrust durations from cutoff to $200\unit{ms}$.
++Each combination included one stationary test and 24 nominal
++phases on each moving carrier with pitch retained. All twelve
++mounts shared a rigid control at each of the 3,920 arrivals.
++Fig.~\ref{fig:speeddecay} compares C25D10 with that control.
+@@ -22,16 +18,3 @@
+-These observations leave the intervening speeds open. With speed, decay time and hardware fixed,
+-both directions occurred among the 24 phases in 22 of 960 complete
+-rail groups and 169 of 959 complete vessel groups. For example,
+-at $0.05\unit{m/s}$ and $100\unit{ms}$ on rail, C25D10 gave
+-12 reductions, nine increases and three comparisons inside the band.
+-
+-% Bracket endpoints, interior test and held-out nearest-node comparisons.
+-The separate $91.5\dg$ probes gave \ProbeReversals{} first-cycle
+-to whole-window reversals in 1,920 comparisons. At this phase
+-on rail, C25D10 gave $G=-0.508\%$ at $0.090\unit{m/s}$ and
+-$G=+0.640\%$ at $0.095\unit{m/s}$ with $80\unit{ms}$ decay.
+-These endpoints establish only the directions at the two sampled
+-speeds. At the lower speeds of 0.050, 0.0525 and $0.055\unit{m/s}$
+-all nine combinations with 80, 82.5 and $85\unit{ms}$ showed
+-reversal on rail and at rest. On the vessel all nine already
+-showed amplification in the first cycle.
++The separate $91.5\dg$ probes gave \ProbeReversals{} reversals
++in 1,920 pairs. They illustrate how successive compressions
++can change the comparison.
+@@ -42 +25 @@
+-Which comparisons would a first-cycle test miss? Of the
++Of the
+@@ -47,2 +30,2 @@
+-on rail and \ShipReversals{} on the vessel. Every mount had at
+-least one. The passive maximum occurred during the second or
++on rail and \ShipReversals{} on the vessel. Both installations met the illustrative limits in all
++\GridReversals{} reversals. The passive maximum occurred during the second or
+@@ -76,14 +59,9 @@
+-% Pilot L01--05, first physical touch for each side.
+-In Fig.~\ref{fig:contacthistory}, $P_p$ occurred after $Q_p$
+-under both thrust schedules. With immediate cutoff (L01) the
+-later peak remained below $P_r$. With $80\unit{ms}$ decay (L03),
+-$Q_p=\SlowFirst{}\unit{N}$ at $\FirstAt{}\unit{ms}$, \SlowGain{}\% below $Q_r$.
+-The rigid force peaked at $\SlowRigid{}\unit{N}$ at $\RigidAt{}\unit{ms}$.
+-Mean compression on the passive pad reached a minimum at
+-$\TroughAt{}\unit{ms}$. The passive load crossed $P_r$ between
+-$\CrossFrom$ and $\CrossBy\unit{ms}$ and reached
+-$\SlowPeak{}\unit{N}$ at $\PassiveAt{}\unit{ms}$. The later increment
+-of $\SlowRise{}\unit{N}$ on the passive pad exceeded its first-cycle
+-saving of $\SlowSaving{}\unit{N}$. L04 illustrates the opposite outcome.
+-Even a third compression left the passive maximum lower
+-(Table~\ref{tab:slow}).
++In L03 the aircraft stayed in contact as the legs compressed
++again (Fig.~\ref{fig:contacthistory}). The first cycle saved
++$\SlowSaving{}\unit{N}$ relative to the rigid attachment.
++The next compression added $\SlowRise{}\unit{N}$ to the
++passive peak, taking it from $\SlowFirst{}\unit{N}$ to
++$\SlowPeak{}\unit{N}$. The rigid peak remained at
++$\SlowRigid{}\unit{N}$. The passive mount thus increased the
++full peak by $\SlowDelta{}\unit{N}$. A third compression in
++L04 still left the passive peak lower (Table~\ref{tab:slow}).
+@@ -91,9 +69,5 @@
+-Extending thrust decay from cutoff to $80\unit{ms}$ lowered
+-both full peaks, from $\CutRigid{}\unit{N}$ to
+-$\SlowRigid{}\unit{N}$ on the rigid pad and from
+-$\CutPassive{}\unit{N}$ to $\SlowPeak{}\unit{N}$ on C25D10.
+-The rigid peak fell farther. Since $P_r=Q_r$ in L03, the net
+-increase was $\SlowDelta{}\unit{N}$. At equal impulse a half
+-cosine in place of the linear ramp still gave an increase
+-($\CosineExtra{}\unit{N}$). The thrust history matters even
+-when the impulse is known.
++Extending thrust decay from cutoff (L01) to $80\unit{ms}$ (L03)
++lowered the rigid peak from $\CutRigid{}\unit{N}$ and the
++passive peak from $\CutPassive{}\unit{N}$. The rigid load fell
++farther. A half cosine with the same impulse as the linear ramp
++gave a smaller increase of $\CosineExtra{}\unit{N}$.
+--- a/paper/thesis/package.py
++++ b/paper/thesis/package.py
+@@ -28 +28 @@
+-    assert len(files) == 22 and len(assets) == 19
++    assert len(files) == 22 and len(assets) == 20
+@@ -40 +40 @@
+-            meta = ZipInfo(name, (2026, 12, 21, 0, 0, 0))
++            meta = ZipInfo(name, (2026, 12, 22, 0, 0, 0))
+--- a/paper/thesis/physical.tex
++++ b/paper/thesis/physical.tex
+@@ -64 +64 @@
+-Base & Fixed support & Guided spring and damper\\
++Base & Rigid attachment & Guided spring and damper\\
+--- a/paper/thesis/placements.tex
++++ b/paper/thesis/placements.tex
+@@ -104,9 +104,11 @@
+-  \LandingWide{mount_selection_loss/mount_selection}{%
+-Mount selection over the landing record. (a) Rail landing at
+-$0.30\unit{m/s}$ and $0\dg$ with $80\unit{ms}$ thrust decay.
+-Time starts at each touchdown. C25D10 peaks after returning.
+-(b) Full peaks at each phase. The two maxima occur at different
+-phases. (c) Share of known arrivals yielding different eligible
+-choices. (d) Extra worst peak force with hardware fixed across
+-phases in 80 rail and 79 vessel scenarios. Each symbol
+-represents one thrust duration at the indicated speed. Symbols may overlap.}{selectionloss}}
++  \LandingWide{speed_range_selection/mount_selection}{%
++(a) Rail landing at $0\dg$, $\CaseSpeed{}\unit{m/s}$ and
++$\CaseDecay{}\unit{ms}$ thrust decay. Each clock starts at first
++touch. Shading marks complete separation for C25D10 only.
++The inset enlarges the first peaks. (b) Full peaks across
++phases. The maxima occur at $\RailPhaseQ\dg$ and $\RailPhaseP\dg$.
++(c) Share of known arrivals with different choices. (d) Extra
++worst peak force from selecting by the first compression across
++24 phases. Each symbol represents one carrier and thrust duration
++at the indicated speed. Symbols may overlap.}{selectionloss}}
++
+--- a/paper/thesis/portable.md
++++ b/paper/thesis/portable.md
+@@ -11 +11 @@
+-The proof uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 22 TeX sources together and all 19 vector PDFs in their subdirectories under `pics/`. The first three diagrams use separate pages of one PDF. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
++The proof uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 22 TeX sources together and all 20 vector PDFs in their subdirectories under `pics/`. The first three diagrams use separate pages of one PDF. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
+@@ -21,0 +22,2 @@
++- [Speed range decisions](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/data/speed_range_selection) and [analysis scripts](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/simulation/speed_range_selection) support thesis Section V-H and Fig. 12, and supplement Tables XI and XII. See the guide under paper/speed_range_selection for the full reconstruction.
++
+--- a/paper/thesis/rail_design.tex
++++ b/paper/thesis/rail_design.tex
+@@ -177,8 +177,2 @@
+-including 45 losses of all eligible options. The aggregate
+-ranking still reversed. With rotated feet C20D10 rose from 621
+-to 690 confirmed passes out of 1,000 when we removed the reaction
+-test, overtaking C25D25 at 643. Four rigid leg stops excluded
+-12 pairs. The technical supplement reports the diagnostic
+-refinements. For the original geometry, even the extreme
+-assignments of the four unresolved pairs leave C25D25 ahead
+-of C20D10 by 24--27 passes.
++including 45 losses of all eligible options. The technical supplement
++reports the eligibility counts and numerical exclusions.
+--- a/paper/thesis/selection_claims.py
++++ b/paper/thesis/selection_claims.py
+@@ -57 +57 @@
+-        groups = [(head+"s", layer, "all", ""), ("Different", layer, "changed", ""),
++        groups = [("All", layer, "all", ""), ("Different", layer, "changed", ""),
+@@ -78 +78 @@
+-            caption = ("Fixed" if fixed else "Arrival") + (" change" if subset == "changed" else "")
++            caption = ("Phases" if fixed else "Arrival") + (" change" if subset == "changed" else "")
+--- a/paper/thesis/supplement.tex
++++ b/paper/thesis/supplement.tex
+@@ -113 +113,3 @@
+-With rotated feet the 12 pairs excluded by four rigid leg stops
++With rotated feet C20D10 rose from 621 to 690 confirmed
++passes out of 1,000 when we removed the reaction test,
++overtaking C25D25 at 643. The 12 pairs excluded by four rigid leg stops
+--- a/paper/thesis/technical_supplement.tex
++++ b/paper/thesis/technical_supplement.tex
+@@ -13,3 +13,5 @@
+-The main paper gives the governing equations, rail transfer
+-and energy balance. Tables and figures here have their own
+-numbering. All data come from simulated trajectories.
++Section VIII compares selection at one speed with selection over
++a range of speeds. It gives the eligible mounts, governing loads
++and a separate check with the candidate set held constant. Tables
++and figures here have their own numbering. All landing histories
++in these comparisons come from simulations.
+--- a/paper/thesis/uav_landing.tex
++++ b/paper/thesis/uav_landing.tex
+@@ -19,15 +19,18 @@
+-We simulated a four-legged multirotor landing on a pad
+-mounted rigidly or supported by a spring and damper under
+-matched approach and vehicle inputs.
+-In the reference rail landing the pad reduced peak gear force
+-by about 31~N, chiefly by yielding under load.
+-When one mount had to cover 24 arrival phases, selecting by
+-the first compression instead of the full record changed the
+-choice in \FixedChange{} of \FixedN{} complete rail and vessel
+-scenarios and raised the worst peak by a median of
+-\FixedMedian{}~N across those scenarios.
+-Some slow approaches showed initial relief followed by a
+-higher passive peak, with both installations meeting the
+-illustrative limits in every such reversal.
+-Tests should track total gear force through recompression
+-and return and measure guide travel and reaction separately.
++Among twelve passive mounts in a simulated rail landing,
++the one with the lowest peak landing-gear force during the
++first compression produced the highest peak over the full landing. The multirotor lifted off
++and struck the pad again. At a descent speed of
++\CaseSpeed{}~m/s with an \CaseDecay{}~ms thrust decay, selecting
++the mount from the full record reduced the worst peak across
++\PhaseCount{} arrival phases from \RailWorstQ{} to \RailWorstP{}~N.
++We simulated a four-legged multirotor landing on a rail
++vehicle and a ship. Among mounts
++meeting the load, travel and reaction limits over the full
++landing, we minimized the largest force across phases using
++either the first compression or the full record. At a prescribed
++speed, the criteria selected different mounts in \FixedChange{}
++of \FixedN{} scenarios. When one mount had to cover ten speeds
++from \LowSpeed{} to \FastSpeed{}~m/s, the fastest descent set
++the worst load. The criteria then selected the same mount
++within each of the \RangeN{} complete combinations of vehicle
++and thrust schedule.
+@@ -70 +73,3 @@
+-The supplement gives the reproduction paths.
++The \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/b37ae2a5053661d70a2955b26326f4063dac56b1/data/speed_range_selection}{speed-range comparison}
++identifies the qualifying mounts and the arrivals that set
++their worst loads.

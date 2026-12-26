@@ -1,0 +1,32 @@
+{
+  "anchors": "5986e30795d68bfcd3ab1ba08c9adf7f1d2bca716594b56097e97fea87e5a717",
+  "boundary0": "409ba1f2355112e2a5e4eff55b9a6fc2c7be38f12215d1a7266f1549d6f2e4b1",
+  "boundary1": "04d5b502deeafae76bcc9fea35a5be963f31b9a6b789466f83b3afa11727a6d3",
+  "boundary2": "d2adaefe67c38e894c0688fa0e106a41002c70103fc1f383b6f75fd817fe8e38",
+  "boundary3": "403aad80ec0a312e26750e79d1a83e1bc5dc8504c93d7adee98cfd34f99152db",
+  "boundary4": "ac5c54c05f5125da84162665d9cc04c45500bf607ecb0b6da88aefba8421e621",
+  "boundary5": "214b6cb9c2687899e1219ffd1bf02d1af6683ba16ac648e0854e913515daf705",
+  "first": "841a63dad1b0ff190790811c53e5fd7d1837a7a4d067aa5fb10bb31cc671d706",
+  "four": "92a5ad5a56ce9b590c8c6f8ce9f518f51f3d29465594dfff24d4de17e755df85",
+  "heave_slice": "b6e19f0250ecd4db88bea50f20ad5349757531fdd442676e5bffe6ae714a1700",
+  "interior": "a675bbe9c640fc9b642bf96e2aa6893aa2359d0fc8ab035321c6dfac923d33e7",
+  "local": "3d9448df4767f04059c85f5ed696e496693c32a4ced3b37e55ee75a843c8ac06",
+  "midpoint": "41daffe18ae1bc626bd25844a51b7b3e74523977368dbab33548fa161cfe50e2",
+  "pilot": "265df4a3d7d202851a3ad0d6da0a65905a0909397e26b1b0d52355617a0139d4",
+  "prediction": "Use the nearest regular speed, decay and circular phase, breaking ties toward smaller coordinates. Compare joint directions and eligibility.",
+  "probe": "cec9ab92630eac80b4bfa97e624c8928a5a6e1daccc32c6fb945adf812d91b01",
+  "rectangles": "Prespecified 0.050\u20130.055 m/s and 80\u201385 ms at 91.5 degrees or at rest",
+  "refine_source": "a07241b3bd872affa615fdb40144266164e25a6b52b0053de134ff8c117c76ad",
+  "regular": "092053570d34296aac520324983d78c96b05cb07262ea1701d596ffa8926e32f",
+  "regular_counts": {
+    "amplification_to_amplification": 1617,
+    "amplification_to_reduction": 238,
+    "amplification_to_within_band": 17,
+    "first_to_full_reversal": 2329,
+    "numerical_unresolved": 1,
+    "reduction_to_reduction": 42553,
+    "reduction_to_within_band": 190,
+    "within_band_to_amplification": 7,
+    "within_band_to_within_band": 88
+  }
+}

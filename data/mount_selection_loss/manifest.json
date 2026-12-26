@@ -1,0 +1,71 @@
+{
+  "all": "All numerically resolved candidates",
+  "archive": "data/landing_envelope",
+  "archive_commit": "77306eaea768784ccfbf8a001eb7c955b6d6cd9c",
+  "archive_list_sha256": "a0c31da3515e6d31a5722a3b89bb1d259b2f9677f02c87858b78c23d6e880856",
+  "controls": [
+    "L01",
+    "L03",
+    "L04",
+    "B03",
+    "L03_cosine_80"
+  ],
+  "dead_band_pct": [
+    -0.5,
+    0.5
+  ],
+  "eligible": {
+    "P_N_max": 200,
+    "R_N_min": 0,
+    "leg_mm_max": 20,
+    "s_mm_max": 25,
+    "s_mm_min": -20
+  },
+  "fall_um": [
+    0,
+    10,
+    50,
+    100
+  ],
+  "manuscript_sha256": "722b0b1a5b56167c19e70b63311470fd6a68f9ffb73ac823abfb8b757b7290ad",
+  "near_optimal_fraction": [
+    0,
+    0.005,
+    0.01
+  ],
+  "population": "regular, accepted final and previous attempt IDs at a common window",
+  "quantiles": "linear interpolation on (n-1)p",
+  "relaxed": "Omit the lower reaction bound only",
+  "replay": {
+    "V_m_s": 0.3,
+    "base": "rail_pitch",
+    "extra_half_step_deg": 0,
+    "modes": [
+      "rigid",
+      "C25D10",
+      "C15D10"
+    ],
+    "ms": 80,
+    "phase_deg": [
+      0,
+      255,
+      270
+    ]
+  },
+  "review_base": "5199ed65636bb14748cbedb2bd671ed8ec643b68",
+  "rules": [
+    "eligible",
+    "relaxed",
+    "all"
+  ],
+  "sources_sha256": {
+    "simulation/mount_selection_loss/analyze.py": "2bc647e748efb87e9420796e033cbb79691f67ae0bc26335b3ee26c010f3f864",
+    "simulation/mount_selection_loss/cases.py": "2ec25e7e67c01d51957093c2c8ec0b97e18bcdb9b47a3af36579b0056fd0079b",
+    "simulation/mount_selection_loss/inventory.py": "f2cb32598fb5998067d86ef686cafd63ce35ce45663143de52aeffc579363df7",
+    "simulation/mount_selection_loss/tests/test_cases.py": "2cf36fdbf9fcf4a18ced23767c1858e62f9cf1a813d1adac329b3d4daf3193e1",
+    "simulation/mount_selection_loss/tests/test_selection.py": "e5aeda844ac409fe588cf70da28fa5968e6e48b8ae00a833082070112dbd7fc1",
+    "simulation/mount_selection_loss/valleys.py": "c10d02ae72d2c13d21240b20e5100e28e27c27c2810500e34678ef7e4d8b6aa5"
+  },
+  "study": "H078",
+  "units": "N, mm, J, s, degrees, m/s for V and ms for decay unless specified"
+}
