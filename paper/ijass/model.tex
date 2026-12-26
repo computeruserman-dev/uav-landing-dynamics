@@ -2,11 +2,13 @@
 
 \begin{figure}[tbp]
 \centering
-\paperfig[page=1]{x500_landing/landing_schematics}
+\fig{geometry}
 \caption{The guide lets the pad translate vertically relative to its base while
 constraining its attitude. Stroke $s$ is positive downwards from equilibrium
 under the pad's weight. The foot numbering in B fixes the moment arms.
-The dimensions refer to an unloaded X500~v2~\cite[Tables~1 and~3]{Gar24}.}
+We adopt the X500~v2 contact coordinates from an impulse
+model~\cite[Tables~1 and~3]{Gar24} as the undeformed tip positions.
+This is a modelling assumption.}
 \label{fig:layout}
 \end{figure}
 
@@ -25,7 +27,7 @@ from the landing to the carrier.
 Let $b$, $\Theta$ and $\Phi$ denote local base heave, pitch and roll.
 The pad centre is at $z_p=b-s$. Both rigid and compliant installations
 have the same mean unloaded height. For free tip depth $h$ below $G$,
-the signed foot gap $g_i$ and compression $\delta_i$ are
+the signed gap $g_i$ of the undeformed tip and compression $\delta_i$ are
 \begin{equation}
   g_i=z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi),\qquad
   \delta_i=[-g_i]_+,\quad [u]_+=\max(u,0).

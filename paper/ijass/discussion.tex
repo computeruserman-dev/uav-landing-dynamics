@@ -73,7 +73,8 @@ force versus shortening and rate first. Then drive base heave
 and pitch together and randomize mount order within matched
 blocks of nominal phase and approach speed. Record actual
 contact times separately. Synchronize foot loads, leg displacement,
-pad stroke, attitude, thrust and guide reactions. The first-cycle
+pad stroke, attitude, thrust and the forces in all vertical
+support paths, including preload. The first-cycle
 boundary requires shortening at all four legs, including zero
 for clear feet. Simultaneous tip clearance and a later strike
 would distinguish flight from a trough in force.
@@ -96,10 +97,12 @@ descent speed. Using the first contact episode improved agreement,
 but only \res{someRecovered} of the \res{recovered} recovered choices
 involved any shorter records. With no release, the episode lasted
 to the observation limit. Where the feet did separate, stopping at
-release could miss the governing impact. The advantage of the
-full-record choices persisted on angles withheld from selection.
-Across all ten descent speeds the largest first impact governed
-instead. That agreement gives no assurance about a narrower speed
+release could miss the governing impact. Against each different
+mount selected by either early window, the full-record choice
+retained a lower maximum gear force over the 48 new phases.
+An early choice could still give a lower peak at individual phases.
+Across all ten speeds
+the first compression at the fastest descent governed. That agreement gives no assurance about a narrower speed
 range. Assessing the guide independently also identified mounts
 that could reduce gear load without increasing the peak net
 reaction. The next physical question is whether those joint
@@ -108,7 +111,7 @@ savings survive measured leg properties and guide tolerances.
 \Needspace{8\baselineskip}
 \section*{Data and code availability}
 The \href{https://github.com/computeruserman-dev/uav-landing-dynamics}{UAV landing dynamics repository}
-contains the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/00ae11e812e44e029ead50788a86d121e2a23bc5/data/ijass}{pair records, decisions and refinements},
+contains the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/359cfc815b09a4a7e025a0d19fcdbd5e1c64e25e/data/ijass}{pair records, decisions and refinements},
 the \href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/4969e9a900e44ed819a61495295c08978a254ef3/docs/research/ijass/protocol.md}{phase study protocol} and
 the earlier implementation~\cite{Archive}. The source archive
 includes the solver, table and figure generators and build instructions.

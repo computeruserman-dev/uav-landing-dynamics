@@ -2,7 +2,7 @@
 
 [Issue #37](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/37) · [Study design](protocol.md) · [Additional checks](controls.md) · [Simulation guide](../../../simulation/ijass/README.md) · [Data dictionary](../../../data/ijass/README.md) · [First assessment](round-1.md)
 
-[Article and supplement](../../../paper/ijass/README.md) · [Source register](sources.md) · [First response](response.md) · [Second assessment and response](round-2.md)
+[Article and supplement](../../../paper/ijass/README.md) · [Source register](sources.md) · [First response](response.md) · [Second assessment and response](round-2.md) · [Response on the third version](round-4.md) · [Decisions by version](reviews.md)
 
 ## What changes with the observation window?
 
@@ -21,7 +21,7 @@ The [integrations](../../../data/ijass/checks/integration.csv) yielded 138,239 c
 | Reoptimize on the other 48 | 160/160 | 95 | 3.128 | 14.710 | 26 | 13.789 |
 | Reoptimize on the union of 72 | 159/160 | 95 | 3.186 | 14.704 | 26 | 13.789 |
 
-In all 96 original Q vs P changes, the original P choice had the lower worst load over the 48 new angles. The [signed differences](../../../data/ijass/decisions/transfer.csv) among those 96 ranged from 0.282 to 14.710 N, with a median of 6.227 N. Reoptimizing P changed one of the 159 original winners. In the vessel case at 0.075 m/s and 60 ms, C10D50 cost 0.0362 N relative to C15D50 on the 48 new angles. A winner can therefore change with little effect on the objective. In six original changes the Q mount had a lower whole-record peak at one or more individual arrival angles. Comparing worst loads does not establish dominance at every angle.
+In all 96 original Q vs P changes, the original P choice had the lower worst load over the 48 new angles. The [signed differences](../../../data/ijass/decisions/transfer.csv) among those 96 ranged from 0.282 to 14.710 N, with a median of 6.227 N. Reoptimizing P changed one of the 159 original winners. In the vessel case at 0.075 m/s and 60 ms, C10D50 cost 0.0362 N relative to C15D50 on the 48 new angles. A winner can therefore change with little effect on the objective. In six original changes the Q mount had a lower whole-record peak at one or more individual arrival angles. Comparing worst loads does not establish dominance at every angle. For the [48 interleaved angles](observation.md#matched-phases-and-separate-maxima), the original Q choice had the lower whole-record peak at 63 of 4,608 matched comparisons. E's choice did so at 30 of 1,296. These counts restrict each comparison to different choices.
 
 On the original grid the [governing records](../../../data/ijass/decisions/envelopes.csv) of the 96 changed Q choices include 60 later peaks in sustained contact and 36 following full separation. The first-episode choice agreed with P in 69 of these 96. Among the other 27, Q and E chose the same mount in 26. At 0.15 m/s and 150 ms on the vessel, all three choices differed. Use the episode of the actual governing record, since phase maxima can occur at different angles. The [worked examples](../../../data/ijass/examples/cases.csv) separate nominal phase, actual touch and later return.
 

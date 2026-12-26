@@ -150,6 +150,15 @@ For the \res{episode} changes involving $j_E$ the median was
 This larger conditional median concerns a smaller set of decisions,
 many of which involve substantial return loads.
 
+At individual phases the order could reverse. Among the changed
+choices, $j_Q$ had a lower whole-record peak than $j_P$ in
+\res{negativeQ} of \res{anglesQ} matched comparisons, and $j_E$
+did so in \res{negativeE} of \res{anglesE}. All \res{negativeE}
+came from one set of 48 angles on the vessel at 0.15~m/s and
+150~ms. Although C10D50 ($j_E$) had the lower peak at most of
+these angles, its maximum was \res{episodeMax}~N, compared with
+\res{recordMax}~N for C15D50 ($j_P$).
+
 The original choices can still miss the best design on a finer grid.
 Reoptimizing on the 48 angles changed \res{shiftQ} first-cycle choices,
 \res{shiftE} first-episode choices and one full-record choice. On
@@ -179,7 +188,8 @@ speed changes the objective. On the \res{fixed} single-speed
 decisions with complete speed groups, restriction to the group
 candidates reduced the number of $Q$ versus $P$ changes from
 \res{commonBefore} to \res{commonAfter}. Repeating the comparison
-for $E$ and $P$ left \res{fixedE} changes. Only after maximizing
+for $E$ and $P$ reduced the count from \res{commonBeforeE} to
+\res{fixedE} (Supplement Table~S11). Only after maximizing
 across the ten speeds did all choices coincide.
 For a rail installation required to cover all eight withdrawal
 schedules as well, \res{scheduleCount} candidates remained.
@@ -202,7 +212,7 @@ no increase relative to $j_Q$.}
 Among the \res{changed} original changes of mount, using $j_P$
 increased the largest guide reaction in \res{raises}.
 For example, in the rail case at 0.30~m/s and 80~ms, the reduction
-of \res{railuncapped}~N in worst gear force came with a
+of \res{railuncapped}~N in worst gear force came with an
 \res{raildeltaR}~N increase in peak reaction (Fig.~\ref{fig:guide}).
 On C25D10 the maximum gear force occurred at $255^\circ$ and
 the maximum guide reaction at $135^\circ$. On C15D10 these

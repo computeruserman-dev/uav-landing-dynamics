@@ -11,6 +11,7 @@ combinations,decisions/decisions.csv,"Original complete range, sum n",80,80,
 fixed,decisions/decisions.csv,"Original fixed, complete",150,150,
 commonBefore,decisions/decisions.csv,"Single, available range, sum switch_Q",90,90,
 commonAfter,decisions/decisions.csv,"Original fixed, sum switch_Q",78,78,
+commonBeforeE,decisions/decisions.csv,"Single, available range, sum switch_E",25,25,
 fixedE,decisions/decisions.csv,"Original fixed, sum switch_E",14,14,
 changed,decisions/decisions.csv,"Original single, switch_Q",96,96,
 episode,decisions/decisions.csv,"Original single, sum switch_E",27,27,
@@ -60,8 +61,9 @@ StrataRow1,decisions/decisions.csv,"Original single, rail_pitch, complete only",
 StrataRow2,decisions/decisions.csv,"Original fixed, rail_pitch, complete only",,Rail & Fixed & 80 & 44 & 12 & 2.04 & 12.50,table header
 StrataRow3,decisions/decisions.csv,"Original range, rail_pitch, complete only",,Rail & Range & 8 & 0 & 0 & 0.00 & 0.00,table header
 StrataRow4,decisions/decisions.csv,"Original single, vessel_pitch, complete only",,Vessel & Single & 79 & 47 & 10 & 2.65 & 14.70,table header
-StrataRow5,decisions/decisions.csv,"Original fixed, vessel_pitch, complete only",,Vessel & Fixed & 70 & 34 & 2 & 0.00 & 11.16,table header
-StrataRow6,decisions/decisions.csv,"Original range, vessel_pitch, complete only",,Vessel & Range & 7 & 0 & 0 & 0.00 & 0.00,table header
+StrataRow5,decisions/decisions.csv,"Original single, vessel_pitch, restricted to completed speed groups",,Vessel & Matched & 70 & 41 & 8 & 2.42 & 14.70,table header
+StrataRow6,decisions/decisions.csv,"Original fixed, vessel_pitch, complete only",,Vessel & Fixed & 70 & 34 & 2 & 0.00 & 11.16,table header
+StrataRow7,decisions/decisions.csv,"Original range, vessel_pitch, complete only",,Vessel & Range & 7 & 0 & 0 & 0.00 & 0.00,table header
 continuous,decisions/envelopes.csv,"Original changed Q choices, peak in a later cycle during continuous contact",60,60,
 returned,decisions/envelopes.csv,"Original changed Q choices, peak on return",36,36,
 worstQ,decisions/envelopes.csv,"Original vessel 0.2, 80 ms, C25D10, P",46.46452431792988,46.46,N
@@ -173,6 +175,8 @@ winnerchanges,baseline/audit.json,winner_changes,2452,"2,452",
 orderonlychanges,baseline/audit.json,order_only_changes,106,106,
 knownarrivals,baseline/audit.json,known_arrivals,3919,"3,919",
 fieldscompared,baseline/audit.json,fields_compared,5299108,"5,299,108",
+singlematched,baseline/audit.json,single_matched,159,159,
+rangematched,baseline/audit.json,range_matched,15,15,
 HistoricalRow1,baseline/amplification.csv,"C10D10, regular grid, speed ascending",,C10D10 & 126 & 99 & 57 & 21 & 0 & 0 & 0 & 0 & 0 & 0 & 303,table header
 HistoricalRow2,baseline/amplification.csv,"C10D25, regular grid, speed ascending",,C10D25 & 100 & 81 & 43 & 2 & 0 & 0 & 0 & 0 & 0 & 0 & 226,table header
 HistoricalRow3,baseline/amplification.csv,"C10D50, regular grid, speed ascending",,C10D50 & 74 & 72 & 35 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 181,table header
@@ -238,3 +242,11 @@ legDiss,observation/contact.csv,"Rail, trough to second peak, dissipation_J",3.8
 net0,observation/support.csv,"Net confirmed pass count, 0 s",-23,-23,
 net156,observation/support.csv,"Net confirmed pass count, 0.0156 s",-25,-25,
 net800,observation/support.csv,"Net confirmed pass count, 0.08 s",74,+74,
+anglesQ,observation/phase_pairs.csv,"Original Q vs P switches, 48 other angles, all paired loads",4608,"4,608",
+negativeQ,observation/phase_pairs.csv,"Original Q vs P switches, 48 other angles, early choice has lower p",63,63,
+anglesE,observation/phase_pairs.csv,"Original E vs P switches, 48 other angles, all paired loads",1296,"1,296",
+negativeE,observation/phase_pairs.csv,"Original E vs P switches, 48 other angles, early choice has lower p",30,30,
+episodeMax,observation/phase_pairs.csv,"Vessel, 0.15 m/s, 150 ms, E vs P, left maximum",29.01092080563625,29.01,N
+recordMax,observation/phase_pairs.csv,"Vessel, 0.15 m/s, 150 ms, E vs P, right maximum",27.78548231394263,27.79,N
+guideExceptions,observation/phase_pairs.csv,"Rail, 0.30 m/s, 80 ms, C20D50 reaction higher than C25D10",7,7,
+guideSpare,observation/phase_pairs.csv,"Rail, 0.30 m/s, 80 ms, C25D10 minus C20D50 peak reaction",0.5165376513373587,0.52,N

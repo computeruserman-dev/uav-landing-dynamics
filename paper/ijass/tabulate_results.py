@@ -106,6 +106,8 @@ def performance(reg):
     fixed = where(data, scope="fixed", grid="original", status="complete")
     shared = [r for r in single if where(gr, base=r["base"], ms=r["ms"])]
     assert len(shared) == len(fixed) == 10*len(gr)
+    assert Counter((r["base"], r["speed"], r["ms"]) for r in shared) == Counter(
+        (r["base"], r["speed"], r["ms"]) for r in fixed)
     assert all(r["stable_"+k] == "1" for r in data if r["status"] == "complete" for k in "QEP")
     v("single", len(single), locator="Original single, complete")
     v("ranges", len(gr), locator="Original range, complete")
@@ -113,6 +115,7 @@ def performance(reg):
     v("fixed", len(fixed), locator="Original fixed, complete")
     v("commonBefore", count(shared, "switch_Q"), locator="Single, available range, sum switch_Q")
     v("commonAfter", count(fixed, "switch_Q"), locator="Original fixed, sum switch_Q")
+    v("commonBeforeE", count(shared, "switch_E"), locator="Single, available range, sum switch_E")
     v("fixedE", count(fixed, "switch_E"), locator="Original fixed, sum switch_E")
     changed = where(single, switch_Q="1")
     v("changed", len(changed), locator="Original single, switch_Q")
@@ -163,12 +166,18 @@ def performance(reg):
     for base, label in BASES.items():
         for r in where(single, base=base):
             assert r["stable_P"] == "1"
-        for scope in ("single", "fixed", "range"):
-            complete = where(data, base=base, grid="original", scope=scope, status="complete")
+        for scope in ("single", "matched", "fixed", "range"):
+            if scope == "matched":
+                complete = where(shared, base=base)
+                if len(complete) == len(where(single, base=base)):
+                    continue
+            else:
+                complete = where(data, base=base, grid="original", scope=scope, status="complete")
             reg.row("Strata", [label, scope.capitalize(), len(complete), count(complete, "switch_Q"),
                                 count(complete, "switch_E"), f"{median(col(complete,'loss_Q')):.2f}",
                                 f"{max(col(complete,'loss_Q')):.2f}"],
-                    f"Original {scope}, {base}, complete only")
+                    f"Original {scope}, {base}, complete only" if scope != "matched" else
+                    f"Original single, {base}, restricted to completed speed groups")
     env = reg.file("decisions/envelopes")
     lookup = {(r["base"], r["speed"], r["ms"], r["mount"]): r for r in where(env, grid="original")}
     phases = Counter(lookup[r["base"], r["speed"], r["ms"], r["Q"]]["origin"] for r in changed)
@@ -323,7 +332,8 @@ def previous(reg):
     v = reg.value
     reg.source = "baseline/audit.json"
     old = json.loads((reg.root / reg.source).read_text())
-    for k in ("winner_changes", "order_only_changes", "known_arrivals", "fields_compared"):
+    for k in ("winner_changes", "order_only_changes", "known_arrivals", "fields_compared",
+              "single_matched", "range_matched"):
         v(k.replace("_",""), old[k], locator=k)
     hist = reg.file("baseline/amplification")
     for name in sorted(set(r["mount"] for r in hist)):
@@ -392,6 +402,31 @@ def observation(reg):
           locator="Net confirmed pass count, "+r["ramp_s"]+" s")
 
 
+def matched_phases(reg):
+    data = reg.file("observation/phase_pairs")
+    assert all(int(r[label+"_order_changes"]) == 0 for r in data for label in ("Q", "E", "guide"))
+    for label in ("Q", "E"):
+        cases = [r for r in data if r[label] != r["P"]]
+        assert len(cases) == int(reg.values["changed" if label == "Q" else "episode"])
+        assert all(float(r[label + "_maxima_diff_N"]) > 0 for r in cases)
+        source = f"Original {label} vs P switches, 48 other angles, "
+        reg.value("angles"+label, count(cases, label+"_n"), locator=source+"all paired loads")
+        reg.value("negative"+label, count(cases, label+"_negative"),
+                  locator=source+"early choice has lower p")
+    case = one(data, base="vessel_pitch", speed=0.15, ms=150.0)
+    assert (case["E"], case["P"]) == ("C10D50", "C15D50")
+    assert int(case["E_negative"]) == count(data, "E_negative")
+    for label, val in (("episodeMax", "left"), ("recordMax", "right")):
+        reg.value(label, case["E_"+val+"_max_N"], ".2f", unit="N",
+                  locator=f"Vessel, 0.15 m/s, 150 ms, E vs P, {val} maximum")
+    rail = one(data, base="rail_pitch", speed=0.3, ms=80.0)
+    assert (rail["Q"], rail["alt"]) == ("C25D10", "C20D50")
+    reg.value("guideExceptions", int(rail["guide_negative"]),
+              locator="Rail, 0.30 m/s, 80 ms, C20D50 reaction higher than C25D10")
+    reg.value("guideSpare", rail["guide_maxima_diff_N"], ".2f", unit="N",
+              locator="Rail, 0.30 m/s, 80 ms, C25D10 minus C20D50 peak reaction")
+
+
 def finer(reg):
     v = reg.value
     choices = reg.file("refinement/choices")
@@ -421,6 +456,6 @@ if __name__ == "__main__":
     p.add_argument("--data", type=Path, default=ROOT/"data/ijass")
     args = p.parse_args()
     registry = Register(args.data)
-    for make in (performance, examples, previous, finer, observation):
+    for make in (performance, examples, previous, finer, observation, matched_phases):
         make(registry)
     registry.export(args.out)

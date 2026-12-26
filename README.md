@@ -10,7 +10,7 @@ The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel st
 
 [![Side and plan views of the X500 v2 model. Four compliant feet contact a rigid pad that can move vertically on a guided spring and damper above the carrier.](pics/x500_landing/physical_model.png)](pics/x500_landing/landing_schematics.pdf)
 
-The [journal article](paper/ijass/README.md) and its [numerical study](docs/research/ijass/README.md) compare selection by first compression, first continuous contact and the whole record. It evaluates mounts chosen at 24 phases on 48 interleaved phases. See the [reproduction guide](simulation/ijass/README.md) and [numerical records](data/ijass/README.md).
+The [journal article](paper/ijass/README.md) and its [numerical study](docs/research/ijass/README.md) compare selection by first compression, first continuous contact and the whole record. The study evaluates mounts chosen at 24 phases on 48 interleaved phases. See the [simulated review record](docs/research/ijass/reviews.md) for the version history. The [reproduction guide](simulation/ijass/README.md) and [numerical records](data/ijass/README.md) give the checks and results.
 
 ## 1. Rail benchmark
 

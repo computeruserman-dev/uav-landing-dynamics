@@ -12,23 +12,25 @@
 A compliant landing pad can soften the initial impact of an unmanned
 aerial vehicle (UAV) while allowing a larger load later in the landing.
 We investigated how the observation window for combined gear force
-affects the choice of spring and damper beneath the pad. A four-legged
-multirotor model landed on prescribed railcar and vessel motions.
-We screened twelve mounts over the full landing, then minimized the
-worst force over 24 arrival phases using three observation windows.
-At a specified descent speed, the first compression cycle and the full
-record selected different mounts in \res{changed} of \res{single}
-resolved conditions. Using the first uninterrupted contact reduced
+affects the choice of spring and damper beneath the pad. We simulated a
+four-legged multirotor on two carriers, a railcar and a vessel,
+at ten descent speeds and eight thrust withdrawal durations.
+For each combination we screened twelve mounts over the full landing,
+then minimized the worst force over 24 arrival phases using three
+observation windows. The first compression cycle and the full record
+selected different mounts in \res{changed} of \res{single} resolved
+single-speed decisions. Using the first uninterrupted contact reduced
 this count to \res{episode}. In \res{noneReleased} of the \res{recovered}
 cases of restored agreement, no eligible trajectory had a full
 release, so the first contact lasted to the end of the record.
 On 48 additional phases, the original full-record choice retained
 the lower worst load in all \res{changed} comparisons, by a median of
 \res{switchedQ}~N. Its peak guide reaction was higher on the original
-grid in \res{raises} cases. When one installation had to cover ten
+grid in \res{raises} cases. When one mount had to cover all ten
 speeds from 0.05 to 1.50~m/s, the first compression at the highest speed
-governed all \res{ranges} complete groups. Agreement across speeds
-therefore concealed later loads relevant at a single speed.
+governed all \res{ranges} complete combinations of carrier and
+withdrawal duration. Agreement across speeds therefore concealed
+later loads relevant at a single speed.
 These numerical findings depend on assumed leg properties and travel limits.
 
 \medskip\noindent\htext{Keywords}\quad Multirotor landing \enspace$\cdot$\enspace

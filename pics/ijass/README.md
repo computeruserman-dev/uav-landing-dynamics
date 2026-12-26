@@ -1,6 +1,6 @@
 # Figures for the observation-window study
 
-These five vector drawings were generated at 164 mm width from [the journal data](../../data/ijass/README.md). Labels, scales, colours and the positions of annotations are editable in [figures.py](figures.py). The script imports the common [typography](../landing_figures/style.py). The [article](../../paper/ijass/README.md) also uses pages 1 and 2 of the existing [layout and load diagrams](../x500_landing/landing_schematics.pdf) for Fig. 1 and Fig. S1. Their [XeLaTeX source](../x500_landing/landing_schematics.tex) travels with the journal bundle.
+The five data plots were generated at 164 mm width from [the journal data](../../data/ijass/README.md). Labels, scales, colours and the positions of annotations are editable in [figures.py](figures.py). The script imports the common [typography](../landing_figures/style.py). [Fig. 1](geometry.pdf) is rebuilt by [geometry.py](geometry.py) from a private copy of the [shared vector source](../x500_landing/physical_model.tikz). The heading of panel B identifies the unloaded footprint as an assumption. Fig. S1 remains page 2 of the original [load diagrams](../x500_landing/landing_schematics.pdf). Both use XeLaTeX. The [shared source](../x500_landing/landing_schematics.tex) travels with the journal bundle.
 
 | Figure | Inputs and reading |
 |---|---|
@@ -12,12 +12,13 @@ These five vector drawings were generated at 164 mm width from [the journal data
 
 ## Regenerate
 
-Use Python 3.12 with NumPy 2.3.5, Matplotlib 3.11.2 and Times New Roman in regular, italic, bold and bold italic. Keep earlier evidence in place. From the repository root run the following commands.
+Use XeLaTeX from TeX Live 2026 and Python 3.12 with NumPy 2.3.5, Matplotlib 3.11.2 and Times New Roman in regular, italic, bold and bold italic. Keep earlier evidence in place. From the repository root run the following commands.
 
 ```sh
 set -eu
 d=$(mktemp -d)
 python3 -B pics/ijass/figures.py "$d/plots"
+python3 -B pics/ijass/geometry.py "$d/plots/geometry.pdf"
 for f in pics/ijass/*.pdf
 do
   cmp "$f" "$d/plots/$(basename "$f")"
