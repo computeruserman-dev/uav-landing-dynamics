@@ -1,10 +1,16 @@
 # UAV landing dynamics
 
-*Bachelor's thesis in progress · Working title “Dynamic Modeling and Response Analysis of UAV Landings on a Moving and Vibrating Platform”*
+*Bachelor's thesis in progress · Project topic “Dynamic Modeling and Response Analysis of UAV Landings on a Moving and Vibrating Platform”*
+
+*Provisional v6 title “Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles”*
 
 **When does passive isolation reduce landing impact, and when can it amplify it?** This project compares the same UAV landing on two moving pads. One is fixed to the carrier. The other moves vertically on a spring and damper.
 
-[Chapters 4 and 5 (PDF)](paper/chapters/landing_response.pdf) · [Thesis sources and evidence](paper/chapters/README.md) · [Progress report through H058 (PDF)](docs/progress_report/landing_progress.pdf) · [LaTeX and page sources](docs/progress_report/README.md) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
+[Revised thesis v6 (PDF)](paper/landing_design/uav_landing.pdf) · [Introduction figure](pics/landing_design/approaches.pdf) · [Technical supplement](paper/landing_design/technical_supplement.pdf) · [Offline sources](paper/landing_design/uav_landing_sources.zip) · [Revision and rebuild](paper/landing_design/README.md) · [Review changes](docs/research/landing_design/revision.md) · [Evidence](docs/research/landing_design/README.md) · [H079](paper/speed_range_selection/README.md) · [H078](paper/mount_selection_loss/README.md) · [H077](paper/landing_envelope/README.md)
+
+[H076 thesis · 15 pages (PDF)](paper/thesis/uav_landing.pdf) · [Technical supplement · 6 pages (PDF)](paper/thesis/technical_supplement.pdf) · [Build and evidence](paper/thesis/README.md) · [Revision record](paper/thesis/revision.md) · [Portable LaTeX](paper/thesis/uav_landing_sources.zip) · [Table V data and replay](data/screen_audit/table_vi.zip)
+
+[Earlier Chapters 4 and 5 (PDF)](paper/chapters/landing_response.pdf) · [Chapter sources and evidence](paper/chapters/README.md) · [Progress report through H058 (PDF)](docs/progress_report/landing_progress.pdf) · [LaTeX and page sources](docs/progress_report/README.md) · [Research diagram](pics/research_story/README.md) · [Mechanics note (PDF)](docs/dynamics/x500_landing.pdf) · [N4 synthesis](docs/research/n4/README.md) · [Landing results](#2-landing-studies) · [Quick start](#4-quick-start) · [Research status](docs/STATUS.md)
 
 The [railcar simulations](docs/research/rail_pilot/README.md) and the [vessel study](docs/research/ship_landing/README.md) compare the two pads on different carriers. The [speed sweep](docs/research/heave_speed/README.md) isolates the effect of prescribed vertical motion. The [mount study](docs/research/mount_heave/README.md) finds a narrow region of peak amplification. The [touchdown restarts](docs/research/touchdown_restart/README.md) separate the influence of approach from the response after contact. Experimental validation remains open.
 
@@ -32,6 +38,18 @@ In case C, force peaked **16.5 ms** after touchdown. The pad reached maximum com
 
 ## 2. Landing studies
 
+### Landing envelope
+
+The [matched comparison](docs/research/landing_envelope/README.md) extends the test to slower approaches and different thrust durations. Of 47,040 regular pairs, 47,039 had a resolved ranking. In 2,329 a first-cycle reduction became an increase over the full window. All those reversals passed the illustrative limits on both sides. See [H077 Figs. 8 and 9](pics/landing_envelope/README.md), the [data](data/landing_envelope/) and [independent checks](docs/research/landing_envelope/audit.md). The [runner](simulation/landing_envelope/README.md) keeps regular phases, targeted examples, controls and held-out checks separate.
+
+### Mount selection
+
+Which support should be installed before arrival phase is known? For 96 of 159 complete moving scenarios the first compression and the full record favored different mounts. Across all 159 scenarios the median excess in worst peak force was 3.67 N. The [comparison](docs/research/mount_selection_loss/README.md) fixes one mount across 24 phases and checks travel and reaction throughout. See the [rail example](docs/research/mount_selection_loss/cases.md), [tables](data/mount_selection_loss/), [figures](pics/mount_selection_loss/README.md) and [reproduction steps](simulation/mount_selection_loss/README.md).
+
+### One mount across speeds
+
+Requiring the same mount at ten descent speeds changed the design problem. The fastest descent set the worst load for every qualifying design. Within each of the 15 complete vehicle and thrust combinations the two rankings then agreed. The [study](docs/research/speed_range_selection/README.md) traces that result to [contact events](data/speed_range_selection/governing_events.csv) and checks the [same groups over expanding ranges](pics/speed_range_selection/README.md). The [analysis](simulation/speed_range_selection/README.md) uses the two archived grids.
+
 ### Rail studies
 
 The solver sums all four foot forces at each instant and takes the largest total over the full observation window. For matched arrival phases, the [force reduction](docs/dynamics/x500_landing.pdf) is $100(1-P_C/P_B)$ percent, where $P_B$ and $P_C$ are the rigid and passive peaks. A negative value indicates amplification. If a run reaches a travel limit, the solver stops and the pair is excluded from whole-landing comparisons.
@@ -56,6 +74,8 @@ Three band-limited spatial records gave [216 paired comparisons](docs/research/r
 [Reproduction](simulation/rail_random/README.md) · [Input and response figure](pics/rail_random/rail_random.pdf)
 
 The [extended comparison](docs/research/rail_sensitivity/README.md) used 1,000 independent synthetic arrivals with mixed aircraft and approach inputs. C20D10 had the lowest peak on all 998 arrivals with complete comparisons. C25D25 met the illustrative 25 mm requirements most often, on 692 of 1,000 planned arrivals. Changing the [contact geometry](docs/research/rail_sensitivity/geometry.md) changed the lowest-force eligible choice on 49 of 982 shared arrivals. See pages 7–9 of the [report](docs/progress_report/landing_progress.pdf).
+
+The [screen audit](docs/research/screen_audit/README.md) reproduces all three counts on the same bilateral histories. Removing the nonnegative reaction requirement raises C20D10 from 666 to 745 and leaves C25D25 at 692. In [matched thrust comparisons](docs/research/guide_capacity/README.md), C20D10 leads at 0 and 15.6 ms decay and C25D25 at 80 ms with the reaction requirement in force.
 
 ### Vessel comparison
 
@@ -93,6 +113,8 @@ The [N4 map](docs/research/n4/map.md) covers 84 settings at five speed ratios. F
 
 [Map](pics/n4/map/map.pdf) · [Rail design trade-offs](pics/n4/design/design.pdf) · [State controls](pics/n4/states/states.pdf) · [Similarity](docs/research/n4/similarity.md) · [Reproduction](simulation/n4/README.md)
 
+The [leg stiffness study](docs/research/leg_reversal/README.md) shows that both bodies are still descending at the second passive peak in the 91.5° heave example. Across 360 local comparisons, the first-cycle peak fell in every case. The whole peak rose beyond the guard in 31, including 18 with positive sampled guide reaction. These controls use prescribed pure heave.
+
 ## 3. Workspace map
 
 | Directory | Contents |
@@ -100,8 +122,8 @@ The [N4 map](docs/research/n4/map.md) covers 84 settings at five speed ratios. F
 | [`config/`](config/) | Study settings in JSON, starting with the [rail benchmark](config/rail_pilot/benchmark.json) |
 | [`data/`](data/) | Simulation outputs, event records and convergence checks, separate from [literature readings](data/literature/) |
 | [`docs/`](docs/) | [Thesis requirements](docs/REQUIREMENTS.md), [derivations](docs/dynamics/README.md), [study reports](docs/research/), [progress report and LaTeX sources](docs/progress_report/README.md) and [research log](docs/RESEARCH_LOG.md) |
-| [`paper/`](paper/) | [English thesis draft](paper/chapters/README.md), [portable sources](paper/chapters/landing_response_sources.zip) and [IEEE two-column figure proof](paper/ieee_figures/README.md) |
-| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [single-column plots](pics/ieee_landing/README.md) and [editable diagrams](pics/x500_landing/) |
+| [`paper/`](paper/) | [Full thesis](paper/thesis/README.md), [portable sources](paper/thesis/uav_landing_sources.zip), [earlier results chapters](paper/chapters/README.md) and [IEEE two-column proof](paper/ieee_figures/README.md) |
+| [`pics/`](pics/) | [Research figures and build checks](pics/landing_figures/README.md), [single-column plots](pics/ieee_landing/README.md), [thesis figures](pics/thesis/README.md) and [editable diagrams](pics/x500_landing/) |
 | [`reference_papers/`](reference_papers/) | Third-party papers and [source index](reference_papers/index.csv) |
 | [`simulation/`](simulation/) | [Landing solver](simulation/rail_pilot/model.py), study runners and reproduction guides |
 
@@ -136,6 +158,8 @@ Expect `Verified 608 histories and 304 pairs` and no output from `diff`. The aud
 
 [Garlow and Rogers (2024), Tables 1 and 3](reference_papers/Gar24.pdf), supply the aircraft mass properties and contact locations. The [independent feet](docs/research/landing_design.md), [mount properties and travel limits](docs/research/rail_pilot/protocol.md) and [thrust schedules](docs/research/rail_thrust/protocol.md) remain uncalibrated. [Published drop tests](docs/research/drop_references.md) offer partial comparisons. The joint stiffness and damping study brackets a reversal for selected inputs. A general boundary remains open.
 
-The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The [numerical stage](docs/research/n4/README.md) is complete within the sampled conditions. The [results chapters](paper/chapters/README.md) are drafted for review. Integration with the full thesis and experimental validation remain open.
+The [vessel input](docs/research/ship_motion.md#h023-comparison-input) covers one regular wave. The [numerical stage](docs/research/n4/README.md) is complete within the sampled conditions. The [English thesis](paper/thesis/README.md) compares moving and stationary bases, fixed mount choices and a second compression before release. Its [technical supplement](paper/thesis/technical_supplement.pdf) details the matched controls, numerical audit and proposed clearance measurements. The [earlier chapter proof](paper/chapters/README.md) remains available. Calibration, independent experimental validation and final submission details remain open.
+
+The [revised edition](paper/landing_design/README.md) applies the H077 through H080 patches, the [H081 and H082 drawings](pics/landing_design/README.md#rebuild-the-three-diagrams), the [H083 introduction figure](pics/landing_design/README.md#approach-to-the-pad) and the [H084 revisions](docs/research/landing_design/revision.md) in sequence to the manuscript in [PR #34](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34) in an isolated copy. Use the pinned H076 object for the original reconstruction.
 
 For questions about a result, include the study name, commit and run ID. The [literature review](docs/literature/review.md), [evidence table](docs/literature/evidence.csv) and [modeling decisions](docs/DECISIONS.md) document the sources and assumptions. See the [project conventions](AGENTS.md) before extending the study.

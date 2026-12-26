@@ -1,0 +1,12 @@
+{
+  "baseline": "c6fc1967d5efedf7b73c2fa48e0dcd43498fa435",
+  "stream": "mixed",
+  "arrivals": 1000,
+  "ramps_s": [0, 0.0156, 0.08],
+  "mounts": ["B", "C25D25", "C20D10", "C20D50"],
+  "travel_mm": [15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  "capacity_N": [0, 0.25, 0.5, 1, 2, 3, 5, 10, 15, 20],
+  "representative_rule": "median tensile demand of the primary 25 mm additions, ascending task ID breaks ties",
+  "bands": {"min_R_N": 0.05, "max_mm": 0.01},
+  "geometry": ["linear", "rotated"]
+}

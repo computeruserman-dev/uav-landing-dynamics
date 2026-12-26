@@ -1,0 +1,41 @@
+{
+  "dpi": 600,
+  "font": "Times New Roman",
+  "inputs": {
+    "config/landing_envelope/design.json": "bc7ab3c3b075c181b0042acea8ad90d569414bf7c3fd6619232ac04b58f4fb22",
+    "data/mount_selection_loss/arrival_loss.csv": "1d09168e339977a9afa908716185dd09bcee85cfade8aee01a44ac5c67327469",
+    "data/mount_selection_loss/fixed_phase_selection.csv": "867417c37c7b18100e24478bcc07900eb98cb175367efe3f03ead0046e1a80c7",
+    "data/mount_selection_loss/rail_case_events.csv": "ddccf61ee739eec10831dbfe60ca6b7bf83c0b3930dbf29d2a066e02470a9bc3",
+    "data/mount_selection_loss/rail_case_mounts.csv": "e37a87628f48eddaf197f35e7cdca27eaaee103bb74f611cc94d72693ffe40be",
+    "data/mount_selection_loss/rail_case_phase.csv": "6a9925e713cb022e8ed8ddb194024c3cb43427d4882face8f7df7a09d88cf87c",
+    "data/mount_selection_loss/rail_case_replay_check.csv": "0dd35f26c8d81e1d3edcb7768a6a609ebd2be23a920309be80392514d062fe7d",
+    "data/mount_selection_loss/traces/P000_C15D10/nodes.csv": "a480c776b73d532de8a30d851ed922a852e7a2e134ee6bd7e6aeee11a1b6f67b",
+    "data/mount_selection_loss/traces/P000_C25D10/nodes.csv": "f91f6dc9d7c4dbac6c205daf82251ac88581c7eae81227d3ec5376ea3dc1fd25",
+    "data/speed_range_selection/prefix_summary.csv": "940a4256e896b119580b6c6fc1b5b3a5b56a8b843a23ea96cccbdcebe56d2710",
+    "data/speed_range_selection/range_prefix.csv": "f005de3f7a7ed0d01813baa8271bb18ce511f831d8c61979ed67481f4528c705",
+    "pics/landing_envelope/plot.py": "f45455f562a4e9f3385670a19acd1378421c96a07eb004615b66831871fc32a0",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce",
+    "pics/speed_range_selection/plot.py": "a98d539e46d55fa3dc7bb89342b8a8ad227bd2dad8360769bde80334fe3e252d"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "outputs": {
+    "mount_selection.pdf": "c5e0ab8f6ab123f2627459d9b1596bc80eac665949d3da738c431a31a753ef4f",
+    "mount_selection.png": "9932a59942b7d41e81411fb1e574bbea49f9c9acd5caa4e9e45b5f408c8ecfb6",
+    "speed_range.pdf": "d1f62fe4f9acb510e8d15d87c518edb58f24b6abed3f57fe403db944cd2284ea",
+    "speed_range.png": "d6d87df2f035da7185bcf37d98dadea48ebc7e853e190e5607ed7b751217286f"
+  },
+  "pillow": "12.3.0",
+  "python": "3.12.16",
+  "size_mm": {
+    "mount_selection": [
+      181.35,
+      112
+    ],
+    "speed_range": [
+      88.57,
+      52
+    ]
+  }
+}

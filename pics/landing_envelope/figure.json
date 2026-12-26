@@ -1,0 +1,79 @@
+{
+  "colormap_limit_percent": 55,
+  "dpi": 600,
+  "font": "Times New Roman",
+  "guard_percent": 0.5,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "outputs": {
+    "atlas_rail.pdf": "6ae36758a091bec71b17e131e0852965cc4403f126a37fcd2836307992b49813",
+    "atlas_rail.png": "ed4b97b9c0b32a0f438f147a0275ab0e729bf16e2fcc0bdbb30cfa62da9731a9",
+    "atlas_stationary.pdf": "1d7756fc214eb389f51a6166fa4e27885d88b8e06b0fdee2fd95b1d93569a914",
+    "atlas_stationary.png": "e625473b76bf6d208eae0374bb8ce423b734275977d6a2cf951df44c6c01f255",
+    "atlas_vessel.pdf": "cdd8b3fbddfe6ac2708a1b02d675f1e7c71219934ec6d8c28972200d22fae5ff",
+    "atlas_vessel.png": "b31eb0ef7fe61a2f0621f8190843dddbdaa60072122cb70c38b20ad00f430940",
+    "cells.csv": "35f5088bc86ba00fe5f98cde1096b897c8f172f46e1122343e9f15d6b4a598f3",
+    "contact_history.pdf": "7f37d37925c22f37b794c31c47a02a1bf22479dbb46b552e65bb5e18ed63add7",
+    "contact_history.png": "3a1397b07375968f774169189a5fe8fc67b3e88a8785634ec4b4b53986a8a57b",
+    "energy.csv": "ead1b1bdea4636e4cb8c416ee9b368e075721b74ba015fade68edcf896bceef8",
+    "grids.csv": "7cc722c07d51df92fcbe0931da5ef7a6c5a50b8584b9b1b7ff47e1bd5b6b873c",
+    "landmarks.csv": "427baf5296347c694b71fbbfefe9d1945dd47c3dd2bb2ab02069624513f80032",
+    "restart.csv": "b47f653e5ebeb4264d6886ea3028c1a9afb474f8eb26cfca700c7a29fd62cdd3",
+    "restart_energy.pdf": "12be31534ba031d4802a688579f401afaaf251ed3dd0fe3efdaff73e7bcc5f04",
+    "restart_energy.png": "2e57548cb5d042a7a92a569ac9076c63a886edd525e45f29becbca12179ad777",
+    "screening.pdf": "592dfa17aefb36ceffce9a31496999d824f780e4a84570ca750a153bfc6b6f18",
+    "screening.png": "f6a57fce86d34ed783f3c998bf4e4c399992723760d708ff77bb41802b2d94ae",
+    "screens.csv": "9e50eaf6d9a8e91c9dfdcd057ab8a1dd7383dc1ffb5279e2c198febb322ab0b7",
+    "shallow_counts.csv": "8072d52702f58b113292aa5476cf080a788b4ba5baf0414f4e7f7973c76617a5",
+    "shallow_valleys.pdf": "a191d4496f01e7d40c8390f9d10d10141d64082bd6391794d7bd6b8a267379a1",
+    "shallow_valleys.png": "78dbbd777aab6097c2213362af93c1bf963238747b3e5e538302b1351c8bcf7e",
+    "speed_decay.pdf": "ca456b49bf94be2e426bb890bdaa2114b94f477c4a14576dabc492674437bc7a",
+    "speed_decay.png": "0ad7ecd2abf723cb41bff170141390b9125bd24238dfcd000fea6037bcd72a8e"
+  },
+  "pillow": "12.3.0",
+  "python": "3.12.16",
+  "reference_counts": {
+    "rail_pitch": {
+      "amplification": 334,
+      "reduction": 1572,
+      "within_band": 14
+    },
+    "stationary": {
+      "amplification": 14,
+      "reduction": 65,
+      "within_band": 1
+    },
+    "vessel_pitch": {
+      "amplification": 293,
+      "reduction": 1617,
+      "within_band": 10
+    }
+  },
+  "sha256": {
+    "config/landing_envelope/design.json": "bc7ab3c3b075c181b0042acea8ad90d569414bf7c3fd6619232ac04b58f4fb22",
+    "data/landing_envelope/cycles.001.csv.gz": "1d9e97e3c4392eb23c508a726ce8e6df08fe5199258db58f0caa7fba388c89f2",
+    "data/landing_envelope/cycles.002.csv.gz": "870ab91eef817b5d4015291af0f553454efc5664fcd5245c28c7bf9bc613909e",
+    "data/landing_envelope/cycles.003.csv.gz": "19b49ba9bdcac8607d6a0df2e6941e29c39f79e63fd3d0b0e8d231ccd013f39d",
+    "data/landing_envelope/cycles.004.csv.gz": "ab2e76790126b57a3afbd4610c7ce394d4bda41658e26f2461ef1d3eed190051",
+    "data/landing_envelope/cycles.005.csv.gz": "5e3eb6630e03fa2f417584394f969d205dc9ce204c446e101d469e5dca8ec59e",
+    "data/landing_envelope/cycles.006.csv.gz": "96eefa6b3dcc39740a1346d2845718fc89c294c2f7a4a8012e8d219dd27586cf",
+    "data/landing_envelope/cycles.007.csv.gz": "5034e1388c48a745734464540ff4eca81c7cb6741e8851979cfeadfbe365a430",
+    "data/landing_envelope/cycles.008.csv.gz": "efd64220589b410550ee9312320ee41cbbb31a7f104166270f35097654609350",
+    "data/landing_envelope/cycles.009.csv.gz": "311d84fdbace0c9128b5516e28e8534f8bacd85bdfe301883ed76f2e2688c17d",
+    "data/landing_envelope/pairs.csv.gz": "eff8621c4b6dc5b7ba402f6dc1b3f0ecf43ae90556c42bb4cd959ab668011e74",
+    "data/landing_envelope/tables/energy.csv": "4d6a11bf522764aead7c1ed05a06f032b83657ce6eb940cf88bc6c9b7d5263be",
+    "data/landing_envelope/tables/mechanism.csv": "96d5d84bd1ce6411f2eca895cd65540b0b8634ce79d6a7619d71cb6cc2c899dc",
+    "data/landing_envelope/tables/phase.csv": "05dcad89b460b5d829aeca446579fb221f364d8b046382b82c285aff98d1f7d4",
+    "data/landing_envelope/tables/sensitivity.csv": "fae359f480f91a78e195e6d6c839c4c57d72958ccf6fd87215d3b4ea3ab9a0d9",
+    "data/landing_envelope/tables/trace_index.csv": "5b437a8ee3ef6c25b46b7c386cafab33bb4d081b7686a9fe7e844e91348d61c0",
+    "data/landing_envelope/tables/verified.csv": "043da6331921602f3b3894c6f54622972b7319e73e31e2e37f4c988a78ca625e",
+    "data/landing_envelope/traces/L01_p.csv.gz": "eb2e06874c9407eb61789eb93ffcf57051cb0cfb5167f18622eab339a67b9e2d",
+    "data/landing_envelope/traces/L01_r.csv.gz": "5f074ab3648b0c41f5dffdb63490a1ffe94139cbaafbed901174051d31b63913",
+    "data/landing_envelope/traces/L03_p.csv.gz": "71003dd2d75a53b2e661e96251902fa47fa15fdf1371b2d0027c06b1ffafc13e",
+    "data/landing_envelope/traces/L03_r.csv.gz": "c41db196333430ea695e8129f1c6391e54ef87d634c808e96f58c179c949ef2f",
+    "pics/landing_envelope/plot.py": "f45455f562a4e9f3385670a19acd1378421c96a07eb004615b66831871fc32a0",
+    "pics/landing_figures/plates.py": "8f26fb4147a44f5740edcf5e037434ebdf9d1abf075cb628c3a554b802350bab",
+    "pics/landing_figures/style.py": "9c02602d9ff7c143a6946e2eecff9e4799bc2ada609a5b38f6f8839f2ec768ce"
+  },
+  "width_mm": 181.35
+}

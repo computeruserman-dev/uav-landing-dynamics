@@ -1,0 +1,85 @@
+% Use shared figures in the checkout and a local copy in the source bundle.
+\IfFileExists{pics/thesis/landing_schematics.pdf}
+  {\newcommand{\LandingRoot}{pics/}}
+  {\newcommand{\LandingRoot}{../../pics/}}
+\newcommand{\LandingArtwork}[3]{%
+  \centering
+  \includegraphics[width=\linewidth]{\LandingRoot#1.pdf}%
+  \caption{#2}\label{fig:#3}}
+\newcommand{\LandingWide}[3]{%
+  \begin{figure*}[!t]\LandingArtwork{#1}{#2}{#3}\end{figure*}}
+
+\newcommand{\LandingRailpulse}{%
+  \LandingWide{rail_controls/reference}{%
+Landing at $1\unit{m/s}$ on (a) a stationary base and (b) a moving rail
+base at zero nominal phase. Time starts at each touchdown. Dots mark
+peak gear force and ticks mark the first release of all four feet.
+Squares show stroke at peak force on the spring-mounted pad in
+(c) case D and (d) case C. Both pads reach maximum stroke during
+the first flight (gray).}{railpulse}}
+
+\newcommand{\LandingRailphase}{%
+  \LandingWide{thesis/phase}{%
+Change in force reduction due to rail motion at descent speeds of
+(a) 0.5, (b) 1.0 and (c) $1.5\unit{m/s}$. For C25D25 the labels give
+the reductions on the two bases and the bars show the sum of absolute
+peak shifts on halving the time step. At each phase $n$ counts the
+other mounts for which these shifts equal or exceed $|I|$.}{railphase}}
+
+\newcommand{\LandingRailspace}{%
+  \LandingWide{thesis/selection}{%
+Force and travel maxima over 24 harmonic landings per mount.
+The maxima can occur on different arrivals. Symbols distinguish
+mounts that require tension. Lines join the nondominated choices
+for peak force, peak upward acceleration and downward travel with
+a 30\,mm allowance. Both sets share the segment from C20D10 to
+C25D10. Counts use the indicated allowances and the
+same bilateral trajectories.}{railspace}}
+
+\newcommand{\LandingRailholdout}{%
+  \LandingWide{rail_sensitivity/holdout}{%
+Each mount faces 1,000 independent rail arrivals at $10\unit{m/s}$
+with (a) fixed or (b) variable aircraft and approach inputs.
+Each mount contributes its complete pairs to the force distribution.
+The 95\% intervals for the 95th percentile of force use 1,000
+unstratified bootstrap resamples of arrivals, keeping mounts together.
+Colored bars count passes under the limits in Section~\ref{sec:screen}
+($P_C\le200$\,N, each leg $\le20$\,mm, $-20\le s\le25$\,mm and
+sampled $R\ge0$). Gray segments show other
+complete pairs. All three mounts passed on every fixed-input arrival.}{railholdout}}
+
+\newcommand{\LandingLocal}{%
+  \LandingWide{thesis/local}{%
+Prescribed heave at 1.25\,Hz, $U=0.93\unit{m/s}$, $V=1\unit{m/s}$
+and immediate thrust cutoff. (a) Time starts at each touchdown.
+Open circles mark first-cycle peaks on 0.25\,ms traces and filled
+circles show whole-landing peaks on the 62.5\,$\mu$s grid.
+For the rigidly mounted pad and C25D10 at $91.5\dg$, both
+whole-landing peaks precede full separation, which occurs after
+460\,ms in each case. (b) The dashed segment marks the damping
+sweep on the 187-setting map. (c) At $r=0.25$, $\zeta=0.10$ the
+largest increase among 91 sampled phases occurs at $91.65\dg$.
+(d) Sampled ranges over 61 damping ratios. Gray denotes the
+$\pm0.5\%$ band.}{local}}
+
+\newcommand{\LandingStates}{%
+  \LandingWide{thesis/states}{%
+(a) Force histories at $91.5\dg$ for the rigidly mounted pad,
+C25D10 from the rigid touchdown state and C25D10 after its own
+approach. Markers show peaks on 0.25\,ms traces. (b) Mean changes over 24 substitution orders and ranges
+over eight distinct contrasts per coordinate. Fractions count
+contrasts with strictly positive sampled reaction in both states
+on the $62.5\unit{\mu s}$ grid.
+(c) The change from permitting guide motion at the rigid start plus
+the change from restoring the C25D10 start gives the net difference
+in peak force at each of five nominal phases.}{states}}
+
+\newcommand{\LandingLimits}{%
+  \LandingWide{thesis/limits}{%
+Speed and thrust sensitivity of C25D10 at $1.25\unit{Hz}$ and
+$U/V=0.93$. (a) The 360 pairs shown form a subset of the 648
+regular comparisons. Dots flag guide tension, including before
+stops. Stopped pairs have no ranking. (b) At the additional
+$91.5\dg$ phase, each group shows immediate cutoff and decay over
+15.6 and 80\,ms. The dot marks $+0.04\%$ within the
+$\pm0.5\%$ band.}{limits}}

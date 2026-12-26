@@ -1,0 +1,25 @@
+% Standalone companion. Use the same IEEEtran class and font sizes as the thesis.
+\documentclass[letterpaper,journal]{IEEEtran}
+\linespread{1.17}
+\input{layout}
+\hypersetup{pdftitle={UAV Landing Dynamics: Technical Supplement},pdfauthor={}}
+\begin{document}
+\title{\fontsize{18pt}{24pt}\selectfont\spaceskip=0.33em\relax UAV Landing Dynamics\\Technical Supplement}
+\author{\textit{Supporting calculations for the revised thesis}}
+\markboth{UAV Landing Dynamics \quad / \quad Technical Supplement}{Technical Supplement}
+\maketitle
+\noindent
+The following checks accompany \emph{How a Second Compression
+Can Reverse the Benefit of Passive Pad Isolation in UAV Landings}.
+The main paper gives the governing equations, rail transfer
+and energy balance. Tables and figures here have their own
+numbering. All data come from simulated trajectories.
+
+\input{reaction_orders}
+\input{supplement}
+\begin{thebibliography}{9}
+\bibitem{Archive}
+\emph{UAV landing dynamics}, revision \texttt{8f57180}.
+\href{https://github.com/computeruserman-dev/uav-landing-dynamics/blob/8f57180c55fbeb9eb160f22ced03139ef59aeea3/docs/research/rail_sensitivity/evidence.md}{Numerical study index and reproduction instructions}.
+\end{thebibliography}
+\end{document}

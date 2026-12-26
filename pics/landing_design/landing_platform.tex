@@ -1,0 +1,151 @@
+\documentclass[border=3bp]{standalone}
+\input{linework.tex}
+% Rotor in plan. Its thin circle denotes the swept disc.
+\newcommand{\planrotor}[3]{%
+\begin{scope}[shift={(#1,#2)}]
+  \begin{scope}[rotate=#3]
+    \foreach \sign in {-1,1}{
+      \begin{scope}[scale=\sign]
+        \path[draw=mid,line width=.41bp,fill=metal!70]
+          (1.4,-.72) .. controls (6,-1.25) and (12.8,-1.8) .. (19.5,-.65)
+          .. controls (20.3,-.51) and (20.15,.72) .. (19.2,1.02)
+          .. controls (12,2.95) and (6.9,1.1) .. (1.4,.65)--cycle;
+      \end{scope}
+    }
+  \end{scope}
+  \draw[detail,fill=white] (0,0) circle[radius=3.75bp];
+  \fill (0,0) circle[radius=1.55bp];
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}[proof]
+\path[use as bounding box] (0,0) rectangle (508,281);
+\draw[lite] (276,3)--(276,279);
+\node[font=\lettertype,anchor=base west] at (3,13) {A};
+\node[font=\heading,anchor=base west] at (20,13) {Longitudinal view};
+\node[font=\lettertype,anchor=base west] at (289,13) {B};
+\node[font=\heading,anchor=base west] at (306,13) {Footprint viewed from above};
+% A. The two fore feet and the two aft feet coincide in projection.
+\begin{scope}[shift={(134,65)}]
+  \foreach \dir in {-1,1}{
+    \begin{scope}[xscale=\dir]
+      % Frame arm, motor, shaft and the two blades in projection.
+      \draw[part,fill=wash] (17,-3.8)--(58,-8.2)--(69,-8.2)--(69,-4.6)--(58,-4.6)--(17,.45)--cycle;
+      \draw[aux] (25,-2.25)--(58,-6.45);
+      \draw[part,fill=white] (61.85,-17.4) rectangle (64.15,-13.4);
+      \draw[part,fill=metal] (57,-8.3)--(57,-13.6)--(59,-15.1)--(67,-15.1)--(69,-13.6)--(69,-8.3)--cycle;
+      \draw[detail] (57,-12.8)--(69,-12.8);
+      \fill (57,-9.65) rectangle (69,-8.3);
+      \path[draw=black,fill=wash,line width=.54bp]
+        (63,-17.05) .. controls (71,-16.75) and (89,-16.75) .. (95.2,-18.1)
+        .. controls (91,-19.1) and (75,-19.05) .. (63,-18.45)
+        .. controls (51,-19.05) and (35,-19.1) .. (30.8,-18.1)
+        .. controls (37,-16.75) and (55,-16.75) .. (63,-17.05)--cycle;
+      \draw[detail,fill=black] (61.25,-17.1)--(61.25,-18.75)
+         .. controls (61.25,-20.3) and (64.75,-20.3) .. (64.75,-18.75)--(64.75,-17.1)--cycle;
+      \draw[part,fill=metal] (42.3,-6.5)--(45.7,-6.85)--(45.7,-2.92)--(42.3,-2.55)--cycle;
+      \draw[edge] (44,-2.73)--(44,15);
+    \end{scope}
+  }
+  % Centre body, avionics and reference point.
+  \draw[part,fill=wash,rounded corners=.6bp] (-10,-9) rectangle (10,-12);
+  \draw[part,fill=white,rounded corners=1.7bp] (-25,1)--(-19,-9)--(19,-9)--(25,1)--(18,8)--(-18,8)--cycle;
+  \draw[aux] (-23.1,3)--(-18,5.8)--(18,5.8)--(23.1,3);
+  \foreach \i in {-16,16}{\fill[mid] (\i,-3.9) circle[radius=.9bp];}
+  \masspoint{0}{0}
+\end{scope}
+\draw[axis] (134,60.5)--(134,32);
+\node[labelmath] at (134,26.2) {$z$};
+\draw[axis] (158,31)--(193,31);
+\node[labelmath,anchor=west] at (196,31) {$x$};
+\node[labelmath] at (134,79.6) {$G$};
+\draw[axis] (17,48)--(17,78);
+\node[labelmath] at (17,85) {$V$};
+\foreach \xx in {90,178}{
+  \parallelpair{\xx}{80}{9.3}{44}
+  \draw[fill=black,draw=black,line width=.45bp,rounded corners=.6bp]
+     (\xx-6,124) rectangle (\xx+6,127.8);
+}
+\node[smalllabel] at (134,96.5) {Passive feet};
+\node at (134,108) {$k_g,\,\alpha_g$};
+\node[smalllabel,anchor=east] at (73.75,119) {Aft pair};
+\node[smalllabel,anchor=west] at (194.25,119) {Fore pair};
+% h uses the centre of mass and the unloaded tips. The gap ends at the top of the pad.
+\draw[datum] (203,65)--(257.5,65) (187,127.8)--(257.5,127.8);
+\draw[measure] (253,65)--(253,127.8) node[midway,right=3bp,labelmath] {$h$};
+\draw[measure] (178,129)--(178,147.8) node[midway,right=3bp,labelmath] {$g_i$};
+% Pad and the two vertical guides.
+\draw[edge,fill=black!12] (23,149) rectangle (245,164);
+\node at (134,156.55) {\textbf{Rigid landing pad}\ \ $m_p$};
+\draw[axis] (11,163)--(11,134);
+\node[labelmath] at (11,127.5) {$z_p$};
+\draw[datum] (246.8,149)--(262,149);
+\draw[axis] (257,149)--(257,177) node[midway,right=3bp,labelmath] {$s$};
+\foreach \xx in {48,220}{
+  \draw[part,fill=white] (\xx-1.75,164)--(\xx-1.75,185)--(\xx+1.75,185)--(\xx+1.75,164);
+  \draw[part,fill=wash] (\xx-4.75,185) rectangle (\xx+4.75,219);
+  \draw[aux] (\xx-2.55,188)--(\xx-2.55,216);
+  \draw[part,fill=metal] (\xx-5.9,184) rectangle (\xx+5.9,186.4);
+  \draw[part,fill=metal] (\xx-6.9,216.6) rectangle (\xx+6.9,219);
+}
+\parallelpair{134}{164}{15.8}{55}
+\node[anchor=east,labelmath] at (106.7,191.5) {$K_p$};
+\node[anchor=west,labelmath] at (162.2,191.5) {$C_p$};
+\node[anchor=east,smalllabel] at (210,205) {Guide};
+% Shared carrier interface. Diagonal section lines mark the support surface.
+\draw[edge,fill=wash] (16,219) rectangle (252,259);
+\begin{scope}
+  \clip (16,219) rectangle (252,225);
+  \foreach \i in {10,14,...,254}{\draw[aux] (\i,225)--(\i+6,219);}
+\end{scope}
+\draw[edge] (16,219)--(252,219);
+\draw[detail] (16,225)--(252,225);
+\node at (134,235.7) {\textbf{Local carrier base}\ \ $b,\Phi,\Theta$};
+\node[smalllabel] at (134,248.8) {Railcar mounting point or ship deck};
+\draw[axis] (260.3,233)--(260.3,202);
+\node[labelmath] at (260.3,195.2) {$b$};
+\node[smalllabel] at (134,272) {Track $\to$ suspension \qquad or \qquad waves $\to$ hull};
+% B. Horizontal plane, with the nose at the top of the page.
+\begin{scope}[shift={(396,105)}]
+  \foreach \i/\j in {-1/-1,1/-1,-1/1,1/1}{
+    \draw[fine,fill=black!2,line width=.45bp] (\i*57,\j*56) circle[radius=21.7bp];
+  }
+  % The witness lines pass behind the rotor blades.
+  \foreach \xx in {-45.5,45.5}{\draw[aux] (\xx,53.4)--(\xx,92);}
+  \foreach \i/\j/\angle in {-1/-1/23,1/-1/-23,-1/1/-23,1/1/23}{
+    \draw[line width=4.7bp,draw=mid] (0,0)--(\i*57,\j*56);
+    \draw[line width=3.65bp,draw=metal!62] (0,0)--(\i*57,\j*56);
+    \planrotor{\i*57}{\j*56}{\angle}
+  }
+  \draw[datum] (-45.5,-44.86) rectangle (45.5,44.86);
+  \draw[part,fill=wash] (-14.4,-14.8)--(-10.3,-20)--(10.3,-20)--(14.4,-14.8)
+    --(14.4,15.6)--(10,20)--(-10,20)--(-14.4,15.6)--cycle;
+  \foreach \xx in {-10.4,10.4}{
+     \foreach \yy in {-14.1,14.1}{\fill[mid] (\xx,\yy) circle[radius=.8bp];}
+  }
+  \draw[axis] (0,0)--(0,-68);
+  \draw[axis] (0,0)--(69,0);
+  \node[labelmath] at (0,-75) {$+x$};
+  \node[labelmath,anchor=west] at (72,0) {$+y$};
+  \masspoint{0}{0}
+  \node at (-6.75,7.3) {$G$};
+  \draw[aux] (-53.8,-44.86)--(-99,-44.86) (-53.8,44.86)--(-99,44.86);
+  \draw[measure] (-95,-44.86)--(-95,44.86) node[midway,cut,labelmath] {$2a$};
+  \draw[measure] (-45.5,88)--(45.5,88) node[midway,cut,labelmath] {$2b_f$};
+  \foreach \xx/\yy/\num in {45.5/-44.86/1,45.5/44.86/2,-45.5/44.86/3,-45.5/-44.86/4}{
+    \node[circle,draw=white,line width=.95bp,fill=black,text=white,minimum size=16.6bp,
+         font=\bfseries\fontsize{10.5}{11}\selectfont] at (\xx,\yy) {\num};
+  }
+\end{scope}
+% Dimension key. Values are the undeformed X500 v2 geometry in the thesis.
+\draw[aux] (289,207)--(505,207);
+\foreach \yy/\name/\symbol/\value in
+    {219/Forward span/2a/238.2,235/Lateral span/2b_f/241.6,251/Unloaded tip depth/h/228.6}{
+  \node[anchor=base west,smalllabel] at (290,\yy+2.8) {\name};
+  \node[anchor=base east] at (444,\yy+2.8) {$\symbol$};
+  \node[anchor=base] at (451,\yy+2.8) {$=$};
+  \node[anchor=base east] at (504,\yy+2.8) {$\value$ mm};
+}
+\draw[lite] (289,261)--(505,261);
+\node[smalllabel,anchor=west] at (290,272) {Nose up the page. Right side at $+y$.};
+\end{tikzpicture}
+\end{document}

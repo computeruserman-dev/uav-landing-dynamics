@@ -1,0 +1,24 @@
+{
+  "figures": {
+    "approaches": {
+      "pages": 1,
+      "fonts": [
+        "TeXGyreTermesX-Bold"
+      ],
+      "panels": [
+        "train_approach.png",
+        "ship_approach.png"
+      ]
+    },
+    "landing_schematics": {
+      "pages": 3,
+      "fonts": [
+        "TeXGyreHeros-Bold",
+        "TeXGyreTermesX-",
+        "NewTXMI",
+        "txmiaX",
+        "txsys"
+      ]
+    }
+  }
+}

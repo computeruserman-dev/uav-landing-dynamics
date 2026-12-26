@@ -1,0 +1,13 @@
+{
+  "baseline": "c6fc1967d5efedf7b73c2fa48e0dcd43498fa435",
+  "reference": {"U_m_s": 0.93, "V_m_s": 1, "phase_deg": 91.5, "Hz": 1.25, "r": 0.25, "zeta": 0.10},
+  "per_leg_N_m": [2000, 2250, 2500, 2750, 3000, 3500, 4000, 5000],
+  "map": {"r": [0.22, 0.25, 0.26], "zeta": [0.10, 0.15, 0.25], "phase_deg": [90, 90.75, 91.5, 92.25, 93]},
+  "holdout": {"per_leg_N_m": [2125, 3250, 3750], "r": [0.23, 0.255], "zeta": [0.08, 0.14], "phase_deg": [86.4, 90.37, 91.24, 92.12, 95.6]},
+  "check_alpha_s_m": [0.16666666666666666, 0.6666666666666666],
+  "steps_us": [125, 62.5, 31.25],
+  "duration_s": 40,
+  "trace_s": 0.18,
+  "transient_check_s": 0.8,
+  "predictor": "Freeze the guide acceleration term and the contact damping coefficient at the first compression maximum. Predict recompression before release if the first subsequent analytical minimum stays above zero. No thresholds fitted."
+}

@@ -1,0 +1,51 @@
+\documentclass[border=3bp]{standalone}
+\input{linework.tex}
+\begin{document}
+\begin{tikzpicture}[proof]
+\path[use as bounding box] (0,0) rectangle (508,200);
+% Both mounting-point displacements and positive heave point up.
+\draw[axis] (98,37)--(98,9);
+\draw[axis] (254,37)--(254,4);
+\draw[axis] (410,37)--(410,9);
+\node[labelmath,anchor=east] at (94,8) {$b_{-}$};
+\node[labelmath,anchor=east] at (250,5) {$Z$};
+\node[labelmath,anchor=east] at (406,8) {$b_{+}$};
+\draw[axis] (441,20)--(500,20);
+\node[labelmath] at (470.5,10) {$U_{\mathrm{rail}},\ +x$};
+\foreach \s in {98,254}{
+  \draw[measure] (\s+.5,23)--(\s+155.5,23);
+  \node[labelmath] at (\s+78,16) {$L$};
+}
+% Rigid carbody. Only the two bogie centres are suspension attachments.
+\draw[edge,fill=wash,rounded corners=1bp] (7,37) rectangle (501,60);
+\draw[aux] (7,56.9)--(501,56.9);
+\masspoint{254}{47.35}
+\node[anchor=east] at (243.5,47.35) {Carbody \ \ $m_c,\,J_c$};
+\node[anchor=west] at (264.5,47.35) {$Z,\,\Theta$};
+% Bogie signs run from rear to front. Each axle subscript has two signs.
+\foreach \X/\sg in {98/-,410/+}{
+  \parallelpair{\X}{60}{10.6}{41}
+  \draw[edge,fill=metal!72] (\X-61,101) rectangle (\X+61,119);
+  \node at (\X,110) {Bogie $\sg$\qquad $Z_{\sg},\ \beta_{\sg}$};
+  \foreach \DX/\ax in {-44/-,44/+}{
+    \begin{scope}[shift={(\X+\DX,0)}]
+      \parallelpair{0}{119}{8.9}{36}
+      \draw[edge,fill=wash] (0,165.5) circle[radius=10.5bp];
+      \draw[aux,fill=white] (0,165.5) circle[radius=7.55bp];
+      \fill (0,165.5) circle[radius=2.65bp];
+      \node[anchor=west,labelmath] at (14.25,165.25) {$u_{{\sg}{\ax}}$};
+      \draw[aux] (0,179)--(0,197);
+    \end{scope}
+  }
+  \draw[measure] (\X-44,192)--(\X+44,192)
+      node[midway,cut,labelmath] {$2l$};
+}
+% Unconnected leader lines identify both sets of elements.
+\draw[aux] (122,80.5)--(206,80.5) (302,80.5)--(386,80.5);
+\node at (254,80.5) {Secondary \ \ $K_2,\,C_2$};
+\draw[aux] (163,137)--(213,137) (295,137)--(345,137);
+\node at (254,137) {Primary \ \ $K_1,\,C_1$};
+\node[smalllabel] at (254,165.5) {One spatial profile, four axle inputs};
+\draw[black,line width=1.04bp,line cap=butt] (5,176)--(503,176);
+\end{tikzpicture}
+\end{document}

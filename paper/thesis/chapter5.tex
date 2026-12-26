@@ -1,0 +1,160 @@
+\section{Mount Selection and Reversal of Peak Force Rankings}\label{ch:performance}
+
+The spring-mounted pad reduced peak gear force in all 288 harmonic
+rail comparisons, but some mounts required the guide to pull the
+pad downward during rebound (Table~\ref{tab:railspeed}).
+
+\input{rail_design}
+
+\LandingLocal
+\subsection{Slow heave and pitch on a supply vessel}\label{sec:vessel}
+
+% config/ship_landing/regular.json. data/ship_landing/{summary,pairs}.csv, S and H.
+% data/ship_landing/{rebound,events}.csv, S_C_270 and H_C_270.
+For a supply vessel at zero forward speed, we assumed a regular
+wave of amplitude $0.10\unit{m}$ at $0.125\unit{Hz}$. The vessel
+response~\cite{MSS} gave a heave amplitude of $47.60\unit{mm}$
+at the mount but a peak vertical speed of only $37.39\unit{mm/s}$.
+The pitch amplitude was $4.20\unit{mrad}$. With $V=1\unit{m/s}$
+and immediate thrust cutoff, we followed each landing for five
+wave periods. C25D25 reduced peak force by 18.81--18.93\% across
+eight nominal phases. Removing pitch
+changed $P_C$ by at most $0.47\unit{N}$ but changed the number of
+aircraft returns at four phases. At $270\dg$, the front feet struck
+again near $254\unit{ms}$ while the rear feet still carried load.
+With heave alone all four feet briefly cleared the pad. The gap
+reached only $6.50\unit{\mu m}$ during that rebound.
+
+\subsection{Arrival phase in prescribed heave}\label{sec:map}
+
+% docs/research/n4/map.md. data/n4/map/{cells,phases}.csv.
+At $V=1\unit{m/s}$, $U/V$ was below 0.04 in both carrier examples.
+To bring the downward pad speed close to $V$, we prescribed pure
+heave at $1.25\unit{Hz}$ with $U=0.80$ or $0.93\unit{m/s}$ and
+kept $V=1\unit{m/s}$. The higher speed requires a base displacement
+amplitude of $118.4\unit{mm}$, compared with $0.951\unit{mm}$ at
+the rail mounting point. The guide stroke is the pad's motion
+relative to this moving base.
+
+We retained the 36 harmonic rail settings with eight phases each
+and screened 48 combinations of mount and prescribed heave. We
+excluded 15 that exceeded the unloaded travel limit or failed
+the monotonic approach check. Each of the remaining 33 covered
+24 phases at $15\dg$ intervals. We cut thrust at touchdown and
+tracked each landing for $16\unit{s}$ on rail or $40\unit{s}$ in
+pure heave. A reduction required $G>0.5\%$ on both time grids,
+and amplification required $G<-0.5\%$ on both. Other complete
+pairs remained undecided.
+
+Travel limits ended 320 of the 1,080 regular comparisons early.
+We left these pairs unranked. The spring-mounted pad reduced
+peak force in all 760 complete pairs. At two additional phases,
+$85\dg$ and $91.5\dg$, the 66 heave comparisons yielded 12 stops,
+53 reductions and one increase. These targeted samples give no
+estimate of how often amplification occurs.
+
+% V93_r25_z10, main_0626 and target_0645. data/touchdown_restart/runs.csv, levels 2 and 3.
+The increase occurred at $U=0.93\unit{m/s}$ with C25D10
+($r=0.25$, $\zeta=0.10$).
+Only six of its 24 regular pairs completed. Moving nominal arrival
+from $90\dg$ to $91.5\dg$ changed $G$ from $+15.16\%$ to
+$-2.90\%$. The actual base phase at touchdown $\psi_c$ advanced
+by $17.7\dg$ for B. For C it advanced by $40.1\dg$, from
+$78.00\dg$ to $118.10\dg$.
+
+% Unloaded displacement gain and lag follow from the stroke phasor at omega = Omega.
+For a level approach, let $H$ and $\delta$ denote the unloaded
+surface displacement gain and phase lag relative to the base.
+By \eqref{eq:dyninitial},
+$H\exp(-\mathrm{i}\delta)=1-\widehat s/\widehat b$ for C.
+For B, $H=1$ and $\delta=0$. Equating foot and surface heights at
+touchdown gives $-V(\psi_c-\varphi)/\Omega=H A_b\cos(\psi_c-\delta)$
+for unwrapped phases in radians. Differentiating with respect
+to nominal phase gives
+\begin{equation}
+ \frac{\mathrm d\psi_c}{\mathrm d\varphi}=\frac{V}{q},
+ \qquad q=V-HU\sin(\psi_c-\delta).
+ \label{eq:phasemap}
+\end{equation}
+The approach checks $U<V$ and $HU<V$ keep the closing speed $q$
+positive. At $90\dg$ it was only $0.0305\unit{m/s}$ for C25D10.
+This slow closure explains the sensitivity of touchdown phase.
+The reversal in force developed after touchdown.
+
+\subsection{A second compression before separation}\label{sec:reversal}
+\subsubsection{Force history and sensitivity to stiffness}
+
+% data/mount_heave/tables/pairs.csv, target_0645. data/heave_limits/runs.csv, S10_P91.5_{B,C}_1.
+At $91.5\dg$ the first compression produced $Q_C=48.76\unit{N}$
+on the spring-mounted pad, 22.00\% below $Q_B=62.51\unit{N}$
+on the rigidly mounted pad (Fig.~\ref{fig:local}(a)). The force
+on C fell to about $25\unit{N}$ before a second compression
+raised it to $64.74\unit{N}$ at $105.88\unit{ms}$. On B the force
+peaked at $62.91\unit{N}$ at $134.25\unit{ms}$. Times start at
+each system's own touchdown. The feet first cleared the pad at
+$508.58\unit{ms}$ on C and $467.24\unit{ms}$ on B. The full
+2.90\% increase thus occurred within one uninterrupted contact
+episode.
+
+% data/leg_reversal/{trace,replay}.csv, C0019. The reported force time uses a 62.5 us step.
+At the minimum between compressions, $65.80\unit{ms}$ after
+touchdown on C, each leg was still $2.522\unit{mm}$ shorter
+than its unloaded length. At the second force peak both bodies were
+descending. The aircraft moved down at $0.344\unit{m/s}$ and the
+pad at $0.324\unit{m/s}$, so the legs were shortening again.
+The pad began to rise only at $135.78\unit{ms}$. Maximum downward
+stroke was $23.19\unit{mm}$ and minimum guide reaction was
+$+0.67\unit{N}$.
+
+% data/mount_heave/tables/pairs.csv, stages phase, map and damping.
+At $0.05\dg$ intervals, C25D10 gave a higher peak at 41 of 91
+phases. Only the 37 samples from $90.50\dg$ to $92.30\dg$ met
+the amplification criterion. The largest increase on this sweep
+was 2.98\% at $91.65\dg$ (Fig.~\ref{fig:local}(c)).
+At $91.5\dg$ and fixed $r=0.25$, we varied $\zeta$ in steps
+of 0.001 (Fig.~\ref{fig:local}(b) and (d)). The sampled ratios
+gave amplification from 0.100 to 0.132 and reduction from 0.148
+to 0.160. The intervening cases remained undecided.
+
+\LandingStates
+% config/leg_reversal/design.json. data/leg_reversal/pairs.csv, L0000--L0034, and summary.csv.
+At $91.5\dg$ with C25D10, the reversal persisted at five of eight
+leg stiffnesses. With $\alpha_g=1/3\unit{s/m}$, increasing $k_g$
+from 2,000 to $5{,}000\unit{N/m}$ changed $G$ from $-3.69\%$ to
+$+3.15\%$. Increasing $k_g$ also raises the multiplier
+$k_g\alpha_g$ in the rate term of \eqref{eq:dynforce}.
+At $3{,}500\unit{N/m}$ the result was undecided ($G=+0.17\%$).
+Holding $k_g\alpha_g$ at its
+reference value instead gave a 0.93\% reduction.
+
+We crossed the eight stiffnesses with three frequency ratios
+(0.22, 0.25 and 0.26), three damping ratios (0.10, 0.15 and
+0.25) and five phases from $90\dg$ to $93\dg$ at $0.75\dg$
+intervals. All 360 pairs showed a lower first-cycle peak on C.
+The second compression raised $P_C$ above $P_B$ by more than
+0.5\% in 31 pairs on all three grids (125, 62.5 and
+$31.25\unit{\mu s}$). Only 18 of those retained positive sampled
+guide reactions. Freezing the guide acceleration contribution
+and leg damping at the first compression maximum missed 11 of 52
+recompressions in 60 separate tests. We used the full trajectories
+to rank the mounts.
+
+\subsubsection{Restarts at a common touchdown state}\label{sec:restart}
+
+% data/touchdown_restart/runs.csv, 91.5_B_B_3, 91.5_B_C10_3 and 91.5_C10_C10_3.
+% data/touchdown_restart/tables/comparisons.csv, 91.5_C10_C10_3 versus 91.5_C10_C25_3.
+We returned to $2{,}500\unit{N/m}$ per leg and the $91.5\dg$
+case. At B's touchdown time and aircraft state, we let the
+C25D10 guide move from zero stroke and zero stroke rate. The
+peak fell by $1.32\unit{N}$, from 62.91 to $61.59\unit{N}$
+(Fig.~\ref{fig:states}(a)). Starting the same hardware from
+its own touchdown state then raised the peak by $3.15\unit{N}$
+to $64.74\unit{N}$. The net increase was $1.83\unit{N}$.
+
+In a separate restart from the natural C25D10 state, raising
+$\zeta$ from 0.10 to 0.25 at touchdown increased the first-cycle
+peak by 4.41\% and reduced the whole-landing peak by 8.32\%.
+This comparison holds the approach fixed and assumes an
+impulse-free change in damping.
+
+\input{contact_state}

@@ -1,0 +1,120 @@
+\subsubsection{Base phase and closing speed}\label{sec:states}
+
+% config/n4/states.json. data/n4/states/runs.csv, 91.5_B0000_3 and 91.5_C1111_3.
+The $3.15\unit{N}$ increase between C25D10 starts combined changes
+in four coordinates. The base phase $\psi_c$ shifted from $107.70\dg$
+to $118.10\dg$, closing speed $q$ rose from 0.1140 to
+$0.1235\unit{m/s}$, and guide stroke $s$ and rate $u=\dot s$
+rose from zero to $3.337\unit{mm}$ and $0.0561\unit{m/s}$,
+respectively.
+
+At each of five nominal phases we held the post-contact hardware
+fixed at C25D10 and replaced the four B values with their C25D10
+counterparts in all 24 possible orders. We averaged each
+substitution's effect on peak
+force with equal weight per order. The ranges in
+Fig.~\ref{fig:states}(b) span the eight combinations of the other
+three coordinates. Some mixed states may be unreachable in a
+free approach.
+
+% docs/research/n4/states.md, How the phase enters. Here z denotes mass-center height.
+In symmetric heave the signed compression of each leg is
+$x=b-s-(z-h)$. We set $z=h+b-s$ and $\dot z=\dot b-u-q$ at
+touchdown to enforce $x=0$ and $\dot x=q$. Thus changing phase
+at fixed $q$, $s$ and $u$ also changes the aircraft's initial
+height and vertical velocity. After thrust cutoff,
+\eqref{eq:dynbody} and \eqref{eq:dynpad} give
+\begin{align}
+ \ddot{x} &= g+\frac{K_p s+C_p u}{m_p}
+           -\left(\frac{1}{m}+\frac{1}{m_p}\right)F_\Sigma ,
+           \label{eq:compression}\\
+ \dot{u} &= \ddot b+\frac{F_\Sigma-K_p s-C_p u}{m_p},
+           \label{eq:guiderate}
+\end{align}
+where $\ddot b=-\Omega U\cos(\psi_c+\Omega t)$ and $t$ now
+measures time from touchdown. At equal $q$, $s$ and $u$, both
+phases give the same initial compression acceleration and
+the same initial force slope,
+$4k_gq(1+\alpha_g q)$. Their force histories diverge as the
+different base accelerations drive the guide through
+\eqref{eq:guiderate}.
+
+% data/n4/states/trace.csv, 91.5_C0111_3 and 91.5_C1111_3 at 0.10575 s.
+With $q$, $s$ and $u$ at their natural C25D10 values, the later
+base phase added $0.348\unit{mm}$ of compression per leg at
+$105.75\unit{ms}$. The elastic contribution alone rose by about
+$3.48\unit{N}$ across the four legs, close to the $3.47\unit{N}$
+increase in total force at that instant.
+
+% data/n4/states/tables/effects.csv. Positive orders from runs.csv, 91.5_Cxxxx at levels 2 and 3.
+Averaged over all orders at $91.5\dg$, the phase change added
+$3.478\unit{N}$ to the peak, compared with $0.391\unit{N}$ for
+closing speed. Stroke contributed $-1.343\unit{N}$ and stroke
+rate $+0.624\unit{N}$. The effects depend on the approach
+(Fig.~\ref{fig:states}(c)). At $90\dg$ the phase shifted earlier
+and lowered the peak in all eight contrasts.
+
+% data/n4/states/tables/effects.csv, 93 degrees. Guide motion uses B0000 and C0000.
+The net change can also have the opposite sign to the state
+contribution. At $93\dg$ the natural touchdown state added
+$2.17\unit{N}$, less than the $3.37\unit{N}$ saved by allowing
+guide motion at the rigid start. At $91.5\dg$ the state change
+outweighed that saving. These contributions apply to the particular
+intervals between the two touchdown states.
+
+The rail screen allowed $R=0$. For a stricter check at $91.5\dg$,
+we required $R>0$ at every sample over $40\unit{s}$ in all five
+states along each order. The same eight of 24 orders passed on
+both grids (125 and $62.5\unit{\mu s}$). Restricting the average
+to these orders preserved all four signs and their ranking by
+magnitude. The sampled reactions leave the sign between samples
+unresolved.
+
+\LandingLimits
+\subsection{Descent speed, thrust decay and phase spacing}\label{sec:transfer}
+
+% data/heave_limits/settings.csv and tables/pairs.csv, S10, S14 and S16 at 91.5 degrees.
+With C25D10 at $1.25\unit{Hz}$ and $91.5\dg$, we halved $V$ to
+$0.50\unit{m/s}$ and $U$ to $0.465\unit{m/s}$. This preserved
+$U/V=0.93$ but changed the 2.90\% increase
+under immediate cutoff to a 1.99\% reduction
+(Fig.~\ref{fig:limits}(b)). At the lower speeds, letting thrust
+fall linearly from $mg$ to zero over $80\unit{ms}$ from each
+touchdown produced a 15.54\% increase. Neither system separated.
+On C the force rose from a first-cycle peak of $15.92\unit{N}$
+to $42.08\unit{N}$ during the same contact episode.
+
+During thrust decay, \eqref{eq:compression} gains a term
+$-T(t)/m$. With length scale $U/\Omega$ and time scale $1/\Omega$,
+the combined gravity and thrust term becomes
+$[g/(U\Omega)][1-T(t)/(mg)]$. Halving both speeds at fixed
+frequency doubles the dimensionless gravity term and the
+available travel in units of $U/\Omega$, and halves the leg
+rate parameter $\alpha_g U$.
+
+% data/heave_limits/tables/{summary,pairs}.csv, regular rows. Figure subset S10, S12--S25.
+For 27 combinations of speed, frequency and thrust decay at
+24 regular phases each, travel limits ended 110 of 648 pairs
+before the $40\unit{s}$ window closed.
+Of the 538 complete pairs, 517 showed reduction, 19 showed
+amplification and two were undecided. All 19 increases on this
+grid occurred with $80\unit{ms}$ decay. Fig.~\ref{fig:limits}(a)
+shows the 360 regular pairs at $1.25\unit{Hz}$ and $U/V=0.93$.
+
+% S14_P90 and S16_P90. Compare all regular higher rows with their immediate-cutoff controls.
+In 18 of those 19 cases both peaks fell relative to immediate
+cutoff. At $90\dg$ with $V=0.50\unit{m/s}$ and $U=0.465\unit{m/s}$,
+extending the decay from zero to $80\unit{ms}$ lowered $P_B$
+from 48.66 to $35.10\unit{N}$ and $P_C$ from 43.71 to
+$38.97\unit{N}$. The ranking reversed even as both loads decreased.
+
+% data/heave_limits/tables/pairs.csv and runs.csv, S15_P90.75 and S15_P91.5.
+At these same speeds with $15.6\unit{ms}$ decay, C reduced peak
+force at all 24 regular phases. An extra run at $91.5\dg$ gave
+$G=+0.03522\%$, inside the undecided band. Halfway between $90\dg$
+and $91.5\dg$, the spring-mounted pad increased the peak by 1.70\%.
+Both the 200 and $100\unit{\mu s}$ steps resolved the increase
+at $90.75\dg$. Halving the integration step alone would have
+left this phase unsampled. At $1.25\unit{Hz}$, the $0.75\dg$
+shift from $90\dg$ corresponds to just $1.67\unit{ms}$ in
+nominal arrival time.

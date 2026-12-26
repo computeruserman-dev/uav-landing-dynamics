@@ -1,0 +1,2065 @@
+--- a/paper/thesis/README.md
++++ b/paper/thesis/README.md
+@@ -1 +1 @@
+-# How a Second Compression Can Reverse the Benefit of Passive Pad Isolation in UAV Landings
++# Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles
+@@ -3 +3 @@
+-[Thesis · 15 pages](uav_landing.pdf) · [Technical supplement · 6 pages](technical_supplement.pdf) · [Portable LaTeX](uav_landing_sources.zip) · [Editorial changes and earlier review](revision.md) · [Thesis Table V replay](../../data/screen_audit/table_vi.zip) · [Issue #33](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/33)
++[Thesis · 16 pages](uav_landing.pdf) · [Technical supplement · 11 pages](technical_supplement.pdf) · [Portable LaTeX](uav_landing_sources.zip) · [Editorial changes and earlier review](revision.md) · [Thesis Table V replay](../../data/screen_audit/table_vi.zip) · [Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35)
+@@ -5 +5 @@
+-The English draft compares a fixed receiving pad with a vertically guided pad on the same prescribed base. The legs can compress again before any foot separates. In the reference heave example, a 22.00% reduction during the first cycle becomes a 2.90% increase over the landing. In the rail study, the peak-force ranking alone fails to identify the mount that most often satisfies the example limits.
++The vehicle carries either a fixed pad or a pad that can move vertically on a spring and damper. In the reference rail case the pad yields under load and provides about the same relief as at rest. Travel and reaction limits affect which fixed installation qualifies most often. Slow approaches make the observation window important. In one rail comparison a later compression raised the passive maximum by 2.90 N relative to the rigid one. The 2.90% increase during prescribed heave concerns a separate test.
+@@ -12,4 +12,4 @@
+-| Thesis 5–7 | How much of the reduction comes from motion of the carrier? | [Rail controls](../../docs/research/rail_controls/README.md), [pitch](../../docs/research/rail_frequency/README.md), [external measurements](../../docs/research/rail_random/external.md) |
+-| Thesis 7–10 | Which mounts qualify under the example limits? | [Harmonic screen](../../docs/research/rail_selection/README.md), [repeated profiles](../../docs/research/rail_random/README.md), [independent arrivals](../../docs/research/rail_sensitivity/README.md) |
+-| Thesis 10–13 | When can a second compression reverse the ranking? | [Vessel](../../docs/research/ship_landing/README.md), [regular map](../../docs/research/n4/map.md), [local phases](../../docs/research/mount_heave/README.md), [restarts](../../docs/research/touchdown_restart/README.md), [states](../../docs/research/n4/states.md), [speed and thrust](../../docs/research/heave_limits/README.md) |
+-| Thesis 14–15 | How are the transfer and energy relations obtained? Where are the data? | [Derivation](derivation.tex), [original evidence](../../docs/research/rail_sensitivity/evidence.md), [references](references.tex) |
++| Thesis 5–8 | How much of the reduction comes from motion of the carrier? | [Rail controls](../../docs/research/rail_controls/README.md), [pitch](../../docs/research/rail_frequency/README.md), [external measurements](../../docs/research/rail_random/external.md) |
++| Thesis 8–10 | Which mounts qualify under the example limits? | [Harmonic screen](../../docs/research/rail_selection/README.md), [repeated profiles](../../docs/research/rail_random/README.md), [independent arrivals](../../docs/research/rail_sensitivity/README.md) |
++| Thesis 8, 10–14 | When does testing the first compression change a load ranking? | [Vessel](../../docs/research/ship_landing/README.md), [speed and thrust](../../docs/research/landing_envelope/README.md), [restarts](../../docs/research/landing_envelope/controls.md), [prescribed heave](../../docs/research/n4/states.md), [measurement limits](../../docs/research/landing_envelope/applicability.csv) |
++| Thesis 14–16 | How are the transfer and energy relations obtained? Where are the data? | [Derivation](derivation.tex), [original evidence](../../docs/research/rail_sensitivity/evidence.md), [references](references.tex) |
+@@ -18,0 +19,2 @@
++| Supplement 6–8 | Which heave inputs were sampled? | [Regular map](../../docs/research/n4/map.md), [local phases](../../docs/research/mount_heave/README.md), [restarts](../../docs/research/touchdown_restart/README.md), [speed and thrust](../../docs/research/heave_limits/README.md) |
++| Supplement 8–11 | How do phase spacing, shallow valleys and numerical decisions affect the slow cases? | [Grids](../../docs/research/landing_envelope/grid.md), [independent audit](../../docs/research/landing_envelope/audit.md), [figures](../../pics/landing_envelope/README.md) |
+@@ -24 +26 @@
+-The starting point was the editable six-section project from the 21-page layout proof. Its source PDF has SHA-256 `4c0c532b13ca02fc7c5e386cac5d00142aa8170e2c231c41f1fb55b463884585`. The extracted text matched the review input after removing whitespace (75,464 characters, SHA-256 `8a3fa3c306bff350b0577426b3b95a3fc021234d76b7a20e0c8e7f30543e0564`). The [earlier results chapters](../chapters/README.md) and their PDFs remain historical editions. [Reference 8](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/8f57180c55fbeb9eb160f22ced03139ef59aeea3/docs/research/rail_sensitivity/evidence.md) identifies the original archive. The new analyses are [versioned separately](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research).
++The starting point was the editable six-section project from the 21-page layout proof. Its source PDF has SHA-256 `4c0c532b13ca02fc7c5e386cac5d00142aa8170e2c231c41f1fb55b463884585`. The extracted text matched the review input after removing whitespace (75,464 characters, SHA-256 `8a3fa3c306bff350b0577426b3b95a3fc021234d76b7a20e0c8e7f30543e0564`). The [earlier results chapters](../chapters/README.md) and their PDFs remain historical editions. [Reference 8](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/8f57180c55fbeb9eb160f22ced03139ef59aeea3/docs/research/rail_sensitivity/evidence.md) identifies the original archive. The earlier H073 analyses are [versioned separately](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/5dbee5979a0a7e3e1533b4df7aae74e728603041/docs/research).
+@@ -26 +28,3 @@
+-The [27-page H073 manuscript](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/b99a113a5b1c3e2f56ecd1c85458bbc177ca6636/paper/thesis/uav_landing.pdf) added numerical controls after the original layout proof. The editorial revision retains those results and uses [new figure layouts](../../pics/thesis/README.md). The [IEEE figure proof](../ieee_figures/README.md) remains a separate example with its own numbering and placement commands. The thesis has ten figures, five tables, twelve numbered equations in the text and five in its appendix. The supplement has its own numbering. The archived file `table_vi.zip` reconstructs the current Table V. Its name and the short identifiers in the raw data retain their original meanings.
++The [H076 revision](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/69ef222737423fbd46cee9e8a9b8d4e96c9fd114/paper/thesis) carried forward the measurements, assumptions and results in the earlier review record. This edition applies the [revision plan](../../docs/research/landing_envelope/revision_plan.md) to an isolated copy. [Historical layouts](../../pics/thesis/README.md) retain the H076 numbering. [New data](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope) and [the claim register](../../docs/research/landing_envelope/claims.csv) support the additional comparisons.
++
++The thesis has ten figures, six tables, twelve numbered equations in the text and five in its appendix. The supplement has eight figures and three tables, numbered independently. The archived file `table_vi.zip` reconstructs thesis Table V. Its name and the short identifiers in the raw data retain their original meanings. Table VI now gives five slow approaches.
+@@ -46 +50 @@
+-The final command uses Python with pypdf, pypdfium2 and NumPy. It checks this revision's expected numbering and length, citation order, PDF targets, links, page text and 180 dpi rendering. The 30-entry ZIP contains 17 TeX files, 11 vector PDFs, the instructions and a digest manifest. The two layout builds and a separate build with the supplied IEEEtran class produced identical page renders. Metadata and output paths can change PDF bytes.
++The final command uses Python with pypdf, pypdfium2 and NumPy. It checks this revision's expected numbering and length, citation order, PDF targets, links, page text and 180 dpi rendering. The 38-entry ZIP contains 20 TeX files, 16 vector PDFs, the instructions and a digest manifest. Both builds produced identical page renders. Metadata and output paths can change PDF bytes.
+@@ -50 +54 @@
+-Run from the root with assertions enabled. These checks read existing records. The [screening test](../../simulation/screen_audit/test.py) also compiles a small C++17 polynomial test. Use the detailed instructions below for independent numerical reruns.
++Run from the root with assertions enabled. These checks read existing records. The [screening test](../../simulation/screen_audit/test.py) also compiles a small C++17 polynomial test. Use the detailed instructions below for independent numerical reruns. The manifest applies after the isolated reconstruction has verified the original files and installed the revised edition in its temporary workspace.
+@@ -66 +70,3 @@
+-See the [figure guide](../../pics/landing_figures/README.md#rebuild) for the preview and vector checks and the [thesis renderers](../../pics/thesis/README.md) for independent regeneration. The [thesis check](check_evidence.py) traverses both mixed-arrival archives and the crossed thrust records, checks the reaction example and the stiffness cases, and compares the printed data in thesis Tables II–V and supplement Tables II–III against the numerical files. The separate reproduction guides cover the [408 diagnostic integrations](../../simulation/screen_audit/README.md), [17,481 additional rail integrations including controls](../../simulation/guide_capacity/README.md) and [1,581 full heave integrations and independent checks](../../simulation/leg_reversal/README.md). Keep all reproduction outputs in fresh directories.
++See the [figure guide](../../pics/landing_figures/README.md#rebuild) for the preview and vector checks and the [thesis renderers](../../pics/thesis/README.md) for independent regeneration. The [thesis check](check_evidence.py) traverses both mixed-arrival archives and the crossed thrust records, checks the reaction example and the stiffness cases, and compares the printed data in thesis Tables II–V and supplement Tables II–III against the numerical files. [Claim selectors](claims.py) rebuild the numerical register and [table and text values](findings.tex) directly from the archived records. They check the five rows of thesis Table VI, the slow example and the new counts. Use the [new study protocol](../../docs/research/landing_envelope/protocol.md) and [reproduction instructions](../../simulation/landing_envelope/README.md) to check the integrations separately.
++
++The separate reproduction guides cover the [408 diagnostic integrations](../../simulation/screen_audit/README.md), [17,481 additional rail integrations including controls](../../simulation/guide_capacity/README.md) and [1,581 full heave integrations and independent checks](../../simulation/leg_reversal/README.md). Keep all reproduction outputs in fresh directories.
+--- a/paper/thesis/chapter4.tex
++++ b/paper/thesis/chapter4.tex
+@@ -1 +1 @@
+-\section{Rail Motion and Landing Response}\label{ch:response}
++\section{Landing Response on Two Carriers}\label{ch:response}
+@@ -43,0 +44,10 @@
++% data/rail_controls/reference.csv, C at 0.0165 s. moving_runs.csv, V100_C25D25_P000.
++How much stroke does the force peak require? On the moving
++reference base the pad had traveled only
++$1.66\unit{mm}$ relative to the base when the force peaked at
++$16.5\unit{ms}$. All four feet cleared the pad at
++$48.77\unit{ms}$. The pad continued downward, reaching
++$17.37\unit{mm}$ at $65\unit{ms}$ (Fig.~\ref{fig:railpulse}).
++Sizing the guide from the stroke at peak force would therefore
++miss most of the required travel.
++
+@@ -45 +55,2 @@
+-At zero nominal phase, the spring-mounted pad reduced peak
++What accounts for the force difference? At zero nominal
++phase, the spring-mounted pad reduced peak
+@@ -62,9 +72,0 @@
+-
+-% data/rail_controls/reference.csv, C at 0.0165 s. moving_runs.csv, V100_C25D25_P000.
+-In the moving reference case the pad had traveled only
+-$1.66\unit{mm}$ relative to the base when the force peaked at
+-$16.5\unit{ms}$. All four feet cleared the pad at
+-$48.77\unit{ms}$. The pad continued downward, reaching
+-$17.37\unit{mm}$ at $65\unit{ms}$ (Fig.~\ref{fig:railpulse}).
+-Sizing the guide from the stroke at peak force would therefore
+-miss most of the required travel.
+@@ -165,0 +168,24 @@
++
++\subsection{Slow heave and pitch on a supply vessel}\label{sec:vessel}
++
++% config/ship_landing/regular.json. data/ship_landing/{summary,pairs}.csv, S and H.
++% data/ship_landing/{rebound,events}.csv, S_C_270 and H_C_270.
++Would a larger displacement change the comparison?
++For a supply vessel at zero forward speed, we assumed a regular
++wave of amplitude $0.10\unit{m}$ at $0.125\unit{Hz}$. The vessel
++response~\cite{MSS} gave a heave amplitude of $47.60\unit{mm}$
++at the mount but a peak vertical speed of only $37.39\unit{mm/s}$.
++The pitch amplitude was $4.20\unit{mrad}$. With $V=1\unit{m/s}$
++and immediate thrust cutoff, we followed each landing for five
++wave periods. C25D25 reduced peak force by 18.81--18.93\% across
++eight nominal phases. Removing pitch
++changed $P_C$ by at most $0.47\unit{N}$ but changed the number of
++aircraft returns at four phases. At $270\dg$, the front feet struck
++again near $254\unit{ms}$ while the rear feet still carried load.
++With heave alone all four feet briefly cleared the pad. The gap
++reached only $6.50\unit{\mu m}$ during that rebound.
++
++Thus the larger heave changed the sequence of strikes and
++releases while retaining the reference force ranking. These
++two carrier examples cover one approach speed and thrust
++schedule in common.
+--- a/paper/thesis/chapter5.tex
++++ b/paper/thesis/chapter5.tex
+@@ -1 +1 @@
+-\section{Mount Selection and Reversal of Peak Force Rankings}\label{ch:performance}
++\section{Mount Selection and Limits of Load Reduction}\label{ch:performance}
+@@ -3,3 +3,3 @@
+-The spring-mounted pad reduced peak gear force in all 288 harmonic
+-rail comparisons, but some mounts required the guide to pull the
+-pad downward during rebound (Table~\ref{tab:railspeed}).
++The pad continued to descend after the feet had lifted. Could
++one fixed installation minimize force, limit travel and qualify
++on the largest number of arrivals?
+@@ -7,0 +8 @@
++\input{operating_limits}
+@@ -9,2 +10,2 @@
+-\LandingLocal
+-\subsection{Slow heave and pitch on a supply vessel}\label{sec:vessel}
++\LandingStates
++\subsection{Controlled heave and touchdown-state comparisons}\label{sec:map}
+@@ -12,52 +13,9 @@
+-% config/ship_landing/regular.json. data/ship_landing/{summary,pairs}.csv, S and H.
+-% data/ship_landing/{rebound,events}.csv, S_C_270 and H_C_270.
+-For a supply vessel at zero forward speed, we assumed a regular
+-wave of amplitude $0.10\unit{m}$ at $0.125\unit{Hz}$. The vessel
+-response~\cite{MSS} gave a heave amplitude of $47.60\unit{mm}$
+-at the mount but a peak vertical speed of only $37.39\unit{mm/s}$.
+-The pitch amplitude was $4.20\unit{mrad}$. With $V=1\unit{m/s}$
+-and immediate thrust cutoff, we followed each landing for five
+-wave periods. C25D25 reduced peak force by 18.81--18.93\% across
+-eight nominal phases. Removing pitch
+-changed $P_C$ by at most $0.47\unit{N}$ but changed the number of
+-aircraft returns at four phases. At $270\dg$, the front feet struck
+-again near $254\unit{ms}$ while the rear feet still carried load.
+-With heave alone all four feet briefly cleared the pad. The gap
+-reached only $6.50\unit{\mu m}$ during that rebound.
+-
+-\subsection{Arrival phase in prescribed heave}\label{sec:map}
+-
+-% docs/research/n4/map.md. data/n4/map/{cells,phases}.csv.
+-At $V=1\unit{m/s}$, $U/V$ was below 0.04 in both carrier examples.
+-To bring the downward pad speed close to $V$, we prescribed pure
+-heave at $1.25\unit{Hz}$ with $U=0.80$ or $0.93\unit{m/s}$ and
+-kept $V=1\unit{m/s}$. The higher speed requires a base displacement
+-amplitude of $118.4\unit{mm}$, compared with $0.951\unit{mm}$ at
+-the rail mounting point. The guide stroke is the pad's motion
+-relative to this moving base.
+-
+-We retained the 36 harmonic rail settings with eight phases each
+-and screened 48 combinations of mount and prescribed heave. We
+-excluded 15 that exceeded the unloaded travel limit or failed
+-the monotonic approach check. Each of the remaining 33 covered
+-24 phases at $15\dg$ intervals. We cut thrust at touchdown and
+-tracked each landing for $16\unit{s}$ on rail or $40\unit{s}$ in
+-pure heave. A reduction required $G>0.5\%$ on both time grids,
+-and amplification required $G<-0.5\%$ on both. Other complete
+-pairs remained undecided.
+-
+-Travel limits ended 320 of the 1,080 regular comparisons early.
+-We left these pairs unranked. The spring-mounted pad reduced
+-peak force in all 760 complete pairs. At two additional phases,
+-$85\dg$ and $91.5\dg$, the 66 heave comparisons yielded 12 stops,
+-53 reductions and one increase. These targeted samples give no
+-estimate of how often amplification occurs.
+-
+-% V93_r25_z10, main_0626 and target_0645. data/touchdown_restart/runs.csv, levels 2 and 3.
+-The increase occurred at $U=0.93\unit{m/s}$ with C25D10
+-($r=0.25$, $\zeta=0.10$).
+-Only six of its 24 regular pairs completed. Moving nominal arrival
+-from $90\dg$ to $91.5\dg$ changed $G$ from $+15.16\%$ to
+-$-2.90\%$. The actual base phase at touchdown $\psi_c$ advanced
+-by $17.7\dg$ for B. For C it advanced by $40.1\dg$, from
+-$78.00\dg$ to $118.10\dg$.
++Does the approach state ever outweigh the response under load?
++We isolated slow closure in a separate level, single-frequency
++heave test. At $V=1\unit{m/s}$ we prescribed $U=0.93\unit{m/s}$
++at $1.25\unit{Hz}$ and cut thrust immediately. The required
++base amplitude of $118.4\unit{mm}$ far exceeds the rail input.
++With C25D10, changing nominal phase from $90\dg$ to $91.5\dg$
++changed $G$ from $+15.16\%$ to $-2.90\%$. For the guided pad
++the actual phase at contact shifted from $78.00\dg$ to
++$118.10\dg$.
+@@ -66 +24 @@
+-For a level approach, let $H$ and $\delta$ denote the unloaded
++For this horizontal, monotone approach, let $H$ and $\delta$ denote the unloaded
+@@ -82,4 +40,3 @@
+-The reversal in force developed after touchdown.
+-
+-\subsection{A second compression before separation}\label{sec:reversal}
+-\subsubsection{Force history and sensitivity to stiffness}
++A pitched surface can instead present distinct closing speeds
++at the front and rear feet. Equation~\eqref{eq:phasemap} then
++cannot describe all four encounters.
+@@ -90 +47 @@
+-on the rigidly mounted pad (Fig.~\ref{fig:local}(a)). The force
++on the rigidly mounted pad. The force
+@@ -99,43 +55,0 @@
+-% data/leg_reversal/{trace,replay}.csv, C0019. The reported force time uses a 62.5 us step.
+-At the minimum between compressions, $65.80\unit{ms}$ after
+-touchdown on C, each leg was still $2.522\unit{mm}$ shorter
+-than its unloaded length. At the second force peak both bodies were
+-descending. The aircraft moved down at $0.344\unit{m/s}$ and the
+-pad at $0.324\unit{m/s}$, so the legs were shortening again.
+-The pad began to rise only at $135.78\unit{ms}$. Maximum downward
+-stroke was $23.19\unit{mm}$ and minimum guide reaction was
+-$+0.67\unit{N}$.
+-
+-% data/mount_heave/tables/pairs.csv, stages phase, map and damping.
+-At $0.05\dg$ intervals, C25D10 gave a higher peak at 41 of 91
+-phases. Only the 37 samples from $90.50\dg$ to $92.30\dg$ met
+-the amplification criterion. The largest increase on this sweep
+-was 2.98\% at $91.65\dg$ (Fig.~\ref{fig:local}(c)).
+-At $91.5\dg$ and fixed $r=0.25$, we varied $\zeta$ in steps
+-of 0.001 (Fig.~\ref{fig:local}(b) and (d)). The sampled ratios
+-gave amplification from 0.100 to 0.132 and reduction from 0.148
+-to 0.160. The intervening cases remained undecided.
+-
+-\LandingStates
+-% config/leg_reversal/design.json. data/leg_reversal/pairs.csv, L0000--L0034, and summary.csv.
+-At $91.5\dg$ with C25D10, the reversal persisted at five of eight
+-leg stiffnesses. With $\alpha_g=1/3\unit{s/m}$, increasing $k_g$
+-from 2,000 to $5{,}000\unit{N/m}$ changed $G$ from $-3.69\%$ to
+-$+3.15\%$. Increasing $k_g$ also raises the multiplier
+-$k_g\alpha_g$ in the rate term of \eqref{eq:dynforce}.
+-At $3{,}500\unit{N/m}$ the result was undecided ($G=+0.17\%$).
+-Holding $k_g\alpha_g$ at its
+-reference value instead gave a 0.93\% reduction.
+-
+-We crossed the eight stiffnesses with three frequency ratios
+-(0.22, 0.25 and 0.26), three damping ratios (0.10, 0.15 and
+-0.25) and five phases from $90\dg$ to $93\dg$ at $0.75\dg$
+-intervals. All 360 pairs showed a lower first-cycle peak on C.
+-The second compression raised $P_C$ above $P_B$ by more than
+-0.5\% in 31 pairs on all three grids (125, 62.5 and
+-$31.25\unit{\mu s}$). Only 18 of those retained positive sampled
+-guide reactions. Freezing the guide acceleration contribution
+-and leg damping at the first compression maximum missed 11 of 52
+-recompressions in 60 separate tests. We used the full trajectories
+-to rank the mounts.
+-
+@@ -146,2 +60 @@
+-We returned to $2{,}500\unit{N/m}$ per leg and the $91.5\dg$
+-case. At B's touchdown time and aircraft state, we let the
++At B's touchdown time and aircraft state, we let the
+@@ -152,0 +66,3 @@
++Releasing the guide at the common start reduced the load here
++and increased it in L03. Here the natural approach more than
++offset that saving.
+@@ -160,0 +77,33 @@
++
++\subsection{Implications for testing and mount selection}\label{sec:implications}
++
++Did amplification add a new overload? Across the regular
++comparisons no passive mount newly exceeded either common
++limit. All \GridReversals{} reversals passed the applicable
++screens on both sides. In L03, $P_p$ was \SlowWeight{} times aircraft
++weight. Upward acceleration reached $\SlowAccel{}\unit{m/s^2}$, the
++most loaded leg carried $\SlowLeg{}\unit{N}$ and downward stroke
++reached $\SlowStroke{}\unit{mm}$. The largest contact contribution to
++pitch moment was $\SlowMoment{}\unit{N\,m}$. A total guide rating
++also needs pad inertia and carrier acceleration
++\eqref{eq:dynguide}.
++
++The practical change concerned selection. Of 3,919 arrivals
++with all twelve comparisons complete, the mount with the
++lowest $Q_p$ differed from the one with the lowest $P_p$ in
++\PeakSwitch{} cases. Screening before minimizing $P_p$ changed
++the unrestricted choice in \ChoiceSwitch{} cases, or
++\RelaxedSwitch{} with tension allowed. Each complete set had
++an eligible mount. These choices use advance knowledge of each
++arrival. For a fixed installation, phase coverage and worst
++travel must be checked on that same hardware.
++
++Can the assumed low-speed approach and thrust history occur
++together? Kalinov~\cite[Sec.~5.6.4, Fig.~5-10b]{Kal20}
++describes a descent of $0.05\unit{m/s}$ on an F450 approaching
++a ground robot. Its vertical speed fluctuated. Separate
++first-contact tests used force sensing at $30\unit{Hz}$ and
++included a shutdown command. Neither record gives the joint
++foot closing speeds and total thrust decay of the X500.
++The slow cases specify test conditions whose occurrence in
++service remains unknown.
+--- a/paper/thesis/check_build.py
++++ b/paper/thesis/check_build.py
+@@ -20 +20 @@
+-    pages, figures, tables, equations, sections = (15, 10, 5, 17, 1) if main else (6, 3, 3, 0, 5)
++    pages, figures, tables, equations, sections = (16, 10, 6, 17, 1) if main else (11, 8, 3, 0, 7)
+@@ -29,2 +29,2 @@
+-        "fig:railholdout": "7", "fig:local": "8", "fig:states": "9",
+-        "fig:limits": "10", "tab:inputs": "I", "tab:railreference": "II",
++        "fig:railholdout": "7", "fig:speeddecay": "8", "fig:contacthistory": "9",
++        "fig:states": "10", "tab:slow": "VI", "tab:inputs": "I", "tab:railreference": "II",
+@@ -32,2 +32,3 @@
+-        "eq:phasemap": "10", "eq:compression": "11", "eq:guiderate": "12",
+-        "eq:dynpower": "17",
++        "eq:railpeak": "8", "eq:railinteraction": "9", "eq:phasemap": "10", "eq:compression": "11", "eq:guiderate": "12",
++        "eq:dynenergy": "16", "eq:dynpower": "17",
++        "sec:vessel": "IV-E", "sec:later": "V-E", "sec:map": "V-F",
+@@ -35 +36,2 @@
+-        "fig:capacity": "1", "fig:reaction": "2", "fig:reversal": "3",
++        "fig:local": "4", "fig:limits": "5", "fig:shallow": "6",
++        "fig:energy": "7", "fig:screening": "8", "fig:capacity": "1", "fig:reaction": "2", "fig:reversal": "3",
+@@ -38,0 +41,2 @@
++        if key.startswith("sec:"):
++            number = r"\mbox  {" + number + "}"
+@@ -43 +47 @@
+-        assert len(ordered) == 12 and ordered[7] == "Archive"
++        assert len(ordered) == 13 and ordered[7] == "Archive" and ordered[-1] == "Kal20"
+@@ -69,0 +74 @@
++    assert "https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope" in urls
+@@ -74,0 +80 @@
++    assert all(s in joined for s in ("C25D10", "L03", "L05"))
+@@ -76 +82,3 @@
+-        assert all(s in joined for s in ("C25D10", "C25D25", "C25D50", "745", "666", "692", "646"))
++        assert pdf.metadata.title == ("Impact Mitigation and Performance Limits of Passively Supported "
++                                       "UAV Landing Platforms on Moving Vehicles")
++        assert all(s in joined for s in ("C25D10", "C25D25", "C25D50", "745", "666", "692", "646", "28.58", "31.48"))
+--- a/paper/thesis/check_evidence.py
++++ b/paper/thesis/check_evidence.py
+@@ -217,0 +218,3 @@
++
++from claims import verify
++verify()
+--- /dev/null
++++ b/paper/thesis/claims.py
+@@ -0,0 +1,827 @@
++"""Rebuild the numerical claim register and the values typeset in both documents."""
++import csv
++import gzip
++from io import StringIO
++from pathlib import Path
++from math import isfinite
++import re
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[1]
++DATA = ROOT / 'data'
++STUDY = ROOT / 'docs/research/landing_envelope'
++
++
++def rows(name):
++    with (gzip.open if name.endswith('.gz') else open)(ROOT / name, 'rt') as f:
++        yield from csv.DictReader(f)
++
++
++def unique(source, **key):
++    row, = (r for r in rows(source) if all(v == r[k] for k, v in key.items()))
++    return row
++
++
++class Ledger:
++    def __init__(self):
++        self.entries = []
++        self.names = set()
++        self.macros = []
++
++    def add(self, name, label, source, selector, metric, value, unit, count, digits, limit,
++            macro=None, experiment='H076'):
++        assert name not in self.names and (ROOT / source).is_file()
++        self.names.add(name)
++        number = float(value)
++        assert isfinite(number)
++        printed = f'{number:.{digits}f}'
++        if macro:
++            assert macro.isalpha()
++            self.macros.append(r'\newcommand{' + chr(92) + macro + '}{' + printed + '}')
++        self.entries.append(dict(claim_id=name, tex_label=label, experiment=experiment,
++                                 source_file=source, selector=selector, metric=metric,
++                                 unit=unit, denominator=count, rounding=f'{digits} dp',
++                                 limitation=limit, value=value, printed=printed,
++                                 tex_command=macro or ''))
++
++    def register(self, label, source, selector, count, limit, id_prefix, row, fields):
++        for key, unit, digits in fields:
++            self.add(id_prefix + '.' + key, label, source, selector, key,
++                     row[key], unit, count, digits, limit)
++
++    def output(self):
++        text = StringIO()
++        writer = csv.DictWriter(text, self.entries[0], lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(self.entries)
++        return text.getvalue(), '\n'.join(self.macros) + '\n'
++
++
++def legacy(c):
++    rail = 'data/rail_controls/factorial_pairs.csv'
++    reference = 'V100_C25D25_P000'
++    r = unique(rail, run=reference)
++    c.register('tab:railreference', rail, reference, 1, '16 s sampled reference at 0.25 ms',
++               'B01', r, [(k, 'N', 3) for k in ('A_N', 'D_N', 'B_N', 'C_N', 'G0_N', 'Gv_N', 'I_N')])
++    for point, key in [(r[k + '_run'], k) for k in 'ADBC']:
++        source = 'data/rail_controls/' + ('stationary' if key in 'AD' else 'moving') + '_runs.csv'
++        run = unique(source, run=point, step_s='0.00025')
++        fields = [('az_max_m_s2', 'm/s2', 2), ('gear_max_m', 'm', 5), ('peak_s', 's', 5)]
++        if key in 'CD':
++            fields.extend([('stroke_max_m', 'm', 5), ('stroke_peak_s', 's', 5)])
++        c.register('tab:railreference', source, point + ' 0.25 ms', 1,
++                   'Multiply m and s by 1000 for mm and ms', 'B01.' + key, run, fields)
++    trace = 'data/rail_controls/reference.csv'
++    x = unique(trace, kind='C', elapsed_s='0.01650000000000001')
++    c.add('B01.atPeak', 'sec:railpulse', trace, 'C at 0.0165 s', 'stroke_mm',
++          x['stroke_mm'], 'mm', 1, 2, 'Stroke at the sampled force peak')
++    pairs = list(rows(rail))
++    assert len(pairs) == 288
++    c.add('B05.rail', 'sec:railphase', rail, 'all', 'direction=lower',
++          sum(r['direction'] == 'lower' for r in pairs), 'pairs', len(pairs), 0,
++          'Eight arrival phases at each of 36 settings')
++    for fun in [min, max]:
++        c.add('B05.' + fun.__name__, 'eq:railinteraction', rail, 'all', fun.__name__ + ' I_N',
++              fun(float(r['I_N']) for r in pairs), 'N', len(pairs), 3, 'Positive means more relief')
++    source = 'data/rail_speed/pairs.csv'
++    for speed in (.5, 1, 1.5):
++        cases = [r for r in rows(source) if float(r['speed_m_s']) == speed]
++        assert len(cases) == 96
++        for key, unit in [('C_peak_N', 'N'), ('reduction_pct', '%'), ('C_leg_mm', 'mm'), ('max_mm', 'mm')]:
++            for fun in ([max] if unit == 'mm' else [min, max]):
++                c.add(f'H029.{speed}.{key}.{fun.__name__}', 'tab:railspeed', source, f'V={speed}',
++                      fun.__name__ + ' ' + key, fun(float(r[key]) for r in cases), unit, 96, 2,
++                      'Extrema can belong to different phases')
++        c.add(f'H029.{speed}.tension', 'tab:railspeed', source, f'V={speed}', 'negative reaction',
++              sum(float(r['min_R_N']) < 0 for r in cases), 'pairs', 96, 0, 'Bilateral motion')
++    source = 'data/ship_landing/summary.csv'
++    c.register('sec:vessel', source, 'family=S', 8, 'One zero-speed regular-wave example',
++               'B02', unique(source, family='S'), [('base_mm', 'mm', 2), ('speed_mm_s', 'mm/s', 2),
++                                                  ('low_reduction_pct', '%', 2), ('high_reduction_pct', '%', 2)])
++    source = 'data/rail_selection/mount_requirements.csv'
++    for mount in ('C20D10', 'C25D25', 'C20D25', 'C25D50', 'C20D50', 'C25D10'):
++        c.register('sec:screen', source, mount, 24, 'Individual extrema over three descent speeds',
++                   'E05.' + mount, unique(source, mount=mount), [('C_peak_N', 'N', 2),
++                   ('C_leg_mm', 'mm', 2), ('down_mm', 'mm', 2), ('min_R_N', 'N', 2), ('max_R_N', 'N', 2)])
++    source = 'data/rail_thrust/summary.csv'
++    for decay in ('15.6', '80'):
++        c.register('sec:railproperties', source, 'touch, ' + decay + ' ms', 8,
++                   'Thrust contributes to acceleration', 'H033.' + decay, unique(source, program='touch', ramp_ms=decay),
++                   [('max_C_peak_N', 'N', 2), ('max_C_az_max_m_s2', 'm/s2', 2)])
++    source = 'data/rail_sensitivity/stats/summary.csv'
++    both = [r for r in rows(source) if r['n'] == '1000' and r['stream'] in ('fixed', 'mixed')]
++    assert len(both) == 6
++    c.add('B05.complete', 'sec:railholdout', source, 'fixed and mixed at n=1000', 'complete',
++          sum(int(r['complete']) for r in both), 'pairs', 6000, 0, 'Three mounts per arrival')
++    source = 'data/rail_sensitivity/stats/orders.csv'
++    shared = [r for r in rows(source) if r['task'].startswith('mixed_') and r['complete'] == 'True']
++    c.add('B05.lowest', 'sec:railholdout', source, 'complete mixed', 'C20D10 first in force_order',
++          sum(r['force_order'].split()[0] == 'C20D10' for r in shared), 'arrivals', len(shared), 0,
++          'Complete three-way comparison')
++    source = 'data/screen_audit/table_vi.csv'
++    for row in rows(source):
++        c.register('tab:thrustchoice', source, row['decay_ms'], row['planned'],
++                   'Original mixed assignment, unaltered primary gates', 'B05.' + row['decay_ms'], row,
++                   [(key, 'arrivals', 0) for key in ('C20D10', 'C25D25', 'C20D50', 'tension_C20D10', 'relaxed_C20D10')])
++    source = 'data/screen_audit/counts.csv'
++    for row in rows(source):
++        key = row['model'] + '.' + row['analysis']
++        c.register('app:audit', source, key, 1000, 'Extra diagnostic outcomes are separate',
++                   'screen.' + key, row, [(mount, 'arrivals', 0) for mount in
++                   ('C25D25', 'C20D10', 'C20D50', 'relaxed_C20D10', 'relaxed_C25D25', 'lower', 'upper')])
++    source = 'data/guide_capacity/tables/ramps.csv'
++    for row in rows(source):
++        key = row['mount'] + '.' + row['ramp_ms']
++        c.register('tab:crossed', source, key, 1000, 'Same 1000 mixed arrivals at each ramp',
++                   'ramp.' + key, row, [(k, 'arrivals', 0) for k in ('complete', 'eligible', 'no_reaction_test')])
++    source = 'data/mount_heave/tables/pairs.csv'
++    for key, event in [('main_0626', 'B04'), ('target_0645', 'B03')]:
++        c.register('sec:map', source, key, 1, 'Prescribed pure heave, H039 grid', event,
++                   unique(source, pair=key), [('B_cycle_N', 'N', 2), ('C_cycle_N', 'N', 2),
++                   ('B_peak_N', 'N', 2), ('C_peak_N', 'N', 2), ('cycle_pct', '%', 2), ('whole_pct', '%', 2)])
++    source = 'data/touchdown_restart/runs.csv'
++    for key in ('91.5_B_B_3', '91.5_B_C10_3', '91.5_C10_C10_3'):
++        c.register('sec:restart', source, key, 1, 'Donor and recipient named separately',
++                   'restart.' + key, unique(source, run=key), [('base_deg', 'deg', 2), ('closing_m_s', 'm/s', 4),
++                   ('peak_N', 'N', 2)])
++    source = 'data/n4/states/tables/effects.csv'
++    for row in rows(source):
++        if row['phase_deg'] == '91.5':
++            c.register('sec:states', source, '91.5 ' + row['factor'], 24, 'Mixed states in symmetric heave',
++                       'N4.' + row['factor'], row, [('mean_N', 'N', 3)])
++    source = 'data/leg_reversal/summary.csv'
++    for row in rows(source):
++        if row['group'] in ('grid', 'holdout'):
++            c.register('app:legs', source, row['group'], row['pairs'], 'H073 local heave design',
++                       'legs.' + row['group'], row, [(k, 'pairs', 0) for k in
++                       ('higher', 'undecided', 'lower', 'positive_R_higher', 'TP', 'FN', 'TN')])
++
++
++def historical_controls(c):
++    from statistics import median
++
++    def spread(tag, label, src, selector, field, samples, unit, places, note):
++        values = [float(p[field]) for p in samples]
++        for op in (min, max):
++            c.add(tag + '.' + op.__name__, label, src, selector, op.__name__ + ' ' + field,
++                  op(values), unit, len(values), places, note)
++
++    src = 'data/rail_controls/factorial_pairs.csv'
++    ref = list(rows(src))
++    label = 'eq:railinteraction'
++    c.add('B01.relative', label, src, 'all', 'max abs(I_N/G0_N)*100',
++          max(abs(float(r['I_N'])/float(r['G0_N'])) for r in ref)*100, '%', len(ref), 2,
++          'Normalized by the reduction on the stationary base')
++    c.add('B01.unclear', label, src, 'all', 'within_step_scale',
++          sum(r['within_step_scale'] == 'True' for r in ref), 'pairs', len(ref), 0,
++          'Sensitivity of the interaction sign')
++    src = 'data/rail_pilot/replay.csv'
++    cases = []
++    for x in rows(src):
++        if x['step_s'] != '0.00025':
++            continue
++        row, = (r for r in ref if r['run'] == f"V100_C25D25_P{int(x['nominal_base_deg']):03d}")
++        cases.append(dict(rigid=abs(float(row['B_N'])-float(x['peak_N'])),
++                          passive=float(x['peak_N'])-float(row['C_N'])))
++    for k in ('rigid', 'passive'):
++        spread('B01.replay.' + k, 'sec:railpulse', src, 'dt=0.25 ms and matching factorial_pairs V100 C25D25',
++               k, cases, 'N', 3, 'Absolute offset from B or signed excess over C')
++    src = 'data/rail_controls/moving_runs.csv'
++    x = unique(src, run='V100_C25D25_P000', step_s='0.00025')
++    c.add('B01.flight', 'sec:railpulse', src, x['run']+' dt=0.25 ms', 'first_end_s * 1000',
++          1000*float(x['first_end_s']), 'ms', 1, 2, 'Elapsed time from physical touch')
++    src = 'data/rail_speed/pairs.csv'
++    phase = {(r['mount'], r['phase_deg'], float(r['speed_m_s'])): r for r in rows(src)}
++    pairs = [(row, phase[m, p, 1.5]) for (m, p, speed), row in phase.items() if speed == 1]
++    c.add('B01.trend', 'sec:railphase', src, 'V=1 to V=1.5', 'reduction_pct increases',
++          sum(float(b['reduction_pct']) > float(a['reduction_pct']) for a, b in pairs), 'pairs',
++          len(pairs), 0, 'Matched by mount and phase')
++    src = 'data/rail_speed/short_flight.csv'
++    x = unique(src, run='V150_C25D10_P270', step_s='0.000125')
++    c.add('B01.short', 'sec:railphase', src, x['run']+' dt=0.125 ms', '1000 shortest_open_s',
++          float(x['shortest_open_s'])*1000, 'ms', 1, 3, 'Brief flight missed at 0.5 ms')
++    src = 'data/rail_frequency/summary.csv'
++    label = 'sec:railfrequency'
++    for f in ('0.5', '2.5'):
++        x = unique(src, family='M', f_Hz=f)
++        c.add('rail.span.'+f, label, src, 'M at '+f+' Hz', 'max_reduction_pct - min_reduction_pct',
++              float(x['max_reduction_pct']) - float(x['min_reduction_pct']), 'pp', 8, 3, 'Fixed speed amplitude')
++    src = 'data/rail_frequency/pitch.csv'
++    for k in ('C_strike_span_us', 'delta_C_peak4_N', 'delta_C_leg4_interp_N'):
++        values = [abs(float(r[k])) for r in rows(src)]
++        c.add('rail.pitch.'+k, label, src, 'all', 'max abs '+k, max(values),
++              'us' if k.endswith('us') else 'N', len(values), 2 if k.endswith('us') else 3,
++              'Timing or interpolated peak, matched inputs')
++    src = 'data/rail_roll/runs.csv'
++    for k in ('A0000_F000', 'A0500_F065'):
++        name = 'C_P315_'+k+'_R000'
++        x = unique(src, run=name, step_s='0.000125')
++        c.add('rail.roll.'+k, label, src, name+' dt=0.125 ms', 'recontacts',
++              x['recontacts'], 'count', 1, 0, 'Prescribed roll or matched control')
++    src = 'data/rail_random/pairs.csv'
++    samples = [r for r in rows(src) if r['variant'] in ('slow', 'fast')]
++    assert len(samples) == 216 and all(r['status'] == 'complete' for r in samples)
++    spread('track', 'sec:screen', src, 'slow and fast', 'reduction_pct', samples, '%', 2,
++           'Shared profiles and stations')
++    src = 'data/rail_sensitivity/factors/matrix.csv'
++    label = 'sec:railproperties'
++    for level in ('2.82', '1250/1.88', '5000/1.88', '5000/2.82'):
++        samples = [r for r in rows(src) if r['level'] == level]
++        assert len(samples) == 18
++        for k, u in [('peak_N', 'N'), ('gear_mm', 'mm')]:
++            spread('factor.' + level + '.' + k, label, src, 'level=' + level, k, samples, u, 2,
++                   'Three mounts and six approaches')
++    src = 'data/rail_sensitivity/pad/summary.csv'
++    for path in ('fixed', 'retuned'):
++        key = dict(mount='C20D50', path=path, pad_kg='2.35')
++        c.register(label, src, str(key), 8, 'Separate extrema', 'pad.'+path, unique(src, **key),
++                   [('peak_N', 'N', 2), ('max_mm', 'mm', 2)])
++    src = 'data/rail_thrust/pairs.csv'
++    x = unique(src, program='touch', ramp_ms='80', base_deg='270')
++    c.add('thrust.az', label, src, x['C'], 'C_thrust_at_az_N', x['C_thrust_at_az_N'], 'N', 1, 2,
++          'Thrust at the acceleration peak')
++    src = 'data/rail_sensitivity/pairs.csv.gz'
++    by_task = {}
++    for r in rows(src):
++        if r['task'].startswith('mixed_') and r['status'] == 'complete':
++            by_task.setdefault(r['task'], {})[r['mount']] = float(r['C_peak_N'])
++    offsets = [r['C25D25']-r['C20D10'] for r in by_task.values() if len(r) == 3]
++    c.add('B05.median', 'sec:railholdout', src, 'mixed and all complete', 'median C25D25 - C20D10',
++          median(offsets), 'N', len(offsets), 2, 'Matched by arrival')
++    src = 'data/screen_audit/intervals.csv'
++    x = unique(src, metric='eligibility_pp', method='stratified', system='C25D25-C20D10')
++    c.register('sec:railholdout', src, 'eligibility_pp stratified', x['draws'],
++               'Arrival blocks within thrust groups', 'B05.interval', x, [(k, 'pp', 1) for k in ('value', 'lo', 'hi')])
++
++
++def low_speed(c, examples):
++    src = 'data/landing_envelope/pairs.csv.gz'
++    label = 'tab:slow'
++    loc = 'docs/research/landing_envelope/anchor_audit.csv'
++    anchors = {x['label']: x for x in rows(loc)}
++    fields = [
++        ('V', 'm/s', 2), ('ms', 'ms', 1), ('phase', 'deg', 1),
++        ('r_Q', 'N', 2), ('p_Q', 'N', 2), ('r_P', 'N', 2), ('p_P', 'N', 2),
++        ('G1', '%', 2), ('G', '%', 2), ('delta_N', 'N', 2),
++        ('p_peak_episode', 'index', 0), ('p_peak_cycle', 'index', 0),
++        ('p_load_margin_N', 'N', 2), ('p_leg_margin_mm', 'mm', 2),
++        ('down_margin_mm', 'mm', 2), ('up_margin_mm', 'mm', 2), ('p_R_min', 'N', 2)]
++    other = [('cycle_10', 'index', 0), ('cycle_50', 'index', 0), ('cycle_100', 'index', 0),
++             ('G1_50', '%', 2), ('p_returns', 'count', 0), ('p_az', 'm/s2', 2), ('r_az', 'm/s2', 2),
++             ('p_leg_N', 'N', 2), ('r_leg_N', 'N', 2), ('p_pitch_load_Nm', 'Nm', 4),
++             ('p_s_max_mm', 'mm', 2), ('r_P_s', 's', 5), ('p_P_s', 's', 5),
++             ('p_Q_s', 's', 5), ('r_Q_s', 's', 5), ('P_Lp', 'N', 2), ('P_Lr', 'N', 2)]
++    table = []
++    assert sorted(examples) == ['L01', 'L02', 'L03', 'L04', 'L05']
++    for name, row in sorted(examples.items()):
++        assert row['pair_id'] == anchors[name]['pair_id']
++        assert row['mount'] == 'C25D10' and row['status'] == 'complete'
++        for k in ('r_P', 'p_P', 'r_Q', 'p_Q', 'G1', 'G', 'delta_N'):
++            assert float(row[k]) == float(anchors[name][k])
++        cells = [name]
++        for k, unit, digits in fields+other:
++            if k == 'phase' and row[k] == '':
++                assert row['base'] == 'stationary'
++                cells.append('---')
++                continue
++            c.add(name+'.'+k, label if (k, unit, digits) in fields else 'sec:later', src,
++                  'pilot '+row['pair_id'], k, row[k], unit, 1, digits,
++                  'One deterministic pair from the diagnostic mount', experiment='pilot')
++            if (k, unit, digits) in fields:
++                cells.append(c.entries[-1]['printed'])
++        c.add(name+'.weight', 'sec:later', src, 'pilot '+row['pair_id'], 'p_P / (mass*9.81)',
++              float(row['p_P'])/(float(row['mass'])*9.81), '1', 1, 2, 'Reference mass',
++              experiment='pilot')
++        x = anchors[name]
++        c.add(name+'.fall', 'sec:later', loc, name, 'drop_mm', x['drop_mm'], 'mm', 1, 3,
++              'Average positive compression after the first crest', experiment='pilot')
++        table.append(cells)
++    focus = examples['L03']
++    identity = 'pilot '+focus['pair_id']
++    for key in ('r_P_s', 'p_Q_s', 'p_P_s'):
++        c.add('L03.'+key+'.ms', 'sec:later', src, identity, key+' * 1000',
++              1000*float(focus[key]), 'ms', 1, 2, 'From first touch on the corresponding support',
++              experiment='pilot')
++    c.add('L03.initial_saving', 'sec:later', src, identity, 'r_Q - p_Q',
++          float(focus['r_Q'])-float(focus['p_Q']), 'N', 1, 2, 'First-cycle maxima',
++          experiment='pilot')
++    src = TABLES+'energy.csv'
++    trough = unique(src, label='L03', side='p', segment='Q_to_trough')
++    assert trough['attempt_id'] == focus['p_id']
++    c.add('L03.trough.ms', 'sec:later', src, focus['p_id']+' Q_to_trough', 'end_s * 1000',
++          1000*float(trough['end_s']), 'ms', 1, 2, 'Minimum in compression, distinct from force',
++          experiment='controls')
++    src = 'data/landing_envelope/traces/L03_p.csv.gz'
++    last = None
++    for node in rows(src):
++        if float(node['F_N']) > float(focus['r_P']):
++            break
++        last = node
++    else:
++        raise AssertionError('No sample above rigid maximum')
++    assert last and float(trough['end_s']) < float(last['t_s']) < float(node['t_s']) < float(focus['p_P_s'])
++    for title, endpoint in (('left', last), ('right', node)):
++        c.add('L03.crossing.'+title, 'sec:later', src, 'L03.r_P sampled crossing '+title,
++              't_s * 1000', 1000*float(endpoint['t_s']), 'ms', 1, 3,
++              'Adjacent force samples bracket the crossing of the rigid maximum',
++              experiment='controls')
++    c.macros.append(r'\newcommand{\SlowCases}{%')
++    for row in table:
++        row[2] = f'{float(row[2]):g}'
++        row = ['$'+cell+'$' if cell[:1] == '-' and cell != '---' else cell for cell in row]
++        view = [*row[:8], *row[8:11], '/'.join(row[11:13]), *row[13:]]
++        c.macros.append('  '+' & '.join(view) + r' \\')
++    c.macros.append('}')
++
++
++def historical_heave(c):
++    src = 'data/ship_landing/pairs.csv'
++    rows_by_phase = {(r['family'], r['phase_deg']): r for r in rows(src)}
++    controls = [(x, rows_by_phase['H', phase]) for (f, phase), x in rows_by_phase.items() if f == 'S']
++    c.add('vessel.removal', 'sec:vessel', src, 'S vs H', 'max abs C_peak_N change',
++          max(abs(float(a['C_peak_N'])-float(b['C_peak_N'])) for a, b in controls), 'N', 8, 2,
++          'Matched by nominal phase')
++    c.add('vessel.returns', 'sec:vessel', src, 'S vs H', 'different C_returns',
++          sum(a['C_returns'] != b['C_returns'] for a, b in controls), 'phases', 8, 0,
++          'Matched by nominal phase')
++    src = 'data/ship_landing/rebound.csv'
++    gap = min((x for x in rows(src) if x['run'] == 'H_C_270'), key=lambda x: float(x['step_s']))
++    c.add('vessel.gap', 'sec:vessel', src, 'H_C_270 finest', 'max_min_gap_m * 1e6',
++          float(gap['max_min_gap_m'])*1e6, 'um', 1, 2, 'Near the specified rebound')
++    src = 'data/n4/map/phases.csv'
++    for group in ('regular', 'extra'):
++        selected = [x for x in rows(src) if x['sample'] == group]
++        for flag in ('lower', 'higher', 'stopped'):
++            c.add('heave.'+group+'.'+flag, 'sec:map', src, group, flag,
++                  sum(x['ranking'] == flag for x in selected), 'pairs', len(selected), 0,
++                  'Legacy rail and prescribed heave design')
++    c.register('sec:map', src, 'target_0645', 1, 'Independent extrema', 'heave.extrema',
++               unique(src, pair='target_0645'), [('max_mm', 'mm', 2), ('min_R_N', 'N', 2)])
++    src = 'data/mount_heave/tables/pairs.csv'
++    sweep = [r for r in rows(src) if r['stage'] == 'phase']
++    for flag, count in [('raw', sum(float(r['whole_pct']) < 0 for r in sweep)),
++                        ('higher', sum(r['whole_label'] == 'higher' for r in sweep))]:
++        c.add('heave.sweep.'+flag, 'sec:map', src, 'phase', flag, count, 'pairs', len(sweep), 0,
++              'Raw sign versus original two-grid criterion')
++    worst = min(sweep, key=lambda r: float(r['whole_pct']))
++    c.register('sec:map', src, 'min whole_pct in phase', len(sweep), 'Sampled minimum', 'heave.minimum',
++               worst, [('whole_pct', '%', 2), ('phase_deg', 'deg', 2)])
++    src = 'data/touchdown_restart/runs.csv'
++    x = {r['run']: r for r in rows(src)}
++    for run in ('90_C10_C10_3', '90_B_B_3', '91.5_C10_C10_3'):
++        c.register('sec:map', src, run, 1, 'Nominal and physical phases differ',
++                   'heave.phase.'+run, x[run], [('base_deg', 'deg', 2), ('closing_m_s', 'm/s', 4)])
++    for term, end, start in [('guide', 'B_C10', 'B_B'), ('state', 'C10_C10', 'B_C10'),
++                             ('both', 'C10_C10', 'B_B')]:
++        selector = ['91.5_'+v+'_3' for v in (end, start)]
++        c.add('heave.restart.'+term, 'sec:restart', src, ' minus '.join(selector), 'peak_N difference',
++              float(x[selector[0]]['peak_N'])-float(x[selector[1]]['peak_N']), 'N', 1, 2,
++              'Only the specified touchdown states')
++    src = 'data/heave_limits/tables/pairs.csv'
++    for pid in ('S10_P91.5', 'S14_P91.5', 'S16_P91.5', 'S14_P90', 'S16_P90', 'S15_P90.75', 'S15_P91.5'):
++        r = unique(src, pair=pid)
++        c.register('sec:transfer', src, pid, 1, 'Historical paired heave run', 'heave.'+pid, r,
++                   [('pct', '%', 5 if pid == 'S15_P91.5' else 2),
++                    ('B_peak_N', 'N', 2), ('C_peak_N', 'N', 2), ('C_cycle_N', 'N', 2)])
++    r = unique(src, pair='S10_P91.5')
++    for key in ('B_peak_s', 'B_release_s', 'C_peak_s', 'C_release_s'):
++        c.add('heave.time.'+key, 'sec:map', src, 'S10_P91.5', key+' * 1000', 1000*float(r[key]),
++              'ms', 1, 2, 'Elapsed from each physical touchdown')
++    grid = [r for r in rows(src) if r['stage'] == 'regular']
++    for k in ('lower', 'higher', 'undecided'):
++        c.add('heave.grid.'+k, 'sec:transfer', src, 'regular', 'label='+k,
++              sum(r['label'] == k for r in grid), 'pairs', len(grid), 0, 'Legacy classifications')
++    src = 'data/leg_reversal/pairs.csv'
++    for x in rows(src):
++        if x['group'] in ('reference', 'fixed_product'):
++            c.add('legs.'+x['pair'], 'app:legs', src, x['pair'], 'peak_pct', x['peak_pct'],
++                  '%', 1, 2, x['group'] + ' heave stiffness control')
++
++
++STUDY_ROOT = 'data/landing_envelope/'
++TABLES = STUDY_ROOT+'tables/'
++
++
++def envelope(c):
++    from collections import Counter
++
++    src = STUDY_ROOT+'pairs.csv.gz'
++    examples = {}
++    tally = {}
++    extrema = {}
++    failed = []
++    regular = Counter()
++    reversal_speeds = set()
++    reversal_mounts = set()
++    strips = {}
++    recheck = TABLES+'transient.csv.gz'
++    transient = {}
++    maxima = {}
++    for x in rows(recheck):
++        assert x['attempt_id'] not in transient
++        assert float(x['test_dt_s']) <= min(.00003125, float(x['dt_s'])/2)
++        for k in ('cycle', 'episode', 'events', 'troughs'):
++            assert x[k] == x['test_'+k]
++        for k in ('Q_N', 'P_N'):
++            assert abs(float(x[k])-float(x['test_'+k])) == float(x['abs_'+k])
++        for k in ('test_dt_s', 'test_end_s', 'abs_Q_N', 'abs_P_N', 'max_event_s', 'max_trough_s'):
++            maxima[k] = max(maxima.get(k, 0.), float(x[k]))
++        transient[x['attempt_id']] = (float(x['Q_N']), float(x['P_N']),
++                                      float(x['test_Q_N']), float(x['test_P_N']))
++    assert len(transient) == 53040
++    for k, v in sorted(maxima.items()):
++        c.add('transient.'+k, 'app:envelope', recheck, 'regular and probe', 'max '+k, v,
++              's' if k.endswith('_s') else 'N', len(transient), 10,
++              'Refined transient only. Retain original whole-window gates', experiment='transient')
++    linked = set()
++    for row in rows(src):
++        study = row['study']
++        if study == 'pilot' and row['label'].startswith('L'):
++            examples[row['label']] = row
++        if study in ('first', 'four', 'controls', 'common'):
++            continue
++        good = row['status'] == 'complete'
++        if study in ('regular', 'probe'):
++            linked.update([row['r_id'], row['p_id']])
++            if good:
++                r, p = transient[row['r_id']], transient[row['p_id']]
++                assert (r[:2], p[:2]) == ((float(row['r_Q']), float(row['r_P'])),
++                                          (float(row['p_Q']), float(row['p_P'])))
++                for i, k in [(2, 'G1'), (3, 'G')]:
++                    g = 100*(1-p[i]/r[i])
++                    assert (g > 0) == (float(row[k]) > 0)
++                    assert (g > .5) == (row[k+'_class'] == 'reduction')
++                    assert (g < -.5) == (row[k+'_class'] == 'amplification')
++        if study == 'regular' and not good:
++            failed.append(row)
++        groups = [(study, 'all', 'all'), (study, row['base'], 'all')]
++        if study == 'regular' and row['mount'] == 'C25D10':
++            groups.append((study, row['base'], 'C25D10'))
++        for group in groups:
++            a = tally.setdefault(group, Counter())
++            a['planned'] += 1
++            a[row['status']] += 1
++            if not good:
++                continue
++            for k in ('G1', 'G'):
++                a[k+'_'+row[k+'_class']] += 1
++            rev = row['comparison'] == 'first_to_full_reversal'
++            a['both_known'] += 'unresolved' not in (row['G1_class'], row['G_class'])
++            a['reversal'] += rev
++            a['reversal_episode_one'] += rev and int(row['p_peak_episode']) == 1
++            a['reversal_both_pass'] += rev and row['r_ok'] == row['eligible'] == 'True'
++            a['reversal_eligible'] += rev and row['eligible'] == 'True'
++            for k in ('eligible', 'relaxed', 'p_ok', 'r_ok'):
++                a[k] += row[k] == 'True'
++            a['new_load_fail'] += float(row['r_load_margin_N']) >= 0 > float(row['p_load_margin_N'])
++            a['new_leg_fail'] += float(row['r_leg_margin_mm']) >= 0 > float(row['p_leg_margin_mm'])
++        if study == 'regular' and good:
++            regular[row['comparison']] += 1
++            if row['base'] != 'stationary':
++                index = (row['base'], float(row['V']), float(row['ms']), row['mount'])
++                strips.setdefault(index, Counter())[row['G_class']] += 1
++            if row['G_class'] == 'amplification':
++                regular['pass_amplification'] += row['eligible'] == 'True'
++                regular['above_0.2'] += float(row['V']) > .2
++                for h in ('10', '50', '100'):
++                    regular['recount_'+h] += float(row['G1_'+h]) > .5
++            if rev:
++                if row['peak_origin'] == 'later_same_episode':
++                    assert int(row['p_peak_cycle']) == 3
++                regular[row['peak_origin']] += 1
++                regular['cycle_sensitive'] += row['cycle_sensitive'] == 'True'
++                reversal_speeds.add(float(row['V']))
++                reversal_mounts.add(row['mount'])
++            for flag in ('all', 'reversal'):
++                if flag == 'reversal' and not rev:
++                    continue
++                for measure, sign in (('G', 1), ('delta_N', -1)):
++                    key = row['base'], flag, measure
++                    candidate = sign*float(row[measure]), row['pair_id']
++                    if key not in extrema or candidate < extrema[key][0]:
++                        extrema[key] = candidate, row
++    assert linked == set(transient)
++    low_speed(c, examples)
++    for base in ('rail_pitch', 'vessel_pitch'):
++        complete = [s for k, s in strips.items() if k[0] == base and sum(s.values()) == 24]
++        c.add('phase.'+base, 'sec:envelope', src, 'regular '+base+' by V ms mount',
++              'both reduction and amplification', sum(bool(s['reduction'] and s['amplification']) for s in complete),
++              'groups', len(complete), 0, '24 complete phases required', experiment='regular')
++        for flag in ('reduction', 'amplification', 'within_band'):
++            k = (base, .05, 100., 'C25D10')
++            c.add('phase.'+base+'.'+flag, 'sec:envelope', src, 'regular '+str(k), flag, strips[k][flag],
++                  'pairs', 24, 0, 'One fixed speed, decay and mount', experiment='regular')
++    full = tally['regular', 'all', 'all']
++    for k in ('first_to_full_reversal', 'amplification_to_amplification',
++              'within_band_to_amplification', 'amplification_to_reduction',
++              'pass_amplification', 'above_0.2', 'recount_10', 'recount_50', 'recount_100',
++              'second_same_episode', 'later_same_episode', 'after_full_separation', 'cycle_sensitive'):
++        size = (full['reversal'] if k in ('second_same_episode', 'later_same_episode',
++                                         'after_full_separation', 'cycle_sensitive') else full['complete'])
++        c.add('regular.detail.'+k, 'sec:later', src, 'regular complete', k, regular[k], 'pairs', size, 0,
++              'Merged falls are fine-grid diagnostics only. Speed cutoff in m/s', experiment='regular')
++    c.add('regular.mounts', 'sec:envelope', src, 'regular reversals', 'distinct mounts',
++          len(reversal_mounts), 'mounts', 12, 0, 'Count each design once', experiment='regular')
++    c.add('regular.fastest', 'sec:envelope', src, 'regular reversals', 'max V',
++          max(reversal_speeds), 'm/s', full['reversal'], 2, 'Sampled upper endpoint', experiment='regular')
++    assert len(failed) < 47040
++    for i, row in enumerate(failed):
++        for k, unit in [('V', 'm/s'), ('ms', 'ms'), ('phase', 'deg')]:
++            if row[k]:
++                c.add(f'Excluded.{i}.'+k, 'app:envelope', src, row['pair_id'], k, row[k],
++                      unit, 1, 2, row['reason'], experiment='regular')
++    summary = TABLES+'verified.csv'
++    archived = {(r['study'], r['base'], r['mount']): r for r in rows(summary)}
++    for group, nums in sorted(tally.items()):
++        study, base, mount = group
++        for k, v in nums.items():
++            assert int(archived[group][k]) == v, (group, k, v, archived[group][k])
++        if study not in ('regular', 'probe', 'local', 'holdout', 'interior', 'pilot', 'anchors', 'midpoint', 'heave_slice'):
++            continue
++        if base != 'all' and study not in ('regular', 'interior', 'local'):
++            continue
++        columns = ['planned', 'complete', 'both_known', 'reversal', 'reversal_episode_one',
++                   'reversal_no_release', 'reversal_neither_released', 'reversal_eligible',
++                   'reversal_both_pass', 'G_reduction', 'G_amplification', 'G_within_band', 'eligible']
++        if study == 'regular' and mount == 'all':
++            columns += ['p_ok', 'r_ok', 'G1_amplification', 'G1_within_band', 'relaxed',
++                        'new_load_fail', 'new_leg_fail', 'primary_15', 'primary_20', 'primary_30']
++        for k in columns:
++            total = nums['complete']
++            if k in ('planned', 'complete', 'both_known'):
++                total = nums['planned']
++            elif k == 'reversal':
++                total = nums['both_known']
++            elif k.startswith('reversal_'):
++                total = nums['reversal']
++            c.add('.'.join(group)+'.'+k, 'sec:envelope' if study == 'regular' else 'app:envelope',
++                  summary, ' '.join(group), k, archived[group][k], 'pairs', total, 0,
++                  'Separate study membership, no event probabilities', experiment=study)
++    for (base, subset, measure), (_, row) in sorted(extrema.items()):
++        desc = f'{base} {subset} ' + ('min G' if measure == 'G' else 'max delta_N')
++        for k, unit, digits in [('G', '%', 2), ('G1', '%', 2), ('delta_N', 'N', 2), ('r_P', 'N', 2),
++                                ('p_P', 'N', 2), ('V', 'm/s', 3), ('ms', 'ms', 1), ('phase', 'deg', 1)]:
++            if row[k]:
++                c.add('extreme.'+'.'.join([base, subset, measure, k]), 'app:envelope', src,
++                      desc+' '+row['pair_id'], k, row[k], unit,
++                      tally['regular', base, 'all']['complete' if subset == 'all' else 'reversal'],
++                      digits, 'Observed extreme in complete regular cases. ID breaks ties', experiment='regular')
++    for row in rows(TABLES+'max_drift.csv'):
++        study = row['study']
++        if study in ('regular', 'probe', 'pilot', 'local', 'holdout'):
++            for k in ('Q_rel', 'P1_rel', 'P_rel', 'energy_rel', 's_max_mm', 'leg_mm'):
++                c.add('drift.'+study+'.'+k, 'app:envelope', TABLES+'max_drift.csv', study, k,
++                      row[k], '1' if k.endswith('_rel') else 'mm', tally[study, 'all', 'all']['complete'],
++                      10, 'Accepted adjacent grids only', experiment=study)
++
++
++def choices(c):
++    src = TABLES+'selection.csv'
++    all_cases = list(rows(src))
++    for rule in ('eligible', 'relaxed'):
++        planned = [r for r in all_cases if r['study'] == 'regular' and r['rule'] == rule]
++        assert len(planned) == 3920
++        for key in ('empty', 'same', 'changed', 'insufficient'):
++            c.add('select.'+rule+'.'+key, 'sec:implications', src, 'regular '+rule, 'selection_change='+key,
++                  sum(r['selection_change'] == key for r in planned), 'arrivals', 3920, 0,
++                  'A mount selected separately at each arrival is a diagnostic', experiment='regular')
++        for key in ('Q_to_P_change', 'eligible_Q_to_P_change'):
++            good = [r for r in planned if r[key]]
++            c.add('select.'+rule+'.'+key, 'sec:implications', src, 'regular '+rule, key,
++                  sum(r[key] == 'True' for r in good), 'arrivals', len(good), 0,
++                  'Twelve complete comparisons required. Qualified subset must be nonempty where applicable',
++                  experiment='regular')
++    src = TABLES+'withheld.csv'
++    cases = list(rows(src))
++    assert len(cases) == 198
++    for key in ('match', 'match_full', 'match_screen', 'reused'):
++        confirmed = [r for r in cases if r[key]]
++        c.add('withheld.'+key, 'app:envelope', src, 'all comparable', key,
++              sum(r[key] == 'True' for r in confirmed), 'pairs', len(confirmed), 0,
++              'Nearest regular speed, decay time and circular phase', experiment='holdout')
++    src = TABLES+'midpoints.csv'
++    c.add('midpoint.total', 'app:envelope', src, 'all axes', 'sum count',
++          sum(int(r['count']) for r in rows(src)), 'pairs', 'triggered edges', 0,
++          'Targeted refinements have a separate denominator', experiment='midpoint')
++    src = TABLES+'brackets.csv'
++    brackets = list(rows(src))
++    for row in brackets:
++        focus = (row['base'] == 'rail_pitch' and row['mount'] == 'C25D10'
++                 and row['phase'] == '91.5' and 'G_class' in row['trigger'])
++        if not focus and row['met'] == 'True':
++            continue
++        if row['axis'] not in ('V', 'ms'):
++            continue
++        if focus and not ((row['axis'] == 'V' and float(row['ms']) == 80)
++                          or (row['axis'] == 'ms' and float(row['V']) == .05)):
++            continue
++        for k in ('lower', 'upper', 'width', 'left_G', 'right_G'):
++            unit = '%' if k.endswith('_G') else 'm/s' if row['axis'] == 'V' else 'ms'
++            c.add('interval.'+row['left']+'.'+row['right']+'.'+k, 'sec:envelope', src,
++                  row['left']+' to '+row['right'], k, row[k], unit, 2, 7 if unit=='m/s' else 3,
++                  'Sample endpoints, never an interpolated boundary', experiment='refinement')
++    c.add('bracket.total', 'app:envelope', src, 'complete endpoints', 'met',
++          sum(r['met'] == 'True' for r in brackets), 'intervals', len(brackets), 0,
++          'Sample intervals give no continuity guarantee', experiment='refinement')
++
++
++def interventions(c):
++    src = TABLES+'mechanism.csv'
++    for row in rows(src):
++        tag = row['label']
++        if tag not in ('L01', 'L02', 'L03', 'L04', 'L05', 'B03'):
++            continue
++        for key, value in row.items():
++            if key.endswith('_N') and value:
++                c.add(tag+'.control.'+key, 'fig:energy', src, tag+' '+row['pair_id'], key, value, 'N', 1, 3,
++                      'Ordered model contrasts. I_N is the negative of the reduction contrast',
++                      experiment='controls')
++    src = TABLES+'controls.csv'
++    for row in rows(src):
++        if row['label'] not in ('L03', 'L05') or row['status'] != 'complete':
++            continue
++        for k, unit in [('r_Q', 'N'), ('p_Q', 'N'), ('r_P', 'N'), ('p_P', 'N'),
++                        ('G', '%'), ('G1', '%'), ('delta_N', 'N')]:
++            if row[k]:
++                c.add('.'.join([row['label'], row['arm'], k]), 'app:envelope', src,
++                      row['label']+' '+row['arm']+' '+row['pair_id'], k, row[k], unit, 1, 2,
++                      'Matched model intervention, no hardware calibration', experiment='controls')
++    src = TABLES+'energy.csv'
++    for row in rows(src):
++        if row['label'] not in ('L03', 'L05', 'L03_cosine', 'L05_cosine') or row['side'] != 'p':
++            continue
++        if row['segment'] not in ('Q_to_trough', 'trough_to_P', 'touch_to_P'):
++            continue
++        for k, value in row.items():
++            if k.endswith('_J') and k != 'residual_J':
++                c.add('.'.join([row['label'], row['segment'], k]), 'fig:energy', src,
++                      row['attempt_id']+' '+row['segment'], k+' * 1000', float(value)*1000, 'mJ', 1, 3,
++                      'Mechanical energy in the moving guide coordinates. Losses are positive here',
++                      experiment='controls')
++    src = TABLES+'windows.csv'
++    windows = list(rows(src))
++    complete = [r for r in windows if r['status'] == 'complete']
++    c.add('windows.complete', 'app:envelope', src, 'all', 'status=complete', len(complete),
++          'pairs', len(windows), 0, 'Extended histories of selected cases', experiment='common')
++    c.add('windows.changed', 'app:envelope', src, 'all comparable', 'changed',
++          sum(r['changed'] == 'True' for r in complete), 'pairs', len(complete), 0,
++          'Comparison code changes on extending the window', experiment='common')
++
++
++
++def inputs(c):
++    import json
++    from math import pi, sqrt
++    src = 'config/rail_pilot/benchmark.json'
++    cfg = json.loads((ROOT/src).read_text())
++    a = cfg['aircraft']
++    m, g, k = a['mass_kg'], a['gravity_m_s2'], a['k_per_foot_N_m']
++    for section, keys, detail in [
++        ('aircraft', [('mass_kg', 'kg', 2), ('Ix_kg_m2', 'kg m2', 4), ('Iy_kg_m2', 'kg m2', 4),
++                      ('a_m', 'm', 4), ('bf_m', 'm', 4), ('h_m', 'm', 4)],
++         'Reference X500 v2. See Gar24 Tables 1 and 3'),
++        ('aircraft', [('gravity_m_s2', 'm/s2', 2), ('k_per_foot_N_m', 'N/m', 0),
++                      ('alpha_s_m', 's/m', 7), ('gear_limit_m', 'm', 3)],
++         'Acceleration convention and trial leg assumptions'),
++        ('trial_mount', [('aircraft_to_pad_mass', '1', 2), ('unloaded_Hz', 'Hz', 2),
++                         ('zeta', '1', 2), ('extension_m', 'm', 3), ('compression_m', 'm', 3)],
++         'Bilateral mount assumptions'),
++        ('rail', [('speed_m_s', 'm/s', 0), ('wavelength_m', 'm', 0), ('track_peak_m', 'm', 3)],
++         'Synthetic approach to the rail vibration problem')]:
++        c.register('tab:inputs' if section != 'rail' else 'sec:railreference', src, section, 1, detail,
++                   'reference.'+section, cfg[section], keys)
++    pad = cfg['trial_mount']
++    c.add('pad.mass', 'tab:inputs', src, 'aircraft and trial_mount', 'mass divided by mass ratio',
++          m/pad['aircraft_to_pad_mass'], 'kg', 1, 2, 'Vertical moving mass only')
++    c.add('pad.preload', 'sec:physical', src, 'trial_mount', '1000 g / omega_p^2',
++          1000*g/(2*pi*pad['unloaded_Hz'])**2, 'mm', 1, 2, 'Static equilibrium under own weight')
++    depth = (m*g+sqrt((m*g)**2+4*k*m*cfg['cases']['descent_m_s']**2))/(4*k)
++    for name, n, u, places in [('compression', depth*1000, 'mm', 3), ('load', 4*k*depth, 'N', 2)]:
++        c.add('analytic.'+name, 'sec:gates', src, 'aircraft and descent_m_s', 'energy solution',
++              n, u, 1, places, 'Undamped level drop at rest, immediate cutoff')
++    src = 'data/rail_frequency/inputs.csv'
++    c.register('sec:railreference', src, 'R 1.25 Hz', 1, 'Response at the mounting point', 'input.rail',
++               unique(src, family='R', f_Hz='1.25'),
++               [('base_mm', 'mm', 3), ('pitch_mrad', 'mrad', 3), ('base_speed_mm_s', 'mm/s', 2)])
++    src = 'config/ship_landing/regular.json'
++    cfg = json.loads((ROOT/src).read_text())
++    c.add('vessel.pitch', 'sec:vessel', src, 'MSS regular', '1000 pitch_rad_per_m incident_amplitude_m',
++          1000*cfg['pitch_rad_per_m']*cfg['incident_amplitude_m'], 'mrad', 1, 2, 'Linear rigid-body response')
++    for kind in ('moving', 'stationary'):
++        src = 'data/rail_controls/'+kind+'_runs.csv'
++        samples = list(rows(src))
++        c.add('repeat.'+kind, 'sec:railreference', src, 'all', 'early_repeat=False',
++              sum(r['early_repeat'] == 'False' for r in samples), 'runs', len(samples), 0,
++              '8 s diagnostic only, count grid refinements separately')
++    for tag, table in [('states', 'n4/states/tables/checks'), ('restart', 'touchdown_restart/tables/refinement')]:
++        src = 'data/'+table+'.csv'
++        samples = list(rows(src))
++        c.add('heave.drift.'+tag, 'sec:gates', src, 'all', 'max load_relative * 100',
++              100*max(float(r['load_relative']) for r in samples), '%', len(samples), 7,
++              'Prescribed pure heave, 125 to 62.5 us')
++    src = 'docs/research/landing_envelope/applicability.csv'
++    for code, unit, precision in [('Kal20-speed', 'm/s', 2), ('Kal20-trigger', 'Hz', 0)]:
++        source = unique(src, source_id=code)
++        c.add('context.'+code, 'sec:implications', src, code+' '+source['locator'], source['quantity'],
++              source['reported_or_assumed_value'].split()[0], unit, 1, precision,
++              'Separate tests on a different aircraft, no matched contact and thrust data',
++              experiment='literature')
++    src = 'config/landing_envelope/design.json'
++    cfg = json.loads((ROOT/src).read_text())
++    for key, values, unit, digits in [('speed_m_s', cfg['speed_m_s'], 'm/s', 3),
++                                      ('decay_ms', cfg['decay_ms'], 'ms', 1)]:
++        for i, n in enumerate(values):
++            c.add('input.'+key+'.'+str(i), 'sec:envelope', src, key, str(i), n,
++                  unit, len(values), digits, 'Prescribed grid', experiment='regular')
++    for key, n in cfg['illustrative_limits'].items():
++        c.add('limit.'+key, 'sec:screen', src, 'illustrative_limits', key, n,
++              key.split('_')[-1], 1, 0, 'Illustrative threshold only', experiment='regular')
++
++
++
++def bind_counts(c):
++    # The prose and the trace register consume the same validated counts.
++    keys = {
++        'GridPlanned': 'regular.all.all.planned',
++        'GridComplete': 'regular.all.all.complete',
++        'GridReduced': 'regular.all.all.G_reduction',
++        'GridHigher': 'regular.all.all.G_amplification',
++        'GridBand': 'regular.all.all.G_within_band',
++        'GridReversals': 'regular.all.all.reversal',
++        'GridPass': 'regular.all.all.eligible',
++        'GridRelaxed': 'regular.all.all.relaxed',
++        'GridSecond': 'regular.detail.second_same_episode',
++        'GridThird': 'regular.detail.later_same_episode',
++        'GridReturn': 'regular.detail.after_full_separation',
++        'GridNeither': 'regular.all.all.reversal_neither_released',
++        'AlreadyHigher': 'regular.detail.amplification_to_amplification',
++        'FromBand': 'regular.detail.within_band_to_amplification',
++        'StaticReversals': 'regular.stationary.all.reversal',
++        'TrainReversals': 'regular.rail_pitch.all.reversal',
++        'ShipReversals': 'regular.vessel_pitch.all.reversal',
++        'ProbeReversals': 'probe.all.all.reversal',
++        'SensitiveCases': 'regular.detail.cycle_sensitive',
++        'MergeTen': 'regular.detail.recount_10',
++        'MergeFifty': 'regular.detail.recount_50',
++        'MergeHundred': 'regular.detail.recount_100',
++        'PeakSwitch': 'select.eligible.Q_to_P_change',
++        'ChoiceSwitch': 'select.eligible.changed',
++        'RelaxedSwitch': 'select.relaxed.changed',
++    }
++    index = {row['claim_id']: row for row in c.entries}
++    for name, key in {
++        'SlowRigid': 'L03.r_P', 'SlowPeak': 'L03.p_P', 'SlowFirst': 'L03.p_Q',
++        'SlowSaving': 'L03.initial_saving', 'SlowRise': 'L03.P_Lp', 'SlowGain': 'L03.G1',
++        'RigidAt': 'L03.r_P_s.ms', 'PassiveAt': 'L03.p_P_s.ms', 'FirstAt': 'L03.p_Q_s.ms',
++        'TroughAt': 'L03.trough.ms', 'CrossFrom': 'L03.crossing.left', 'CrossBy': 'L03.crossing.right',
++        'SlowDelta': 'L03.delta_N', 'SlowWeight': 'L03.weight', 'SlowAccel': 'L03.p_az',
++        'SlowLeg': 'L03.p_leg_N', 'SlowStroke': 'L03.p_s_max_mm', 'SlowMoment': 'L03.p_pitch_load_Nm',
++        'StillFall': 'L05.fall', 'StillRaw': 'L05.G1', 'StillMerged': 'L05.G1_50',
++        'MatchedDamping': 'L03.switch50.p_P',
++    }.items():
++        row = index[key]
++        row['tex_command'] = name
++        c.macros.append(r'\newcommand{' + chr(92) + name + '}{' + row['printed'] + '}')
++    for name, key in keys.items():
++        row = index[key]
++        row['tex_command'] = name
++        number = format(int(row['printed']), ',').replace(',', '{,}')
++        c.macros.append(r'\newcommand{' + chr(92) + name + r'}{\ensuremath{' + number + '}}')
++
++
++def generate():
++    c = Ledger()
++    inputs(c)
++    legacy(c)
++    historical_controls(c)
++    historical_heave(c)
++    envelope(c)
++    choices(c)
++    interventions(c)
++    bind_counts(c)
++    return c
++
++
++def verify():
++    c = generate()
++    csv_text, latex = c.output()
++    assert (STUDY/'claims.csv').read_text() == csv_text
++    assert (HERE/'findings.tex').read_text() == latex
++    tex = '\n'.join(p.read_text() for p in sorted(HERE.glob('*.tex')))
++    for row in c.entries:
++        label = row['tex_label']
++        if label.startswith('fig:'):
++            assert '}{'+label[4:]+'}}' in tex or r'\label{'+label+'}' in tex, label
++        else:
++            assert r'\label{'+label+'}' in tex, label
++        if row['tex_command']:
++            token = chr(92)+row['tex_command']
++            assert tex.count(token) > 1, row['tex_command']
++    assert r'\input{findings}' in tex and tex.count(r'\SlowCases') == 2
++    print('Rebuilt', len(c.entries), 'claim values and the slow-approach table')
++
++
++if __name__ == '__main__':
++    if not __debug__:
++        raise RuntimeError('Run with assertions enabled.')
++    verify()
+--- a/paper/thesis/conclusions.tex
++++ b/paper/thesis/conclusions.tex
+@@ -3,6 +3,6 @@
+-In the harmonic rail benchmark, most of the reduction in peak
+-gear force came from the pad yielding under the foot loads. At
+-$1\unit{m/s}$ descent and zero nominal phase, the reduction was
+-$31.29\unit{N}$ on the moving base and $31.33\unit{N}$ on the
+-stationary base. At peak force the pad had used less than a
+-tenth of its eventual stroke. Travel peaked after all four feet lifted.
++The reference rail landing gave almost the same relief as
++a stationary landing. Prescribing the unloaded pad trajectory
++through impact removed most of that relief. In this case the
++pad protected the aircraft chiefly by yielding under load.
++The separate vessel comparison retained the force ranking
++while pitch changed the sequence of foot contacts.
+@@ -10,5 +10,7 @@
+-C20D10 gave the lowest peak in all 998 complete comparisons.
+-With $25\unit{mm}$ of travel and $R\ge0$, C25D25 passed on 692
+-of 1,000 mixed arrivals and C20D10 on 666. Allowing tension
+-raised the C20D10 count to 745 and left C25D25 at 692. The
+-choice depends on the assumed thrust mix.
++Minimizing peak force and fitting a guide within its travel
++and reaction limits led to different choices. On mixed rail
++arrivals the lowest-force design needed tension often enough
++to lose its lead under the nonnegative reaction requirement.
++The choice also depended on how often thrust persisted.
++A guide that physically detaches requires a release model.
++Our results end at the first mechanical stop.
+@@ -16,13 +18,12 @@
+-In prescribed heave at $1.25\unit{Hz}$, $V=1\unit{m/s}$,
+-$U/V=0.93$ and $91.5\dg$ nominal phase with immediate cutoff,
+-C25D10 reduced the first-cycle peak by 22.00\%. A second
+-compression before the feet lifted raised the full peak 2.90\%
+-above the peak with the rigid mount. Raising leg stiffness
+-from 2,500 to $4{,}000\unit{N/m}$ per leg restored a reduction under the same
+-approach.
+-
+-A direct test should replay the same base motion on both
+-mounts and record individual foot loads and gaps, attitude,
+-thrust, pad travel and guide reaction on a common clock through
+-successive compressions. At low closing speeds, small shifts in
+-arrival phase can reverse the ranking.
++Slow approaches with prescribed thrust withdrawal exposed
++reversals even at rest. In the rail example both loads fell, but
++the rigid peak fell farther. The contact law and joint approach
++and thrust histories remain uncalibrated, so the simulations
++supply no service frequency. A paired rig test could replay
++the same base motion on both installations and synchronize
++all four forces and gaps with attitude, acceleration, total thrust,
++pad travel and guide reaction. Record through recompression,
++flight and return. Establish bandwidth and clock error against
++the shortest targeted event. The prediction fails for matched
++inputs if the later passive peak remains below the rigid
++maximum beyond measurement uncertainty.
+--- a/paper/thesis/contact_state.tex
++++ b/paper/thesis/contact_state.tex
+@@ -10,9 +9,0 @@
+-
+-At each of five nominal phases we held the post-contact hardware
+-fixed at C25D10 and replaced the four B values with their C25D10
+-counterparts in all 24 possible orders. We averaged each
+-substitution's effect on peak
+-force with equal weight per order. The ranges in
+-Fig.~\ref{fig:states}(b) span the eight combinations of the other
+-three coordinates. Some mixed states may be unreachable in a
+-free approach.
+@@ -35,86 +26,8 @@
+-measures time from touchdown. At equal $q$, $s$ and $u$, both
+-phases give the same initial compression acceleration and
+-the same initial force slope,
+-$4k_gq(1+\alpha_g q)$. Their force histories diverge as the
+-different base accelerations drive the guide through
+-\eqref{eq:guiderate}.
+-
+-% data/n4/states/trace.csv, 91.5_C0111_3 and 91.5_C1111_3 at 0.10575 s.
+-With $q$, $s$ and $u$ at their natural C25D10 values, the later
+-base phase added $0.348\unit{mm}$ of compression per leg at
+-$105.75\unit{ms}$. The elastic contribution alone rose by about
+-$3.48\unit{N}$ across the four legs, close to the $3.47\unit{N}$
+-increase in total force at that instant.
+-
+-% data/n4/states/tables/effects.csv. Positive orders from runs.csv, 91.5_Cxxxx at levels 2 and 3.
+-Averaged over all orders at $91.5\dg$, the phase change added
+-$3.478\unit{N}$ to the peak, compared with $0.391\unit{N}$ for
+-closing speed. Stroke contributed $-1.343\unit{N}$ and stroke
+-rate $+0.624\unit{N}$. The effects depend on the approach
+-(Fig.~\ref{fig:states}(c)). At $90\dg$ the phase shifted earlier
+-and lowered the peak in all eight contrasts.
+-
+-% data/n4/states/tables/effects.csv, 93 degrees. Guide motion uses B0000 and C0000.
+-The net change can also have the opposite sign to the state
+-contribution. At $93\dg$ the natural touchdown state added
+-$2.17\unit{N}$, less than the $3.37\unit{N}$ saved by allowing
+-guide motion at the rigid start. At $91.5\dg$ the state change
+-outweighed that saving. These contributions apply to the particular
+-intervals between the two touchdown states.
+-
+-The rail screen allowed $R=0$. For a stricter check at $91.5\dg$,
+-we required $R>0$ at every sample over $40\unit{s}$ in all five
+-states along each order. The same eight of 24 orders passed on
+-both grids (125 and $62.5\unit{\mu s}$). Restricting the average
+-to these orders preserved all four signs and their ranking by
+-magnitude. The sampled reactions leave the sign between samples
+-unresolved.
+-
+-\LandingLimits
+-\subsection{Descent speed, thrust decay and phase spacing}\label{sec:transfer}
+-
+-% data/heave_limits/settings.csv and tables/pairs.csv, S10, S14 and S16 at 91.5 degrees.
+-With C25D10 at $1.25\unit{Hz}$ and $91.5\dg$, we halved $V$ to
+-$0.50\unit{m/s}$ and $U$ to $0.465\unit{m/s}$. This preserved
+-$U/V=0.93$ but changed the 2.90\% increase
+-under immediate cutoff to a 1.99\% reduction
+-(Fig.~\ref{fig:limits}(b)). At the lower speeds, letting thrust
+-fall linearly from $mg$ to zero over $80\unit{ms}$ from each
+-touchdown produced a 15.54\% increase. Neither system separated.
+-On C the force rose from a first-cycle peak of $15.92\unit{N}$
+-to $42.08\unit{N}$ during the same contact episode.
+-
+-During thrust decay, \eqref{eq:compression} gains a term
+-$-T(t)/m$. With length scale $U/\Omega$ and time scale $1/\Omega$,
+-the combined gravity and thrust term becomes
+-$[g/(U\Omega)][1-T(t)/(mg)]$. Halving both speeds at fixed
+-frequency doubles the dimensionless gravity term and the
+-available travel in units of $U/\Omega$, and halves the leg
+-rate parameter $\alpha_g U$.
+-
+-% data/heave_limits/tables/{summary,pairs}.csv, regular rows. Figure subset S10, S12--S25.
+-For 27 combinations of speed, frequency and thrust decay at
+-24 regular phases each, travel limits ended 110 of 648 pairs
+-before the $40\unit{s}$ window closed.
+-Of the 538 complete pairs, 517 showed reduction, 19 showed
+-amplification and two were undecided. All 19 increases on this
+-grid occurred with $80\unit{ms}$ decay. Fig.~\ref{fig:limits}(a)
+-shows the 360 regular pairs at $1.25\unit{Hz}$ and $U/V=0.93$.
+-
+-% S14_P90 and S16_P90. Compare all regular higher rows with their immediate-cutoff controls.
+-In 18 of those 19 cases both peaks fell relative to immediate
+-cutoff. At $90\dg$ with $V=0.50\unit{m/s}$ and $U=0.465\unit{m/s}$,
+-extending the decay from zero to $80\unit{ms}$ lowered $P_B$
+-from 48.66 to $35.10\unit{N}$ and $P_C$ from 43.71 to
+-$38.97\unit{N}$. The ranking reversed even as both loads decreased.
+-
+-% data/heave_limits/tables/pairs.csv and runs.csv, S15_P90.75 and S15_P91.5.
+-At these same speeds with $15.6\unit{ms}$ decay, C reduced peak
+-force at all 24 regular phases. An extra run at $91.5\dg$ gave
+-$G=+0.03522\%$, inside the undecided band. Halfway between $90\dg$
+-and $91.5\dg$, the spring-mounted pad increased the peak by 1.70\%.
+-Both the 200 and $100\unit{\mu s}$ steps resolved the increase
+-at $90.75\dg$. Halving the integration step alone would have
+-left this phase unsampled. At $1.25\unit{Hz}$, the $0.75\dg$
+-shift from $90\dg$ corresponds to just $1.67\unit{ms}$ in
+-nominal arrival time.
++measures time from touchdown. At fixed
++$q$, $s$ and $u$ the initial compression acceleration is
++independent of phase. Phase enters the subsequent response
++through guide acceleration. Figure~\ref{fig:states}(b) shows
++the mean change from each coordinate over all 24 orders
++of substitution. The technical supplement gives the reaction
++check on these constructed states. The decomposition applies
++only to the symmetric heave model.
+--- a/paper/thesis/derivation.tex
++++ b/paper/thesis/derivation.tex
+@@ -99,0 +100,6 @@
++
++The forced replay adds $-F_\Sigma\dot s$ to the right side
++of \eqref{eq:dynpower} because the actuator cancels the leg
++load in the guide equation. Measuring $z$ from the free-tip
++datum changes the potential by a constant and leaves the work
++balance unchanged.
+--- /dev/null
++++ b/paper/thesis/envelope_checks.tex
+@@ -0,0 +1,148 @@
++\section{Slow Approaches on Prescribed Carrier Motions}\label{app:envelope}
++
++\LandingShallow
++\subsection*{Discriminating a reversal}
++
++For each installation, let $L=P-Q$ denote the additional
++load above the first-cycle maximum. The identity
++\[
++ P_p-P_r=(Q_p-Q_r)+(L_p-L_r)
++\]
++also holds with first-episode maxima in place of $P$.
++A later load can dominate on either side. For a reversal
++the passive excess $L_p-L_r$ must exceed the initial saving,
++with the two reductions also passing the opposite 0.5\%
++thresholds on both grids. We retain the first cycle exceeding
++$P_r$ separately from the cycle containing $P_p$.
++
++For the 47,039 complete regular pairs, 95 first-cycle and
++\GridBand{} whole-window comparisons fell inside the band.
++Only one planned pair lacked a decision. The confirmed count
++of \GridReversals{} could therefore increase by at most one.
++In 2,313 reversals the passive trajectory never left the pad
++completely. A zero reading on one leg cannot identify a flight.
++
++\subsection*{Sensitivity to shallow valleys}
++A small change in mean compression can move the end of the
++first cycle past a force peak. For each threshold we started
++from the unfiltered cycles and joined neighbors whenever the
++preceding crest-to-minimum fall was strictly smaller than the
++threshold. We never joined cycles across full release.
++Among the reversals, \SensitiveCases{} passive peak indices
++changed under at least one merge. Recomputing the first-cycle
++comparison on the accepted fine grid gave \MergeTen{},
++\MergeFifty{} and \MergeHundred{} diagnostic reversals at
++10, 50 and $100\unit{\mu m}$, respectively
++(Fig.~\ref{fig:shallow}). These thresholds probe sensitivity
++to segmentation. They have no measured sensor interpretation.
++
++\subsection*{Sample spacing and held-out approaches}
++A separate C25D10 neighborhood contained 945 complete pairs
++and 466 reversals. For 42,987 additional midpoints we tested
++adjacent changes in sign, decision or peak location, including
++the circular phase boundary. One midpoint remained unresolved.
++On selected slices we bisected changing intervals up to six
++more times. Of 186 reported brackets, 184 attained the target
++width of $0.25\dg$, $0.005\unit{m/s}$ or $2\unit{ms}$ on
++the varying axis. Two speed brackets for a rigid limit still
++spanned $0.0078125\unit{m/s}$. We infer no continuous boundary
++from these endpoints.
++
++On the C25D10 rail slice at $0.05\unit{m/s}$ and $91.5\dg$,
++$G$ was $+0.872\%$, $+0.065\%$ and $-0.793\%$ at 42.5,
++43.75 and $45\unit{ms}$. It returned through the band at
++$168.75\unit{ms}$. After freezing the slices, we checked 198
++withheld pairs by choosing the nearest regular speed, duration
++and circular phase. That rule reproduced both direction classes
++in 156 cases, the whole-window class in 164 and eligibility in
++all 198. The withheld results include 41 reversals.
++
++\LandingEnergy
++\subsection*{Contrasts with the same initial state}
++
++A restart holds the rigid approach until first touch and then
++allows the guide to move. Write its maximum as $P_{p\gets r}$.
++The first contribution in Fig.~\ref{fig:energy}(a) is
++$P_{p\gets r}-P_r$. The second is $P_p-P_{p\gets r}$.
++The two sum to $\Delta P$. This ordered comparison preserves
++the complete state, including gaps and pitch. In a different
++control, an actuator cancels the leg load in the stroke
++equation to impose the unloaded motion. That actuator must
++supply work and the resulting trajectory cannot qualify
++a passive mount.
++
++For L03 the passive excess over the rigid maximum was
++$0.468\unit{N}$ larger than at rest. This contrast uses
++$\Delta P$ and has the opposite sign to equation (9) of the
++thesis. Extending decay from cutoff to $80\unit{ms}$ changed
++$\Delta P$ by $0.333\unit{N}$ more on rail than at rest.
++At a common L03 touchdown state, raising damping to 0.25 gave
++$Q_p=27.56\unit{N}$ and $P_p=29.15\unit{N}$. Raising it
++to 0.50 made the first peak govern. At $2{,}000\unit{N/m}$
++per leg the guided mount already increased the first peak,
++whether we held $\alpha_g$ or $k_g\alpha_g$ fixed at the
++reference value.
++
++\subsection*{Work through recompression}
++
++For L03 we interpolated each stored energy and cumulative work
++between the two integration nodes straddling each event.
++From $Q_p$ to the compression minimum, the leg springs lost
++$8.04\unit{mJ}$ and the guide spring gained $73.81\unit{mJ}$
++(Fig.~\ref{fig:energy}(b)). From the minimum to $P_p$,
++aircraft heave and relative pad kinetic energies fell by
++5.84 and $10.29\unit{mJ}$, respectively. The base removed
++$2.54\unit{mJ}$. We retain pitch kinetic energy and rotational
++work in the balance. The guide spring gained energy in both
++intervals.
++
++The linear ramp and a half cosine
++$T=mg[1+\cos(\pi t/\tau_T)]/2$ for $0\le t\le\tau_T$ give
++the same impulse $mg\tau_T/2$ from first touch. Their works
++depend on aircraft velocity. The cosine still produced a
++reversal at $80\unit{ms}$ but reduced $\Delta P$ to
++$1.35\unit{N}$ for L03 and $1.43\unit{N}$ for L05.
++
++\LandingScreen
++\subsection*{Engineering and numerical margins}
++
++At $25\unit{mm}$ downward travel, \GridPass{} complete regular
++pairs qualified with nonnegative sampled reaction and
++\GridRelaxed{} qualified with tension allowed.
++Figure~\ref{fig:screening} compares all four allowances.
++The largest increase need not involve a reversal. On the vessel
++at $0.05\unit{m/s}$, $60\unit{ms}$ and $345\dg$, C15D10
++increased the force by $8.78\unit{N}$ with both maxima in the
++first cycle. Among reversals the largest increase was
++$8.03\unit{N}$ at $330\dg$ on C20D10, while the most negative
++$G$ was $-34.27\%$ at $345\dg$ on the same hardware.
++
++For stationary and rail cases we started at 500 and
++$250\unit{\mu s}$. Vessel runs used at least 32,000, 64,000
++and 128,000 steps per exact period. The 16 s stationary
++and rail windows were checked against the static state
++or the last three base periods. Vessel runs covered five
++periods. We required two successive agreements within
++$10\unit{\mu m}$ and $0.1\unit{mm/s}$ with all feet engaged.
++Among 1,517 selected complete rechecks, extending 16 s to
++40 s changed no first-to-full classification.
++
++For the regular grid the largest relative changes in $Q$ and
++$P$ on the final two levels were below $6.2\times10^{-8}$.
++The maximum relative energy residual on accepted levels was
++below $2.5\times10^{-7}$. A finer transient calculation on
++53,040 distinct regular and probe histories used at most
++$31.25\unit{\mu s}$ and half the accepted step. It found no
++change in the cycle or episode containing the peak. The
++maximum change in force was below $3.44\times10^{-7}\unit{N}$.
++
++The unresolved regular vessel case used C25D25, $1\unit{m/s}$,
++$200\unit{ms}$ and $75\dg$. A nearly tangential contact
++remained below the clearance guard even at approximately
++$15.625\unit{\mu s}$. The separate rail midpoint used C20D10,
++$0.30\unit{m/s}$, $125\unit{ms}$ and $195\dg$. Its brief
++apparent flight failed the same guard. Both classifications
++remain open. The
++\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope}{archived comparison and convergence tables}
++give every adjacent-grid decision. The companion figure archive
++shows the remaining fixed mounts and their sample coverage.
+--- a/paper/thesis/equations.tex
++++ b/paper/thesis/equations.tex
+@@ -136 +136,2 @@
+-linearly from $mg$ to zero over the specified decay time. Positions
++linearly from $mg$ to zero over $\tau_T$. A separate control
++uses a half cosine of equal duration and impulse. Positions
+@@ -147,8 +148,22 @@
+-A positive $G$ indicates a lower peak on the spring-mounted pad.
+-The first-cycle peak $Q_j$ uses the same sum up to the first
+-minimum of total leg compression after its first maximum, or
+-full separation if earlier. The first contact episode lasts until
+-all four feet clear the pad together and may contain several
+-compressions. A foot can strike again while other feet still
+-carry load. We count an aircraft return only after a positive
+-interval of simultaneous clearance.
++In general let $r$ denote the rigid installation (A or B)
++and $p$ the passive one (D or C). Thus $G=100(1-P_p/P_r)$
++and $\Delta P=P_p-P_r$ in newtons. Positive $G$ denotes
++relief. Force, acceleration, single-leg compression and
++pad travel each use their own peak time.
++
++With $D_\Sigma=\sum_i\delta_i$, the first cycle ends at the
++first minimum of $D_\Sigma/4$ after its first maximum, or at
++full separation if earlier. Its force peak is $Q_j$. The
++first-episode maximum $P_{1,j}$ covers every compression until
++all feet separate. If contact continues, we report its maximum
++through the end of the window as censored. A return requires
++an interval of collective clearance. A single new foot strike
++does not suffice.
++
++The speed and thrust study uses $G_1=100(1-Q_p/Q_r)$ and
++the analogous ratio for $P_1$. An unfinished first cycle
++withholds $G_1$. We omit percentages for denominators at or
++below $10^{-7}\unit{N}$. A reversal requires $G_1>0.5\%$
++and $G<-0.5\%$ on each of the final two grids. The closed
++band includes equality. We distinguish a value inside the
++band from disagreement across grids.
+@@ -205,0 +221,12 @@
++
++The new regular comparisons use the same force, travel,
++energy and contact timing tolerances. Surface speeds at every
++free foot must stay below $V$ in magnitude. The solver splits
++steps at thrust cutoff and brackets contact changes. It searches
++smooth intervals for maxima of the simultaneous force sum.
++A flight must exceed $10\unit{ns}$ with simultaneous clearance
++above $10\unit{nm}$ attained during it. We refined the common
++grids near a decision threshold whenever the last shift equaled
++or exceeded the remaining margin. Peak episode must agree.
++Unstable cycle indices preclude attribution to a specific cycle.
++The supplement reports step and observation-window checks.
+--- /dev/null
++++ b/paper/thesis/findings.tex
+@@ -0,0 +1,54 @@
++\newcommand{\SlowCases}{%
++  L01 & 0.05 & 0 & 91.5 & 45.40 & 31.96 & 45.40 & 40.29 & 29.60 & 11.27 & $-5.12$ & 1/2 & 159.71 & 15.98 & 15.69 & 20.00 & 46.11 \\
++  L02 & 0.05 & 15.6 & 91.5 & 41.46 & 28.57 & 41.46 & 37.49 & 31.10 & 9.59 & $-3.98$ & 1/2 & 162.51 & 16.25 & 15.80 & 20.00 & 46.11 \\
++  L03 & 0.05 & 80 & 91.5 & 28.58 & 27.47 & 28.58 & 31.48 & 3.87 & $-10.15$ & 2.90 & 1/2 & 168.52 & 16.85 & 16.72 & 20.00 & 46.11 \\
++  L04 & 0.10 & 80 & 91.5 & 17.50 & 13.27 & 34.51 & 33.91 & 24.17 & 1.76 & $-0.61$ & 1/3 & 166.09 & 16.61 & 17.10 & 20.00 & 46.11 \\
++  L05 & 0.05 & 80 & --- & 29.28 & 8.61 & 29.28 & 31.72 & 70.59 & $-8.31$ & 2.43 & 1/3 & 168.28 & 16.83 & 16.90 & 20.00 & 46.11 \\
++}
++\newcommand{\SlowRigid}{28.58}
++\newcommand{\SlowPeak}{31.48}
++\newcommand{\SlowFirst}{27.47}
++\newcommand{\SlowSaving}{1.11}
++\newcommand{\SlowRise}{4.01}
++\newcommand{\SlowGain}{3.87}
++\newcommand{\RigidAt}{108.08}
++\newcommand{\PassiveAt}{170.66}
++\newcommand{\FirstAt}{102.60}
++\newcommand{\TroughAt}{131.61}
++\newcommand{\CrossFrom}{153.375}
++\newcommand{\CrossBy}{153.500}
++\newcommand{\SlowDelta}{2.90}
++\newcommand{\SlowWeight}{1.37}
++\newcommand{\SlowAccel}{3.59}
++\newcommand{\SlowLeg}{7.88}
++\newcommand{\SlowStroke}{8.28}
++\newcommand{\SlowMoment}{0.0030}
++\newcommand{\StillFall}{0.034}
++\newcommand{\StillRaw}{70.59}
++\newcommand{\StillMerged}{4.29}
++\newcommand{\MatchedDamping}{27.66}
++\newcommand{\GridPlanned}{\ensuremath{47{,}040}}
++\newcommand{\GridComplete}{\ensuremath{47{,}039}}
++\newcommand{\GridReduced}{\ensuremath{42{,}791}}
++\newcommand{\GridHigher}{\ensuremath{3{,}953}}
++\newcommand{\GridBand}{\ensuremath{295}}
++\newcommand{\GridReversals}{\ensuremath{2{,}329}}
++\newcommand{\GridPass}{\ensuremath{42{,}294}}
++\newcommand{\GridRelaxed}{\ensuremath{46{,}689}}
++\newcommand{\GridSecond}{\ensuremath{1{,}733}}
++\newcommand{\GridThird}{\ensuremath{580}}
++\newcommand{\GridReturn}{\ensuremath{16}}
++\newcommand{\GridNeither}{\ensuremath{2{,}308}}
++\newcommand{\AlreadyHigher}{\ensuremath{1{,}617}}
++\newcommand{\FromBand}{\ensuremath{7}}
++\newcommand{\StaticReversals}{\ensuremath{52}}
++\newcommand{\TrainReversals}{\ensuremath{1{,}215}}
++\newcommand{\ShipReversals}{\ensuremath{1{,}062}}
++\newcommand{\ProbeReversals}{\ensuremath{93}}
++\newcommand{\SensitiveCases}{\ensuremath{592}}
++\newcommand{\MergeTen}{\ensuremath{2{,}243}}
++\newcommand{\MergeFifty}{\ensuremath{2{,}042}}
++\newcommand{\MergeHundred}{\ensuremath{1{,}869}}
++\newcommand{\PeakSwitch}{\ensuremath{2{,}452}}
++\newcommand{\ChoiceSwitch}{\ensuremath{227}}
++\newcommand{\RelaxedSwitch}{\ensuremath{215}}
+--- a/paper/thesis/introduction.tex
++++ b/paper/thesis/introduction.tex
+@@ -3,9 +3,8 @@
+-% docs/research/proposal.md, Sections 1--3. data/leg_reversal/replay.csv, C0019.
+-\IEEEPARstart{W}{hen} a multirotor touches down on a moving vehicle,
+-a spring beneath the landing pad lets the pad descend with the
+-aircraft. As the spring slows the pad, the aircraft can catch up
+-with it. The legs then compress again while the feet still carry
+-load. Even the direction of pad motion can be misleading. The
+-second compression can begin while both bodies are descending.
+-A test that ends at the first force peak could therefore favor
+-the wrong mount.
++\IEEEPARstart{A}{ vehicle} receiving a multirotor must carry
++the load transmitted by the landing gear while leaving room
++for the pad to move. A spring beneath the pad lets the surface
++descend with the aircraft. As the pad slows, the aircraft can
++catch up and compress its legs again. A short test might miss
++the largest force or the stroke needed after the feet lift.
++Which load should determine the choice of support, and how
++long should it be measured?
+@@ -61,5 +60,11 @@
+-change when and how fast the feet make contact. A stationary
+-control isolates how much rail motion changes the reduction in
+-peak force. We examine how travel and guide reaction constrain
+-mount selection and whether a lower first compression peak persists
+-over the full landing.
++change when and how fast the feet make contact. With residual thrust, acceleration also depends
++on when the force occurs. A guide sensor includes the moving
++pad's inertia and preload. We therefore use the simultaneous
++sum of the four leg forces to answer three questions.
++
++How much of the peak reduction comes from yielding under
++the aircraft, and how much changes with carrier motion? How
++do travel, guide reaction and thrust decay affect the choice of
++a fixed mount across arrivals? Under which approach and
++support conditions does the first compression give a different
++ranking from the full landing record?
+--- a/paper/thesis/layout.tex
++++ b/paper/thesis/layout.tex
+@@ -15,0 +16 @@
++\input{findings}
+--- /dev/null
++++ b/paper/thesis/operating_limits.tex
+@@ -0,0 +1,119 @@
++\LandingSpeedDecay
++\subsection{Descent speed and thrust decay on prescribed carrier motions}\label{sec:envelope}
++
++Changing thrust duration changed which mount qualified most
++often. Would the reduction itself survive a slower approach?
++We retained the twelve physical mounts and the reference aircraft,
++then crossed ten descent speeds from 0.05 to $1.5\unit{m/s}$ with
++eight linear thrust durations from cutoff to $200\unit{ms}$
++(Fig.~\ref{fig:speeddecay}). Each combination received one stationary
++test and 24 equally spaced nominal phases on each carrier with
++pitch retained. Each of the 3,920 arrivals shared a rigid control
++across all mounts. These are prescribed inputs, with no sampling
++weights for service use.
++
++% verified.csv, regular. Exclusion p5ef7bcba3d32200124.
++Of \GridPlanned{} regular pairs, \GridComplete{} passed the
++numerical checks. A near-tangency on the vessel remained unresolved.
++There were no stops. Over the full window, \GridReduced{} comparisons
++showed relief, \GridBand{} lay inside the band and \GridHigher{}
++showed an increase. Every increase occurred at or below
++$0.20\unit{m/s}$. With speed, decay time and hardware fixed,
++both directions occurred among the 24 phases in 22 of 960 complete
++rail groups and 169 of 959 complete vessel groups. For example,
++at $0.05\unit{m/s}$ and $100\unit{ms}$ on rail, C25D10 gave
++12 reductions, nine increases and three comparisons inside the band.
++
++% Bracket endpoints, interior test and held-out nearest-node comparisons.
++The separate $91.5\dg$ probes gave \ProbeReversals{} first-cycle
++to whole-window reversals in 1,920 comparisons. At this phase
++on rail, C25D10 gave $G=-0.508\%$ at $0.090\unit{m/s}$ and
++$G=+0.640\%$ at $0.095\unit{m/s}$ with $80\unit{ms}$ decay.
++At lower speed all nine combinations of $0.050$, $0.0525$ and
++$0.055\unit{m/s}$ with 80, 82.5 and $85\unit{ms}$ showed
++reversal on rail and at rest. On the vessel all nine already
++showed amplification in the first cycle. The corners and the
++interior point establish sampled neighborhoods only.
++
++\LandingHistory
++\subsection{Successive compressions and the governing peak}\label{sec:later}
++
++Which comparisons would a first-cycle test miss? Of the
++\GridHigher{} whole-window increases, \AlreadyHigher{} already
++showed amplification at $Q$ and \FromBand{} began inside the
++band. The remaining \GridReversals{} began with a reduction.
++There were \StaticReversals{} reversals at rest, \TrainReversals{}
++on rail and \ShipReversals{} on the vessel. Every mount had at
++least one. The passive maximum occurred during the second or
++third compression of the first episode in \GridSecond{} and
++\GridThird{} cases, respectively. In \GridReturn{} it followed
++full separation. Neither aircraft left the surface completely in
++\GridNeither{} reversals.
++
++\begin{table*}[!t]
++\centering
++\caption{C25D10 on rail (L01--L04) and at rest (L05). Each row
++compares rigid $r$ and passive $p$ peaks. E/C gives the passive
++episode and raw cycle. The last five columns give separate passive
++margins for gear force, leg compression, downward and upward
++travel and nonnegative reaction. Both installations passed their
++applicable limits.}
++\label{tab:slow}
++\footnotesize
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{16}{r}@{}}
++\toprule
++ & $V$ & $\tau_T$ & $\varphi$ & $Q_r$ & $Q_p$ & $P_r$ & $P_p$ & $G_1$ & $G$ & $\Delta P$ & E/C
++ & Gear & Leg & Down & Up & $\min R$\\
++ & (m/s) & (ms) & (deg) & (N) & (N) & (N) & (N) & (\%) & (\%) & (N) & &
++ (N) & (mm) & (mm) & (mm) & (N)\\
++\midrule
++\SlowCases
++\bottomrule
++\end{tabular*}
++\end{table*}
++
++% Pilot L01--05, first physical touch for each side.
++In Fig.~\ref{fig:contacthistory}, $P_p$ occurred after $Q_p$
++under both thrust schedules. With immediate cutoff (L01) the
++later peak remained below $P_r$. With $80\unit{ms}$ decay (L03),
++$Q_p=\SlowFirst{}\unit{N}$ at $\FirstAt{}\unit{ms}$, \SlowGain{}\% below $Q_r$.
++The rigid force peaked at $\SlowRigid{}\unit{N}$ at $\RigidAt{}\unit{ms}$.
++Mean compression on the passive pad reached a minimum at
++$\TroughAt{}\unit{ms}$. The passive load crossed $P_r$ between
++$\CrossFrom$ and $\CrossBy\unit{ms}$ and reached
++$\SlowPeak{}\unit{N}$ at $\PassiveAt{}\unit{ms}$. The later increment
++of $\SlowRise{}\unit{N}$ on the passive pad exceeded its first-cycle
++saving of $\SlowSaving{}\unit{N}$. L04 illustrates the opposite outcome.
++Even a third compression left the passive maximum lower
++(Table~\ref{tab:slow}).
++
++Both full peaks fell between L01 and L03. The rigid maximum fell
++by $16.82\unit{N}$ and the passive maximum by $8.80\unit{N}$.
++The difference between them therefore swung by $8.02\unit{N}$.
++The same approach at rest also produced a higher passive maximum
++(L05). A fall of just $\StillFall{}\unit{mm}$ in mean compression
++separated the first two cycles there. Merging falls below
++$0.05\unit{mm}$ moved the governing peak from cycle three to
++cycle two and changed $G_1$ from \StillRaw{}\% to \StillMerged{}\%.
++The full peak, its time and $G$ were unchanged.
++
++% mechanism.csv, controls.csv and energy.csv. The imposed path requires an actuator.
++To distinguish initial conditions from motion under load, we
++released the guide at the rigid touchdown state of L03 with
++zero stroke and stroke rate. The maximum rose by $2.95\unit{N}$.
++Restoring the natural passive approach removed $0.05\unit{N}$.
++Prescribing the unloaded trajectory through contact instead
++gave $28.54\unit{N}$, within $0.05\unit{N}$ of $P_r$.
++Suppressing rail pitch left $\Delta P$ at $+2.90\unit{N}$.
++In this comparison the increase arose chiefly after contact.
++
++The passive pad continued to store energy as the legs compressed
++again. From the minimum to $P_p$, the legs and guide spring
++gained 19.83 and $30.73\unit{mJ}$, respectively. Gravitational
++potential fell by $38.33\unit{mJ}$. The kinetic energies of
++aircraft heave and relative pad motion also fell. Thrust had ended and the base did negative work.
++Thus net spring discharge during this interval cannot explain
++the rise. Switching $\zeta$ at touch from 0.10 to 0.50 with
++the initial state held fixed raised $Q_p$ slightly but lowered
++$P_p$ to $\MatchedDamping{}\unit{N}$. The supplement tests the dependence
++on damping, leg stiffness and thrust shape.
+--- a/paper/thesis/package.py
++++ b/paper/thesis/package.py
+@@ -28 +28 @@
+-    assert len(files) == 17 and len(assets) == 11
++    assert len(files) == 20 and len(assets) == 16
+--- a/paper/thesis/physical.tex
++++ b/paper/thesis/physical.tex
+@@ -57,6 +57,14 @@
+-The receiving surface is rigid in all four cases. On the moving
+-base the pad is either rigidly mounted (B) or guided vertically
+-on a spring and damper (C). Cases A and D repeat these
+-arrangements on a stationary base, respectively. All pads follow
+-the attitude of their base.
+-
++All four cases use the same rigid receiving surface. We
++crossed base motion with the method of support. The pad
++follows base attitude in each cell.
++\begin{center}
++\footnotesize
++\begin{tabular}{lcc}
++\toprule
++Base & Fixed support & Guided spring and damper\\
++\midrule
++Stationary & A & D\\
++Moving & B & C\\
++\bottomrule
++\end{tabular}
++\end{center}
+@@ -83 +91,3 @@
+-The codes follow the hardware when the excitation changes.
++We kept the physical coefficients fixed on changing carrier.
++For C25D10 the actual frequency ratio is 0.25 on rail and
++0.025 on the vessel. No excitation ratio is needed at rest.
+--- a/paper/thesis/placements.tex
++++ b/paper/thesis/placements.tex
+@@ -66,0 +67,2 @@
++Prescribed heave at $1.25\unit{Hz}$, $U=0.93\unit{m/s}$,
++$V=1\unit{m/s}$ and immediate cutoff.
+@@ -85,0 +88,43 @@
++
++\newcommand{\LandingSpeedDecay}{%
++  \LandingWide{landing_envelope/speed_decay}{%
++Whole-window reduction $G$ for C25D10 on a discrete grid of descent
++speed $V$ and thrust decay time $\tau_T$. (a) Stationary base.
++(b), (c) Medians over 24 nominal phases on rail and vessel.
++A minus sign indicates $G<-0.5\%$ and a dot marks $|G|\leq0.5\%$.
++(d), (e) Minima on each carrier, with attaining phase in degrees.
++A solid overbar indicates amplification and a dotted one marks the band.
++Counts use individual pairs. The separate $91.5\dg$ probes are excluded.}{speeddecay}}
++\newcommand{\LandingHistory}{%
++  \LandingWide{landing_envelope/contact_history}{%
++C25D10 on rail at $V=0.05\unit{m/s}$ and $\varphi=91.5\dg$.
++Time starts at each first touch. Left, immediate cutoff (L01).
++Right, $80\unit{ms}$ decay (L03). Open and filled circles mark $Q$
++and $P$, concentric when coincident. Inverted triangles mark minima
++of mean positive compression. Dotted vertical lines mark cutoff.
++The thrust histories coincide within each comparison. Velocities
++are positive upward. Both installations engaged all four feet by
++$24\unit{\mu s}$ (rounded upward). Neither case shows complete separation.}{contacthistory}}
++
++\newcommand{\LandingShallow}{%
++  \LandingWide{landing_envelope/shallow_valleys}{%
++Effect of merging shallow unloading intervals on the accepted
++fine grid. Counts use complete pairs with both rankings available.
++Cycle numbers restart after full separation. The last column
++excludes passive returns. The whole-window peak is unchanged.}{shallow}}
++\newcommand{\LandingEnergy}{%
++  \LandingWide{landing_envelope/restart_energy}{%
++(a) Whole-window changes from rigid to released guide and from
++released guide to the natural approach. (b) L03 on the passive
++pad. Changes from the first force peak to the compression minimum
++and from that minimum to the full peak. Losses enter with a
++negative sign. Kinetic energies include aircraft rotation and
++pad motion relative to the base.}{energy}}
++\newcommand{\LandingScreen}{%
++  \LandingWide{landing_envelope/screening}{%
++(a) Passive passes per complete regular pair by downward allowance.
++Solid bars require nonnegative sampled reaction. Hatching shows
++additional passes when the guide can pull. (b) Final refinement
++levels, one entry per planned pair. The first comparison uses
++$250\unit{\mu s}$ on rail and at rest. On the vessel at least
++128,000 steps per wave were required.}{screening}}
+--- a/paper/thesis/portable.md
++++ b/paper/thesis/portable.md
+@@ -1 +1 @@
+-# Full English manuscript for review
++# Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles
+@@ -11 +11 @@
+-The proof uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 17 TeX sources together and all 11 vector PDFs in their subdirectories under `pics/`. The first three diagrams use separate pages of one PDF. Check the final reference-column break in the master after editing. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
++The proof uses the journal layout on US Letter at 10 pt. Print at actual size. The editable text includes the mathematics, tables, figure captions and bibliography. Keep the 20 TeX sources together and all 16 vector PDFs in their subdirectories under `pics/`. The first three diagrams use separate pages of one PDF. Check the final reference-column break in the master after editing. No online files, simulation software or bibliography processor are needed to compile. The manuscript is a draft with a working title and an unsigned byline.
+@@ -17,0 +18 @@
++- [New comparison and convergence tables](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope) support thesis Figs. 8–9, Table VI and Section VII of the supplement. The H076 prescribed-heave comparison remains a separate test. Figures in each document have their own numbering.
+--- a/paper/thesis/rail_design.tex
++++ b/paper/thesis/rail_design.tex
+@@ -2 +2 @@
+-\subsection{Travel and reaction constraints}\label{sec:screen}
++\subsection{Force, travel and guide reaction}\label{sec:screen}
+@@ -4,2 +4,3 @@
+-We screened the twelve mounts over all 24 harmonic landings per
+-mount. The illustrative limits were $200\unit{N}$ on peak gear
++A mount can save force at the cost of travel. We first required
++each of the twelve mounts to satisfy every limit on all 24
++harmonic rail landings. The illustrative limits were $200\unit{N}$ on peak gear
+@@ -92 +93 @@
+-\subsection{Choosing one mount for independent arrivals}\label{sec:railholdout}
++\subsection{Selection across independent rail arrivals}\label{sec:railholdout}
+--- a/paper/thesis/references.tex
++++ b/paper/thesis/references.tex
+@@ -84,0 +85,7 @@
++% Kal20, title page and Section 5.6.4, pp. 116--120.
++\bibitem{Kal20}
++I.~Kalinov, ``Development of a heterogeneous robotic system for
++automated inventory stocktaking of industrial warehouse,''
++Ph.D. dissertation, Skolkovo Institute of Science and Technology,
++2020, Sec.~5.6.4, pp.~116--120.
++
+--- a/paper/thesis/revision.md
++++ b/paper/thesis/revision.md
+@@ -3,0 +4,18 @@
++
++## H077 · Performance and selection on prescribed carrier motions
++
++[Issue #35](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/35) uses a working title and unsigned byline. This copy builds on [H076](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/69ef222737423fbd46cee9e8a9b8d4e96c9fd114/paper/thesis) in [PR #34](https://github.com/computeruserman-dev/uav-landing-dynamics/pull/34). The [legacy checks](../../docs/research/landing_envelope/legacy.md) verify the original edition. The [new archive](https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope) records the additional integrations. All claims concern simulated motions and trial support limits.
++
++| Location | Revision |
++| --- | --- |
++| [Title and abstract](uav_landing.tex), [I](introduction.tex), [VI](conclusions.tex) | Ask how the pad reduces force, how hardware constraints affect selection and when the first compression changes the ranking. Specify the joint measurement still needed. |
++| [II](physical.tex), [III](equations.tex) | Match the two mounting methods at rest and in motion. Specify contact and observation windows near (8). Retain the guide balance and [energy derivation](derivation.tex) through (17). |
++| [IV](chapter4.tex) | Preserve Figs. 4–5. Separate the effect of the carrier from the response to load. Move the vessel comparison to IV-E. |
++| [V-A–C](rail_design.tex) | Retain Figs. 6–7 and Table V with the original mixed-arrival denominator. The [offline replay](../../data/screen_audit/table_vi.zip) keeps its older filename. |
++| [V-D–E](operating_limits.tex) | New Figs. 8–9 and Table VI compare complete records with first-cycle peaks. Show the rigid and passive response to slower thrust withdrawal. Treat ambiguous and excluded samples separately. |
++| [V-F–G](chapter5.tex) | Retain the common-state comparison as Fig. 10 (H076 Fig. 9). Limit (10) to the level, monotone approach. Keep the [state effects](contact_state.tex) separate from the new rail analysis and its 2.90 N increase. |
++| [Supplement VI](supplement.tex) | H076 Figs. 8 and 10 become supplementary Figs. 4 and 5. They concern prescribed heave, where the relative increase in the reference reversal is 2.90%. |
++| [Supplement VII](envelope_checks.tex) | New Figs. 6–8 cover segmentation, energy, screening and grid levels. Give held-out results, unresolved cases and intervention limits. The [full atlas](../../pics/landing_envelope/README.md) remains in the research archive. |
++| [Build](README.md), [portable instructions](portable.md), [claim selectors](claims.py) | Regenerate the [register](../../docs/research/landing_envelope/claims.csv), compare the generated values with both masters and check the two builds. |
++
++The earlier entries below retain their original page references, numbering and review context.
+--- a/paper/thesis/supplement.tex
++++ b/paper/thesis/supplement.tex
+@@ -353 +353 @@
+-In the vessel comparison in Section V-D of the thesis, the
++In the vessel comparison in Section IV-E of the thesis, the
+@@ -363 +363 @@
+-times. The $1.67\unit{ms}$ phase increment in Section V-G
++times. The $1.67\unit{ms}$ phase increment in Section~\ref{sec:transfer}
+@@ -365,0 +366,122 @@
++
++\section{Sampling and Controls in Prescribed Heave}\label{app:heave}
++
++\LandingLocal
++\subsection*{Regular and targeted phases}
++We retained the 36 harmonic rail settings with eight phases each
++and screened 48 combinations of mount and prescribed heave. We
++excluded 15 that exceeded the unloaded travel limit or failed
++the monotonic approach check. Each of the remaining 33 covered
++24 phases at $15\dg$ intervals. We cut thrust at touchdown and
++tracked each landing for $16\unit{s}$ on rail or $40\unit{s}$ in
++pure heave. A reduction required $G>0.5\%$ on both time grids,
++and amplification required $G<-0.5\%$ on both. Other complete
++pairs remained undecided.
++
++Travel limits ended 320 of the 1,080 regular comparisons early.
++We left these pairs unranked. The spring-mounted pad reduced
++peak force in all 760 complete pairs. At two additional phases,
++$85\dg$ and $91.5\dg$, the 66 heave comparisons yielded 12 stops,
++53 reductions and one increase. These targeted samples give no
++estimate of how often amplification occurs.
++
++The two pure-heave speeds were 0.80 and $0.93\unit{m/s}$
++at $1.25\unit{Hz}$ with $V=1\unit{m/s}$. The additional increase
++occurred at the higher speed at $91.5\dg$ on C25D10,
++whose regular set contained only six complete pairs.
++Figure~\ref{fig:local}(a) compares the forces before flight.
++
++% data/mount_heave/tables/pairs.csv, stages phase, map and damping.
++At $0.05\dg$ intervals, C25D10 gave a higher peak at 41 of 91
++phases. Only the 37 samples from $90.50\dg$ to $92.30\dg$ met
++the amplification criterion. The largest increase on this sweep
++was 2.98\% at $91.65\dg$ (Fig.~\ref{fig:local}(c)).
++At $91.5\dg$ and fixed $r=0.25$, we varied $\zeta$ in steps
++of 0.001 (Fig.~\ref{fig:local}(b) and (d)). The sampled ratios
++gave amplification from 0.100 to 0.132 and reduction from 0.148
++to 0.160. The intervening cases remained undecided.
++
++\subsection*{Changing the contact state}
++At each of five nominal phases we held the post-contact hardware
++fixed at C25D10 and replaced the four B values with their C25D10
++counterparts in all 24 possible orders. We averaged each
++substitution's effect on peak
++force with equal weight per order. The ranges in
++Fig.~10(b) of the thesis span the eight combinations of the other
++three coordinates. Some mixed states may be unreachable in a
++free approach.
++
++% data/n4/states/tables/effects.csv. Positive orders from runs.csv, 91.5_Cxxxx at levels 2 and 3.
++Averaged over all orders at $91.5\dg$, the phase change added
++$3.478\unit{N}$ to the peak, compared with $0.391\unit{N}$ for
++closing speed. Stroke contributed $-1.343\unit{N}$ and stroke
++rate $+0.624\unit{N}$. The effects depend on the approach
++(Fig.~10(c) of the thesis). At $90\dg$ the phase shifted earlier
++and lowered the peak in all eight contrasts.
++
++% data/n4/states/tables/effects.csv, 93 degrees. Guide motion uses B0000 and C0000.
++The net change can also have the opposite sign to the state
++contribution. At $93\dg$ the natural touchdown state added
++$2.17\unit{N}$, less than the $3.37\unit{N}$ saved by allowing
++guide motion at the rigid start. At $91.5\dg$ the state change
++outweighed that saving. These contributions apply to the particular
++intervals between the two touchdown states.
++
++The rail screen allowed $R=0$. For a stricter check at $91.5\dg$,
++we required $R>0$ at every sample over $40\unit{s}$ in all five
++states along each order. The same eight of 24 orders passed on
++both grids (125 and $62.5\unit{\mu s}$). Restricting the average
++to these orders preserved all four signs and their ranking by
++magnitude. The sampled reactions leave the sign between samples
++unresolved.
++
++\LandingLimits
++\subsection{Descent speed, thrust decay and phase spacing}\label{sec:transfer}
++
++% data/heave_limits/settings.csv and tables/pairs.csv, S10, S14 and S16 at 91.5 degrees.
++With C25D10 at $1.25\unit{Hz}$ and $91.5\dg$, we halved $V$ to
++$0.50\unit{m/s}$ and $U$ to $0.465\unit{m/s}$. This preserved
++$U/V=0.93$ but changed the 2.90\% increase
++under immediate cutoff to a 1.99\% reduction
++(Fig.~\ref{fig:limits}(b)). At the lower speeds, letting thrust
++fall linearly from $mg$ to zero over $80\unit{ms}$ from each
++touchdown produced a 15.54\% increase. Neither system separated.
++On C the force rose from a first-cycle peak of $15.92\unit{N}$
++to $42.08\unit{N}$ during the same contact episode.
++
++During thrust decay, equation (11) of the thesis gains a term
++$-T(t)/m$. With length scale $U/\Omega$ and time scale $1/\Omega$,
++the combined gravity and thrust term becomes
++$[g/(U\Omega)][1-T(t)/(mg)]$. Halving both speeds at fixed
++frequency doubles the dimensionless gravity term and the
++available travel in units of $U/\Omega$, and halves the leg
++rate parameter $\alpha_g U$.
++
++% data/heave_limits/tables/{summary,pairs}.csv, regular rows. Figure subset S10, S12--S25.
++For 27 combinations of speed, frequency and thrust decay at
++24 regular phases each, travel limits ended 110 of 648 pairs
++before the $40\unit{s}$ window closed.
++Of the 538 complete pairs, 517 showed reduction, 19 showed
++amplification and two were undecided. All 19 increases on this
++grid occurred with $80\unit{ms}$ decay. Fig.~\ref{fig:limits}(a)
++shows the 360 regular pairs at $1.25\unit{Hz}$ and $U/V=0.93$.
++
++% S14_P90 and S16_P90. Compare all regular higher rows with their immediate-cutoff controls.
++In 18 of those 19 cases both peaks fell relative to immediate
++cutoff. At $90\dg$ with $V=0.50\unit{m/s}$ and $U=0.465\unit{m/s}$,
++extending the decay from zero to $80\unit{ms}$ lowered $P_B$
++from 48.66 to $35.10\unit{N}$ and $P_C$ from 43.71 to
++$38.97\unit{N}$. The ranking reversed even as both loads decreased.
++
++% data/heave_limits/tables/pairs.csv and runs.csv, S15_P90.75 and S15_P91.5.
++At these same speeds with $15.6\unit{ms}$ decay, C reduced peak
++force at all 24 regular phases. An extra run at $91.5\dg$ gave
++$G=+0.03522\%$, inside the undecided band. Halfway between $90\dg$
++and $91.5\dg$, the spring-mounted pad increased the peak by 1.70\%.
++Both the 200 and $100\unit{\mu s}$ steps resolved the increase
++at $90.75\dg$. Halving the integration step alone would have
++left this phase unsampled. At $1.25\unit{Hz}$, the $0.75\dg$
++shift from $90\dg$ corresponds to just $1.67\unit{ms}$ in
++nominal arrival time.
++
++\input{envelope_checks}
+--- a/paper/thesis/technical_supplement.tex
++++ b/paper/thesis/technical_supplement.tex
+@@ -12,2 +12 @@
+-The following checks accompany \emph{How a Second Compression
+-Can Reverse the Benefit of Passive Pad Isolation in UAV Landings}.
++The following checks accompany \emph{Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles}.
+--- a/paper/thesis/uav_landing.tex
++++ b/paper/thesis/uav_landing.tex
+@@ -6 +6 @@
+-\hypersetup{pdftitle={How a Second Compression Can Reverse the Benefit of Passive Pad Isolation in UAV Landings},
++\hypersetup{pdftitle={Impact Mitigation and Performance Limits of Passively Supported UAV Landing Platforms on Moving Vehicles},
+@@ -12 +12 @@
+-\title{\fontsize{18pt}{24pt}\selectfont\spaceskip=0.33em\relax How a Second Compression Can Reverse the Benefit\\of Passive Pad Isolation in UAV Landings}
++\title{\fontsize{18pt}{24pt}\selectfont\spaceskip=0.33em\relax Impact Mitigation and Performance Limits of Passively\\Supported UAV Landing Platforms on Moving Vehicles}
+@@ -19,16 +19,15 @@
+-A spring-mounted landing pad can reduce the first force peak yet
+-increase the maximum load on an aircraft before its feet leave the
+-pad. We modeled a multirotor with four compressible legs landing
+-on identical rigid pads, one fixed to the carrier and the other
+-supported by a spring and damper. Under sinusoidal rail excitation,
+-the spring-mounted pad reduced peak total gear force in all 288
+-paired simulations. Nearly the same reduction occurred on a stationary
+-base. We then simulated 1,000 rail arrivals with variable aircraft and
+-approach conditions. With 25~mm of downward travel and a nonnegative
+-guide reaction requirement, the reference mount met all limits on
+-26 more arrivals than the lowest-force mount. Allowing tension in
+-the same histories gave the latter a lead of 53 arrivals. In a
+-separate test with prescribed heave, the base descended nearly as
+-fast as the aircraft. The first compression peak fell by 22.00\%,
+-but a second compression raised the maximum gear force 2.90\%
+-above the peak with the rigid mount before the feet separated.
++How should a moving vehicle support a landing pad and verify
++the maximum gear load over the full landing? We simulated
++a multirotor with four compressible legs on a rigid surface
++either fixed to the vehicle or supported by a spring and damper.
++In the reference rail landing the yielding pad reduced peak
++gear force by about 31~N. Nearly the same saving occurred at
++rest. Across mixed rail arrivals, requiring nonnegative guide
++reaction favored a different mount from the one transmitting
++the lowest peak force. Slow approaches exposed a further
++limitation. At 0.05~m/s on rail with thrust decaying over
++80~ms, the spring mount reduced the first-cycle peak but a
++later compression raised the full maximum by \SlowDelta{}~N relative
++to the fixed support. Both maxima were lower than with
++immediate cutoff. Matched tests must follow the force beyond
++the first compression and measure the guide demand separately.
+@@ -38,2 +37,2 @@
+-Landing gear, multirotor aircraft, passive isolation, rail vehicles,
+-unilateral contact, unmanned aerial vehicles.
++Landing gear, moving platforms, multirotor aircraft, passive
++isolation, thrust decay, unilateral contact.
+@@ -64,0 +64,5 @@
++The
++\href{https://github.com/computeruserman-dev/uav-landing-dynamics/tree/77306eaea768784ccfbf8a001eb7c955b6d6cd9c/data/landing_envelope}{speed and thrust archive}
++links paired histories to the initial states, event records,
++control experiments and numerical checks.
++
