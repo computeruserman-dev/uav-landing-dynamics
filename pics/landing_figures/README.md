@@ -54,7 +54,9 @@ python3 -B pics/landing_figures/test_check.py
 python3 -B pics/landing_figures/check.py
 ```
 
-The [checker](check.py) verifies embedded fonts and selectable text on every page. Each page normally has one PNG preview. For the eleven plates the checker also verifies physical width, vector content, resolution and hashes of the current script, style and inputs.
+The [checker](check.py) verifies embedded fonts and selectable text on labelled pages. Each page normally has one PNG preview. For the eleven plates the checker also verifies physical width, vector content, resolution and hashes of the current script, style and inputs.
+
+The [IEEE Fig. 2 specification](deliveries/ijass_ieee.json) identifies the unlabelled [assembly layer](../ijass_ieee/fig2/landing_assembly.pdf). It must contain painted vector paths and no images, fonts or text. The checker compares all five files in the figure directory, including the Blender scene, with their copies under `pics/landing_design/` in the verified IEEE ZIP. [LaTeX](../ijass_ieee/fig2/landing_platform.tex) adds the labels. The [IEEE build](../../paper/ijass_ieee/README.md#reconstruct-from-the-repository) checks the finished article.
 
 Each [manuscript specification](deliveries/) names the PDFs that have no preview and gives their exact page counts. These pages must be vector-only unless the specification names original image panels. The checker compares each panel’s mode, dimensions and pixels with its PNG and allows additional font families only on the named pages. Every PNG must have one purpose. The specification filename matches a topic in `pics/` and `paper/`. The artwork and renderers must match the topic’s SHA-256 manifest or, for an archive specification, the verified source ZIP. Run the [regression tests](test_check.py) and the checker from the root after adding a manuscript. No simulation rerun is needed for typography.
 

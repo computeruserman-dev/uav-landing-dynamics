@@ -1,8 +1,8 @@
 """Reject missing, stale or misclassified figure assets without editing the originals."""
+import unittest
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -70,8 +70,45 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             check.check_pngs([png, png])
 
+    def test_packaged_layer(self):
+        layer = {'folder': 'fig2', 'archive_dir': 'plates', 'files': ['scene.blend']}
+        scene = self.asset.parent / 'fig2/scene.blend'
+        scene.parent.mkdir()
+        scene.write_bytes(b'original')
+        bundle = self.paper / 'uav_landing_sources.zip'
+        with ZipFile(bundle, 'w') as z:
+            z.write(scene, 'plates/scene.blend')
+        self.manifest.write_text(f'{sha256(bundle.read_bytes()).hexdigest()}  {bundle.name}\n')
+        check.check_inventory('example', True, layer)
+        scene.write_bytes(b'replaced')
+        with self.assertRaises(AssertionError):
+            check.check_inventory('example', True, layer)
+        scene.unlink()
+        with self.assertRaises(AssertionError):
+            check.check_inventory('example', True, layer)
+
 
 class PageTests(unittest.TestCase):
+    def test_linework_requires_an_explicit_rule_and_painted_paths(self):
+        from pypdf import PdfWriter
+
+        key = 'ijass_ieee/fig2/landing_assembly'
+        path = check.PICS / (key + '.pdf')
+        with self.assertRaises(AssertionError):
+            check.check(path, {key: {'pages': 1}})
+        rule = {'pages': 1, 'linework': True}
+        self.assertEqual(check.check(path, {key: rule}), (1, [], []))
+        key = 'rail_controls/reference'
+        with self.assertRaises(AssertionError):
+            check.check(check.PICS / (key + '.pdf'), {key: rule})
+        with TemporaryDirectory() as tmp, patch.object(check, 'PICS', Path(tmp)):
+            blank = check.PICS / 'blank.pdf'
+            writer = PdfWriter()
+            writer.add_blank_page(width=540, height=480)
+            writer.write(blank)
+            with self.assertRaises(AssertionError):
+                check.check(blank, {'blank': rule})
+
     def test_original_font_call(self):
         # The envelope study imports fonts directly for its single-page plates.
         page = check.PdfReader(check.PICS / 'rail_controls/reference.pdf').pages[0]
