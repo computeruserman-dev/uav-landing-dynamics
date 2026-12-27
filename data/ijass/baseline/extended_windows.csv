@@ -1,0 +1,15 @@
+source,n,max_rigid_change_N,max_passive_change_N
+anchors,2,0.0,0.0
+boundary0,69,0.0,0.0
+boundary1,75,0.0,0.0
+boundary2,70,0.0,0.0
+boundary3,51,0.0,0.0
+boundary4,30,0.0,0.0
+boundary5,18,0.0,0.0
+controls,251,0.0,0.0
+holdout,108,0.0,0.0
+interior,18,0.0,0.0
+local,494,0.0,0.0
+pilot,16,0.0,0.0
+probe,12,0.0,0.0
+regular,303,0.0,0.0

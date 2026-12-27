@@ -1,0 +1,16 @@
+{
+  "pairs_recomputed": 46080,
+  "fields_compared": 5299108,
+  "known_arrivals": 3919,
+  "winner_changes": 2452,
+  "order_only_changes": 106,
+  "single_matched": 159,
+  "range_matched": 15,
+  "inputs_sha256": {
+    "data/landing_envelope/pairs.csv.gz": "eff8621c4b6dc5b7ba402f6dc1b3f0ecf43ae90556c42bb4cd959ab668011e74",
+    "data/landing_envelope/tables/windows.csv": "13318f93471beea673e6a9e1b25e69e37c12538d717d62523554434eefa07817",
+    "data/mount_selection_loss/fixed_phase_selection.csv": "867417c37c7b18100e24478bcc07900eb98cb175367efe3f03ead0046e1a80c7",
+    "data/speed_range_selection/range_decisions.csv": "4cae72f42565b4183bce161223e57d5216f83015f82a6083f781de4b363de195",
+    "data/screen_audit/table_vi.zip": "2355c153e03c30c8c5803b9cc0f9cf6964a08fb13abdc030d3c87c6b5d0e8646"
+  }
+}

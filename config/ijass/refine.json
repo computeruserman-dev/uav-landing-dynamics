@@ -1,0 +1,12 @@
+{
+  "purpose": "Targeted post-transfer checks at one-degree intervals",
+  "new_angles": "Integer degrees in [0,360) excluding multiples of five",
+  "base_speed_m_s_decay_ms_reason": [
+    ["vessel_pitch", 0.05, 60, "choice"],
+    ["vessel_pitch", 0.075, 60, "choice"],
+    ["vessel_pitch", 0.15, 150, "choice"],
+    ["vessel_pitch", 0.05, 200, "choice"],
+    ["vessel_pitch", 0.05, 40, "drift"],
+    ["rail_pitch", 1.5, 80, "allowance"]
+  ]
+}

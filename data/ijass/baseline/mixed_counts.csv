@@ -1,0 +1,5 @@
+model,analysis,planned,complete_pairs,numerical,stops,C25D25,C20D10,C20D50,relaxed_C25D25,relaxed_C20D10,relaxed_C20D50,net,lower,upper
+linear,primary,1000,2996,4,0,692,666,646,692,745,646,26,24,27
+linear,diagnostic,1000,3000,0,0,693,666,647,693,746,647,27,27,27
+rotated,primary,1000,2956,32,12,643,621,577,643,690,577,22,11,33
+rotated,diagnostic,1000,2982,6,12,649,626,581,649,696,581,23,21,25

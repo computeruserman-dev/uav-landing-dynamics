@@ -1,0 +1,23 @@
+{
+  "archive": true,
+  "figures": {
+    "geometry": {
+      "pages": 1
+    },
+    "guide_load": {
+      "pages": 1
+    },
+    "histories": {
+      "pages": 1
+    },
+    "phase_peaks": {
+      "pages": 1
+    },
+    "transfer": {
+      "pages": 1
+    },
+    "window_loss": {
+      "pages": 1
+    }
+  }
+}

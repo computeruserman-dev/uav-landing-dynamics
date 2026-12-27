@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\RunningTitle}{Supplementary methods and results}
+\input{layout}
+\input{generated/values}
+\hypersetup{pdftitle={Supplementary methods and results for passive mount selection on moving platforms},
+            pdfsubject={UAV landing dynamics, numerical checks and experimental design}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\studyurl}{https://github.com/computeruserman-dev/uav-landing-dynamics}
+\newcommand{\historical}[2]{\href{\studyurl/blob/cbf0875b680383ea58dda0c1c1988a0787bdb4c4/#1}{#2}}
+\newcommand{\legacy}[2]{\href{\studyurl/blob/69ef222737423fbd46cee9e8a9b8d4e96c9fd114/#1}{#2}}
+\newcommand{\sourcepath}[1]{\path{#1}}
+\newenvironment{stab}[2][\small]{\par\centering #1\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#2@{}}\toprule}
+  {\bottomrule\end{tabular*}\par}
+\begin{document}
+\paperheading{Supplementary methods and results}
+{Effect of the observation window on passive mount selection for UAV landings on moving platforms}
+
+\noindent Sections S1--S3 document the model and numerical checks.
+Sections S4 and S5 examine angular resolution and operating limits.
+Section S6 describes a proposed test. Section S7 distinguishes earlier
+comparisons from the phase experiment. References by number and
+equations without an S prefix refer to the accompanying article.
+Numerical files below use paths relative to \sourcepath{data/ijass/}.
+
+\input{supplement_model}
+\input{supplement_choices}
+\input{supplement_checks}
+\end{document}

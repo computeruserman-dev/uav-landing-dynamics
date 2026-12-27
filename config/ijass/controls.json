@@ -1,0 +1,12 @@
+{
+  "purpose": "Exploratory engineering sensitivity after the initial 24-phase comparison",
+  "speed_m_s_decay_ms": [[0.2, 60], [0.3, 80], [1.5, 80]],
+  "leg_and_thrust": {
+    "soft_rate": [2000, "constant_rate", "linear"],
+    "stiff_rate": [3000, "constant_rate", "linear"],
+    "soft_product": [2000, "constant_product", "linear"],
+    "stiff_product": [3000, "constant_product", "linear"],
+    "cosine": [2500, "constant_rate", "cosine"]
+  },
+  "reference": "Use the original 24 nominal phases, both carriers and all 12 mounts on every slice"
+}
