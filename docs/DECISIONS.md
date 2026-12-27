@@ -440,6 +440,24 @@ Retain the three objectives and whole-record constraints of [D055](#d055). Disti
 
 Retain the minimax objectives in [D055](#d055) and the reaction constraint in [D056](#d056). Compare the selected mounts at matched individual phases as a separate diagnostic. In the [vessel comparison](research/ijass/observation.md#matched-phases-and-separate-maxima) the first-episode mount wins at 30 of 48 phases yet has a larger maximum. The selected alternative in the rail example meets the reaction constraint despite a higher load at seven individual phases. Interpret an advantage over a phase set as a comparison of separate maxima. A requirement to do at least as well at every phase, or to minimize the load in expectation, would define a different design problem and would need its own physical rationale.
 
+## D059
+
+**Adopted for the IEEE edition · 26 December 2026 · [H099](RESEARCH_LOG.md#h099) · [Issue #39](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/39)**
+
+The student requested the supplied IEEE Transactions template for the journal article and supplement, the [approach illustration](../pics/landing_design/approaches.pdf) in the Introduction and the monochrome v6 diagrams. The [original layout note](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/research/ijass/sources.md#L29) records a neutral review format. Its [geometry script](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/pics/ijass/geometry.py#L1-L17) used a different drawing set. The [v6 originals](../pics/landing_design/README.md) remain intact.
+
+Use the [separate IEEE edition](../paper/ijass_ieee/README.md) with the unmodified IEEEtran V1.8b class from the supplied kit. Match the article notation and preserve the footprint assumption in [Fig. 2](../pics/ijass_ieee/README.md). Retain colours in the five numerical plots. This presentation choice leaves the thesis under [D049](#d049) and preserves the scope of [D055](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/DECISIONS.md#d055) and the interpretation in [D058](https://github.com/computeruserman-dev/uav-landing-dynamics/blob/140bd1f94ec1d17ac55f07157bfa909166898c86/docs/DECISIONS.md#d058). Keep the original review files and their simulated assessments separate. Revisit the byline and venue requirements before any external submission.
+
+The source choice for IEEE Fig. 2 is superseded by [D060](#d060). The other illustrations and the scope of this edition remain unchanged.
+
+## D060
+
+**Adopted for IEEE Fig. 2 · 27 December 2026 · [H100](RESEARCH_LOG.md#h100) · [Issue #39](https://github.com/computeruserman-dev/uav-landing-dynamics/issues/39)**
+
+The student selected the [orthographic drawing](../pics/ijass_ieee/README.md#figure-2) for the IEEE article. This supersedes only the Fig. 2 artwork choice in [D059](#d059). Rectangular tracks and short carriages distinguish the four guides from the cylindrical damper. The guides together constrain the pad attitude. Equation (4) still uses the total stiffness and damping. The illustration assigns no individual guide loads.
+
+Keep the [assumed footprint](../config/rail_pilot/benchmark.json#L2-L5), the foot numbering and the stroke sign in the [article](../paper/ijass_ieee/uav_landing.pdf). Dashed ellipses show projected foot positions. The depicted clearance and mounting details carry no measurement or validation claim. The [v6 drawing](../pics/landing_design/landing_platform.tex) remains unchanged.
+
 ## How to add a decision
 
 Assign the next unused D identifier. Use a short heading with the identifier alone so it can be linked. Include the following information where relevant.

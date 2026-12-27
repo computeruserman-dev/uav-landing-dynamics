@@ -1,0 +1,20 @@
+{
+  "archive": true,
+  "layer": {
+    "folder": "fig2",
+    "archive_dir": "pics/landing_design",
+    "files": [
+      "assembly.blend",
+      "draw_assembly.py",
+      "extract_view.py",
+      "landing_assembly.pdf",
+      "landing_platform.tex"
+    ]
+  },
+  "figures": {
+    "fig2/landing_assembly": {
+      "pages": 1,
+      "linework": true
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Check embedded fonts, previews and the artwork shipped with each manuscript."""
-from hashlib import sha256
 import json
+from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -14,12 +14,13 @@ PRINT = {'rail_controls/reference', 'rail_controls/phase', 'rail_random/rail_ran
          'ship_landing/ship_landing', 'heave_limits/limits', 'mount_heave/mount_heave'}
 SHEET = ('physical_model', 'free_bodies', 'rail_vehicle')
 DEFAULT_FONTS = ('TimesNewRoman',)
-ASSETS = {'.pdf', '.png', '.py', '.tex', '.tikz'}
+ASSETS = {'.blend', '.pdf', '.png', '.py', '.tex', '.tikz'}
 
 
 def fonts(resources, allowed=DEFAULT_FONTS):
     """Read Type 0 descendants and any fonts inside form objects."""
-    table = resources['/Font'] if '/Font' in resources else {}
+    # PDF dictionary indexing resolves indirect references, unlike dict.get().
+    table = resources['/Font'] if '/Font' in resources else {}  # noqa: SIM401
     for font in table.values():
         font = font.get_object()
         for item in font.get('/DescendantFonts', [font]):
@@ -64,20 +65,29 @@ def check_sources(path):
         assert sha256((PICS.parent / source).read_bytes()).hexdigest() == digest, source
 
 
-def check_inventory(topic, archive):
+def check_inventory(topic, archive, layer=None):
     """Match the topic's artwork and renderers to its paper or portable package."""
     paper = PICS.parent / 'paper' / topic
     hashes = {name: digest for digest, name in
               (line.split('  ', 1) for line in (paper / 'SHA256SUMS').read_text().splitlines())}
-    prefix = 'pics/' + topic + '/'
+    folder = PICS / topic
+    if layer:
+        assert archive and layer['files'], topic
+        folder /= layer['folder']
+    prefix = folder.relative_to(PICS.parent).as_posix() + '/'
     if archive:
         bundle = paper / 'uav_landing_sources.zip'
         assert sha256(bundle.read_bytes()).hexdigest() == hashes[bundle.name], bundle
         with ZipFile(bundle) as z:
-            hashes = {name: sha256(z.read(name)).hexdigest()
-                      for name in z.namelist() if name.startswith(prefix)}
+            if layer:
+                # The IEEE package puts the assembly beside the typeset plates.
+                hashes = {prefix + name: sha256(z.read(layer['archive_dir'] + '/' + name)).hexdigest()
+                          for name in layer['files']}
+            else:
+                hashes = {name: sha256(z.read(name)).hexdigest()
+                          for name in z.namelist() if name.startswith(prefix)}
     expected = {name for name in hashes if name.startswith(prefix) and Path(name).suffix in ASSETS}
-    actual = {p.relative_to(PICS.parent).as_posix() for p in (PICS / topic).rglob('*')
+    actual = {p.relative_to(PICS.parent).as_posix() for p in folder.rglob('*')
               if p.suffix in ASSETS and p.is_file()}
     assert expected and actual == expected, actual ^ expected
     for name in sorted(actual):
@@ -89,7 +99,7 @@ def deliveries():
     rules = {}
     for spec in sorted((PICS / 'landing_figures' / 'deliveries').glob('*.json')):
         config = json.loads(spec.read_text())
-        check_inventory(spec.stem, config.get('archive', False))
+        check_inventory(spec.stem, config.get('archive', False), config.get('layer'))
         for stem, rule in config['figures'].items():
             key = spec.stem + '/' + stem
             assert (PICS / (key + '.pdf')).is_file(), key
@@ -107,8 +117,15 @@ def check(path, rules):
     allowed = tuple(rule['fonts']) if rule and 'fonts' in rule else DEFAULT_FONTS
     previews, sources = [], []
     for index, page in enumerate(pages):
-        assert set(fonts(page['/Resources'], allowed)), key
-        assert page.extract_text().strip(), key
+        embedded_fonts = set(fonts(page['/Resources'], allowed))
+        if rule and rule.get('linework'):
+            # Labels are added in LaTeX. Require actual painted paths in the source layer.
+            assert not (embedded_fonts or page.extract_text().strip() or rule.get('panels')), key
+            content = page.get_contents()
+            paint = {b'S', b's', b'f', b'F', b'f*', b'B', b'B*', b'b', b'b*'}
+            assert content is not None and any(op in paint for _, op in content.operations), key
+        else:
+            assert embedded_fonts and page.extract_text().strip(), key
         if rule:
             # An illustrated plate can contain original panels, never preview copies.
             panels = rule.get('panels', [])
