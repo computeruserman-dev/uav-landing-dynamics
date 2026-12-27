@@ -1,0 +1,128 @@
+\section{Landing system and inputs}\label{sec:model}
+
+\begin{figure}[tbp]
+\centering
+\fig{geometry}
+\caption{The guide lets the pad translate vertically relative to its base while
+constraining its attitude. Stroke $s$ is positive downwards from equilibrium
+under the pad's weight. The foot numbering in B fixes the moment arms.
+We adopt the X500~v2 contact coordinates from an impulse
+model~\cite[Tables~1 and~3]{Gar24} as the undeformed tip positions.
+This is a modelling assumption.}
+\label{fig:layout}
+\end{figure}
+
+\subsection{Loads on the aircraft and the carrier}
+
+Consider an aligned, level multirotor descending at speed $V_d$ above the
+centre of a pad (Fig.~\ref{fig:layout}). Take $x$ forward, $y$ to the right
+and height $z$ upwards at the aircraft centre of mass $G$. A positive pitch
+$\theta$ raises the nose, and a positive roll $\phi$ lowers the right side.
+Retain heave, roll and pitch as in a reduced landing gear
+model~\cite[Sec.~2.1]{Dur26}. Use small angles, fixed horizontal moment
+arms $(x_i,y_i)=(\pm a,\pm b_f)$, massless legs and vertical forces.
+There is no horizontal slip model, active attitude correction or feedback
+from the landing to the carrier.
+
+Let $b$, $\Theta$ and $\Phi$ denote local base heave, pitch and roll.
+The pad centre is at $z_p=b-s$. Both rigid and compliant installations
+have the same mean unloaded height. For free tip depth $h$ below $G$,
+the signed gap $g_i$ of the undeformed tip and compression $\delta_i$ are
+\begin{equation}
+  g_i=z-h-b+s+x_i(\theta-\Theta)-y_i(\phi-\Phi),\qquad
+  \delta_i=[-g_i]_+,\quad [u]_+=\max(u,0).
+  \label{eq:gap}
+\end{equation}
+We use a linear spring with displacement-dependent damping of
+Hunt--Crossley form~\cite{Hunt75}, truncated to prevent tension.
+The simultaneous forces on the body are
+\begin{equation}
+  N_i=k_g\delta_i[1-\alpha_g\dot g_i]_+,\qquad
+  \F=\sum_{i=1}^{4}N_i .
+  \label{eq:force}
+\end{equation}
+A leg can unload before its tip clears the pad. A zero force alone
+cannot identify flight. With vertical thrust $T$ through $G$,
+\begin{equation}
+ m\ddot z=T-mg+\F,\qquad I_x\ddot\phi=-\sum_i y_i N_i,\qquad
+ I_y\ddot\theta=\sum_i x_i N_i .
+ \label{eq:aircraft}
+\end{equation}
+For pad mass $m_p$, total stiffness $K_p$ and damping $C_p$, the stroke
+and the net upward reaction $R$ on the pad obey
+\begin{equation}
+ m_p\ddot s+C_p\dot s+K_p s=m_p\ddot b+\F,\qquad
+ R=m_pg+K_p s+C_p\dot s .
+ \label{eq:pad}
+\end{equation}
+The preload cancels from the stroke equation and remains in $R$.
+For a rigid attachment $s=0$ and $R=m_p(g+\ddot b)+\F$.
+Consequently, peak gear force, peak guide reaction and peak airframe
+acceleration can occur at different times.
+
+\begin{table}[tbp]
+\caption{Inputs for the two prescribed motions at the guide. $B$ and
+$A$ are response amplitudes. The pitch angle leads upward heave by $\lambda$.
+Rounded values are shown.}
+\label{tab:motion}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+Carrier & $\omega$ (rad/s) & $B$ (mm) & $A$ (mrad) & $\lambda$ (deg) & Excitation \\
+\midrule
+Railcar & 7.853982 & 0.95054 & 0.16140 & 176.802 & 1 mm track amplitude, 8 m wavelength\\
+Vessel & 0.785398 & 47.60067 & 4.20234 & 43.336 & 0.10 m incident wave amplitude\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Motion at the mount and timing of thrust withdrawal}
+
+At zero longitudinal and lateral offset from the carrier reference point,
+we prescribe
+\begin{equation}
+ b=B\cos(\omega t+\varphi),\qquad
+ \Theta=A\cos(\omega t+\varphi+\lambda),\qquad \Phi=0 .
+ \label{eq:motion}
+\end{equation}
+For the railcar, four axles traverse the same profile at 10~m/s with
+different delays. We omit the carbody bending mode from model A of
+Dumitriu et al.~\cite[Secs.~2.1--2.2.1]{Dum23}. The six remaining
+rigid-body coordinates give the carbody motion in Table~\ref{tab:motion}. The vessel response comes from the zero-speed
+supply vessel transfer functions at heading $\pi$~rad~\cite{MSS}.
+We reverse the sign of downward heave before computing the pitch lead.
+Pitch still changes the height at each foot by $x_i\Theta$ at a centred
+mount. Increasing $\varphi$ advances both motions together.
+
+Before contact $z=h-V_dt$, $T=mg$ and the attitude and angular rates
+are zero. At $t=0$ the free tips would reach the mean unloaded plane.
+The phase $\varphi$ refers to this nominal arrival. The passive pad is
+already in its unloaded periodic state, obtained from Eq.~\eqref{eq:pad}
+with $\F=0$. For each installation we find the earliest closing zero of
+any $g_i$ at $t_c$. A rigid reference and a passive candidate share
+$V_d$, $\varphi$ and the withdrawal rule, but generally touch at
+different times. With $\tau=t-t_c\geq0$, thrust falls once as
+$T=mg[1-\tau/d]_+$ for duration $d>0$, or cuts off immediately if $d=0$.
+Thrust stays off after withdrawal even if all feet leave the pad.
+
+\subsection{Candidate hardware and operating grid}
+
+The aircraft has mass 2.35~kg, $I_x=0.0308$ and $I_y=0.0354$
+kg\,m$^2$~\cite[Tables~1 and~3]{Gar24}. We set $g=9.81$~m/s$^2$.
+We assume $k_g=2500$~N/m per leg and $\alpha_g=1/3$~s/m.
+A static curve for a different absorber provides a stiffness
+scale~\cite[Fig.~14(b)]{Zha18e}. Both parameters require measurement
+for this aircraft. The pad mass of 4.70~kg is a design assumption.
+For a code C$u$D$v$, the two-digit integers give $f_p=125/u$~Hz and
+$\zeta=v/100$. Use $u\in\{10,15,20,25\}$ and $v\in\{10,25,50\}$ in
+all twelve combinations, with
+$K_p=m_p(2\pi f_p)^2$ and $C_p=2m_p\zeta(2\pi f_p)$.
+Thus C25D10 has $f_p=5$~Hz and $\zeta=0.10$ on either carrier.
+
+For each carrier, we consider descent speeds of 0.05, 0.075, 0.10,
+0.15, 0.20, 0.30, 0.50, 0.75, 1.00 and 1.50~m/s and withdrawal
+durations of 0, 15.6, 40, 60, 80, 100, 150 and 200~ms.
+A single-speed decision fixes the carrier, speed and duration.
+A speed-range decision keeps the carrier and duration fixed and
+requires one installation to serve all ten speeds. The latter
+represents a vehicle that cannot change its mount between arrivals.

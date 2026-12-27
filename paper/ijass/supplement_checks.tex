@@ -1,0 +1,397 @@
+\section{Speed, schedule and assumed leg properties}\label{sec:srange}
+
+\subsection{A single installation over several speeds}
+
+For each carrier and prescribed withdrawal time, intersect
+the eligible sets over all ten speeds and the selected phases.
+For each remaining mount take the largest load over those same
+conditions. Table~\ref{tab:range} gives the resulting choices
+on the original phases. Every eligible mount has its maximum
+during the first compression at the highest speed. The
+agreement of the three objectives extends to the full
+candidate list after screening in each resolved group.
+
+\begin{table}[htbp]
+\caption{All ten speeds at each of 24 phases. $n$ counts eligible
+mounts out of twelve. The three objectives agree in each resolved
+row for each carrier. The force columns give $P_{j_P}$ in N.}
+\label{tab:range}
+\begin{stab}{rrlrrlr}
+& \multicolumn{3}{c}{Rail} & \multicolumn{3}{c}{Vessel}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$d$ (ms) & $n$ & Choice & Force & $n$ & Choice & Force\\
+\midrule\RowsRange
+\end{stab}
+\end{table}
+
+To isolate the effect of the eligibility intersection, return
+to the individual speeds but retain only the mounts eligible
+throughout the corresponding speed group. The fixed rows of
+Table~\ref{tab:strata} use this restriction. The unresolved 200~ms vessel group
+removes all ten speeds from this comparison, including nine
+with a valid single-speed choice. To reproduce the comparison
+in Sec.~4.5, combine Rail Single and Vessel Matched, then compare
+with the two Fixed rows. Each side contains the same
+\res{fixed} decisions.
+
+\begin{table}[htbp]
+\caption{Original phases. Single uses the mounts eligible at each
+speed. Matched keeps those sets but omits the 200~ms vessel group.
+Fixed uses the intersection over speeds. Range requires one choice
+across speeds. Q and E count changes relative to P. The last two
+columns summarize $L_Q$ in N.}
+\label{tab:strata}
+\begin{stab}{llrrrrr}
+Base & Scope & Complete & Q & E & Median & Maximum\\
+\midrule\RowsStrata
+\end{stab}
+\end{table}
+
+The nominal thrust schedule may itself be uncertain. As an
+additional check, intersect the eligible sets over all eight
+withdrawal schedules and all ten speeds. The original rail
+choice is C25D25 among three eligible candidates. This comparison
+covers the listed schedules only. It cannot certify intermediate
+times or a controller that restores thrust after release.
+The unresolved 200~ms vessel case prevents an analogous choice
+there. A complete decision on 48 other phases cannot fill the
+missing record on the original grid.
+
+\subsection{Travel allowance}
+
+We repeated the screen at four downward stroke limits while
+holding all other constraints fixed. Table~\ref{tab:allow} gives
+the number of original speed groups selecting each mount.
+At 25.03~mm C25D10 replaces C20D10 on rail at 80~ms.
+The near-limit comparison in Section~\ref{sec:sfine} is for the
+speed that sets the travel constraint in that group. The 24,
+25.03 and 26~mm checks require equal eligible sets between levels.
+The integrator uses the original reference margins in
+Section~\ref{sec:sevents}, so the additional allowances do not
+trigger new trajectory refinement.
+
+\begin{table}[htbp]
+\caption{Distribution of full-record choices by allowed downward
+travel on the 24-angle speed groups. In each row one of the 16
+groups remains unresolved. All other codes have count zero.}
+\label{tab:allow}
+\begin{stab}{rrrrr}
+Allowance (mm) & Resolved & C20D10 & C25D10 & C25D25\\
+\midrule\RowsAllowance
+\end{stab}
+\end{table}
+
+\subsection{Controlled changes to contact and thrust}
+
+The sensitivity experiment uses the following operating points
+on both carriers. We chose 0.20~m/s with 60~ms decay and
+0.30~m/s with 80~ms decay from the two rail histories in the
+article, and 1.50~m/s with 80~ms decay from the travel comparison.
+We then repeated all twelve candidates and 24 phases. For each of
+two new values of $k_g$ we either held $\alpha_g=1/3$~s/m or
+held $k_g\alpha_g$ fixed at its reference value. The second option
+preserves the coefficient of $\delta_i\dot\delta_i$ in the
+unclipped contact law. A fifth variant kept the reference legs
+and replaced linear withdrawal by
+\begin{equation}
+ T(\tau)=\tfrac12 mg[1+\cos(\pi\tau/d)]\quad(0\leq\tau\leq d),
+ \qquad T(\tau)=0\quad(\tau>d).
+\end{equation}
+The linear and cosine profiles both give residual impulse
+$mgd/2$. Each variant is paired with a rigid reference using the
+same leg properties and withdrawal rule.
+
+\begin{table}[htbp]
+\caption{Five exploratory variants, each with six single-speed
+decisions. Stiffness is per leg in N/m. Q and E count different
+winners from P among the decisions admitting at least one mount.
+The final column is the largest $L_Q$ in N among those decisions.}
+\label{tab:control}
+\begin{stab}{lrrrrr}
+Variation & With choice & Empty & Q & E & Maximum\\
+\midrule\RowsControl
+\end{stab}
+\end{table}
+
+All 8,640 pairs completed numerically. In the two empty cases,
+both at 1.50~m/s and 80~ms on the vessel with $k_g=3000$~N/m,
+every candidate exceeded the 200~N limit. The smallest worst
+loads were \res{stiffrate}~N at fixed $\alpha_g$ and
+\res{stiffproduct}~N at fixed $k_g\alpha_g$. At the two lower
+speeds all 20 variant decisions changed from Q to P. At 1.50~m/s
+the eight decisions admitting a choice gave identical winners.
+These points were selected for diagnosis. The five changes
+are neither estimated parameter uncertainties nor a random
+sample of operating conditions.
+
+\section{A proposed paired bench test}\label{sec:stest}
+
+\subsection{Observable events}
+
+Before a drop, measure the loaded mass and inertia, the static
+preload, the guide's permitted stroke in both directions and the
+actual motion at the feet. Identify force against compression
+and unloading rate separately for each leg. Test the guide
+under imposed displacements and check for friction, play and
+preload drift. Assess repeatability and the timing offset
+between load and displacement channels with common calibration
+events. Choose the sampling rate and antialiasing filter from
+measured event bandwidth and a higher-rate pilot record.
+
+For independent vertical legs, measure each shortening relative
+to its unloaded position using displacement sensors. Alternatively
+calibrate the unloaded tip coordinates $(x_i,y_i,-h)$ relative
+to $G$ and use the tracked body pose to reconstruct the height
+$u_i$ that each undeformed leg would reach (Sec.~S2.4). With
+the simultaneous local pad height $w_i$, estimate shortening as
+$[w_i-u_i]_+$. Check this reconstruction against measured
+compression under load. An articulated foot or local deflection
+requires extra markers. Each clear foot contributes zero.
+Filtering must preserve the relative timing of the four
+channels in $\bar\delta$ and $\F$.
+
+Fix the minimum detectable fall in mean compression from the
+noise and time resolution of pilot data before the comparison.
+A trough must follow a crest and be followed by a renewed rise.
+A fall within uncertainty should be treated as unresolved or
+merged under the prespecified measurement rule. Use the same
+rule for all mounts and show sensitivity to plausible thresholds.
+Withhold the ranking if plausible choices reverse it.
+
+Never merge across a verified flight. A fully extended leg can
+touch the surface or be above it. With either sensing method
+track each physical tip and the local surface in a common frame.
+A loaded tip can have zero physical clearance while $u_i<w_i$.
+Use the actual tip height minus $w_i$ to detect flight. Account
+for tracking, pose, surface and synchronization errors. Require
+the lower uncertainty bound on all four clearances to remain
+positive simultaneously for longer than the time resolution.
+The first verified closing strike by any foot ends this interval
+of flight. Distinguishing both strikes in Fig.~2(b) would require
+resolving a delay of about 0.30~ms. That capability must be
+tested in the pilot. A second resolved strike is unnecessary
+to establish a return. Where the data cannot distinguish full
+release from continued contact, leave the episode boundary
+unresolved. A zero force sample alone cannot establish flight.
+Numerical event tolerances are unsuitable as instrument
+specifications.
+
+\subsection{Unit of replication and summary}
+
+Use a block comprising one complete sweep of commanded phases
+for all mounts. Within a block match base inputs, approach state
+and withdrawal schedule across mounts. Randomize the run order
+and balance order across blocks. Record commanded and realized
+phase, including actual first touch, and the delivered thrust
+history. Use the same post-touch window for each matched
+comparison and assess settling at its end. Predefine phase
+tolerance, overload stops and the disposition of failed or
+incomplete sweeps before collecting data.
+
+For mount $j$, phase $a$ and complete paired sweep $r$, compute
+$p_{jar}=\max_\tau\sum_i N_{ijar}(\tau)$. For $n_s$ complete sweeps
+the bench counterpart of the deterministic worst load is
+\begin{equation}
+ P_j^{\rm bench}=\max_a\left\{n_s^{-1}\sum_{r=1}^{n_s}p_{jar}\right\}.
+ \label{eq:bench}
+\end{equation}
+This averages individual trial peaks at each commanded phase
+before taking a maximum across phases. Averaging traces first
+would smooth peaks when their times differ. Taking a maximum
+over all individual trials would instead favour an extreme
+realization. Compute analogous first-cycle and first-episode
+quantities if both events are observable. Resample independent
+complete sweeps as blocks, retaining the matched trials across
+all mounts and phases. Repeat the means, maxima, selection and
+pairwise differences inside each resample, subtracting only after
+each mount's maximum has been recomputed. Near ties and changes
+of the governing phase warrant reporting the individual phase
+means and repeatability as well as the selected code.
+
+To measure $R$ in Eq.~(4) of the article, sum the signed,
+synchronized vertical forces on the pad through the springs,
+dampers, guides and any other support paths, counting each
+path once. Retain the static preload or restore it once if the
+channels were zeroed under the pad's weight. Positive force acts
+upwards. Neither a single guide reading nor a sum of separate
+channel peaks gives this reaction. Apply Eq.~\eqref{eq:bench} to
+the trial peaks of the net reaction, averaging within commanded
+phase before maximizing across phases. Leave a difference
+unresolved if its uncertainty interval includes zero.
+
+Check the installation's force and travel limits on every trial,
+independently of that relative comparison. A measured breach
+remains a failure even when two mounts cannot be ranked. Report all attempted, stopped,
+instrument-limited and missing trials by phase and mount.
+An overloaded or saturated run cannot be counted as a successful
+low-force observation. A comparison on complete sweeps alone
+would condition on completion, so retain an explicit unresolved
+outcome where missing trials could change the conclusion.
+This section proposes a test. No trial data or confidence
+limits on physical loads are available.
+
+\section{Relation to the earlier numerical archive}\label{sec:spast}
+
+\subsection{Known arrival versus unknown phase}
+
+The earlier \historical{docs/research/landing_envelope/protocol.md}{regular
+comparison} [11] includes 960 stationary pairs in addition to the
+46,080 moving pairs on the original phases. Each mount and speed
+therefore has eight stationary and $2\times8\times24=384$
+moving comparisons. We reproduced the moving records and matched
+\res{fieldscompared} exported fields. The archive had one
+unresolved comparison, the vessel case discussed in
+Section~\ref{sec:sevents}. It had \res{knownarrivals} complete
+arrivals after grouping the twelve mounts at each known phase
+or stationary condition. Changing from first cycle to full record
+changed the winner in \res{winnerchanges} arrivals. In another
+\res{orderonlychanges} the winner stayed the same, but lower
+positions in the sorted list changed. These counts concern
+selection with the arrival already specified. They differ in
+both grouping and purpose from the single-speed minimax choices.
+
+For unknown phase, we reproduced the earlier [11] results for
+\historical{data/mount_selection_loss/fixed_phase_selection.csv}{\res{singlematched}
+single-speed decisions} and
+\historical{data/speed_range_selection/range_decisions.csv}{\res{rangematched}
+speed groups} on the original grid. Eligible sets, first-cycle
+and whole-record winners and $L_Q$ matched in every resolved
+case. The first-episode objective, evaluation of fixed choices
+on new phases and comparison at a fixed candidate set extend
+those two baselines.
+
+\begin{table}[htbp]
+\caption{Earlier regular comparisons. Counts of whole-record
+amplification relative to a rigid attachment, by mount and
+descent speed in m/s. Each cell has 392 planned pairs. The
+C25D25 cell at 1.00~m/s has 391 resolved pairs. The final column
+sums confirmed increases outside the band.}
+\label{tab:history}
+\begin{stab}[\small]{l*{11}{r}}
+Code & .05 & .075 & .10 & .15 & .20 & .30 & .50 & .75 & 1.00 & 1.50 & Total\\
+\midrule\RowsHistorical
+\end{stab}
+\end{table}
+
+For a different question, compare each passive mount with its
+paired rigid attachment, before the selection screen.
+Use $100(1-p_{\rm passive}/p_{\rm rigid})$ with both peaks
+taken over their own full records. Require a value below
+$-0.5\%$ at both accepted levels for amplification. Values
+at either boundary remain in the closed band.
+Of \res{histplanned} planned pairs, \res{histamplification}
+met the amplification condition (Table~\ref{tab:history}).
+In \res{histreversal}, the analogous first-cycle reduction
+also exceeded $+0.5\%$ at both levels. A reversal against a
+rigid baseline is distinct from a change between two eligible
+passive designs.
+
+\subsection{Extended observation windows}
+
+The \historical{simulation/landing_envelope/controls.py}{earlier
+extension rule} considered completed 16~s cases. It retained
+regular and extra $91.5^\circ$ probe cases if the rigid or
+passive whole-record peak was at or beyond 0.35~s, or if the
+percentage reduction was within 0.005 percentage point of
+either band boundary. It also included retained anchors,
+pilot runs, local and interior points, withheld comparisons,
+boundary refinements and controls. Duplicate pair IDs used
+the smaller step, keeping the earlier entry if equal.
+
+This yielded \res{long} unique pairs, of which \res{regularLong}
+were labelled regular and \res{probeLong} probe. Comparing
+the 16 and 40~s maxima at matched steps in the
+\historical{data/landing_envelope/tables/windows.csv}{archived
+table} gave no change in either member of the pair.
+We rechecked those archived differences. The extension does
+not cover all original cases or the interleaved angles.
+
+\subsection{Separate resampling targets in the mixed rail study}
+
+An earlier \legacy{data/screen_audit/table_vi.zip}{synthetic rail
+study} used 1,000 independent profile realizations with the
+same arrival shared by three mounts. At 10~m/s train speed the
+arrival position was uniform from 25 to 750~m. Descent speed was
+uniform within 10\% of 1.50~m/s, and aircraft mass and leg
+stiffness were uniform within 20\% of their reference values.
+Roll and pitch varied independently within $\pm2^\circ$.
+Withdrawal times of 0, 15.6 and 80~ms were assigned cyclically
+to 334, 333 and 333 arrivals. Of 3,000 paired comparisons with
+linearized feet, 2,996 completed and four remained numerically
+unresolved. We repeated the archive's interval calculations
+on those records. This population is separate from the harmonic
+experiment.
+
+\begin{table}[htbp]
+\caption{Earlier synthetic rail sample with linearized feet.
+The available count $n$ is specific to each mount.
+The estimated 95th percentile of the whole-record gear load
+and the central 95\% bootstrap intervals are in N. Parentheses
+give the Monte Carlo standard deviation of each endpoint in N.}
+\label{tab:mixed}
+\begin{stab}{lrrrrrr}
+ & & & \multicolumn{2}{c}{Unstratified} & \multicolumn{2}{c}{By withdrawal time}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Mount & $n$ & Estimate & Lower & Upper & Lower & Upper\\
+\midrule\RowsMixed
+\end{stab}
+\end{table}
+
+For the force percentile, 1,000 unstratified bootstrap draws
+allow the withdrawal proportions to fluctuate. A second
+calculation uses 2,000 draws within the three groups, preserving
+their sizes. Compute the 95th percentile for each mount from
+available peaks within each draw, then take the 2.5th and
+97.5th percentiles of those estimates (Table~\ref{tab:mixed}).
+Both stages interpolate linearly at zero-based position
+$(n-1)u$ for quantile fraction $u$ and sample size $n$.
+A numerical failure supplies no peak. With the 1,000 records
+fixed, we repeated each calculation in 100 independent batches,
+sharing the resampled arrival indices across mounts within each
+batch. The sample standard deviation of each endpoint estimates
+its variation from finite resampling. The interval describes
+sensitivity to synthetic profile sampling, conditional on
+the input model and availability of results.
+
+The \legacy{simulation/screen_audit/reproduce_table_vi.py}{historical
+rule} applied the five inclusive limits in Eq.~(7) of the article
+to the final grid of each completed arrival. It used peak gear
+force, maximum leg compression, both stroke extrema and minimum
+net support reaction. It did not intersect arrivals. Reapplying
+the limits on the preceding grid gave the same flags. Join
+\sourcepath{observation/flags.csv} to \sourcepath{precision/inputs.csv}
+by \texttt{task}, matching withdrawal time and mount column.
+A missing entry has neither a flag nor a peak.
+
+For the pass comparison use a paired difference of indicators
+for confirmed eligibility, C25D25 minus C20D10. All 1,000
+planned arrivals stay in the denominator. An unresolved entry
+cannot contribute a confirmed pass. At 0, 15.6 and 80~ms the
+differences in pass counts were $\res{net0}$, $\res{net156}$ and
+$\res{net800}$, respectively. The direction of the aggregate
+comparison therefore depends on the schedule mix. The overall
+difference was \res{stratifiedvalue} percentage points, with a stratified
+interval of \res{stratifiedlo} to \res{stratifiedhi} percentage
+points. For a direct check, form each group's empirical mass
+function on $-1,0,1$ and convolve it with itself for the
+number of draws in that group, then combine the three sums.
+The exact conditional bootstrap quantiles give
+\res{convolutionlo} to \res{convolutionhi} percentage points.
+This calculation removes finite resampling noise. It leaves
+model discrepancy and uncertainty about the operating
+population unmeasured.
+
+\subsection{Reproduction map}
+
+The source bundle supplies the table generator, figure sources
+and the pinned numerical solver. In \sourcepath{records/} the
+fields \texttt{Q}, \texttt{P1} and \texttt{P} hold the
+trajectory values $q,e,p$ in N. Use
+\sourcepath{decisions/envelopes.csv} to identify the pair and
+phase governing each maximum and \sourcepath{decisions/transfer.csv}
+for the signed comparisons. Check \sourcepath{checks/},
+\sourcepath{examples/}, \sourcepath{controls/},
+\sourcepath{refinement/}, \sourcepath{baseline/},
+\sourcepath{precision/} and \sourcepath{observation/} for the
+distinct diagnostics. The article and supplement use unrounded
+records for differences and rounded values for display.
