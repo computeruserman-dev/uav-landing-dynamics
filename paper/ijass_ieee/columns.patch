@@ -21,9 +21,21 @@
 @@ -3 +3 @@
 -\begin{figure}[tbp]
 +\begin{figure*}[!t]
-@@ -5 +5 @@
+@@ -5,7 +5,7 @@
 -\fig{geometry}
+-\caption{The guide lets the pad translate vertically relative to its base while
+-constraining its attitude. Stroke $s$ is positive downwards from equilibrium
+-under the pad's weight. The foot numbering in B fixes the moment arms.
+-We adopt the X500~v2 contact coordinates from an impulse
+-model~\cite[Tables~1 and~3]{Gar24} as the undeformed tip positions.
+-This is a modelling assumption.}
 +\paperfig{landing_design/landing_platform}
++\caption{Four guides let the pad translate vertically relative to the base while
++constraining its attitude. Stroke $s$ is positive downwards from equilibrium
++under the pad's weight. Dashed ellipses mark projected foot positions.
++The numbering in B fixes the moment arms. We assume the X500~v2 contact
++coordinates from an impulse model~\cite[Tables~1 and~3]{Gar24} give the
++unloaded tip positions. The hardware is schematic.}
 @@ -13 +13 @@
 -\end{figure}
 +\end{figure*}
